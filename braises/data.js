@@ -15,6 +15,9 @@ var PAL={
  kid:{skin:"#8d5a3b",hair:"#15110e",body:"#e0e0e0",leg:"#4a6aa8"},
  farmer:{skin:"#7a4e34",hair:"#8a8a8a",body:"#8a6a3a",leg:"#4a3a2a",hat:"#d9c070"},
  guard:{skin:"#6e4a34",hair:"#15110e",body:"#8a2a2a",leg:"#3a3a3a",acc:"#c0c0c0",hat:"#7a7a7a"},
+ kofi:{skin:"#6e4a30",hair:"#15110e",body:"#e8b830",leg:"#5a2a6a",acc:"#c0392b",hat:"#c0392b"},
+ elder2:{skin:"#7a4e34",hair:"#d8d8d8",body:"#2f6f6a",leg:"#3a2a2a",acc:"#f2c14e"},
+ man2:{skin:"#6e4a34",hair:"#222",body:"#9a4a2a",leg:"#3a3a4a",acc:"#d9a21b"},
  woman:{skin:"#8a5a3c",hair:"#15110e",body:"#b04a8a",leg:"#4a3a2a",acc:"#f2c14e"}
 };
 /* ---------- objets ---------- */
@@ -30,6 +33,14 @@ var ITEMS={
  pagne0:{n:"Pagne tissé",d:"DEF +0",k:"armor",who:"all",def:0},
  tunique:{n:"Tunique renforcée",d:"DEF +3",k:"armor",who:"all",def:3,price:90},
  amulette:{n:"Amulette d'Yao",d:"PV max +15",k:"armor",who:"all",def:1,hp:15},
+ lance2:{n:"Lance des collines",d:"ATQ +9",k:"weapon",who:"mawuli",atk:9,price:260},
+ arc2:{n:"Arc d'ébène",d:"ATQ +9",k:"weapon",who:"sena",atk:9,price:260},
+ baton0:{n:"Bâton de griot",d:"MAG +0",k:"weapon",who:"kofi",atk:1,mag:0},
+ baton1:{n:"Bâton de baobab",d:"MAG +5",k:"weapon",who:"kofi",atk:2,mag:5,price:180},
+ baton2:{n:"Bâton d'éclat",d:"MAG +10",k:"weapon",who:"kofi",atk:3,mag:10,price:300},
+ tunique2:{n:"Cuirasse de cuir",d:"DEF +6",k:"armor",who:"all",def:6,price:230},
+ elixir:{n:"Élixir de baobab",d:"Rend 30 PM",k:"use",mp:30,price:110},
+ braise2:{n:"Deuxième Braise",d:"Une braise née des cendres",k:"key"},
  braise1:{n:"Première Braise",d:"Une braise du Grand Feu",k:"key"},
  calebasse:{n:"Calebasse de Papa Yao",d:"Gravée au nom d'Yao",k:"key"}
 };
@@ -41,14 +52,21 @@ var SKILLS={
  tir2:{n:"Tir double",mp:3,t:"enemy",pow:.85,hits:2,d:"Deux flèches"},
  herbes:{n:"Herbes",mp:4,t:"ally",heal:22,magic:2,d:"Soigne un allié"},
  toxique:{n:"Flèche toxique",mp:4,t:"enemy",pow:1.0,poison:1,d:"Empoisonne la cible"},
+ brasier:{n:"Lance ardente",mp:8,t:"enemy",pow:2.6,d:"Estoc enflammé"},
+ pluie:{n:"Pluie de flèches",mp:9,t:"enemies",pow:1.0,d:"Frappe tous les ennemis"},
+ foudre:{n:"Foudre",mp:4,t:"enemy",pow:2.1,mag:true,d:"Éclair du griot (MAG)"},
+ tempete:{n:"Tempête",mp:9,t:"enemies",pow:1.3,mag:true,d:"Orage sur tous les ennemis"},
+ chant:{n:"Chant d'espoir",mp:7,t:"allies",heal:14,magic:1.7,d:"Soigne tout le groupe"},
+ rempart:{n:"Rempart",mp:6,t:"allies",buffDef:.35,turns:3,d:"DEF du groupe +35 %"},
  soin2:{n:"Cercle d'herbes",mp:8,t:"allies",heal:16,magic:1.5,d:"Soigne tout le groupe"}
 };
 /* ---------- héros ---------- */
 var HEROES={
- mawuli:{n:"Mawuli",cls:"Gardien du foyer",pal:PAL.hero,base:{hp:44,mp:8,atk:9,def:4,mag:3,spd:6},grow:{hp:9,mp:2,atk:2,def:1.3,mag:.6,spd:.8},learn:{1:["estoc"],3:["cri"],5:["tourb"]},w:"lance0",a:"pagne0"},
- sena:{n:"Sena",cls:"Chasseuse",pal:PAL.sena,base:{hp:34,mp:14,atk:8,def:3,mag:7,spd:8},grow:{hp:7,mp:3,atk:1.6,def:.9,mag:1.6,spd:1},learn:{1:["tir2"],2:["herbes"],4:["toxique"],6:["soin2"]},w:"arc0",a:"pagne0"}
+ mawuli:{n:"Mawuli",cls:"Gardien du foyer",pal:PAL.hero,base:{hp:44,mp:8,atk:9,def:4,mag:3,spd:6},grow:{hp:9,mp:2,atk:2,def:1.3,mag:.6,spd:.8},learn:{1:["estoc"],3:["cri"],5:["tourb"],8:["brasier"]},w:"lance0",a:"pagne0"},
+ kofi:{n:"Kofi",cls:"Griot",pal:PAL.kofi,base:{hp:36,mp:20,atk:6,def:3,mag:11,spd:7},grow:{hp:7,mp:3.5,atk:1.1,def:.8,mag:2.2,spd:.9},learn:{1:["foudre"],2:["chant"],4:["rempart"],7:["tempete"]},w:"baton0",a:"pagne0"},
+ sena:{n:"Sena",cls:"Chasseuse",pal:PAL.sena,base:{hp:34,mp:14,atk:8,def:3,mag:7,spd:8},grow:{hp:7,mp:3,atk:1.6,def:.9,mag:1.6,spd:1},learn:{1:["tir2"],2:["herbes"],4:["toxique"],6:["soin2"],9:["pluie"]},w:"arc0",a:"pagne0"}
 };
-function xpFor(l){return Math.round(10*Math.pow(l,1.7));}
+function xpFor(l){return Math.round(10*Math.pow(l,1.55));}
 /* ---------- ennemis ---------- */
 var ENEMIES={
  rat:{n:"Rat des cendres",kind:"rat",hp:14,atk:6,def:1,spd:5,xp:6,g:4,drop:["potion",.08]},
@@ -58,9 +76,16 @@ var ENEMIES={
  bat:{n:"Chauve-souris de cendre",kind:"bat",hp:17,atk:9,def:1,spd:11,xp:10,g:6,drop:["potion",.08]},
  wisp:{n:"Esprit errant",kind:"wisp",hp:28,atk:12,def:2,spd:8,xp:16,g:12,magic:true,drop:["eau",.12]},
  golem:{n:"Golem de racines",kind:"golem",hp:64,atk:14,def:6,spd:3,xp:28,g:22,drop:["potion",.3]},
+ jackal:{n:"Chacal de cendre",kind:"hyena",hp:48,atk:15,def:4,spd:9,xp:28,g:14,drop:["potion",.1]},
+ vulture:{n:"Vautour de braise",kind:"bat",hp:36,atk:16,def:3,spd:12,xp:26,g:13,drop:["potion",.1]},
+ spore:{n:"Spore ardente",kind:"mush",hp:40,atk:12,def:3,spd:3,xp:26,g:12,poison:.5,drop:["antidote",.2]},
+ ashwisp:{n:"Esprit de cendre",kind:"wisp",hp:50,atk:19,def:4,spd:9,xp:36,g:18,magic:true,drop:["eau",.15]},
+ sentinel:{n:"Sentinelle de pierre",kind:"golem",hp:110,atk:21,def:9,spd:3,xp:62,g:34,drop:["forte",.2]},
+ alpha:{n:"Chacal alpha",kind:"hyena",boss:true,ai:"alpha",hp:210,atk:19,def:5,spd:10,xp:100,g:90,sc:1.9},
+ shade:{n:"Ombre de Cendre",kind:"shade",boss:true,ai:"shade",hp:720,atk:27,def:10,spd:8,xp:420,g:320,sc:1.7},
  root:{n:"Gardien-Racine",kind:"root",boss:true,hp:260,atk:15,def:5,spd:5,xp:140,g:160}
 };
-var FORMS={forest:[["rat"],["rat","rat"],["snake"],["hyena"],["mush","rat"],["snake","rat"],["bat","bat"]],cave:[["bat","bat"],["wisp"],["bat","wisp"],["golem"],["mush","mush"],["wisp","bat"]]};
+var FORMS={forest:[["rat"],["rat","rat"],["snake"],["hyena"],["mush","rat"],["snake","rat"],["bat","bat"]],hills:[["jackal"],["jackal","vulture"],["vulture","vulture"],["spore","jackal"],["ashwisp"],["jackal","jackal"]],temple:[["ashwisp","vulture"],["sentinel"],["ashwisp","ashwisp"],["jackal","sentinel"],["spore","ashwisp"],["vulture","vulture","jackal"]],cave:[["bat","bat"],["wisp"],["bat","wisp"],["golem"],["mush","mush"],["wisp","bat"]]};
 /* ---------- cartes ---------- */
 var MAPS={};
 /* VILLAGE */
@@ -91,23 +116,23 @@ var MAPS={};
  a[15][20]="X";})();
 /* INTÉRIEURS */
 function interior(id,name,npcs,extra){var a=grid(10,8,"=");R(a,0,0,10,1,"w");R(a,0,0,1,8,"w");R(a,9,0,1,8,"w");R(a,0,7,10,1,"w");a[7][5]="d";if(extra)extra(a);
- return {id:id,name:name,t:a,music:"village",warps:[{x:5,y:7,to:"village",tx:null,ty:null,dir:0,back:true}],npcs:npcs,signs:[],chests:[],enc:null};}
-MAPS.elder=interior("elder","Maison de Nana Adjo",[{id:"elder",x:5,y:3,pal:PAL.elder,dir:0,say:function(F){return F.ember1&&!F.end1?[{act:"ending1"}]:F.met_elder?[{n:"Nana Adjo",t:"La Grotte des Racines est à l'est, au bout du sentier de Kpoli."},{n:"Nana Adjo",t:"Sena t'attend à l'entrée de la forêt. Écoute-la : elle connaît chaque racine."}]:[{act:"elderIntro"}];}}],function(a){R(a,1,1,2,1,"h");R(a,7,1,2,1,"h");R(a,3,5,1,1,"k");R(a,6,5,1,1,"k");});
+ return {id:id,interior:true,name:name,t:a,music:"village",warps:[{x:5,y:7,to:"village",tx:null,ty:null,dir:0,back:true}],npcs:npcs,signs:[],chests:[],enc:null};}
+MAPS.elder=interior("elder","Maison de Nana Adjo",[{id:"elder",x:5,y:3,pal:PAL.elder,dir:0,say:function(F){return F.end1&&!F.ch2start?[{act:"elder2"}]:F.end1&&F.ember2?[{n:"Nana Adjo",t:"Deux Braises brûlent de nouveau à Atsu. Reposez-vous : la troisième nous attend, bien plus loin."}]:F.end1?[{n:"Nana Adjo",t:"Les Collines de Cendre sont au nord-est de la forêt de Kpoli, par le sentier qui monte. Cherchez le griot Kofi."}]:F.ember1&&!F.end1?[{act:"ending1"}]:F.met_elder?[{n:"Nana Adjo",t:"La Grotte des Racines est à l'est, au bout du sentier de Kpoli."},{n:"Nana Adjo",t:"Sena t'attend à l'entrée de la forêt. Écoute-la : elle connaît chaque racine."}]:[{act:"elderIntro"}];}}],function(a){R(a,1,1,2,1,"h");R(a,7,1,2,1,"h");R(a,3,5,1,1,"k");R(a,6,5,1,1,"k");});
 MAPS.shop=interior("shop","Boutique de Mama Akou",[{id:"shop",x:5,y:2,pal:PAL.shop,dir:0,say:function(F){return [{act:"shop"}];}}],function(a){R(a,2,3,6,1,"k");R(a,1,1,1,2,"k");R(a,8,1,1,2,"k");});
 MAPS.inn=interior("inn","Auberge du Baobab",[{id:"inn",x:5,y:2,pal:PAL.inn,dir:0,say:function(F){return [{act:"inn"}];}}],function(a){R(a,2,3,6,1,"k");R(a,1,1,2,1,"h");R(a,7,1,2,1,"h");});
 /* FORÊT DE KPOLI */
 (function(){var W=40,H=26,a=grid(W,H,"."),r=rnd(21),res=grid(W,H,0);
  function reserve(x,y,w,h){for(var j=y;j<y+h;j++)for(var i=x;i<x+w;i++)if(res[j]&&res[j][i]!==undefined)res[j][i]=1;}
- reserve(0,11,40,4);reserve(10,5,1,7);reserve(20,3,1,9);reserve(30,15,1,6);reserve(4,15,1,6);reserve(34,8,1,4);
+ reserve(0,11,40,4);reserve(10,5,1,7);reserve(20,3,1,9);reserve(30,15,1,6);reserve(4,15,1,6);reserve(34,8,1,4);reserve(36,1,2,11);
  R(a,0,12,40,3,"p");
  R(a,3,3,10,6,",");R(a,16,16,12,7,",");R(a,26,4,9,5,",");R(a,5,18,9,6,",");R(a,15,8,10,3,",");R(a,28,16,10,4,",");
  for(var i=0;i<W;i++){a[0][i]="#";a[H-1][i]="#";}for(var j=0;j<H;j++){a[j][0]="#";a[j][W-1]="#";}
  for(var n=0;n<150;n++){var x=1+((r()*(W-2))|0),y=1+((r()*(H-2))|0);if(!res[y][x]&&a[y][x]!=="p")a[y][x]="#";}
  R(a,0,12,2,3,"p");R(a,38,12,2,3,"c");R(a,0,11,1,1,"#");R(a,0,15,1,1,"#");
- P(a,10,5,"X");P(a,20,3,"X");P(a,30,20,"X");P(a,4,20,"X");P(a,34,8,"T");
+ P(a,10,5,"X");P(a,20,3,"X");P(a,30,20,"X");P(a,4,20,"X");P(a,34,8,"T");R(a,36,1,2,11,"p");R(a,36,0,2,1,"p");
  for(var q=0;q<6;q++)R(a,1+q*6,13,1,1,"p");
  MAPS.forest={id:"forest",name:"Forêt de Kpoli",t:a,music:"forest",
-  warps:[{x:0,y:12,to:"village",tx:28,ty:11,dir:2},{x:0,y:13,to:"village",tx:28,ty:11,dir:2},{x:0,y:14,to:"village",tx:28,ty:12,dir:2},{x:39,y:12,to:"cave",tx:14,ty:25,dir:1},{x:39,y:13,to:"cave",tx:14,ty:25,dir:1},{x:39,y:14,to:"cave",tx:14,ty:25,dir:1}],
+  warps:[{x:0,y:12,to:"village",tx:28,ty:11,dir:2},{x:0,y:13,to:"village",tx:28,ty:11,dir:2},{x:0,y:14,to:"village",tx:28,ty:12,dir:2},{x:39,y:12,to:"cave",tx:14,ty:25,dir:1},{x:39,y:13,to:"cave",tx:14,ty:25,dir:1},{x:39,y:14,to:"cave",tx:14,ty:25,dir:1},{x:36,y:0,to:"hills",tx:6,ty:30,dir:1,need:"end1",needMsg:"Le sentier du nord est obstrué par des éboulis fumants. Il faut d'abord rallumer le foyer d'Atsu."},{x:37,y:0,to:"hills",tx:6,ty:30,dir:1,need:"end1",needMsg:"Le sentier du nord est obstrué par des éboulis fumants. Il faut d'abord rallumer le foyer d'Atsu."}],
   signs:[{x:34,y:8,t:["« Grotte des Racines — Danger. »","Quelqu'un a griffonné dessous : « Le gardien déteste qu'on le réveille. »"]}],
   npcs:[],chests:[{x:10,y:5,id:"f1",item:"potion",n:2},{x:20,y:3,id:"f2",item:"calebasse",n:1,flag:"calebasse"},{x:30,y:20,id:"f3",gold:60},{x:4,y:20,id:"f4",item:"antidote",n:2}],
   enc:{rate:.075,tiles:",",groups:"forest"},events:[{x:2,y:13,flag:"sena_joined",act:"senaJoin"}]};})();
@@ -124,6 +149,57 @@ MAPS.inn=interior("inn","Auberge du Baobab",[{id:"inn",x:5,y:2,pal:PAL.inn,dir:0
   signs:[],npcs:[],chests:[{x:9,y:18,id:"c1",item:"forte",n:1},{x:25,y:10,id:"c2",item:"lance1",n:1,gold:0}],
   enc:{rate:.07,tiles:"c",groups:"cave",skipRect:{x:7,y:1,w:15,h:6}},
   events:[{x:14,y:5,flag:"boss1_started",act:"bossRoot",rect:{x:7,y:4,w:15,h:1}}],
-  lever:{x:3,y:9,flag:"lever"},gate:{x:13,y:7,w:3,flag:"lever"},pedestal:{x:14,y:2}};})();
+  levers:[{x:3,y:9,flag:"lever"}],gateReq:["lever"],pedestal:{x:14,y:2}};})();
+
+/* ===== CHAPITRE 2 : COLLINES DE CENDRE ===== */
+MAPS.shop2=interior("shop2","Boutique de Tonton Selom",[{id:"shop2",x:5,y:2,pal:PAL.man2,dir:0,say:function(F){return [{act:"shop2"}];}}],function(a){R(a,2,3,6,1,"k");R(a,1,1,1,2,"k");R(a,8,1,1,2,"k");});
+MAPS.inn2=interior("inn2","Auberge de Dzogbe",[{id:"inn2",x:5,y:2,pal:PAL.woman,dir:0,say:function(F){return [{act:"inn2"}];}}],function(a){R(a,2,3,6,1,"k");R(a,1,1,2,1,"h");R(a,7,1,2,1,"h");});
+/* VILLAGE DZOGBE */
+(function(){var a=grid(26,20,"."),r=rnd(11);border(a,"#");
+ for(var i=0;i<40;i++){var x=1+((r()*24)|0),y=1+((r()*18)|0);if(a[y][x]===".")a[y][x]=r()<.6?"a":".";}
+ house(a,3,3,6,2);house(a,14,3,6,2);R(a,5,6,1,5,"p");R(a,16,6,1,5,"p");R(a,1,11,24,2,"p");a[11][0]="p";a[12][0]="p";
+ P(a,13,15,"S");R(a,12,14,3,1,"s");R(a,12,16,3,1,"s");P(a,12,15,"s");P(a,14,15,"s");
+ P(a,21,6,"A");P(a,22,8,"A");P(a,8,14,"A");P(a,6,16,"A");P(a,20,15,"z");P(a,21,15,"z");P(a,10,10,"T");
+ MAPS.dz={id:"dz",name:"Dzogbe",t:a,music:"village",
+  warps:[{x:5,y:5,to:"shop2",tx:5,ty:6,dir:1},{x:16,y:5,to:"inn2",tx:5,ty:6,dir:1},{x:0,y:11,to:"hills",tx:42,ty:13,dir:2},{x:0,y:12,to:"hills",tx:42,ty:14,dir:2}],
+  signs:[{x:10,y:10,t:["Dzogbe — « Le village qui refuse de s'éteindre »","Boutique à gauche, auberge à droite."]}],altar:{x:13,y:15},
+  npcs:[
+   {id:"komla",x:11,y:8,pal:PAL.elder2,dir:3,say:function(F){return F.kofi?[{n:"Papa Komla",t:"Kofi est avec vous ? Les ancêtres soient loués. Le Temple des Cendres s'ouvre à qui sait chanter… et allume trois leviers."}]:[{n:"Papa Komla",t:"Les cendres tombent chaque jour plus épaisses. Kofi, notre griot, est parti vers le temple et n'est jamais revenu."},{n:"Papa Komla",t:"Un chacal énorme rôde sur le sentier du nord. Prenez garde."}];}},
+   {id:"dzw",x:20,y:13,pal:PAL.woman,dir:2,say:function(F){return [{n:"Villageoise",t:F.ember2?"La cendre cesse de tomber ! Vous avez réussi !":"Mon mari est parti chercher du bois ce matin. Les vautours de braise sont nombreux, ces temps-ci."}];}},
+   {id:"dzk",x:8,y:12,pal:PAL.kid,dir:0,say:function(F){return [{n:"Enfant",t:"Kofi chante si bien que même les chacals s'arrêtent pour l'écouter ! Enfin… presque."}];}}],
+  chests:[{x:23,y:16,id:"d1",item:"elixir",n:1},{x:3,y:16,id:"d2",gold:70}],enc:null};
+ a[16][23]="X";a[16][3]="X";})();
+/* COLLINES DE CENDRE */
+(function(){var W=44,H=32,a=grid(W,H,"a"),r=rnd(33),res=grid(W,H,0);
+ function resv(x,y,w,h){for(var j=y;j<y+h;j++)for(var i=x;i<x+w;i++)if(res[j]&&res[j][i]!==undefined)res[j][i]=1;}
+ resv(5,24,18,2);resv(5,24,2,8);resv(21,3,2,23);resv(21,13,23,2);resv(13,20,1,5);resv(30,8,1,6);resv(14,18,7,1);resv(36,15,1,8);resv(12,5,9,1);resv(18,6,9,6);resv(18,0,9,4);
+ for(var i=0;i<W;i++){a[0][i]="A";a[H-1][i]="A";}for(var j=0;j<H;j++){a[j][0]="A";a[j][W-1]="A";}
+ for(var n=0;n<190;n++){var x=1+((r()*(W-2))|0),y=1+((r()*(H-2))|0);if(!res[y][x])a[y][x]="A";}
+ R(a,5,24,18,2,"p");R(a,5,24,2,8,"p");R(a,21,3,2,23,"p");R(a,21,13,23,2,"p");
+ R(a,18,0,9,3,"W");P(a,22,2,"d");
+ P(a,13,20,"Y");P(a,30,8,"Y");P(a,14,18,"Y");P(a,36,22,"Y");P(a,12,5,"Y");P(a,8,26,"T");
+ for(var q=0;q<5;q++){var yy=[20,8,18,22,5][q],xx=[13,30,14,36,12][q];a[yy][xx]="X";}
+ MAPS.hills={id:"hills",name:"Collines de Cendre",t:a,music:"forest",
+  warps:[{x:5,y:31,to:"forest",tx:36,ty:1,dir:0},{x:6,y:31,to:"forest",tx:37,ty:1,dir:0},{x:43,y:13,to:"dz",tx:1,ty:11,dir:3},{x:43,y:14,to:"dz",tx:1,ty:12,dir:3},
+   {x:22,y:2,to:"temple",tx:14,ty:26,dir:1,need:"kofi",needMsg:"La porte de pierre est scellée par un chant ancien. Il vous faudrait un griot pour la faire parler…"}],
+  signs:[{x:8,y:26,t:["Collines de Cendre.","« Village de Dzogbe : à l'est. Temple : au nord. Bêtes : partout. »"]}],
+  npcs:[{id:"kofic",x:24,y:8,pal:PAL.kofi,dir:2,hide:function(F){return F.kofi;},say:function(F){return [{n:"Kofi",t:"Attention au chacal !"}];}}],
+  chests:[{x:13,y:20,id:"h1",item:"forte",n:2},{x:30,y:8,id:"h2",gold:140},{x:14,y:18,id:"h3",item:"eau",n:2},{x:36,y:22,id:"h4",item:"baton1",n:1},{x:12,y:5,id:"h5",gold:120}],
+  enc:{rate:.085,tiles:"a",groups:"hills"},events:[{x:0,y:0,flag:"alpha1",act:"alphaFight",rect:{x:20,y:9,w:4,h:1}}]};})();
+/* TEMPLE DES CENDRES */
+(function(){var a=grid(30,30,"W");
+ R(a,12,22,6,6,"m");R(a,13,28,4,1,"m");R(a,14,16,2,6,"m");R(a,8,10,14,6,"m");R(a,1,11,6,4,"m");R(a,7,12,1,2,"m");R(a,23,11,6,4,"m");R(a,22,12,1,2,"m");
+ R(a,1,19,6,5,"m");R(a,6,21,6,2,"m");R(a,18,21,5,2,"m");R(a,23,19,6,5,"m");
+ R(a,13,9,3,1,"g");R(a,8,1,14,8,"m");
+ P(a,2,11,"L");P(a,27,11,"L");P(a,27,19,"L");
+ P(a,5,14,"Y");P(a,24,14,"Y");P(a,24,23,"Y");P(a,2,23,"Y");
+ P(a,9,10,"P");P(a,20,10,"P");P(a,9,15,"P");P(a,20,15,"P");P(a,12,22,"P");P(a,17,22,"P");P(a,9,3,"P");P(a,20,3,"P");P(a,9,7,"P");P(a,20,7,"P");
+ P(a,10,15,"F");P(a,19,15,"F");P(a,12,1,"F");P(a,17,1,"F");P(a,14,1,"e");
+ MAPS.temple={id:"temple",name:"Temple des Cendres",t:a,music:"cave",
+  warps:[{x:14,y:28,to:"hills",tx:22,ty:3,dir:0},{x:15,y:28,to:"hills",tx:22,ty:3,dir:0},{x:16,y:28,to:"hills",tx:22,ty:3,dir:0},{x:13,y:28,to:"hills",tx:22,ty:3,dir:0}],
+  signs:[],npcs:[],chests:[{x:5,y:14,id:"t1",item:"tunique2",n:1},{x:24,y:14,id:"t2",item:"lance2",n:1},{x:24,y:23,id:"t3",item:"arc2",n:1},{x:2,y:23,id:"t4",item:"baton2",n:1}],
+  enc:{rate:.075,tiles:"m",groups:"temple",skipRect:{x:8,y:1,w:14,h:8}},
+  events:[{x:0,y:0,flag:"boss2_started",act:"boss2",rect:{x:8,y:4,w:14,h:1}}],
+  levers:[{x:2,y:11,flag:"lv1"},{x:27,y:11,flag:"lv2"},{x:27,y:19,flag:"lv3"}],gateReq:["lv1","lv2","lv3"],pedestal:{x:14,y:1}};})();
 return {MAPS:MAPS,ITEMS:ITEMS,SKILLS:SKILLS,HEROES:HEROES,ENEMIES:ENEMIES,FORMS:FORMS,PAL:PAL,xpFor:xpFor};
 })();

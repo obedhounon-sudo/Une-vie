@@ -37,6 +37,10 @@ function tile(ch,v,f){var k=ch+v+"_"+f;if(cache[k])return cache[k];var o=mk(T,T)
  case "k":base("#c28d55",["#b07c47"],6);px(x,PAL.wood2,0,2,T,10);px(x,PAL.wood,0,2,T,3);break;
  case "h":base("#c28d55",["#b07c47"],6);px(x,"#e8e0d0",1,2,14,12);px(x,"#c0392b",1,2,14,5);px(x,"#8a5c2d",0,1,T,1);break;
  case "z":base(PAL.grass,[PAL.grass2],8);px(x,"#5d6168",2,8,12,7);px(x,"#7a7f88",3,7,9,5);break;
+ case "a":base("#6e6a66",["#7e7a76","#5c5854","#8a4a2a"],18);if(v===1)px(x,"#ff7a2a",5+v,9,1,1);break;
+ case "A":base("#6e6a66",["#7e7a76","#5c5854"],10);px(x,"#2a2220",7,5,3,10);px(x,"#2a2220",4,3,3,2);px(x,"#2a2220",10,2,3,2);px(x,"#2a2220",5,5,2,4);px(x,"#2a2220",10,4,2,5);px(x,"#4a3a34",8,5,1,9);break;
+ case "P":base(PAL.cave,[PAL.cave2],6);px(x,"#a89c8a",4,1,8,14);px(x,"#c8bca8",4,1,3,14);px(x,"#7a7060",4,13,8,2);px(x,"#c8bca8",3,0,10,2);break;
+ case "m":base("#5a5048",["#4a4038","#6a6058"],12);px(x,"#3a322c",0,0,T,1);px(x,"#3a322c",0,8,T,1);px(x,"#3a322c",8,0,1,8);px(x,"#3a322c",4,8,1,8);break;
  case "l":base(PAL.cave,[PAL.cave2],10);px(x,"#6bd16b",5,4,3,2);px(x,"#6bd16b",9,10,2,2);break;
  default:base("#000",[],0);}
  cache[k]=o.c;return o.c;}
@@ -71,8 +75,10 @@ function monster(c,kind,cx,cy,t,flash,sc){sc=sc||1;c.save();c.translate(cx,cy);c
  case "root":/* boss : Gardien-Racine */
   c.fillStyle=flash?"#fff":"#4a2d14";for(var a=0;a<7;a++){var ang=-1.6+a*.5+Math.sin(t/500+a)*.08;c.save();c.rotate(ang);c.fillRect(-4,-70,8,50);c.restore();}
   E("#5d3a1c",0,8,34,32);E("#6b4423",0,4,28,26);E("#2f6f2a",0,-24,30,14);E("#3d8a35",-8,-28,16,8);R("#111",-14,-2,8,8);R("#111",6,-2,8,8);R("#ffb02a",-12,0,4,4);R("#ffb02a",8,0,4,4);R("#2a170a",-10,16,20,4);for(var q=0;q<4;q++)R("#e8d9a8",-8+q*5,16,2,5);break;
- case "shade":/* boss final ch1+ : Ombre */
-  c.globalAlpha=.95;E("#1a1226",0,4,30,36);E("#2a1c3c",0,0,22,28);c.globalAlpha=1;R("#ff4a2a",-12,-6,8,6);R("#ff4a2a",4,-6,8,6);break;
+ case "shade":
+  c.globalAlpha=.9;for(var u=0;u<6;u++){E("#1a1226",-30+u*12,26+Math.sin(t/260+u)*5,7,12);}E("#1a1226",0,4,32,38);E("#2a1c3c",0,0,24,30);c.globalAlpha=1;
+  for(var v2=0;v2<5;v2++){var fa=-1.2+v2*.6;R("#ff7a1f",Math.sin(fa)*26-3,-34-Math.cos(fa)*8-Math.abs(Math.sin(t/120+v2))*5,6,10);}
+  R("#ff4a2a",-14,-8,9,7);R("#ff4a2a",5,-8,9,7);R("#ffd24a",-12,-6,4,3);R("#ffd24a",7,-6,4,3);R("#0a0612",-8,10,16,5);break;
  default:E("#888",0,6,16,14);}
  c.restore();}
 /* illustration de portrait pour le dialogue (simple) */

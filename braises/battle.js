@@ -1,18 +1,18 @@
 /* ===== Combats au tour par tour ===== */
 var bt=null;
-var BG={forest:["#0b2a1a","#1f5a2a","#2e7a38"],cave:["#0a0a14","#241c33","#3a2f50"],boss:["#1a0606","#4a1410","#6a2a18"]};
+var BG={forest:["#0b2a1a","#1f5a2a","#2e7a38"],cave:["#0a0a14","#241c33","#3a2f50"],boss:["#1a0606","#4a1410","#6a2a18"],hills:["#2a1810","#5a4a44","#7a6a60"],boss2:["#07040e","#241038","#4a2050"]};
 function startBattle(ids,opts){opts=opts||{};AUD.sfx("encounter");
  var n=ids.length,xs=n===1?[100]:n===2?[72,132]:[48,102,156];
- var en=ids.map(function(id,i){var d=DATA.ENEMIES[id];return {id:id,d:d,n:d.n,kind:d.kind,hp:d.hp,max:d.hp,atk:d.atk,def:d.def,spd:d.spd,poison:0,flash:0,dead:false,fade:1,x:d.boss?100:xs[i],y:d.boss?72:74+(i%2)*10,sc:d.boss?2.1:1.15};});
+ var en=ids.map(function(id,i){var d=DATA.ENEMIES[id];return {id:id,d:d,n:d.n,kind:d.kind,hp:d.hp,max:d.hp,atk:d.atk,def:d.def,spd:d.spd,poison:0,flash:0,dead:false,fade:1,x:d.boss?100:xs[i],y:d.boss?(d.sc&&d.sc<2.05?82:72):74+(i%2)*10,sc:d.sc||(d.boss?2.1:1.15)};});
  for(var i=0;i<G.party.length;i++){G.party[i].guard=false;}
  bt={en:en,opts:opts,phase:"intro",wait:900,m:null,acts:[],ci:0,q:[],msg:"",floats:[],round:0,res:null,bg:opts.bg||"forest",enr:false,regen:0};
  var names=en.map(function(e){return e.n;});bt.msg=(en.length===1?names[0]+" apparaît !":names.join(", ")+" apparaissent !");
- if(opts.boss)bt.msg="Le Gardien-Racine se dresse devant vous !";
+ if(opts.boss)bt.msg=en[0].n+" se dresse devant vous !";
  fadeTo(function(){setMode(battleMode);AUD.play(opts.boss?"boss":"battle");},"#fff");}
 function alive(a){return a.filter(function(x){return x.hp>0&&!x.dead;});}
 function aliveHeroes(){return G.party.filter(function(h){return h.hp>0;});}
 function aliveEn(){return bt.en.filter(function(e){return !e.dead;});}
-function heroPos(i){return {x:236+(i%2)*6,y:34+i*40};}
+function heroPos(i){return {x:236+(i%2)*6,y:G.party.length>2?14+i*38:34+i*40};}
 function flo(x,y,s,c){bt.floats.push({x:x,y:y,s:String(s),c:c||"#fff",t:0});}
 function mainItems(){var h=G.party[bt.ci];return [{l:"Attaque"},{l:"Compétence",dis:skillsFor(h).length===0},{l:"Objet",dis:usable().length===0},{l:"Garde"},{l:"Fuite",dis:!!bt.opts.boss}];}
 function usable(){var r=[];for(var id in G.inv){var it=DATA.ITEMS[id];if(it&&it.k==="use")r.push(id);}return r;}
@@ -35,15 +35,25 @@ function execHero(a){var h=G.party[a.who];if(h.hp<=0){bt.wait=0;return;}
   if(it.heal)flo(heroPos(a.tgt).x+8,heroPos(a.tgt).y,"+"+it.heal,"#8aff8a");bt.msg=hname(h)+" utilise "+it.n+".";bt.wait=650;return;}
  if(a.t==="skill"){var s=DATA.SKILLS[a.skill];if(h.mp<s.mp){bt.msg="Pas assez de PM !";bt.wait=500;return;}h.mp-=s.mp;bt.msg=hname(h)+" : "+s.n+" !";
   if(s.t==="enemy"||s.t==="enemies"){var tg=s.t==="enemies"?aliveEn():[pickEnemy(a)].filter(Boolean);if(!tg.length){bt.wait=0;return;}AUD.sfx("magic");
-   tg.forEach(function(e){var hits=s.hits||1;for(var k=0;k<hits;k++){if(e.dead)break;var crit=Math.random()<.06,d=Math.max(1,Math.round((hAtk(h)*s.pow-e.def*.5)*(.9+Math.random()*.2)*(crit?1.5:1)));dmgEn(e,d,crit);}if(s.poison&&!e.dead){e.poison=4;flo(e.x,e.y-34,"Poison","#8aff4a");}});bt.wait=800;return;}
+   tg.forEach(function(e){var hits=s.hits||1;for(var k=0;k<hits;k++){if(e.dead)break;var crit=Math.random()<.06,d=Math.max(1,Math.round(((s.mag?hMag(h):hAtk(h))*s.pow-e.def*(s.mag?.3:.5))*(.9+Math.random()*.2)*(crit?1.5:1)));dmgEn(e,d,crit);}if(s.poison&&!e.dead){e.poison=4;flo(e.x,e.y-34,"Poison","#8aff4a");}});bt.wait=800;return;}
   if(s.t==="ally"||s.t==="allies"){var tgs=s.t==="allies"?aliveHeroes():[G.party[a.tgt]];AUD.sfx("heal");
    tgs.forEach(function(t){if(s.heal){var v=Math.round(s.heal+hMag(h)*s.magic);t.hp=Math.min(maxHp(t),t.hp+v);var p=heroPos(G.party.indexOf(t));flo(p.x+8,p.y,"+"+v,"#8aff8a");}
-    if(s.buff){t.buff={atk:s.buff.atk,t:s.buff.turns};}});bt.wait=800;return;}}
+    if(s.buff){t.buff={atk:s.buff.atk,t:s.buff.turns};}if(s.buffDef){t.bd={v:s.buffDef,t:s.turns};}});bt.wait=800;return;}}
  bt.wait=0;}
 function execEnemy(i){var e=bt.en[i];if(e.dead){bt.wait=0;return;}var hs=aliveHeroes();if(!hs.length){bt.wait=0;return;}
  function hitHero(h,mult,ign){var d=(e.atk*mult-hDef(h)*(ign?.3:.6))*(.85+Math.random()*.3);if(h.guard)d*=.5;d=Math.max(1,Math.round(d));dmgHero(h,d);
   if(e.d.poison&&h.hp>0&&Math.random()<e.d.poison&&!h.poison){h.poison=4;var p=heroPos(G.party.indexOf(h));flo(p.x+8,p.y-10,"Poison","#8aff4a");}}
  var h=hs[(Math.random()*hs.length)|0];
+if(e.d.ai==="alpha"){var ra=bt.round%3;
+  if(ra===1){bt.msg="Chacal alpha : Hurlement !";AUD.sfx("encounter");hs.forEach(function(x){hitHero(x,.5,true);});bt.wait=900;return;}
+  if(ra===2){bt.msg="Chacal alpha : Morsure féroce !";hitHero(h,1.4,false);bt.wait=800;return;}
+  bt.msg="Chacal alpha mord "+hname(h)+".";hitHero(h,1,false);bt.wait=700;return;}
+ if(e.d.ai==="shade"){var ph=e.hp<e.max*.45,rs=bt.round%4;
+  if(ph&&!bt.enr){bt.enr=true;e.atk=Math.round(e.atk*1.2);bt.msg="L'Ombre hurle : les torches s'éteignent une à une !";AUD.sfx("encounter");shake=400;bt.wait=1000;return;}
+  if(rs===0){bt.msg="Ombre de Cendre : Souffle de cendre !";AUD.sfx("magic");hs.forEach(function(x){hitHero(x,.6,true);if(x.hp>0&&!x.poison&&Math.random()<.35){x.poison=4;var pp=heroPos(G.party.indexOf(x));flo(pp.x+8,pp.y-10,"Poison","#8aff4a");}});bt.wait=950;return;}
+  if(rs===1){var low=hs.slice().sort(function(a,b){return a.hp-b.hp;})[0];bt.msg="Ombre de Cendre : Griffes de braise sur "+hname(low)+" !";hitHero(low,1.15,false);bt.wait=800;return;}
+  if(rs===2){bt.msg="Ombre de Cendre : Absorption !";var v=40;e.hp=Math.min(e.max,e.hp+v);flo(e.x,e.y-50,"+"+v,"#8aff8a");AUD.sfx("heal");hitHero(h,.8,false);bt.wait=900;return;}
+  bt.msg="Ombre de Cendre : Vague d'ombre !";var two=hs.slice().sort(function(){return Math.random()-.5;}).slice(0,2);two.forEach(function(x){hitHero(x,.8,true);});bt.wait=900;return;}
  if(e.d.boss){var ph2=e.hp<e.max*.5;
   if(ph2&&!bt.enr){bt.enr=true;e.atk=Math.round(e.atk*1.25);bt.msg="Le Gardien rugit ! Ses racines s'embrasent.";AUD.sfx("encounter");shake=300;bt.wait=900;return;}
   var r=bt.round%4;
@@ -54,21 +64,21 @@ function execEnemy(i){var e=bt.en[i];if(e.dead){bt.wait=0;return;}var hs=aliveHe
  bt.msg=e.n+" attaque "+hname(h)+".";hitHero(h,1,false);bt.wait=700;}
 function endRound(){var msgs=[];
  G.party.forEach(function(h,i){if(h.hp>0&&h.poison>0){var d=Math.max(3,Math.round(maxHp(h)*.06));h.hp=Math.max(1,h.hp-d);h.poison--;var p=heroPos(i);flo(p.x+8,p.y,d,"#8aff4a");}
-  if(h.buff){h.buff.t--;if(h.buff.t<=0)h.buff=null;}h.guard=false;});
+  if(h.buff){h.buff.t--;if(h.buff.t<=0)h.buff=null;}if(h.bd){h.bd.t--;if(h.bd.t<=0)h.bd=null;}h.guard=false;});
  bt.en.forEach(function(e){if(!e.dead&&e.poison>0){e.poison--;dmgEn(e,6,false);}});
  bt.round++;bt.acts=[];bt.ci=0;bt.msg="";bt.wait=350;bt.q=[function(){nextCmd();bt.wait=0;}];}
 function checkEnd(){if(aliveEn().length===0){startWin();return true;}if(aliveHeroes().length===0){startLose();return true;}return false;}
 function startWin(){bt.phase="win";bt.q=[];AUD.play("victory");var xp=0,g=0,L=[];
  bt.en.forEach(function(e){xp+=e.d.xp;g+=e.d.g;if(e.d.drop&&Math.random()<e.d.drop[1]){giveItem(e.d.drop[0],1);L.push("Trouvé : "+DATA.ITEMS[e.d.drop[0]].n);}});
  G.gold+=g;var out=["Victoire !","PX +"+xp+"    Pièces +"+g];
- G.party.forEach(function(h){h.xp+=xp;h.poison=0;h.buff=null;
-  while(h.lv<12&&h.xp>=DATA.xpFor(h.lv)){h.xp-=DATA.xpFor(h.lv);var oh=maxHp(h),om=maxMp(h),os=skillsFor(h);h.lv++;h.hp+=maxHp(h)-oh;h.mp+=maxMp(h)-om;AUD.sfx("lvl");
+ G.party.forEach(function(h){h.xp+=xp;h.poison=0;h.buff=null;h.bd=null;
+  while(h.lv<20&&h.xp>=DATA.xpFor(h.lv)){h.xp-=DATA.xpFor(h.lv);var oh=maxHp(h),om=maxMp(h),os=skillsFor(h);h.lv++;h.hp+=maxHp(h)-oh;h.mp+=maxMp(h)-om;AUD.sfx("lvl");
    out.push(hname(h)+" passe niveau "+h.lv+" !");skillsFor(h).forEach(function(s){if(os.indexOf(s)<0)out.push("  Nouvelle compétence : "+DATA.SKILLS[s].n);});}
   if(h.hp<=0)h.hp=Math.max(1,Math.round(maxHp(h)*.25));});
  bt.res=out.concat(L);bt.wait=900;}
 function startLose(){bt.phase="lose";bt.q=[];AUD.play("sad");bt.msg="Le groupe est à terre…";bt.wait=1600;}
 function leaveBattle(kind){var after=bt.opts.after;fadeTo(function(){setMode(worldMode);
-  if(kind==="lose"){G.gold=Math.floor(G.gold/2);healAll();F.boss1_started=0;enterMap("village",15,14,0);say([{n:"",t:"Vous vous réveillez près de l'autel d'Atsu. Les braises vous ont rappelés à elles… (La moitié de vos pièces est perdue.)"}]);}
+  if(kind==="lose"){G.gold=Math.floor(G.gold/2);healAll();F.boss1_started=0;F.boss2_started=0;enterMap("village",15,14,0);say([{n:"",t:"Vous vous réveillez près de l'autel d'Atsu. Les braises vous ont rappelés à elles… (La moitié de vos pièces est perdue.)"}]);}
   else{AUD.play(MAP.music);if(after&&kind==="win")say([{act:after}]);}
   bt=null;});}
 /* ----- mise à jour ----- */
@@ -118,7 +128,7 @@ function btKey(b){if(fade)return;
 function btDraw(){var c=BG[bt.bg]||BG.forest,g=cx.createLinearGradient(0,0,0,132);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);cx.fillStyle=g;cx.fillRect(0,0,W,132);
  cx.fillStyle=c[2];cx.fillRect(0,100,W,32);cx.fillStyle="rgba(0,0,0,.2)";for(var i=0;i<8;i++)cx.fillRect(i*44-((gtime/200)%1),104+(i%3)*8,22,2);
  if(bt.bg==="forest"){cx.fillStyle="#0e3a1c";for(var t=0;t<7;t++){var x=t*50-10;cx.fillRect(x+16,40,8,60);cx.beginPath();cx.arc(x+20,36,22,0,7);cx.fill();}}
- if(bt.bg==="cave"||bt.bg==="boss"){cx.fillStyle="rgba(0,0,0,.35)";for(var s=0;s<9;s++){var sx=s*38,sh=18+(s*37%24);cx.beginPath();cx.moveTo(sx,0);cx.lineTo(sx+14,0);cx.lineTo(sx+7,sh);cx.fill();}}
+ if(bt.bg==="cave"||bt.bg==="boss"||bt.bg==="boss2"){cx.fillStyle="rgba(0,0,0,.35)";for(var s=0;s<9;s++){var sx=s*38,sh=18+(s*37%24);cx.beginPath();cx.moveTo(sx,0);cx.lineTo(sx+14,0);cx.lineTo(sx+7,sh);cx.fill();}}
  if(bt.bg==="boss"){var rg=cx.createRadialGradient(100,72,10,100,72,110);rg.addColorStop(0,"rgba(255,120,40,.28)");rg.addColorStop(1,"rgba(255,120,40,0)");cx.fillStyle=rg;cx.fillRect(0,0,W,132);}
  var sel=bt.m&&bt.m.stage==="tgtE"?bt.m.sel:-1;
  bt.en.forEach(function(e,i){if(e.fade<=0)return;cx.globalAlpha=e.fade;GFX.monster(cx,e.kind,e.x,e.y,gtime,e.flash>0,e.sc);cx.globalAlpha=1;
@@ -129,9 +139,10 @@ function btDraw(){var c=BG[bt.bg]||BG.forest,g=cx.createLinearGradient(0,0,0,132
  bt.floats.forEach(function(f){var a=1-f.t/900;cx.globalAlpha=Math.max(0,a);txt(f.s,f.x,f.y-f.t/30,f.c,"center");cx.globalAlpha=1;});
  /* panneaux */
  panel(2,134,158,56);panel(162,134,156,56);
- G.party.forEach(function(h,i){var y=140+i*26,act=bt.phase==="cmd"&&bt.ci===i;txt(hname(h),170,y,act?"#ffd24a":"#fff");txt("Nv"+h.lv,206,y,"#9bb8ff");if(h.poison)txt("PSN",228,y,"#8aff4a");
-  txt(h.hp+"/"+maxHp(h),312,y,h.hp<=maxHp(h)*.3?"#ff8a8a":"#fff","right");bar(170,y+11,100,h.hp,maxHp(h),"#e0553a");bar(170,y+16,100,h.mp,Math.max(1,maxMp(h)),"#4aa0ff");
-  txt("PM "+h.mp+"/"+maxMp(h),312,y+10,"#9bd0ff","right");if(h.buff)txt("ATQ+",252,y,"#ffd24a");});
+ var rh=G.party.length>2?17:26;G.party.forEach(function(h,i){var y=138+i*rh,act=bt.phase==="cmd"&&bt.ci===i;txt(hname(h),170,y,act?"#ffd24a":"#fff");txt("Nv"+h.lv,206,y,"#9bb8ff");if(h.poison)txt("PSN",228,y,"#8aff4a");if(h.buff)txt("ATQ+",246,y,"#ffd24a");if(h.bd)txt("DEF+",268,y,"#9bd0ff");
+  txt(h.hp+"/"+maxHp(h),312,y,h.hp<=maxHp(h)*.3?"#ff8a8a":"#fff","right");
+  if(rh>20){bar(170,y+11,100,h.hp,maxHp(h),"#e0553a");bar(170,y+16,100,h.mp,Math.max(1,maxMp(h)),"#4aa0ff");txt("PM "+h.mp+"/"+maxMp(h),312,y+10,"#9bd0ff","right");}
+  else{bar(170,y+9,70,h.hp,maxHp(h),"#e0553a");bar(244,y+9,68,h.mp,Math.max(1,maxMp(h)),"#4aa0ff");}});
  var m=bt.m;
  if(bt.phase==="cmd"&&m){var h=G.party[bt.ci];txt(hname(h)+" ?",10,138,"#ffd24a");
   if(m.stage==="main")menuList(mainItems(),m.sel,10,150,144,3,11),(function(){var it=mainItems();})();

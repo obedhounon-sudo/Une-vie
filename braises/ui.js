@@ -15,7 +15,7 @@ var titleMode={upd:function(dt){titleSt.dt=dt;},counts:false,
   if(titleSt.stage==="press"){if(((gtime/450)|0)%2===0)txt("Touchez l'écran / appuyez sur A",160,150,"#fff","center");}
   else if(titleSt.load){panel(40,110,240,76);var L=[];for(var s=0;s<4;s++){var k=s===0?"a":s,d=readSlot(k);L.push({l:(s===0?"Auto":"Slot "+s)+(d?" — "+mapOf(d.map).name:" — vide"),r:d?"Nv"+d.party[0].lv+"  "+fmtTime(d.time):"",dis:!d});}menuList(L,titleSt.lsel,50,120,220,4,12);}
   else{panel(100,112,120,56);menuList([{l:"Nouvelle partie"},{l:"Continuer",dis:!anySave()},{l:"Son : "+(AUD.isMuted()?"non":"oui")}],titleSt.sel,108,122,106,3,13);}
-  txt("v1.0",314,182,"#888","right");},
+  txt("v1.1",314,182,"#888","right");},
  key:function(b){var t=titleSt;
   if(t.stage==="press"){if(b==="a"||b==="b"){t.stage="menu";AUD.play("title");AUD.sfx("ok");}return;}
   if(t.load){if(b==="up"||b==="down"){t.lsel=(t.lsel+(b==="down"?1:3))%4;AUD.sfx("move");}else if(b==="b"){t.load=false;AUD.sfx("cancel");}
@@ -39,7 +39,12 @@ function equipCands(h,slot){var r=[];for(var id in G.inv){var it=DATA.ITEMS[id];
 function journal(){var L=[];
  if(!F.met_elder)L.push("• Parler à Nana Adjo (maison au nord-ouest du village).");
  else if(!F.ember1){L.push("• Rapporter la Première Braise de la Grotte des Racines (est de la forêt de Kpoli).");if(!F.sena_joined)L.push("  Sena vous attend à l'orée de la forêt.");else if(!F.lever)L.push("  La grille au nord de la grotte est fermée : cherchez un levier.");}
- else if(!F.end1)L.push("• Rapporter la Braise à Nana Adjo.");else L.push("✔ Chapitre 1 terminé. Chapitre 2 bientôt !");
+ else if(!F.end1)L.push("• Rapporter la Braise à Nana Adjo.");
+ else{L.push("✔ Chapitre 1 terminé.");
+  if(!F.ch2start)L.push("• Chapitre 2 : parler à Nana Adjo.");
+  else if(!F.kofi)L.push("• Gagner les Collines de Cendre (sentier nord de la forêt) et trouver le griot Kofi.");
+  else if(!F.ember2)L.push("• Ouvrir le Temple des Cendres (nord des collines). Trois leviers ouvrent la salle du fond.");
+  else L.push("✔ Chapitre 2 terminé. Chapitre 3 bientôt !");}
  if(F.calebasse_back)L.push("✔ La calebasse de Papa Yao (terminée)");else if(F.q_cal)L.push(F.calebasse?"• Rapporter la calebasse à Papa Yao.":"• Retrouver la calebasse de Papa Yao (forêt de Kpoli).");return L;}
 function menuKey(b){var m=mm;AUD.resume();
  var rootL=["Objets","Équipement","Compétences","Statut","Journal","Sauvegarder","Son","Titre"];
@@ -88,32 +93,32 @@ function menuDraw(){drawWorld();cx.fillStyle="rgba(0,0,20,.55)";cx.fillRect(0,0,
  else if(m.st==="journal"){txt("Journal",x,y,"#ffd24a");var yy=y+16;journal().forEach(function(l){wrap(l,196).forEach(function(w){txt(w,x,yy,"#fff");yy+=10;});yy+=4;});}}
 var menuMode={upd:function(){},key:menuKey,draw:menuDraw,rep:true,counts:true};
 /* ---------- boutique ---------- */
-var SHOP=["potion","forte","eau","antidote","lance1","arc1","tunique"],sh=null;
-function openShop(){sh={tab:0,sel:0,msg:""};setMode(shopMode);}
+var SHOPS={shop:["potion","forte","eau","antidote","lance1","arc1","tunique"],shop2:["forte","eau","elixir","antidote","lance2","arc2","baton1","baton2","tunique2"]},sh=null;
+function openShop(id){sh={tab:0,sel:0,msg:"",id:id||"shop"};setMode(shopMode);}
 function owned(id){if(G.inv[id])return true;for(var i=0;i<G.party.length;i++)if(G.party[i].w===id||G.party[i].a===id)return true;return false;}
-function shopList(){if(sh.tab===0)return SHOP.map(function(id){var it=DATA.ITEMS[id],eq=it.k!=="use";return {id:id,l:it.n,r:eq&&owned(id)?"possédé":it.price+" po",dis:G.gold<it.price||(eq&&owned(id))};});
+function shopList(){if(sh.tab===0)return SHOPS[sh.id].map(function(id){var it=DATA.ITEMS[id],eq=it.k!=="use";return {id:id,l:it.n,r:eq&&owned(id)?"possédé":it.price+" po",dis:G.gold<it.price||(eq&&owned(id))};});
  var r=[];invList().forEach(function(id){var it=DATA.ITEMS[id];if(it.price)r.push({id:id,l:it.n+" x"+G.inv[id],r:Math.floor(it.price/2)+" po"});});return r;}
 var shopMode={upd:function(){},rep:true,counts:true,
- key:function(b){var L=shopList();if(b==="b"){AUD.sfx("cancel");setMode(worldMode);say([{n:"Mama Akou",t:"Reviens quand tu veux, mon petit !"}]);return;}
+ key:function(b){var L=shopList();if(b==="b"){AUD.sfx("cancel");setMode(worldMode);say([{n:sh.id==="shop2"?"Tonton Selom":"Mama Akou",t:"Revenez quand vous voulez !"}]);return;}
   if(b==="left"||b==="right"){sh.tab=1-sh.tab;sh.sel=0;AUD.sfx("move");return;}if(!L.length)return;
   if(b==="up"||b==="down"){sh.sel=(sh.sel+(b==="down"?1:L.length-1))%L.length;AUD.sfx("move");}
   else if(b==="a"){var s=L[Math.min(sh.sel,L.length-1)],it=DATA.ITEMS[s.id];
    if(sh.tab===0){if(s.dis){AUD.sfx("error");sh.msg=G.gold<it.price?"Pas assez de pièces.":"Vous l'avez déjà.";return;}G.gold-=it.price;giveItem(s.id,1);AUD.sfx("buy");sh.msg="Merci !";}
    else{G.gold+=Math.floor(it.price/2);takeItem(s.id);AUD.sfx("buy");sh.msg="Vendu.";sh.sel=0;}}},
  draw:function(){drawWorld();cx.fillStyle="rgba(0,0,20,.6)";cx.fillRect(0,0,W,H);panel(20,10,280,172);
-  txt("Boutique de Mama Akou",160,18,"#ffd24a","center");txt("Pièces : "+G.gold,290,18,"#fff","right");
+  txt(sh.id==="shop2"?"Boutique de Tonton Selom":"Boutique de Mama Akou",160,18,"#ffd24a","center");txt("Pièces : "+G.gold,290,18,"#fff","right");
   txt("◀ ACHETER ▶",90,32,sh.tab===0?"#ffd24a":"#777","center");txt("VENDRE",230,32,sh.tab===1?"#ffd24a":"#777","center");
   var L=shopList();if(!L.length)txt("Rien à vendre.",40,56,"#aaa");else menuList(L,Math.min(sh.sel,L.length-1),32,48,256,9,11);
   if(L.length){var it=DATA.ITEMS[L[Math.min(sh.sel,L.length-1)].id];txt(it.d,32,160,"#cfe8ff");var have=G.inv[L[Math.min(sh.sel,L.length-1)].id]||0;txt("Possédé : "+have,290,160,"#fff","right");}
   if(sh.msg)txt(sh.msg,32,171,"#8aff8a");}};
 /* ---------- fin de chapitre ---------- */
-function endMode(){var t0=gtime;return {counts:false,upd:function(){},draw:function(){bgNight();drawEmbers(16);var a=Math.min(1,(gtime-t0)/1500);cx.globalAlpha=a;
-  cx.save();cx.translate(160,34);cx.scale(2,2);txt("FIN DU CHAPITRE 1",0,0,"#ffd24a","center");cx.restore();
-  txt("Le feu d'Atsu est rallumé… mais deux Braises restent à trouver.",160,70,"#fff","center");
-  txt("À suivre : Chapitre 2 — Les Collines de Cendre",160,90,"#e8d9a8","center");
+function endMode(ch){ch=ch||1;var t0=gtime;var T1=ch===1?["FIN DU CHAPITRE 1","Le feu d'Atsu est rallumé… mais deux Braises restent à trouver.","À suivre : Chapitre 2 — Les Collines de Cendre"]:["FIN DU CHAPITRE 2","Deux Braises brûlent. L'Ombre de Cendre n'est plus… mais la troisième appelle.","À suivre : Chapitre 3 — Le Fleuve des Ancêtres"];
+ return {counts:false,upd:function(){},draw:function(){bgNight();drawEmbers(16);var a=Math.min(1,(gtime-t0)/1500);cx.globalAlpha=a;
+  cx.save();cx.translate(160,34);cx.scale(2,2);txt(T1[0],0,0,"#ffd24a","center");cx.restore();
+  txt(T1[1],160,70,"#fff","center");txt(T1[2],160,90,"#e8d9a8","center");
   var lv=Math.max.apply(null,G.party.map(function(h){return h.lv;}));txt("Temps de jeu : "+fmtTime(G.time)+"    Niveau : "+lv,160,118,"#9bb8ff","center");
-  txt("Merci d'avoir joué !",160,140,"#fff","center");if(((gtime/450)|0)%2===0&&a>=1)txt("Appuyez sur A pour continuer l'exploration",160,168,"#aaa","center");cx.globalAlpha=1;},
-  key:function(b){if(b==="a"&&gtime-t0>1500){AUD.sfx("ok");autosave();fadeTo(function(){enterMap("village",15,14,0);setMode(worldMode);say([{n:"",t:"Vous pouvez continuer à explorer Atsu et la forêt. Le Chapitre 2 arrive bientôt !"}]);});}}};}
+  txt("Merci d'avoir joué !",160,140,"#fff","center");if(((gtime/450)|0)%2===0&&a>=1)txt("Appuyez sur A pour continuer",160,168,"#aaa","center");cx.globalAlpha=1;},
+  key:function(b){if(b==="a"&&gtime-t0>1500){AUD.sfx("ok");autosave();fadeTo(function(){enterMap("village",15,14,0);setMode(worldMode);say([{n:"",t:ch===1?"Vous pouvez continuer à explorer. Parlez à Nana Adjo pour lancer le Chapitre 2 !":"Vous voilà de retour à Atsu. Le Chapitre 3 arrive bientôt !"}]);});}}};}
 /* ---------- démarrage ---------- */
 cv.addEventListener("pointerdown",function(e){if(mode===titleMode||(mode===worldMode&&dlg)){press("a");setTimeout(function(){release("a");},60);}});
 window.addEventListener("load",function(){fit();setMode(titleMode);requestAnimationFrame(loop);});
