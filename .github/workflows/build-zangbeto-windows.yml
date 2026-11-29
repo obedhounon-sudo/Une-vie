@@ -21,7 +21,7 @@ jobs:
         with: { node-version: 22 }
 
       - name: Copier l'application
-        run: cp ../index.html ../util.js ../world.js ../actors.js ../audio.js ../ui.js ../game.js . && cp -r ../lib .
+        run: cp ../index.html ../util.js ../world.js ../gfx3d.js ../actors.js ../audio.js ../ui.js ../game.js . && cp -r ../lib .
 
       - name: Version
         run: npm version "1.0.${{ github.run_number }}" --no-git-tag-version

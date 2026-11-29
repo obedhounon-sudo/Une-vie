@@ -30,13 +30,14 @@ function initGL(){var cv=document.getElementById("gl");renderer=new THREE.WebGLR
  mkNPC("smith","Atsu, le forgeron",-8,-6,{skin:0x6a4228,cloth:0x3a2a1a,wrap:0xc23b22,scale:1});
  mkNPC("healer","Dédé, la guérisseuse",7,7,{skin:0x8a5a3c,cloth:0x2f7f6f,top:0xefe6d0,wrap:0xf2c14e,scale:.88});
  mkNPC("hunter","Yao, le chasseur",-6,9,{skin:0x7a4e34,cloth:0x8a6a3a,hat:0xd9c070,spear:true,scale:.92});
+ g3Init(renderer,scene,sunL);
  window.addEventListener("resize",function(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();});}
 function mkNPC(id,name,x,z,o){var A=buildHumanoid(o),y=hAt(x,z);A.g.position.set(x,y,z);A.g.rotation.y=Math.atan2(-x,-z);scene.add(A.g);var mk=buildMarker();mk.position.set(0,2.5,0);A.g.add(mk);var n={id:id,name:name,x:x,z:z,y:y,A:A,mark:mk,yaw:A.g.rotation.y};NPCS.push(n);addStatic(x,z,.5);return n;}
 /* ---------- ennemis ---------- */
 function spawnEnemy(type,x,z,o){o=o||{};var d=ED[type],A;
  if(type==="hyena")A=buildHyena();else if(type==="spirit")A=buildSpirit({scale:1,tint:0x7a3aff});else if(type==="guardian")A=buildSpirit({scale:1.9,tint:o.tint||0xd0903a,mix:.45,horns:true,eye:0xff6040});else A=buildSpirit({scale:3.4,tint:0xff3a2a,mix:.3,base:0x2a1a22,horns:true,crown:true,eye:0xff2a2a});
  var e={id:o.id||null,type:type,name:o.name||(type==="guardian"?"Gardien — "+SITES[o.shrine+1].short:d.name),A:A,x:x,z:z,y:hAt(x,z),yaw:Math.random()*TAU,hp:d.hp*(o.hpm||1),hpMax:d.hp*(o.hpm||1),dmg:d.dmg,r:d.r,home:{x:x,z:z},state:"wander",t:0,cd:1+Math.random(),flash:0,stun:0,aggro:false,dead:false,fade:0,kx:0,kz:0,shrine:o.shrine,night:!!o.night,wt:0,wx:x,wz:z,mv:null,mt:0,hitDone:false,sdir:Math.random()<.5?-1:1,minions:[],summoned:0,tele:null,anim:Math.random()*10,circ:Math.random()<.5};
- A.g.position.set(x,e.y,z);A.g.rotation.y=e.yaw;scene.add(A.g);E.push(e);return e;}
+ A.g.position.set(x,e.y,z);A.g.rotation.y=e.yaw;g3Shadows(A.g);scene.add(A.g);E.push(e);return e;}
 function eRemove(e){scene.remove(e.A.g);if(e.tele)scene.remove(e.tele);var i=E.indexOf(e);if(i>=0)E.splice(i,1);}
 function moveE(e,dx,dz){var nx=e.x+dx,nz=e.z+dz;if(hAt(nx,nz)<-.7)return false;if(e.type==="hyena"||e.type==="spirit"){if(inSafe(nx,nz)&&!inSafe(e.x,e.z))return false;}
  var p={x:nx,z:nz};pushOut(p,e.r*.7);e.x=p.x;e.z=p.z;return true;}
@@ -200,9 +201,9 @@ function updateCamera(dt){var P=PL;CAM.yaw-=input.camdx;CAM.pitch=clamp(CAM.pitc
  if(S.shake>0){S.shake-=dt;camera.position.x+=(Math.random()-.5)*S.shake*.5;camera.position.y+=(Math.random()-.5)*S.shake*.4;}camera.lookAt(tx,ty,tz);}
 function updateSky(dt){var dl=daylight(),sy=Math.sin((S.time-.25)*TAU),sx=Math.cos((S.time-.25)*TAU);var dusk=clamp(1-Math.abs(sy-.04)/.3,0,1);
  var col=new THREE.Color(0x070b1c).lerp(new THREE.Color(0x9fd2f0),dl).lerp(new THREE.Color(0xe8905a),dusk*.7*(sy>-.3?1:0));scene.background=col;scene.fog.color.copy(col);scene.fog.near=lerp(14,55,dl);scene.fog.far=lerp(95,210,dl);
- hemi.color.setHex(0x1a2a55).lerp(new THREE.Color(0xbfe0ff),dl);hemi.groundColor.setHex(0x120f1c).lerp(new THREE.Color(0x6a5a3a),dl);hemi.intensity=lerp(.75,1.25,dl);
- sunL.intensity=2.9*dl;sunL.color.setHex(0xfff0d0).lerp(new THREE.Color(0xff9a5a),dusk*.6);sunL.position.set(PL.x+sx*60,PL.y+Math.max(8,sy*80),PL.z+30);sunL.target.position.set(PL.x,PL.y,PL.z);
- moonL.intensity=(1-dl)*1.1;moonL.position.set(PL.x-sx*60,PL.y+60,PL.z-30);moonL.target.position.set(PL.x,PL.y,PL.z);
+ hemi.color.setHex(0x3a4c8a).lerp(new THREE.Color(0xbfe0ff),dl);hemi.groundColor.setHex(0x303a62).lerp(new THREE.Color(0x6a5a3a),dl);hemi.intensity=lerp(1.15,1.25,dl);
+ sunL.intensity=2.9*dl;sunL.color.setHex(0xfff0d0).lerp(new THREE.Color(0xff9a5a),dusk*.6);var qx=Math.round(PL.x),qy=Math.round(PL.y),qz=Math.round(PL.z);sunL.position.set(qx+sx*60,qy+Math.max(14,sy*90),qz+30);sunL.target.position.set(qx,qy,qz);
+ moonL.intensity=(1-dl)*1.9;moonL.position.set(PL.x-sx*60,PL.y+60,PL.z-30);moonL.target.position.set(PL.x,PL.y,PL.z);
  W3.sun.position.set(camera.position.x+sx*380,camera.position.y+sy*380,camera.position.z+60);W3.moon.position.set(camera.position.x-sx*380,camera.position.y-sy*380,camera.position.z-60);W3.stars.position.copy(camera.position);W3.stars.material.opacity=1-dl;
  W3.water.material.color.setHex(0x1a4a70).lerp(new THREE.Color(0x2f86b8),dl);}
 function nightSpawns(dt){if(!isNight()){nightT=0;return;}nightT-=dt;if(nightT>0)return;nightT=4;var c=0;E.forEach(function(e){if(e.night&&!e.dead)c++;});if(c>=5||inSafe(PL.x,PL.z))return;
@@ -245,7 +246,7 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(.05,clock.getDelta
   NPCS.forEach(function(n){var show=(n.id==="chief"&&(S.quest===0||(S.quest===2&&MC()>=5)))||(n.id==="smith"&&S.quest===1);n.mark.visible=show;n.mark.position.y=2.5+Math.sin(tAcc*3)*.12;n.mark.rotation.y=tAcc*2;});
   worldUpdate(dt,tAcc);updateCamera(dt);updateSky(dt);updateHUD();drawMini(dt);}
  else{CAM.yaw+=dt*.1;var r=60;camera.position.set(Math.sin(CAM.yaw)*r,22+hAt(0,0),Math.cos(CAM.yaw)*r);camera.lookAt(0,hAt(0,0)+4,0);S.time=.78+((tAcc*.004)%.2);updateSky(dt);worldUpdate(dt,tAcc);}
- renderer.render(scene,camera);}
+ g3Update(dt,tAcc,daylight(),PL?PL.x:0,PL?PL.z:0);renderer.render(scene,camera);}
 function updateEnemiesIdle(dt){}
 /* ---------- démarrage ---------- */
 initGL();

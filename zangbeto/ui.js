@@ -47,7 +47,7 @@ function renderModal(){var m=$("modal"),t=UIS.tab,h='<div class="panel"><div cla
  else if(t==="journal"){var q=questInfo();h+="<div class='row'><span><b>Objectif</b><small>"+q.txt+"</small></span></div><div class='row'><span><b>Masques sacrés</b></span><span>"+S.masks.reduce(function(a,b){return a+b;},0)+" / 5</span></div>";
   W3.shrines.forEach(function(s){h+="<div class='row'><span>"+s.site.n+"</span><span>"+(s.state===2?"✔ Purifié":s.state===1?"✦ Gardien vaincu":"✘ Corrompu")+"</span></div>";});
   h+="<div class='row'><span>Baobab Sacré</span><span>"+(S.bossDead?"✔ Libéré":S.masks.reduce(function(a,b){return a+b;},0)>=5?"Accessible":"Scellé")+"</span></div>";}
- else{h+='<button class="btn big" onclick="toggleSound()">Son : '+(AU.muted?"non":"oui")+'</button><button class="btn big" onclick="saveGame(true)">Sauvegarder</button><button class="btn big" onclick="toTitle()">Retour au titre</button><p style="opacity:.7;font-size:12px">Sauvegarde automatique toutes les 30 secondes et au repos.</p>';}
+ else{h+='<button class="btn big" onclick="toggleSound()">Son : '+(AU.muted?"non":"oui")+'</button><button class="btn big" onclick="cycleQuality()">Graphismes : '+["Bas (sans ombres)","Moyen","Élevé"][g3Quality()]+'</button><button class="btn big" onclick="saveGame(true)">Sauvegarder</button><button class="btn big" onclick="toTitle()">Retour au titre</button><p style="opacity:.7;font-size:12px">Sauvegarde automatique toutes les 30 secondes et au repos.</p>';}
  m.innerHTML=h+"</div>";}
 /* entrées */
 var KEYMAP={ArrowUp:"u",ArrowDown:"d",ArrowLeft:"l",ArrowRight:"r",w:"u",z:"u",s:"d",a:"l",q:"l"};

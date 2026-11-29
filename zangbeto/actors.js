@@ -1,19 +1,23 @@
 /* ===== Modèles 3D des personnages, créatures, boss ===== */
 function bx(w,h,d,m,x,y,z,p){var me=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);me.position.set(x,y,z);if(p)p.add(me);return me;}
+function cap(r,l,m,x,y,z,p,sz){var me=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,4,10),m);me.position.set(x,y,z);if(sz)me.scale.z=sz;if(p)p.add(me);return me;}
 function blob(r){var m=new THREE.Mesh(new THREE.CircleGeometry(r,14),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.34,depthWrite:false}));m.rotation.x=-PI/2;m.position.y=.07;return m;}
 function collectMats(A){A.mats=[];A.g.traverse(function(o){if(o.material&&o.material.emissive&&A.mats.indexOf(o.material)<0&&!o.userData.noflash)A.mats.push(o.material);});}
 function flashActor(A,on){if(!A.mats)return;for(var i=0;i<A.mats.length;i++){var m=A.mats[i];if(on){if(m._eh===undefined)m._eh=m.emissive.getHex();m.emissive.setHex(0xff3a22);}else if(m._eh!==undefined)m.emissive.setHex(m._eh);}}
 function buildHumanoid(o){var A={g:new THREE.Group()},g=A.g;var mSkin=lam(o.skin),mCloth=lam(o.cloth),mWrap=lam(o.wrap||0xefe6d0),mDark=lam(0x2a1c14),mTop=o.top?lam(o.top):mSkin;
  var piv=new THREE.Group();piv.position.y=1.1;g.add(piv);A.piv=piv;
- bx(.5,.7,.3,mTop,0,.15,0,piv);bx(.54,.14,.33,mCloth,0,-.02,0,piv);bx(.56,.34,.35,mCloth,0,-.34,0,piv);
+ cap(.23,.42,mTop,0,.17,0,piv,.72);cap(.1,.1,mSkin,-.3,.45,0,piv);cap(.1,.1,mSkin,.3,.45,0,piv);bx(.54,.14,.33,mCloth,0,-.02,0,piv);bx(.56,.34,.35,mCloth,0,-.34,0,piv);
  var head=new THREE.Mesh(new THREE.SphereGeometry(.21,10,8),mSkin);head.position.y=.72;piv.add(head);A.head=head;
  var wrap=new THREE.Mesh(new THREE.CylinderGeometry(.225,.23,.15,10),mWrap);wrap.position.y=.85;piv.add(wrap);
+ var hair=new THREE.Mesh(new THREE.SphereGeometry(.225,10,8,0,TAU,0,PI*.55),lam(o.hair||0x1a120c));hair.position.set(0,.74,-.015);hair.rotation.x=-.25;piv.add(hair);
+ var eW=new THREE.MeshBasicMaterial({color:0xf4efe0}),eD=new THREE.MeshBasicMaterial({color:0x140c08});bx(.07,.05,.03,eW,-.085,.74,.19,piv);bx(.07,.05,.03,eW,.085,.74,.19,piv);bx(.035,.045,.035,eD,-.085,.74,.205,piv);bx(.035,.045,.035,eD,.085,.74,.205,piv);bx(.05,.06,.06,mSkin,0,.69,.21,piv);
+ var nk=new THREE.Mesh(new THREE.TorusGeometry(.17,.025,5,12),lam(o.necklace||0xf2c14e));nk.rotation.x=PI/2;nk.position.set(0,.5,.02);piv.add(nk);
  if(o.hat){var h=new THREE.Mesh(new THREE.ConeGeometry(.3,.28,8),lam(o.hat));h.position.y=.98;piv.add(h);}
  if(o.beard)bx(.16,.14,.1,lam(0xdddddd),0,.6,.17,piv);
- A.armL=new THREE.Group();A.armL.position.set(-.34,.42,0);piv.add(A.armL);bx(.14,.6,.14,mSkin,0,-.28,0,A.armL);
- A.armR=new THREE.Group();A.armR.position.set(.34,.42,0);piv.add(A.armR);bx(.14,.6,.14,mSkin,0,-.28,0,A.armR);
- A.legL=new THREE.Group();A.legL.position.set(-.13,-.5,0);piv.add(A.legL);bx(.17,.62,.19,mSkin,0,-.3,0,A.legL);bx(.2,.08,.28,mDark,0,-.62,.04,A.legL);
- A.legR=new THREE.Group();A.legR.position.set(.13,-.5,0);piv.add(A.legR);bx(.17,.62,.19,mSkin,0,-.3,0,A.legR);bx(.2,.08,.28,mDark,0,-.62,.04,A.legR);
+ A.armL=new THREE.Group();A.armL.position.set(-.34,.42,0);piv.add(A.armL);cap(.075,.46,mSkin,0,-.28,0,A.armL);bx(.17,.05,.17,mWrap,0,-.5,0,A.armL);
+ A.armR=new THREE.Group();A.armR.position.set(.34,.42,0);piv.add(A.armR);cap(.075,.46,mSkin,0,-.28,0,A.armR);bx(.17,.05,.17,mWrap,0,-.5,0,A.armR);
+ A.legL=new THREE.Group();A.legL.position.set(-.13,-.5,0);piv.add(A.legL);cap(.095,.44,mSkin,0,-.3,0,A.legL);bx(.2,.08,.28,mDark,0,-.62,.04,A.legL);
+ A.legR=new THREE.Group();A.legR.position.set(.13,-.5,0);piv.add(A.legR);cap(.095,.44,mSkin,0,-.3,0,A.legR);bx(.2,.08,.28,mDark,0,-.62,.04,A.legR);
  if(o.spear){var sp=new THREE.Group();sp.position.set(0,-.56,.05);A.armR.add(sp);var sg=new THREE.CylinderGeometry(.03,.03,2.2,6);sg.rotateX(PI/2);sg.translate(0,0,.55);A.shaft=new THREE.Mesh(sg,lam(0x7a5230));sp.add(A.shaft);
   var tg=new THREE.ConeGeometry(.075,.34,6);tg.rotateX(PI/2);A.tip=new THREE.Mesh(tg,lam(0x7a5230));A.tip.position.z=1.82;sp.add(A.tip);A.spear=sp;}
  if(o.staff){var st=new THREE.Mesh(new THREE.CylinderGeometry(.03,.035,1.9,6),lam(0x6a4a2a));st.position.set(.0,-.5,.12);A.armR.add(st);}

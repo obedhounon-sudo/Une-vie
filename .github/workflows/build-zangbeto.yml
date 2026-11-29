@@ -28,7 +28,7 @@ jobs:
       - name: Ranger les fichiers
         run: |
           mkdir -p www assets
-          cp index.html util.js world.js actors.js audio.js ui.js game.js manifest.webmanifest icon-192.png sw.js www/; cp -r lib www/lib
+          cp index.html util.js world.js gfx3d.js actors.js audio.js ui.js game.js manifest.webmanifest icon-192.png sw.js www/; cp -r lib www/lib
           cp icon-only.png icon-foreground.png icon-background.png splash.png assets/
           cp splash.png assets/splash-dark.png
 
