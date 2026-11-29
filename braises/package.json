@@ -1,0 +1,14 @@
+{
+  "name": "trois-braises",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Les Trois Braises : RPG d'aventure 2D",
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/cli": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "latest"
+  }
+}

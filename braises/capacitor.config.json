@@ -1,0 +1,8 @@
+{
+  "appId": "com.obedklein.braises",
+  "appName": "Les Trois Braises",
+  "webDir": "www",
+  "backgroundColor": "#0a0814",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}

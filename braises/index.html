@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0814"><link rel="manifest" href="manifest.webmanifest">
+<title>Les Trois Braises</title>
+<style>
+html,body{margin:0;height:100%;background:#0a0814;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:sans-serif}
+#app{display:flex;flex-direction:column;height:100%;align-items:center;justify-content:flex-start}
+#cwrap{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;background:#000}
+#ctl{display:none;width:100%;height:170px;position:relative;flex:none}
+.touch #ctl{display:block}
+.b{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);color:#fff;font:700 20px sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none}
+.b.on{background:rgba(255,210,90,.5)}
+#up{left:62px;top:8px;width:54px;height:54px}#dn{left:62px;top:108px;width:54px;height:54px}#lf{left:10px;top:58px;width:54px;height:54px}#rt{left:114px;top:58px;width:54px;height:54px}
+#ba{right:20px;top:50px;width:70px;height:70px;background:rgba(255,150,40,.25)}#bb{right:100px;top:90px;width:56px;height:56px}
+@media (orientation:landscape) and (max-height:520px){.touch #ctl{position:fixed;left:0;right:0;bottom:0;height:100%;pointer-events:none}.touch .b{pointer-events:auto}.touch #up{top:auto;bottom:100px}.touch #dn{bottom:6px;top:auto}.touch #lf{top:auto;bottom:53px}.touch #rt{top:auto;bottom:53px}.touch #ba{top:auto;bottom:40px}.touch #bb{top:auto;bottom:20px}}
+</style></head><body>
+<div id="app"><div id="cwrap"><canvas id="c"></canvas></div>
+<div id="ctl"><div class="b" id="up" data-b="up">▲</div><div class="b" id="dn" data-b="down">▼</div><div class="b" id="lf" data-b="left">◀</div><div class="b" id="rt" data-b="right">▶</div><div class="b" id="ba" data-b="a">A</div><div class="b" id="bb" data-b="b">B</div></div></div>
+<script>if('ontouchstart' in window||navigator.maxTouchPoints>0)document.body.classList.add('touch');</script>
+<script src="gfx.js"></script><script src="audio.js"></script><script src="data.js"></script><script src="engine.js"></script><script src="battle.js"></script><script src="ui.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body></html>
