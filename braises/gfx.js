@@ -37,6 +37,7 @@ function tile(ch,v,f){var k=ch+v+"_"+f;if(cache[k])return cache[k];var o=mk(T,T)
  case "k":base("#c28d55",["#b07c47"],6);px(x,PAL.wood2,0,2,T,10);px(x,PAL.wood,0,2,T,3);break;
  case "h":base("#c28d55",["#b07c47"],6);px(x,"#e8e0d0",1,2,14,12);px(x,"#c0392b",1,2,14,5);px(x,"#8a5c2d",0,1,T,1);break;
  case "z":base(PAL.grass,[PAL.grass2],8);px(x,"#5d6168",2,8,12,7);px(x,"#7a7f88",3,7,9,5);break;
+ case "v":base("#7a1a0a",["#c8400a","#ff7a1a","#5a1008"],14);var w2=f%2;px(x,"#ffb02a",3+w2*4,4,3,1);px(x,"#ffb02a",9-w2*3,10,4,1);px(x,"#ff5a1a",6,7+w2,2,1);break;
  case "a":base("#6e6a66",["#7e7a76","#5c5854","#8a4a2a"],18);if(v===1)px(x,"#ff7a2a",5+v,9,1,1);break;
  case "A":base("#6e6a66",["#7e7a76","#5c5854"],10);px(x,"#2a2220",7,5,3,10);px(x,"#2a2220",4,3,3,2);px(x,"#2a2220",10,2,3,2);px(x,"#2a2220",5,5,2,4);px(x,"#2a2220",10,4,2,5);px(x,"#4a3a34",8,5,1,9);break;
  case "P":base(PAL.cave,[PAL.cave2],6);px(x,"#a89c8a",4,1,8,14);px(x,"#c8bca8",4,1,3,14);px(x,"#7a7060",4,13,8,2);px(x,"#c8bca8",3,0,10,2);break;

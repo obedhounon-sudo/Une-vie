@@ -1,12 +1,12 @@
 /* ===== Combats au tour par tour ===== */
 var bt=null;
-var BG={forest:["#0b2a1a","#1f5a2a","#2e7a38"],cave:["#0a0a14","#241c33","#3a2f50"],boss:["#1a0606","#4a1410","#6a2a18"],hills:["#2a1810","#5a4a44","#7a6a60"],boss2:["#07040e","#241038","#4a2050"]};
+var BG={forest:["#0b2a1a","#1f5a2a","#2e7a38"],cave:["#0a0a14","#241c33","#3a2f50"],boss:["#1a0606","#4a1410","#6a2a18"],hills:["#2a1810","#5a4a44","#7a6a60"],boss2:["#07040e","#241038","#4a2050"],river:["#07202e","#175a78","#2a7a98"]};
 function startBattle(ids,opts){opts=opts||{};AUD.sfx("encounter");
  var n=ids.length,xs=n===1?[100]:n===2?[72,132]:[48,102,156];
  var en=ids.map(function(id,i){var d=DATA.ENEMIES[id];return {id:id,d:d,n:d.n,kind:d.kind,hp:d.hp,max:d.hp,atk:d.atk,def:d.def,spd:d.spd,poison:0,flash:0,dead:false,fade:1,x:d.boss?100:xs[i],y:d.boss?(d.sc&&d.sc<2.05?82:72):74+(i%2)*10,sc:d.sc||(d.boss?2.1:1.15)};});
  for(var i=0;i<G.party.length;i++){G.party[i].guard=false;}
  bt={en:en,opts:opts,phase:"intro",wait:900,m:null,acts:[],ci:0,q:[],msg:"",floats:[],round:0,res:null,bg:opts.bg||"forest",enr:false,regen:0};
- var names=en.map(function(e){return e.n;});bt.msg=(en.length===1?names[0]+" apparaît !":names.join(", ")+" apparaissent !");
+ var names=en.map(function(e){return e.n;});bt.msg=(en.length===1?names[0]+" apparaît !":en.length===2?names.join(" et ")+" apparaissent !":"Un groupe d'ennemis apparaît !");
  if(opts.boss)bt.msg=en[0].n+" se dresse devant vous !";
  fadeTo(function(){setMode(battleMode);AUD.play(opts.boss?"boss":"battle");},"#fff");}
 function alive(a){return a.filter(function(x){return x.hp>0&&!x.dead;});}
@@ -25,7 +25,7 @@ function buildRound(){var list=[];
  list.sort(function(a,b){return b.spd-a.spd;});
  bt.q=list.map(function(o){return function(){if(o.k==="h")execHero(o.a);else execEnemy(o.i);};});bt.q.push(endRound);bt.wait=200;}
 function pickEnemy(a){var e=bt.en[a.tgt];if(!e||e.dead){var l=aliveEn();e=l[0];}return e;}
-function dmgEn(e,d,crit){e.hp-=d;e.flash=220;flo(e.x,e.y-24,d,crit?"#ffd24a":"#fff");AUD.sfx(crit?"crit":"hit");if(e.hp<=0){e.hp=0;e.dead=true;}}
+function dmgEn(e,d,crit){e.hp-=d;e.flash=220;flo(e.x,e.y-24,d,crit?"#ffd24a":"#fff");AUD.sfx(crit?"crit":"hit");if(e.hp<=0){if(e.d.ai==="king"&&!bt.rev){bt.rev=true;e.hp=Math.round(e.max*.5);e.atk=Math.round(e.atk*1.2);bt.q.unshift(function(){bt.msg="Le Roi de Cendre se relève : le Feu noir l'enveloppe !";AUD.sfx("encounter");shake=500;bt.wait=1300;});return;}e.hp=0;e.dead=true;}}
 function dmgHero(h,d){var i=G.party.indexOf(h),p=heroPos(i);h.hp-=d;h.flash=220;flo(p.x+8,p.y,d,"#ff8a8a");AUD.sfx("hit");shake=160;if(h.hp<=0){h.hp=0;h.poison=0;}}
 function execHero(a){var h=G.party[a.who];if(h.hp<=0){bt.wait=0;return;}
  if(a.t==="guard"){h.guard=true;bt.msg=hname(h)+" se met en garde.";bt.wait=450;return;}
@@ -54,7 +54,20 @@ if(e.d.ai==="alpha"){var ra=bt.round%3;
   if(rs===1){var low=hs.slice().sort(function(a,b){return a.hp-b.hp;})[0];bt.msg="Ombre de Cendre : Griffes de braise sur "+hname(low)+" !";hitHero(low,1.15,false);bt.wait=800;return;}
   if(rs===2){bt.msg="Ombre de Cendre : Absorption !";var v=40;e.hp=Math.min(e.max,e.hp+v);flo(e.x,e.y-50,"+"+v,"#8aff8a");AUD.sfx("heal");hitHero(h,.8,false);bt.wait=900;return;}
   bt.msg="Ombre de Cendre : Vague d'ombre !";var two=hs.slice().sort(function(){return Math.random()-.5;}).slice(0,2);two.forEach(function(x){hitHero(x,.8,true);});bt.wait=900;return;}
- if(e.d.boss){var ph2=e.hp<e.max*.5;
+ if(e.d.ai==="river"){var phr=e.hp<e.max*.45,rr=bt.round%4;
+  if(phr&&!bt.enr){bt.enr=true;e.atk=Math.round(e.atk*1.2);bt.msg="Le fleuve déborde ! L'Esprit se déchaîne.";AUD.sfx("encounter");shake=400;bt.wait=1000;return;}
+  if(phr&&rr===1){bt.msg="Esprit du Fleuve : Déluge !";AUD.sfx("magic");hs.forEach(function(x){hitHero(x,.75,true);});bt.wait=950;return;}
+  if(rr===0){bt.msg="Esprit du Fleuve : Vague !";AUD.sfx("magic");hs.forEach(function(x){hitHero(x,.6,true);});bt.wait=900;return;}
+  if(rr===1){var lw=hs.slice().sort(function(a,b){return a.hp-b.hp;})[0];bt.msg="Esprit du Fleuve : Tourbillon sur "+hname(lw)+" !";hitHero(lw,1.2,false);bt.wait=800;return;}
+  if(rr===2){bt.msg="Esprit du Fleuve : Brume guérisseuse.";var vv=70;e.hp=Math.min(e.max,e.hp+vv);flo(e.x,e.y-60,"+"+vv,"#8aff8a");AUD.sfx("heal");hitHero(h,.7,false);bt.wait=900;return;}
+  bt.msg="Esprit du Fleuve : Lames d'eau !";hs.slice().sort(function(){return Math.random()-.5;}).slice(0,2).forEach(function(x){hitHero(x,.9,true);});bt.wait=900;return;}
+ if(e.d.ai==="king"){var rk=bt.round%4;
+  if(bt.rev&&rk%2===0){bt.msg="Roi de Cendre : Feu noir !";AUD.sfx("magic");hs.forEach(function(x){hitHero(x,.75,true);if(x.hp>0&&!x.poison&&Math.random()<.4){x.poison=4;var pk=heroPos(G.party.indexOf(x));flo(pk.x+8,pk.y-10,"Poison","#8aff4a");}});bt.wait=1000;return;}
+  if(rk===0){bt.msg="Roi de Cendre : Couronne de cendre !";AUD.sfx("magic");hs.forEach(function(x){hitHero(x,.65,true);if(x.hp>0&&!x.poison&&Math.random()<.35){x.poison=4;var pq=heroPos(G.party.indexOf(x));flo(pq.x+8,pq.y-10,"Poison","#8aff4a");}});bt.wait=950;return;}
+  if(rk===1){var lk=hs.slice().sort(function(a,b){return a.hp-b.hp;})[0];bt.msg="Roi de Cendre : Coup du Roi sur "+hname(lk)+" !";hitHero(lk,bt.rev?1.4:1.25,false);bt.wait=850;return;}
+  if(rk===2){bt.msg="Roi de Cendre : Absorption !";var va=60;e.hp=Math.min(e.max,e.hp+va);flo(e.x,e.y-50,"+"+va,"#8aff8a");AUD.sfx("heal");hitHero(h,.8,false);bt.wait=900;return;}
+  bt.msg="Roi de Cendre : Éclipse !";hs.slice().sort(function(){return Math.random()-.5;}).slice(0,2).forEach(function(x){hitHero(x,.95,true);});bt.wait=900;return;}
+ if(e.d.boss&&!e.d.ai||e.d.boss&&e.d.ai==="root"){var ph2=e.hp<e.max*.5;
   if(ph2&&!bt.enr){bt.enr=true;e.atk=Math.round(e.atk*1.25);bt.msg="Le Gardien rugit ! Ses racines s'embrasent.";AUD.sfx("encounter");shake=300;bt.wait=900;return;}
   var r=bt.round%4;
   if(r===2){bt.msg="Gardien-Racine : Ronces !";hs.forEach(function(x){hitHero(x,.65,true);});bt.wait=900;return;}
@@ -78,7 +91,7 @@ function startWin(){bt.phase="win";bt.q=[];AUD.play("victory");var xp=0,g=0,L=[]
  bt.res=out.concat(L);bt.wait=900;}
 function startLose(){bt.phase="lose";bt.q=[];AUD.play("sad");bt.msg="Le groupe est à terre…";bt.wait=1600;}
 function leaveBattle(kind){var after=bt.opts.after;fadeTo(function(){setMode(worldMode);
-  if(kind==="lose"){G.gold=Math.floor(G.gold/2);healAll();F.boss1_started=0;F.boss2_started=0;enterMap("village",15,14,0);say([{n:"",t:"Vous vous réveillez près de l'autel d'Atsu. Les braises vous ont rappelés à elles… (La moitié de vos pièces est perdue.)"}]);}
+  if(kind==="lose"){G.gold=Math.floor(G.gold/2);healAll();F.boss1_started=0;F.boss2_started=0;F.boss3_started=0;F.final_started=0;enterMap("village",15,14,0);say([{n:"",t:"Vous vous réveillez près de l'autel d'Atsu. Les braises vous ont rappelés à elles… (La moitié de vos pièces est perdue.)"}]);}
   else{AUD.play(MAP.music);if(after&&kind==="win")say([{act:after}]);}
   bt=null;});}
 /* ----- mise à jour ----- */

@@ -57,15 +57,15 @@ function mapOf(id){return DATA.MAPS[id];}
 function isInterior(id){return !!(DATA.MAPS[id]&&DATA.MAPS[id].interior);}
 function gateOpen(){var q=MAP.gateReq;if(!q)return !!F.lever;for(var i=0;i<q.length;i++)if(!F[q[i]])return false;return true;}
 function leverAt(x,y){var l=MAP.levers||[];for(var i=0;i<l.length;i++)if(l[i].x===x&&l[i].y===y)return l[i];return null;}
-function pedLit(){return MAP.id==="temple"?!!F.ember2:!!F.ember1;}
+function pedLit(){return !!F[MAP.pedFlag||"ember1"];}
 function enterMap(id,x,y,dir){G.map=id;MAP=mapOf(id);hero.x=G.x=x;hero.y=G.y=y;hero.px=x*T;hero.py=y*T;hero.dir=G.dir=dir;hero.mv=null;
  fol=[];for(var fi=1;fi<G.party.length;fi++)fol.push({id:G.party[fi].id,x:x,y:y,px:x*T,py:y*T,dir:dir,mv:null});
  AUD.play(MAP.music);banner={t:0,s:MAP.name};if(!isInterior(id))autosave();}
 function npcAt(x,y){var n=MAP.npcs;for(var i=0;i<n.length;i++)if(n[i].x===x&&n[i].y===y&&!(n[i].hide&&n[i].hide(F)))return n[i];return null;}
 function chestAt(x,y){var c=MAP.chests;for(var i=0;i<c.length;i++)if(c[i].x===x&&c[i].y===y)return c[i];return null;}
 function solidAt(x,y){var t=MAP.t;if(y<0||x<0||y>=t.length||x>=t[0].length)return true;var c=t[y][x];
- if(c==="g")return !gateOpen();if("#wrTXYOZSkhzWxFe~AP".indexOf(c)>=0)return true;return !!npcAt(x,y);}
-function tileCh(x,y){var c=MAP.t[y][x];if(c==="g"&&gateOpen())return MAP.id==="temple"?"m":"c";if(c==="X"&&F["c_"+MAP.id+x+"_"+y])return "O";if(c==="Y"&&F["c_"+MAP.id+x+"_"+y])return "Z";if(c==="e"&&pedLit())return "S";return c;}
+ if(c==="g")return !gateOpen();if("#wrTXYOZSkhzWxFe~APv".indexOf(c)>=0)return true;return !!npcAt(x,y);}
+function tileCh(x,y){var c=MAP.t[y][x];if(c==="g"&&gateOpen())return MAP.floorCh||"c";if(c==="X"&&F["c_"+MAP.id+x+"_"+y])return "O";if(c==="Y"&&F["c_"+MAP.id+x+"_"+y])return "Z";if(c==="e"&&pedLit())return "S";if(c==="e"&&MAP.id==="foyer")return "e";return c;}
 /* ---------- dialogues ---------- */
 function say(list,cb){dlg={list:list.slice(),cb:cb,n:"",full:"",lines:[],pos:0,done:true,ch:null,sel:0};dlgNext();}
 function dlgNext(){var d=dlg;if(!d)return;
@@ -133,9 +133,44 @@ var ACTS={
   {n:"Kofi",t:"Elle se nourrit de nos peurs. Chantons plus fort qu'elle !"},
   {fn:function(){F.boss2_started=1;startBattle(["shade"],{boss:true,bg:"boss2",after:"boss2Won"});}}];},
  boss2Won:function(){return [{n:"",t:"L'Ombre se dissout en fumée grise. Au centre de la salle, une braise rouge pulse, plus vive que la première."},
-  {fn:function(){F.boss2=1;F.ember2=1;giveItem("braise2",1);AUD.sfx("ember");AUD.play("victory");return [{n:"",t:"Vous obtenez la Deuxième Braise !"}];}},
+  {fn:function(){F.boss2=1;F.ember2=1;F.end2=1;giveItem("braise2",1);AUD.sfx("ember");AUD.play("victory");return [{n:"",t:"Vous obtenez la Deuxième Braise !"}];}},
   {n:"Kofi",t:"Je vais composer un chant pour elle. Mais d'abord, rentrons à Atsu."},
   {fn:function(){fadeTo(function(){setMode(endMode(2));AUD.play("title");},"#000");}}];},
+ elder3:function(){return [{n:"Nana Adjo",t:"Deux Braises brûlent… la troisième dort sous le Fleuve des Ancêtres, à l'est de Dzogbe."},
+  {n:"Nana Adjo",t:"Le passeur Tété vous fera traverser, s'il retrouve sa pagaie. Un caïman l'a emportée vers le sud, dit-on."},
+  {n:"Nana Adjo",t:"Au-delà du fleuve, le village de Mawu-Sika vous accueillera. Le sanctuaire des Ancêtres est au nord de la rive est."},
+  {fn:function(){F.ch3start=1;giveItem("onguent",1);giveItem("elixir",2);G.gold+=200;AUD.sfx("chest");return [{n:"",t:"Vous recevez 1 Onguent, 2 Élixirs de baobab et 200 pièces."}];}}];},
+ elder4:function(){return [{n:"Nana Adjo",t:"Trois Braises… Mawuli, tu portes maintenant le feu de tout un peuple."},
+  {n:"Nana Adjo",t:"Le Grand Foyer est au sommet de la montagne, au nord-ouest d'Atsu. C'est là que le Roi de Cendre, premier gardien du feu, attend."},
+  {n:"Nana Adjo",t:"Autrefois il a perdu espoir, et son feu s'est changé en cendre. Rendez-lui sa flamme… ou éteignez-le pour toujours."},
+  {fn:function(){F.ch4start=1;giveItem("onguent",3);giveItem("elixirmax",2);G.gold+=300;AUD.sfx("chest");return [{n:"",t:"Vous recevez 3 Onguents, 2 Élixirs sacrés et 300 pièces."}];}}];},
+ shop3:function(){return [{n:"Mama Sika",t:"Le fleuve m'apporte des merveilles. Tout est de première qualité !"},{fn:function(){openShop("shop3");}}];},
+ inn3:function(){return [{n:"Pêcheur",t:"Un lit au bord de l'eau, 30 pièces. Le clapotis vous berce."},
+  {choice:[["Se reposer (30 po)",function(){if(G.gold<30){AUD.sfx("error");return [{n:"Pêcheur",t:"Revenez avec quelques pièces de plus."}];}
+    G.gold-=30;return [{fn:function(){fadeTo(function(){healAll();autosave();AUD.sfx("heal");},"#000");}},{n:"",t:"Le fleuve vous berce. Santé et énergie restaurées. (Partie sauvegardée)"}];}],["Non merci",function(){return [{n:"Pêcheur",t:"À bientôt !"}];}]],t:"Se reposer ?"}];},
+ ferry:function(){if(!F.pagaie)return [{n:"Passeur Tété",t:"Plus de pagaie, plus de passage ! Un caïman l'a emportée dans le marais, au sud du chemin."}];
+  return [{n:"Passeur Tété",t:"Ma pagaie ! Montez, je vous passe de l'autre côté."},{fn:function(){var west=hero.x<23;fadeTo(function(){enterMap("river",west?28:17,13,west?3:2);},"#102040");}}];},
+ crocFight:function(){return [{n:"",t:"L'eau du marais se met à bouillonner. Un énorme caïman, la pagaie du passeur entre les crocs, se dresse devant vous !"},
+  {fn:function(){startBattle(["croc"],{boss:true,bg:"river",after:"crocWon"});}}];},
+ crocWon:function(){return [{n:"",t:"Le caïman lâche la pagaie et s'enfuit dans la vase."},{fn:function(){F.croc1=1;F.pagaie=1;giveItem("pagaie",1);AUD.sfx("chest");return [{n:"",t:"Vous récupérez la Pagaie du Passeur !"}];}}];},
+ boss3:function(){return [{n:"",t:"L'eau du sanctuaire se soulève en colonnes. Une silhouette liquide, couronnée de lueurs, se forme devant vous."},
+  {n:"Esprit du Fleuve",t:"Vous cherchez la Braise ? Elle est le cœur de mon lit. Je la garde depuis mille crues."},
+  {n:"Kofi",t:"Les ancêtres nous regardent. Chantons pour eux !"},
+  {fn:function(){F.boss3_started=1;startBattle(["riverboss"],{boss:true,bg:"river",after:"boss3Won"});}}];},
+ boss3Won:function(){return [{n:"",t:"L'Esprit se défait en pluie douce. Sur le piédestal, une braise bleutée-rouge palpite, tiède comme un galet au soleil."},
+  {fn:function(){F.boss3=1;F.ember3=1;giveItem("braise3",1);AUD.sfx("ember");AUD.play("victory");return [{n:"",t:"Vous obtenez la Troisième Braise !"}];}},
+  {n:"Sena",t:"Trois Braises. Il ne reste plus qu'à les porter au Grand Foyer."},
+  {fn:function(){F.end3=1;fadeTo(function(){setMode(endMode(3));AUD.play("title");},"#000");}}];},
+ finalBoss:function(){return [{n:"",t:"Au centre du Grand Foyer, un trône de cendre. Les trois Braises s'élèvent d'elles-mêmes de votre sac et flottent dans l'air."},
+  {n:"Roi de Cendre",t:"Vous osez rapporter le feu ici ? J'ai veillé mille ans. Mon peuple m'a oublié, alors j'ai oublié la chaleur."},
+  {n:"Mawuli",t:"Nous ne vous avons pas oublié. Atsu, Dzogbe, Mawu-Sika… tous vous attendent."},
+  {n:"Roi de Cendre",t:"Des mots. Prouvez-le !"},
+  {fn:function(){F.final_started=1;startBattle(["king"],{boss:true,bg:"boss2",after:"finalWon"});}}];},
+ finalWon:function(){return [{n:"",t:"Le Roi de Cendre vacille. Les trois Braises se posent sur son trône, et la cendre se met à rougeoyer."},
+  {n:"Roi de Cendre",t:"Cette chaleur… je m'en souviens. Pardonnez-moi, mes enfants."},
+  {n:"Kofi",t:"Nous chanterons votre nom, premier gardien. Désormais le feu n'est plus seul."},
+  {n:"",t:"Le Grand Foyer s'embrase d'une lumière dorée. Dans toutes les vallées, les foyers se rallument."},
+  {fn:function(){F.end4=1;AUD.sfx("ember");fadeTo(function(){setMode(endMode(4));AUD.play("title");},"#fff");}}];},
  ending1:function(){return [{n:"Nana Adjo",t:"Tu l'as ! La Première Braise… Pose-la sur le foyer, Mawuli."},
   {n:"",t:"Mawuli dépose la Braise sur les pierres froides. Une flamme timide s'éveille, puis s'élève."},
   {n:"Nana Adjo",t:"Atsu est sauvé pour cette nuit. Mais deux Braises dorment encore, plus loin, au-delà des collines."},
