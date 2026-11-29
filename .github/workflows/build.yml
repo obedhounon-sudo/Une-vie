@@ -15,6 +15,7 @@ on:
       - 'facture/**'
       - 'stock/**'
       - 'braises/**'
+      - 'zangbeto/**'
       - 'promo/**'
       - '.github/workflows/build-boutique.yml'
       - '.github/workflows/build-tontine.yml'
@@ -26,6 +27,8 @@ on:
       - '.github/workflows/build-stock.yml'
       - '.github/workflows/build-braises.yml'
       - '.github/workflows/build-braises-windows.yml'
+      - '.github/workflows/build-zangbeto.yml'
+      - '.github/workflows/build-zangbeto-windows.yml'
       - 'traduction/**'
       - '*.md'
 

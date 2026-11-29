@@ -1,0 +1,30 @@
+{
+  "name": "zangbeto-bureau",
+  "productName": "Zangbéto",
+  "version": "1.0.0",
+  "description": "Zangbéto, Les Gardiens de la Nuit : aventure d'action 3D pour Windows",
+  "author": "Obed Hounon (obedklein)",
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "build": {
+    "appId": "com.obedklein.zangbeto.bureau",
+    "productName": "Zangbeto",
+    "files": ["main.js", "*.html", "*.js", "lib/**", "!node_modules"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "Zangbeto-Installateur-${version}.${ext}"
+    },
+    "portable": { "artifactName": "Zangbeto-Portable-${version}.${ext}" }
+  },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" }
+}

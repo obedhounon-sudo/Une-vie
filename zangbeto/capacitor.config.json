@@ -1,0 +1,8 @@
+{
+  "appId": "com.obedklein.zangbeto",
+  "appName": "Zangbéto",
+  "webDir": "www",
+  "backgroundColor": "#080a18",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}
