@@ -1,0 +1,8 @@
+{
+  "appId": "com.obedklein.carnetdettes",
+  "appName": "Carnet de Dettes",
+  "webDir": "www",
+  "backgroundColor": "#0b7a5a",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}

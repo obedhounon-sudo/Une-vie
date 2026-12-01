@@ -1,0 +1,16 @@
+{
+  "name": "carnet-dettes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carnet de Dettes : suivi des dettes clients",
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/cli": "latest",
+    "@capacitor/core": "latest",
+    "@capacitor/filesystem": "latest",
+    "@capacitor/share": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "latest"
+  }
+}
