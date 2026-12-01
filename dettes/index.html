@@ -77,6 +77,18 @@ function client(id){for(var i=0;i<SAVE.clients.length;i++)if(SAVE.clients[i].id=
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},2400);}
 function go(s,id){V.s=s;if(id!==undefined)V.id=id;render();var m=$("main");if(m)m.scrollTop=0;}
 
+
+/* ---------- publicité (Unity Ads, même identifiant que les autres applications) ---------- */
+var ADS={gameId:"800433454",rewarded:"Rewarded_Android",inter:"Interstitial_Android",test:false,every:5,gap:120000};
+var adsPlug=null,adsReady=false,adsBusy=false;
+function adsPlugin(){if(adsPlug)return adsPlug;try{var C=window.Capacitor;if(!C||!(C.isNativePlatform?C.isNativePlatform():false))return null;adsPlug=(C.Plugins&&C.Plugins.UnityAds)||(C.registerPlugin?C.registerPlugin("UnityAds"):null);}catch(e){adsPlug=null;}return adsPlug;}
+function adsShow(place){var pl=adsPlugin();if(!pl)return Promise.resolve({completed:false,error:"web"});if(adsBusy)return Promise.resolve({completed:false,error:"busy"});adsBusy=true;
+ var ini=adsReady?Promise.resolve():pl.init({gameId:ADS.gameId,test:ADS.test}).then(function(){adsReady=true;});
+ return ini.then(function(){return pl.showAd({placement:place});}).then(function(r){adsBusy=false;return r||{completed:false};}).catch(function(e){adsBusy=false;return {completed:false,error:String(e&&e.message||e)};});}
+var adN=0,adLast=0;
+function adMaybe(){adN++;if(adN%ADS.every!==0||Date.now()-adLast<ADS.gap)return;adLast=Date.now();setTimeout(function(){adsShow(ADS.inter);},900);}
+function supportAd(){adsShow(ADS.rewarded).then(function(r){toast(r&&r.completed?"Merci pour votre soutien !":"Publicité indisponible pour le moment");});}
+
 /* ---------- partage / sauvegarde ---------- */
 function cap(){var C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C:null;}
 function nativeShare(name,blob){var C=cap(),P=C.Plugins||{},FS=P.Filesystem,SH=P.Share;
@@ -131,7 +143,7 @@ function vClient(){var c=client(V.id);if(!c){go("home");return "";}var b=bal(c),
 function vSet(){return '<div class="card"><label>Nom de votre boutique (dans les messages)</label><input id="s_shop" value="'+esc(SAVE.shop)+'" placeholder="Ex : Boutique Akossiwa"><label>Monnaie</label><input id="s_cur" value="'+esc(SAVE.cur)+'"><label>Indicatif du pays (numéros sans +)</label><input id="s_cc" inputmode="numeric" value="'+esc(SAVE.cc)+'"><div class="mut">228 = Togo, 229 = Bénin, 225 = Côte d\'Ivoire, 221 = Sénégal.</div><button class="btn" onclick="saveSet()">Enregistrer</button></div>'+
  '<div class="card"><b>Sauvegarde</b><div class="mut" style="margin:4px 0 8px">Vos données restent sur ce téléphone. Faites une sauvegarde avant de changer de téléphone.</div><button class="btn g" onclick="exportData()">Exporter la sauvegarde</button><label>Restaurer une sauvegarde</label><input type="file" accept=".json,application/json" onchange="importData(this)"></div>'+
  '<div class="card"><b>Rapport</b><button class="btn g" onclick="exportCSV()">Exporter la liste des dettes (CSV)</button></div>'+
- '<div class="card"><button class="btn r" onclick="wipe()">Tout effacer</button></div><div class="mut" style="text-align:center">Carnet de Dettes · par obedklein</div>';}
+ '<div class="card"><b>Soutenir l\'application</b><div class="mut" style="margin:4px 0 8px">Elle reste gratuite grâce à la publicité. Regarder une courte vidéo nous aide à la faire évoluer.</div><button class="btn g" onclick="supportAd()">Regarder une vidéo pour soutenir</button></div><div class="card"><button class="btn r" onclick="wipe()">Tout effacer</button></div><div class="mut" style="text-align:center">Carnet de Dettes · par obedklein</div>';}
 
 function render(){var back=V.s!=="home";var title=V.s==="home"?"Carnet de Dettes":V.s==="client"?(client(V.id)||{name:""}).name:"Réglages";
  var h='<div class="top">'+(back?'<button class="ib" onclick="go(\'home\')">←</button>':'')+'<h1>'+esc(title)+'</h1>'+(V.s==="home"?'<button class="ib" onclick="go(\'set\')">⚙</button>':'')+'</div><main><div class="wrap">';
@@ -150,7 +162,7 @@ function saveClient(id){var n=$("#m_n").value.trim();if(!n){toast("Entrez un nom
  persist();closeMod();if(V.s==="home"){go("client",id);}else render();}
 function opTx(k){var c=client(V.id);if(!c)return;var b=bal(c);modal('<b style="font-size:18px">'+(k==="d"?"Nouvelle dette":"Paiement reçu")+' · '+esc(c.name)+'</b><label>Montant ('+esc(SAVE.cur)+')</label><input id="m_a" type="number" inputmode="decimal" placeholder="0">'+(k==="p"&&b>0?'<button class="btn g s" onclick="$(\'#m_a\').value='+b+'">Tout le solde ('+money(b)+')</button>':'')+'<label>Note (facultatif)</label><input id="m_n" placeholder="'+(k==="d"?"Ex : 2 sacs de riz":"Ex : Mobile Money")+'"><label>Date</label><input id="m_d" type="date" value="'+new Date().toISOString().slice(0,10)+'"><button class="btn" onclick="saveTx(\''+k+'\')">Enregistrer</button><button class="btn g" onclick="closeMod()">Annuler</button>');}
 function saveTx(k){var c=client(V.id);var a=parseFloat($("#m_a").value);if(!(a>0)){toast("Entrez un montant");return;}var d=$("#m_d").value?new Date($("#m_d").value+"T12:00:00").getTime():Date.now();
- c.tx.push({id:uid(),k:k,a:a,t:d,n:$("#m_n").value.trim()});persist();closeMod();render();toast(k==="d"?"Dette ajoutée":"Paiement enregistré");}
+ c.tx.push({id:uid(),k:k,a:a,t:d,n:$("#m_n").value.trim()});persist();closeMod();render();toast(k==="d"?"Dette ajoutée":"Paiement enregistré");adMaybe();}
 function delTx(id){var c=client(V.id);if(!confirm("Supprimer cette opération ?"))return;c.tx=c.tx.filter(function(t){return t.id!==id;});persist();render();}
 function delClient(id){var c=client(id);if(!confirm("Supprimer "+c.name+" et tout son historique ?"))return;SAVE.clients=SAVE.clients.filter(function(x){return x.id!==id;});persist();go("home");}
 function saveSet(){SAVE.shop=$("#s_shop").value.trim();SAVE.cur=$("#s_cur").value.trim()||"FCFA";SAVE.cc=($("#s_cc").value||"228").replace(/\D/g,"")||"228";persist();toast("Réglages enregistrés");}
