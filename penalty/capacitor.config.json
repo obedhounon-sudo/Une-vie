@@ -1,0 +1,8 @@
+{
+  "appId": "com.obedklein.tirsaubut",
+  "appName": "Tirs au but",
+  "webDir": "www",
+  "backgroundColor": "#0b2a14",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}
