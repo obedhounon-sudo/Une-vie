@@ -633,13 +633,22 @@ var EN = {}, ES = {}, PT = {};
     P.acts--; P.money -= 1000; b.rep = clamp(b.rep + ri(7, 13), 0, 100); b.boost = 1;
     log(TF("Votre campagne attire de nouveaux clients pour {0}.", T(businessDef(b.id).n))); return null;
   }
+  function signBusinessContract(i) {
+    var b = (P.businesses || [])[i]; if (!b) return T("Entreprise introuvable.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if (b.contract) return T("Un contrat commercial est déjà actif pour cette année.");
+    if (P.money < 1500) return T("Il faut 1 500 pour préparer et sécuriser ce contrat.");
+    P.acts--; P.money -= 1500; b.contract = 1;
+    log(TF("Vous signez un contrat commercial pour {0} : le chiffre d'affaires pourra progresser cette année.", T(businessDef(b.id).n)));
+    return null;
+  }
   function businessStats(b) {
     var d = b && businessDef(b.id); if (!d) return { revenue: 0, expenses: 0, profit: 0, demand: 0 };
     var level = 1 + Math.max(0, (b.level || 1) - 1) * 0.32;
     var staff = 1 + Math.min(8, Math.max(0, b.staff || 0)) * 0.13;
     var tech = 1 + Math.min(3, Math.max(0, b.tech || 0)) * 0.09;
     var demand = clamp(0.58 + (b.rep || 50) / 110 + ((b.quality || 50) - 50) / 250, 0.35, 1.35);
-    var revenue = d.revenue * demand * level * staff * tech * (b.boost ? 1.22 : 1);
+    var revenue = d.revenue * demand * level * staff * tech * (b.boost ? 1.22 : 1) * (b.contract ? 1.25 : 1);
     var expenses = d.expenses * (1 + Math.max(0, (b.level || 1) - 1) * 0.2)
       + Math.max(0, b.staff || 0) * 1200 + Math.max(0, b.tech || 0) * 450;
     return { revenue: Math.round(revenue), expenses: Math.round(expenses), profit: Math.round(revenue - expenses), demand: demand };
@@ -682,7 +691,7 @@ var EN = {}, ES = {}, PT = {};
       if (chance(0.10)) { profit = Math.round(profit * 0.55); b.rep = clamp(b.rep - ri(3, 8), 0, 100); log(TF("Une année difficile touche {0} : les bénéfices diminuent.", T(d.n))); }
       else if (chance(0.08)) { profit += Math.round(d.revenue * 0.18); b.rep = clamp(b.rep + ri(4, 8), 0, 100); log(TF("Belle opportunité pour {0} : un contrat exceptionnel augmente les bénéfices.", T(d.n))); }
       else b.rep = clamp(b.rep + ri(0, 2), 0, 100);
-      P.money += profit; b.years++; b.boost = 0;
+      P.money += profit; b.years++; b.boost = 0; b.contract = 0;
       log(TF("{0} : chiffre d'affaires {1}, charges {2}, résultat net {3}.", T(d.n), money(stats.revenue), money(stats.expenses), money(profit)));
     });
   }
@@ -9343,6 +9352,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
         var upCost = Math.round(d.cost * (0.45 + b.level * 0.18));
         h += '<button class="btn sec" data-a="bizup:' + i + '"' + (b.level >= 5 || P.money < upCost || P.acts <= 0 ? ' disabled' : '') + '><span>Améliorer <small>Augmente la capacité · ' + money(upCost) + '</small></span></button>';
         h += '<button class="btn sec" data-a="bizmarket:' + i + '"' + (P.acts <= 0 || P.money < 1000 ? ' disabled' : '') + '><span>📣 Faire du marketing <small>1 action + ' + money(1000) + '</small></span></button>';
+        h += '<button class="btn sec" data-a="bizcontract:' + i + '"' + (P.acts <= 0 || P.money < 1500 || b.contract ? ' disabled' : '') + '><span>📄 Signer un contrat commercial <small>+25 % de chiffre d’affaires cette année · 1 action + ' + money(1500) + (b.contract ? ' · Contrat actif' : '') + '</small></span></button>';
         h += '<button class="btn sec" data-a="bizstaff:' + i + '"' + (P.acts <= 0 || P.money < 1800 || (b.staff || 0) >= 8 ? ' disabled' : '') + '><span>👥 Recruter un employé <small>+13 % de capacité · salaire annuel 1 200 · coût 1 800</small></span></button>';
         h += '<button class="btn sec" data-a="biztrain:' + i + '"' + (P.acts <= 0 || P.money < 1200 || (b.quality || 50) >= 100 ? ' disabled' : '') + '><span>🎓 Former l’équipe <small>+12 qualité · coût 1 200</small></span></button>';
         h += '<button class="btn sec" data-a="biztech:' + i + '"' + (P.acts <= 0 || P.money < 4500 || (b.tech || 0) >= 3 ? ' disabled' : '') + '><span>💡 Moderniser les outils <small>+9 % de revenus · maintenance annuelle 450 · coût 4 500</small></span></button>';
@@ -9689,6 +9699,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "bizstart": r = startBusiness(v); if (r) toast(r); break;
       case "bizup": r = upgradeBusiness(+v); if (r) toast(r); break;
       case "bizmarket": r = marketBusiness(+v); if (r) toast(r); break;
+      case "bizcontract": r = signBusinessContract(+v); if (r) toast(r); break;
       case "bizstaff": r = hireBusinessStaff(+v); if (r) toast(r); break;
       case "biztrain": r = trainBusiness(+v); if (r) toast(r); break;
       case "biztech": r = digitizeBusiness(+v); if (r) toast(r); break;
