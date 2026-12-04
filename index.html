@@ -570,7 +570,7 @@ var EN = {}, ES = {}, PT = {};
   }
   function addKid() {
     var g = chance(0.5) ? "f" : "h";
-    var k = { name: firstName(g), g: g, age: 0, bond: 75 };
+    var k = { name: firstName(g), g: g, age: 0, bond: 75, trait: pick(["ambitieux", "créatif", "curieux", "sociable", "réservé", "prudent"]), future: null };
     P.kids.push(k); log(TF("Naissance de {0} ! Vous êtes {1}.", k.name, P.g === "f" ? T("maman") : T("papa")));
     P.bonheur = clamp(P.bonheur + 12, 0, 100); P.stress = clamp(P.stress + 8, 0, 100);
     return k;
@@ -911,6 +911,38 @@ var EN = {}, ES = {}, PT = {};
     if (P.pendingBirth) { P.pendingBirth = false; addKid(); }
   }
 
+  function childrenFutureYear() {
+    (P.kids || []).forEach(function (k) {
+      if (k.age < 18) return;
+      if (!k.future) {
+        var education = ri(0, 5);
+        var options = CAREERS.filter(function (c) { return c.edu <= education && !c.risky; });
+        var chosen = options.length ? pick(options) : null;
+        k.future = { education: education, career: chosen ? chosen.id : null, years: 0, salary: chosen ? chosen.lv[0].s : 0, status: chosen ? "active" : "seeking", level: 0 };
+        log(chosen ? TF("{0} devient adulte et commence une carrière comme {1}.", k.name, T(chosen.n)) : TF("{0} devient adulte et cherche encore sa voie professionnelle.", k.name));
+      } else if (k.future.career) {
+        var def = CAREERS.filter(function (c) { return c.id === k.future.career; })[0];
+        if (!def) return;
+        k.future.years++;
+        k.future.salary = Math.round(k.future.salary * 1.025);
+        if (k.future.years >= 2 && k.future.level < def.lv.length - 1 && chance(0.13 + (k.trait === "ambitieux" ? 0.08 : 0))) {
+          k.future.level++;
+          k.future.salary = def.lv[k.future.level].s;
+          log(TF("{0} obtient une promotion dans son travail.", k.name));
+        }
+        if (k.future.years % 6 === 0 && chance(0.18)) {
+          k.future.status = "change";
+          log(TF("{0} envisage une reconversion professionnelle.", k.name));
+        } else if (k.future.status === "change" && chance(0.35)) {
+          var next = options = CAREERS.filter(function (c) { return c.edu <= k.future.education && !c.risky && c.id !== k.future.career; });
+          if (next.length) { var newCareer = pick(next); k.future.career = newCareer.id; k.future.level = 0; k.future.years = 0; k.future.salary = newCareer.lv[0].s; k.future.status = "active"; log(TF("{0} change de métier et devient {1}.", k.name, T(newCareer.n))); }
+        }
+      } else if (chance(0.25)) {
+        var jobs = CAREERS.filter(function (c) { return c.edu <= (k.future.education || 0) && !c.risky; });
+        if (jobs.length) { var firstJob = pick(jobs); k.future.career = firstJob.id; k.future.salary = firstJob.lv[0].s; k.future.status = "active"; log(TF("{0} trouve enfin un emploi comme {1}.", k.name, T(firstJob.n))); }
+      }
+    });
+  }
   // ---------- Événements ----------
   function E(ev) { EVENTS.push(ev); }
   function evOk(ev) {
@@ -986,7 +1018,7 @@ var EN = {}, ES = {}, PT = {};
     else if (!P.retired && !P.school && P.age >= 18 && P.age < RETIRE_AGE) P.unemp++;
     if (!P.retired && P.age >= RETIRE_FORCED) retire();
     // 4) santé et relations
-    relationsYear(); agingYear(); petYear();
+    relationsYear(); childrenFutureYear(); agingYear(); petYear();
     if (P.car) P.bonheur = clamp(P.bonheur + carDef().joy - 1, 0, 100);
     if (P.skillBoost) P.skillBoost = 0;
     if (P.flags.recentJobLoss && P.year - P.flags.recentJobLoss > 2) delete P.flags.recentJobLoss;
@@ -9468,7 +9500,10 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     if (P.mother) h += person("👩", P.mother, P.mother.alive ? "" : " · † ");
     if (P.father) h += person("👨", P.father, P.father.alive ? "" : " · † ");
     h += "</div>";
-    if (P.kids.length) h += '<div class="card"><h3>🧒 ' + T("Enfants") + "</h3>" + P.kids.map(function (k) { return person(k.g === "f" ? "👧" : "👦", k); }).join("") + "</div>";
+    if (P.kids.length) h += '<div class="card"><h3>🧒 ' + T("Enfants") + "</h3>" + P.kids.map(function (k) {
+      var extra = k.future ? (k.future.career ? " · " + T((CAREERS.filter(function (c) { return c.id === k.future.career; })[0] || { n: "Actif" }).n) + " · " + money(k.future.salary) + "/an" : " · " + T("En recherche d'emploi")) : (k.age >= 18 ? " · " + T("Débute sa vie adulte") : " · " + T(k.trait || "Enfant"));
+      return person(k.g === "f" ? "👧" : "👦", k, extra);
+    }).join("") + "</div>";
     if (P.pet) { var pd = PETS.filter(function (x) { return x.id === P.pet.id; })[0]; h += '<div class="card"><h3>' + pd.ico + " " + T("Animal de compagnie") + '</h3><div class="pr"><div class="ic">' + pd.ico + '</div><div class="tx">' + esc(P.pet.name) + "<small>" + T(pd.n) + " · " + TF("{0} ans", P.pet.age) + "</small></div></div></div>"; }
     else if (P.age >= 10) h += '<div class="card"><h3>🐾 ' + T("Adopter un animal") + '</h3><div class="tabrow">' + PETS.map(function (x) { return '<button class="btn sec" data-a="pet:' + x.id + '">' + x.ico + " " + T(x.n) + "</button>"; }).join("") + "</div></div>";
     h += '<div class="card"><h3>🍻 ' + T("Amis") + "</h3>" + (P.friends.length ? P.friends.map(function (f) { return person("🙂", f); }).join("") : "<p>" + T("Aucun ami pour l'instant. Sortez, rencontrez du monde !") + "</p>") + "</div>";
