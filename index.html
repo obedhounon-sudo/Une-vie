@@ -832,6 +832,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.school && !P.jail) schoolYear();
     if (P.job && !P.jail) workYear();
     if (P.mob) mobYear();
+    if (P.fame) fameYear();
     else if (!P.retired && !P.school && P.age >= 18 && P.age < RETIRE_AGE) P.unemp++;
     if (!P.retired && P.age >= RETIRE_FORCED) retire();
     // 4) santé et relations
@@ -9245,7 +9246,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += chalCard() + pegreCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += chalCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
     h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
@@ -9311,6 +9312,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     { id: "famille6", ico: "👨‍👩‍👧‍👦", n: "Six enfants", d: "Avoir 6 enfants ou plus", rew: 8, t: function () { return P.kids.length >= 6; }, f: function () { return P.age > 65; } },
     { id: "parrain", ico: "🕴️", n: "Devenir Parrain", d: "Atteindre le rang de Parrain dans la pègre", rew: 12, t: function () { return mobRank() >= 4; }, f: function () { return P.age > 75; } },
     { id: "saint", ico: "😇", n: "Vie sans péché", d: "Atteindre 70 ans sans aucun casier judiciaire", rew: 6, t: function () { return P.age >= 70 && P.crim === 0; }, f: function () { return P.crim > 0; } },
+    { id: "star5", ico: "🌟", n: "Légende mondiale", d: "Atteindre le sommet de la gloire", rew: 12, t: function () { return fameLv() >= 5; }, f: function () { return P.age > 70; } },
     { id: "centenaire", ico: "💯", n: "Centenaire", d: "Vivre jusqu'à 100 ans", rew: 10, t: function () { return P.age >= 100; }, f: function () { return false; } },
     { id: "rentier45", ico: "🏘️", n: "Rentier précoce", d: "Posséder 3 biens locatifs avant 45 ans", rew: 8, t: function () { return (P.props || []).length >= 3; }, f: function () { return P.age > 45; } },
     { id: "noces30", ico: "💍", n: "Amour durable", d: "30 ans de mariage avec la même personne", rew: 7, t: function () { return !!(P.partner && P.partner.married && P.partner.years >= 30); }, f: function () { return false; } },
@@ -9354,6 +9356,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     { id: "sage", ico: "🧓", n: "Vieux sage", d: "Mourir à 90 ans ou plus", t: function (P) { return P.age >= 90; } },
     { id: "fauche", ico: "🪙", n: "Sans un sou", d: "Mourir sans rien après 40 ans", t: function (P, d) { return P.age >= 40 && d.estate <= 0; } },
     { id: "filante", ico: "⚡", n: "Étoile filante", d: "Mourir avant 30 ans", t: function (P) { return P.age < 30; } },
+    { id: "star", ico: "🌟", n: "Star", d: "Devenir une star (niveau 4)", t: function (P) { return !!P.fame && P.fame.lv >= 4; } },
     { id: "ordinaire", ico: "🌿", n: "Vie ordinaire", d: "Une vie tout simplement humaine", t: function () { return true; } }
   ];
   function ribbonsFor(d) { var out = []; RIBBONS.forEach(function (r) { var ok = false; try { ok = r.t(P, d); } catch (e) {} if (ok) out.push(r.id); }); if (out.length > 1) out = out.filter(function (x) { return x !== "ordinaire"; }); return out; }
@@ -9372,6 +9375,46 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="sec-t">' + T("Défi (facultatif)") + "</div>" + '<select data-f="chal"><option value="">' + T("Aucun défi") + "</option>" + CHALS.map(function (c) { return '<option value="' + c.id + '"' + (cr.chal === c.id ? " selected" : "") + ">" + c.ico + " " + T(c.n) + "</option>"; }).join("") + "</select>";
     var c = cr.chal ? chalDef(cr.chal) : null; if (c) h += '<p class="muted">' + T(c.d) + " · +" + c.rew + " ⭐</p>";
     return h;
+  }
+
+  // ----- Gloire : musique, cinéma, réseaux -----
+  var FAME_PATHS = { musique: ["🎤", "Chanteur(se)"], cinema: ["🎬", "Acteur(trice)"], reseaux: ["📱", "Créateur(trice) de contenu"] }, FAME_LV = ["Inconnu(e)", "Local(e)", "Régional(e)", "National(e)", "Star", "Légende mondiale"], FAME_NEED = [20, 40, 60, 80, 95], FAME_PAY = [0, 800, 3000, 12000, 50000, 200000];
+  function fameLv() { return P.fame ? P.fame.lv : -1; }
+  FN.fameStart = function () { var k = pick(["musique", "cinema", "reseaux"]); P.fame = { path: k, lv: 0, buzz: 10, scandal: 0, since: P.year }; log(TF("Vous vous lancez : {0}.", T(FAME_PATHS[k][1]))); };
+  FN.fameHit = function (ctx) { P.fame.buzz = clamp(P.fame.buzz + ri(8, 16), 0, 100); P.bonheur = clamp(P.bonheur + 6, 0, 100); var g = Math.round(ri(300, 1500) * (P.fame.lv + 1)); P.money += g; if (ctx) ctx.argent = g; };
+  FN.fameFlop = function () { P.fame.buzz = clamp(P.fame.buzz - ri(4, 10), 0, 100); };
+  FN.fameBuzz = function () { P.fame.buzz = clamp(P.fame.buzz + ri(10, 22), 0, 100); P.fame.scandal = clamp(P.fame.scandal + 6, 0, 100); };
+  FN.fameBad = function () { P.fame.buzz = clamp(P.fame.buzz - 15, 0, 100); P.fame.scandal = clamp(P.fame.scandal + 18, 0, 100); P.stress = clamp(P.stress + 12, 0, 100); };
+  FN.fameUp = function () { P.fame.lv++; P.fame.buzz = clamp(P.fame.buzz - 25, 0, 100); P.bonheur = clamp(P.bonheur + 8, 0, 100); log(TF("Votre notoriété grandit : {0}.", T(FAME_LV[P.fame.lv]))); };
+  FN.fameQuit = function () { P.fame = null; log(T("Vous tournez la page de la célébrité.")); };
+  function fameYear() {
+    if (!P.fame || P.jail > 0) return;
+    var f = P.fame, pay = Math.round(FAME_PAY[f.lv] * (0.5 + Math.random()));
+    if (pay) { P.money += pay; log(TF("Vos activités artistiques rapportent {0}.", money(pay))); }
+    f.buzz = clamp(f.buzz - 6 - f.lv, 0, 100); f.scandal = clamp(f.scandal - 4, 0, 100);
+    if (f.lv >= 1 && Math.random() < 0.02 + f.scandal / 500) { log(T("Un scandale éclate dans la presse.")); f.buzz = clamp(f.buzz - 20, 0, 100); P.stress = clamp(P.stress + 15, 0, 100); P.bonheur = clamp(P.bonheur - 6, 0, 100); }
+    if (f.lv >= 3) P.stress = clamp(P.stress + 3, 0, 100);
+  }
+  CATS.push(["gloire", "🌟", "Gloire"]);
+  A({ id: "famestart", cat: "gloire", ico: "🎤", n: "Tenter sa chance : artiste", d: "Musique, cinéma ou réseaux, au hasard du talent", age: [12, 60], ok: function (P) { return !P.fame && !(P.jail > 0); }, o: [o(60, "Vous vous lancez : premiers essais, premiers fans.", { fn: "fameStart" }), o(40, "Personne ne vous remarque pour l'instant.", { stress: 4 })] });
+  A({ id: "famework", cat: "gloire", ico: "🎶", n: "Créer et publier", d: "Un titre, un film, une vidéo…", age: [12, 99], ok: function (P) { return !!P.fame && !(P.jail > 0); }, o: [o(55, "Succès : le public adhère et vous gagnez {argent}.", { fn: "fameHit", stress: 4 }), o(45, "Ça ne prend pas cette fois.", { fn: "fameFlop", stress: 5 })] });
+  A({ id: "famebuzz", cat: "gloire", ico: "🔥", n: "Faire le buzz", d: "Coup d'éclat risqué", age: [12, 99], ok: function (P) { return !!P.fame && !(P.jail > 0); }, o: [o(55, "Le buzz explose sur les réseaux !", { fn: "fameBuzz" }), o(45, "Le coup d'éclat se retourne contre vous.", { fn: "fameBad" })] });
+  A({ id: "fameup", cat: "gloire", ico: "⭐", n: "Passer à la vitesse supérieure", d: "Il faut assez de buzz", age: [12, 99], ok: function (P) { return !!P.fame && P.fame.lv < 5 && P.fame.buzz >= FAME_NEED[P.fame.lv] && !(P.jail > 0); }, o: [o(70, "Un producteur vous signe : vous changez de dimension !", { fn: "fameUp" }), o(30, "Pas cette fois, le public hésite.", { stress: 5 })] });
+  A({ id: "famequit", cat: "gloire", ico: "🚪", n: "Arrêter la scène", d: "Retourner à l'anonymat", age: [12, 100], ok: function (P) { return !!P.fame; }, o: [o(100, "Vous quittez le monde du spectacle.", { fn: "fameQuit", bonheur: 3 })] });
+  function fameCard() {
+    if (!P.fame) return ""; var f = P.fame, nx = f.lv < 5 ? FAME_NEED[f.lv] : 100;
+    return '<div class="card"><h3>🌟 ' + T("Gloire") + '</h3><div class="pr"><div class="ic">' + FAME_PATHS[f.path][0] + '</div><div class="tx">' + T(FAME_LV[f.lv]) + "<small>" + T(FAME_PATHS[f.path][1]) + "</small></div></div>" + '<div class="pr"><div class="ic">🔥</div><div class="tx">Buzz' + (f.lv < 5 ? "<small>" + TF("Palier suivant à {0}", nx) + "</small>" : "") + "</div>" + bar(f.buzz) + "</div></div>";
+  }
+  // ----- Arbre généalogique -----
+  function treeCard() {
+    var h = '<div class="card"><h3>🌳 ' + T("Arbre généalogique") + "</h3>", f = P.fam || {};
+    function row(ico, n, sub) { return '<div class="pr"><div class="ic">' + ico + '</div><div class="tx">' + esc(n) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div></div>"; }
+    var anc = (G.hist || []).slice(0, 6).reverse();
+    anc.forEach(function (a) { h += row("🕯️", a.n, TF("Génération {0} · {1} ans · score {2}", a.g || 1, a.a, a.s)); });
+    h += row("🙋", P.name, TF("Vous · {0} ans", P.age));
+    if (P.partner) h += row(P.partner.married ? "💍" : "💞", P.partner.name, TF("Partenaire · {0} ans", P.partner.age));
+    (P.kids || []).forEach(function (k) { h += row(k.g === "f" ? "👧" : "👦", k.name, TF("Enfant · {0} ans", k.age)); });
+    return h + "</div>";
   }
 
   // ---------- Écran de démarrage / héritage ----------

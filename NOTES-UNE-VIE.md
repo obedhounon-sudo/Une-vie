@@ -53,3 +53,5 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Pègre (P.mob : rang, respect, chaleur ; actions mafiajoin/mafiajob/mafiapromo/mafiaquit ; mobYear() annuel).
 - Défis (CHALS, sélecteur à la création, P.chal / P.chalState, récompense ⭐, carte dans l'onglet Moi).
 - Rubans de fin de vie (RIBBONS, G.rib, bloc sur l'écran de décès, collection dans Moi).
+- Gloire (P.fame : voie musique/cinéma/réseaux, niveaux 0-5, buzz ; catégorie d'actions "gloire" ; fameYear()), ruban Star, défi Légende mondiale.
+- Arbre généalogique (carte dans Moi : ancêtres G.hist, partenaire, enfants).
