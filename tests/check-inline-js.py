@@ -9,7 +9,7 @@ import tempfile
 
 html_path = Path(__file__).resolve().parents[1] / "index.html"
 html = html_path.read_text(encoding="utf-8")
-scripts = re.findall(r"<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>", html, flags=re.IGNORECASE)
+scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, flags=re.IGNORECASE)
 if not scripts:
     print("ERROR: no inline script found in index.html", file=sys.stderr)
     sys.exit(1)
