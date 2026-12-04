@@ -604,7 +604,7 @@ var EN = {}, ES = {}, PT = {};
     return Math.round(inc);
   }
   function businessDef(id) { return BUSINESSES.filter(function (b) { return b.id === id; })[0]; }
-  function businessValue(b) { var d = businessDef(b.id); return d ? Math.round(d.cost * (0.35 + b.level * 0.42) * (0.65 + b.rep / 200)) : 0; }
+  function businessValue(b) { var d = businessDef(b.id); return d ? Math.round(d.cost * (0.35 + b.level * 0.42) * (0.65 + b.rep / 200) * (1 + Math.min(8, b.staff || 0) * 0.035 + Math.min(100, b.quality || 50) / 1000 + Math.min(3, b.tech || 0) * 0.08)) : 0; }
   function businessesValue() { return (P.businesses || []).reduce(function (sum, b) { return sum + businessValue(b); }, 0); }
   function startBusiness(id) {
     var d = businessDef(id); P.businesses = P.businesses || [];
@@ -614,7 +614,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.businesses.some(function (b) { return b.id === id; })) return T("Vous possédez déjà cette entreprise.");
     if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
     if (P.money < d.cost) return T("Vous n'avez pas assez d'argent pour investir.");
-    P.acts--; P.money -= d.cost; P.businesses.push({ id: id, level: 1, rep: 50, years: 0, boost: 0 });
+    P.acts--; P.money -= d.cost; P.businesses.push({ id: id, level: 1, rep: 50, years: 0, boost: 0, staff: 0, quality: 50, tech: 0 });
     log(TF("Vous lancez votre entreprise : {0}.", T(d.n))); return null;
   }
   function upgradeBusiness(i) {
@@ -633,6 +633,42 @@ var EN = {}, ES = {}, PT = {};
     P.acts--; P.money -= 1000; b.rep = clamp(b.rep + ri(7, 13), 0, 100); b.boost = 1;
     log(TF("Votre campagne attire de nouveaux clients pour {0}.", T(businessDef(b.id).n))); return null;
   }
+  function businessStats(b) {
+    var d = b && businessDef(b.id); if (!d) return { revenue: 0, expenses: 0, profit: 0, demand: 0 };
+    var level = 1 + Math.max(0, (b.level || 1) - 1) * 0.32;
+    var staff = 1 + Math.min(8, Math.max(0, b.staff || 0)) * 0.13;
+    var tech = 1 + Math.min(3, Math.max(0, b.tech || 0)) * 0.09;
+    var demand = clamp(0.58 + (b.rep || 50) / 110 + ((b.quality || 50) - 50) / 250, 0.35, 1.35);
+    var revenue = d.revenue * demand * level * staff * tech * (b.boost ? 1.22 : 1);
+    var expenses = d.expenses * (1 + Math.max(0, (b.level || 1) - 1) * 0.2)
+      + Math.max(0, b.staff || 0) * 1200 + Math.max(0, b.tech || 0) * 450;
+    return { revenue: Math.round(revenue), expenses: Math.round(expenses), profit: Math.round(revenue - expenses), demand: demand };
+  }
+  function hireBusinessStaff(i) {
+    var b = (P.businesses || [])[i]; if (!b) return T("Entreprise introuvable.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if ((b.staff || 0) >= 8) return T("Votre entreprise a atteint son effectif maximal.");
+    if (P.money < 1800) return T("Il faut 1 800 pour recruter et intégrer un employé.");
+    P.acts--; P.money -= 1800; b.staff = (b.staff || 0) + 1;
+    b.rep = clamp((b.rep || 50) + 2, 0, 100);
+    log(TF("Vous recrutez un employé pour {0}.", T(businessDef(b.id).n))); return null;
+  }
+  function trainBusiness(i) {
+    var b = (P.businesses || [])[i]; if (!b) return T("Entreprise introuvable.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if ((b.quality || 50) >= 100) return T("La qualité est déjà au maximum.");
+    if (P.money < 1200) return T("Il faut 1 200 pour financer cette formation.");
+    P.acts--; P.money -= 1200; b.quality = clamp((b.quality || 50) + 12, 0, 100);
+    log(TF("Vous formez votre équipe chez {0} : la qualité progresse.", T(businessDef(b.id).n))); return null;
+  }
+  function digitizeBusiness(i) {
+    var b = (P.businesses || [])[i]; if (!b) return T("Entreprise introuvable.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if ((b.tech || 0) >= 3) return T("Votre entreprise utilise déjà le meilleur niveau d'outils numériques.");
+    if (P.money < 4500) return T("Il faut 4 500 pour moderniser les outils de l'entreprise.");
+    P.acts--; P.money -= 4500; b.tech = (b.tech || 0) + 1;
+    log(TF("Vous modernisez {0} avec de nouveaux outils numériques.", T(businessDef(b.id).n))); return null;
+  }
   function closeBusiness(i) {
     var b = (P.businesses || [])[i]; if (!b) return;
     var d = businessDef(b.id), resale = Math.round(businessValue(b) * 0.72);
@@ -642,14 +678,12 @@ var EN = {}, ES = {}, PT = {};
   function businessYear() {
     (P.businesses || []).forEach(function (b) {
       var d = businessDef(b.id); if (!d) return;
-      var demand = 0.58 + b.rep / 110;
-      var revenue = d.revenue * demand * (1 + (b.level - 1) * 0.32) * (b.boost ? 1.22 : 1);
-      var expenses = d.expenses * (1 + (b.level - 1) * 0.2);
-      var profit = Math.round(revenue - expenses);
-      if (chance(0.12)) { profit = Math.round(profit * 0.55); b.rep = clamp(b.rep - ri(2, 7), 0, 100); log(TF("Une année difficile touche {0} : les bénéfices diminuent.", T(d.n))); }
+      var stats = businessStats(b), profit = stats.profit;
+      if (chance(0.10)) { profit = Math.round(profit * 0.55); b.rep = clamp(b.rep - ri(3, 8), 0, 100); log(TF("Une année difficile touche {0} : les bénéfices diminuent.", T(d.n))); }
+      else if (chance(0.08)) { profit += Math.round(d.revenue * 0.18); b.rep = clamp(b.rep + ri(4, 8), 0, 100); log(TF("Belle opportunité pour {0} : un contrat exceptionnel augmente les bénéfices.", T(d.n))); }
       else b.rep = clamp(b.rep + ri(0, 2), 0, 100);
       P.money += profit; b.years++; b.boost = 0;
-      log(TF("{0} : résultat annuel {1}.", T(d.n), money(profit)));
+      log(TF("{0} : chiffre d'affaires {1}, charges {2}, résultat net {3}.", T(d.n), money(stats.revenue), money(stats.expenses), money(profit)));
     });
   }
   function wealth() {
@@ -1058,6 +1092,15 @@ var EN = {}, ES = {}, PT = {};
     if (!q.props) q.props = [];
     if (q.owned && !q.homeYear) q.homeYear = q.year;
     if (!Array.isArray(q.businesses)) q.businesses = [];
+    q.businesses.forEach(function (b) {
+      if (!b || typeof b !== "object") return;
+      if (b.staff === undefined) b.staff = 0;
+      if (b.quality === undefined) b.quality = 50;
+      if (b.tech === undefined) b.tech = 0;
+      b.staff = clamp(Math.floor(+b.staff || 0), 0, 8);
+      b.quality = clamp(+b.quality || 50, 0, 100);
+      b.tech = clamp(Math.floor(+b.tech || 0), 0, 3);
+    });
     if (q.car === undefined) q.car = null;
     if (q.pet === undefined) q.pet = null;
     if (!q.jail) q.jail = 0;
@@ -9295,11 +9338,14 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     } else if (PSUB === "entreprise") {
       h += '<div class="card"><h3>🏢 ' + T("Entreprendre") + '</h3><p>' + T("Créez une activité, développez sa réputation et investissez ses bénéfices. Les résultats varient chaque année.") + '</p><p class="muted">' + TF("Valeur estimée de vos entreprises : {0}", money(businessesValue())) + '</p></div>';
       if (P.businesses && P.businesses.length) P.businesses.forEach(function (b, i) {
-        var d = businessDef(b.id), estimate = businessValue(b), expected = Math.round(d.revenue * (0.58 + b.rep / 110) * (1 + (b.level - 1) * 0.32) - d.expenses * (1 + (b.level - 1) * 0.2));
-        h += '<div class="card"><h3>' + d.ico + ' ' + T(d.n) + '</h3><p>' + T(d.desc) + '</p><p>' + TF("Niveau {0}/5 · Réputation {1}/100 · {2} an(s) d'activité", b.level, b.rep, b.years) + '</p><p>' + TF("Bénéfice annuel estimé : {0}", money(expected)) + '</p><p class="muted">' + TF("Valeur de revente estimée : {0}", money(estimate)) + '</p>';
+        var d = businessDef(b.id), estimate = businessValue(b), stats = businessStats(b), expected = stats.profit;
+        h += '<div class="card"><h3>' + d.ico + ' ' + T(d.n) + '</h3><p>' + T(d.desc) + '</p><p>' + TF("Niveau {0}/5 · Réputation {1}/100 · {2} an(s) d'activité", b.level, b.rep, b.years) + '</p><p>' + TF("Bénéfice annuel estimé : {0}", money(expected)) + '</p><p class="muted">' + TF("Chiffre d'affaires : {0} · Charges : {1}", money(stats.revenue), money(stats.expenses)) + '</p><p class="muted">' + TF("Employés : {0}/8 · Qualité : {1}/100 · Outils numériques : niveau {2}/3", b.staff || 0, b.quality || 50, b.tech || 0) + '</p><p class="muted">' + TF("Valeur de revente estimée : {0}", money(estimate)) + '</p>';
         var upCost = Math.round(d.cost * (0.45 + b.level * 0.18));
         h += '<button class="btn sec" data-a="bizup:' + i + '"' + (b.level >= 5 || P.money < upCost || P.acts <= 0 ? ' disabled' : '') + '><span>Améliorer <small>Augmente la capacité · ' + money(upCost) + '</small></span></button>';
         h += '<button class="btn sec" data-a="bizmarket:' + i + '"' + (P.acts <= 0 || P.money < 1000 ? ' disabled' : '') + '><span>📣 Faire du marketing <small>1 action + ' + money(1000) + '</small></span></button>';
+        h += '<button class="btn sec" data-a="bizstaff:' + i + '"' + (P.acts <= 0 || P.money < 1800 || (b.staff || 0) >= 8 ? ' disabled' : '') + '><span>👥 Recruter un employé <small>+13 % de capacité · salaire annuel 1 200 · coût 1 800</small></span></button>';
+        h += '<button class="btn sec" data-a="biztrain:' + i + '"' + (P.acts <= 0 || P.money < 1200 || (b.quality || 50) >= 100 ? ' disabled' : '') + '><span>🎓 Former l’équipe <small>+12 qualité · coût 1 200</small></span></button>';
+        h += '<button class="btn sec" data-a="biztech:' + i + '"' + (P.acts <= 0 || P.money < 4500 || (b.tech || 0) >= 3 ? ' disabled' : '') + '><span>💡 Moderniser les outils <small>+9 % de revenus · maintenance annuelle 450 · coût 4 500</small></span></button>';
         h += '<button class="btn sec" data-a="bizclose:' + i + '"><span>Revendre l’entreprise</span><span class="r">' + money(Math.round(estimate * 0.72)) + '</span></button></div>';
       });
       else h += '<div class="card"><p>' + T("Vous ne possédez aucune entreprise pour le moment.") + '</p></div>';
@@ -9643,6 +9689,9 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "bizstart": r = startBusiness(v); if (r) toast(r); break;
       case "bizup": r = upgradeBusiness(+v); if (r) toast(r); break;
       case "bizmarket": r = marketBusiness(+v); if (r) toast(r); break;
+      case "bizstaff": r = hireBusinessStaff(+v); if (r) toast(r); break;
+      case "biztrain": r = trainBusiness(+v); if (r) toast(r); break;
+      case "biztech": r = digitizeBusiness(+v); if (r) toast(r); break;
       case "bizclose": showConfirm(T("Revendre cette entreprise ?"), function () { closeBusiness(+v); saveAll(); render(); }); return;
       case "sellprop": showConfirm(T("Vendre ce bien ?"), function () { sellProp(+v); saveAll(); render(); }); return;
       case "sell": showConfirm(T("Vendre votre logement ?"), function () { sellHome(); saveAll(); render(); }); return;
