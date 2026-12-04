@@ -864,7 +864,7 @@ var EN = {}, ES = {}, PT = {};
   // enregistre la mort (points d'héritage, historique) une seule fois, quand le joueur quitte l'écran de décès
   function commitDeath() {
     var d = P && P.dead; if (!d || d.committed) return;
-    d.committed = true; G.rib = G.rib || {}; (d.rib || []).forEach(function (id) { G.rib[id] = (G.rib[id] || 0) + 1; }); G.legacy += d.pts; G.lives++; aiNewLife(); G.best = Math.max(G.best, d.score);
+    d.committed = true; G.rib = G.rib || {}; (d.rib || []).forEach(function (id) { G.rib[id] = (G.rib[id] || 0) + 1; }); G.legacy += d.pts; G.lives++; try { lbSubmit(d); } catch (e) {}  aiNewLife(); G.best = Math.max(G.best, d.score);
     G.hist.unshift({ n: P.name, a: P.age, s: d.score, y: P.startYear, g: P.gen }); if (G.hist.length > 12) G.hist.pop();
     checkAch(true);
   }
@@ -9246,7 +9246,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += chalCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += lbCard() + chalCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
     h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
@@ -9417,6 +9417,33 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     return h + "</div>";
   }
 
+  // ----- Classement mondial -----
+  function lbSubmit(d) {
+    if (!AUTH || !cloudOn() || !d) return;
+    var uid = AUTH.uid;
+    ensureToken().then(function (tk) {
+      return apiCall("/rest/v1/uv_scores?select=score,lives&user_id=eq." + uid, "GET", null, tk).then(function (rows) {
+        var old = rows && rows[0], lives = (old ? old.lives : 0) + 1;
+        var body = old && old.score >= d.score ? { user_id: uid, name: old.name, score: old.score, age: old.age, gen: old.gen, lives: lives } : { user_id: uid, name: P.name, score: Math.min(2000, d.score), age: Math.min(130, P.age), gen: Math.min(500, P.gen || 1), country: P.country || null, lives: lives };
+        if (old && old.score >= d.score) return apiCall("/rest/v1/uv_scores?user_id=eq." + uid, "PATCH", { lives: lives }, tk, { "Prefer": "return=minimal" });
+        return apiCall("/rest/v1/uv_scores?on_conflict=user_id", "POST", body, tk, { "Prefer": "resolution=merge-duplicates,return=minimal" });
+      });
+    }).catch(function () {});
+  }
+  function lbShow() {
+    showModal('<div class="ico">🏆</div><h2>' + T("Classement mondial") + '</h2><p class="muted" id="lbmsg">' + T("Un instant…") + '</p><div id="lbl"></div><button class="btn sec" data-m="x">' + T("Fermer") + "</button>", { x: function () { closeModal(); } });
+    apiCall("/rest/v1/uv_scores?select=name,score,age,gen,country,user_id&order=score.desc&limit=25", "GET", null, AUTH ? AUTH.at : null).then(function (rows) {
+      var m = $("lbmsg"), l = $("lbl"); if (!m || !l) return;
+      if (!rows || !rows.length) { m.textContent = T("Aucun score pour l'instant. Sois le premier !"); return; }
+      m.textContent = AUTH ? "" : T("Connecte-toi pour inscrire tes scores.");
+      l.innerHTML = rows.map(function (r, i) { var me = AUTH && r.user_id === AUTH.uid; return '<div class="pr"' + (me ? ' style="font-weight:700"' : "") + '><div class="ic">' + (i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (i + 1)) + '</div><div class="tx">' + esc(r.name) + "<small>" + TF("{0} ans · génération {1}", r.age, r.gen) + "</small></div><div>" + r.score + "</div></div>"; }).join("");
+    }).catch(function () { var m = $("lbmsg"); if (m) m.textContent = T("Classement indisponible (connexion ?)."); });
+  }
+  function lbCard() {
+    if (!cloudOn()) return "";
+    return '<div class="card"><h3>🏆 ' + T("Classement mondial") + '</h3><p class="muted">' + T(AUTH ? "Ton meilleur score est envoyé automatiquement à chaque fin de vie." : "Connecte-toi pour inscrire tes scores.") + '</p><button class="btn" data-a="lb">' + T("Voir le classement") + "</button></div>";
+  }
+
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }
   function renderStart() {
@@ -9532,6 +9559,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "unlock": showUnlock(); return;
       case "login": authMode = "in"; showLogin(); return;
       case "logout": showConfirm(T("Se déconnecter ? Votre partie reste sur cet appareil."), function () { doSignOut(); render(); }); return;
+      case "lb": lbShow(); return;
       case "cloudsync": cloudPush(false).then(function () { toast(syncState === "ok" ? T("Synchronisé.") : T("Échec de la synchronisation.") + (syncErr ? " " + syncErr : "")); render(); }); return;
       case "shop": shopBuy(v); return;
       case "shopchk": shopClaim(false); return;
