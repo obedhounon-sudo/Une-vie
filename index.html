@@ -1423,6 +1423,24 @@ var EN = {}, ES = {}, PT = {};
     ch: [
       { l: "Accepter", o: [o(50, "Ça marche... cette fois. Vous empochez {argent}.", { argent: [1500, 4000], crim: 1, stress: 8 }), o(50, "Vous êtes arrêté(e). Amende et casier judiciaire.", { argent: -2000, crim: 2, bonheur: -15, stress: 15 })] },
       { l: "Refuser", o: [o(1, "Vous gardez les mains propres.", { bonheur: 2 })] }] });
+  E({ id: "recession_modern", w: 18, tag: "monde", cd: 4, ico: "📉", t: "Une économie en crise", when: function () { return economyOf().phase === "recession"; },
+    x: "La récession s'installe. Les entreprises réduisent leurs dépenses et les ménages surveillent leur budget.",
+    ch: [
+      { l: "Se former pour rebondir", o: [o(1, "Vous profitez de cette période pour renforcer vos compétences.", { esprit: 2, skill: { info: 3 }, stress: 3 })] },
+      { l: "Réduire les dépenses", o: [o(1, "Vous adaptez votre train de vie à la situation.", { argent: 900, bonheur: -2, stress: -2 })] }
+    ] });
+  E({ id: "boom_modern", w: 14, tag: "monde", cd: 4, ico: "📈", t: "Une période de croissance", when: function () { return economyOf().phase === "boom"; },
+    x: "La confiance revient. De nouvelles entreprises recrutent et les projets trouvent plus facilement des financements.",
+    ch: [
+      { l: "Saisir une opportunité", o: [o(1, "Vous profitez de la dynamique économique.", { argent: [700, 2400], bonheur: 4, skill: { finance: 2 } })] },
+      { l: "Rester prudent", o: [o(1, "Vous consolidez vos acquis sans prendre de risque.", { stress: -3, bonheur: 2 })] }
+    ] });
+  E({ id: "political_debate", w: 9, age: [18, 100], tag: "politique", cd: 5, when: function () { return politicsOf().party; }, ico: "🎙️", t: "Un débat public",
+    x: "Une radio locale vous invite à débattre des priorités de votre communauté.",
+    ch: [
+      { l: "Défendre vos idées", o: [o(1, "Votre intervention est remarquée et votre popularité progresse.", { fn: "polCampaign", skill: { social: 3 }, stress: 2 })] },
+      { l: "Écouter avant de parler", o: [o(1, "Vous gagnez le respect de plusieurs habitants.", { charme: 2, bonheur: 2, skill: { social: 2 } })] }
+    ] });
   // =====================================================================
   //  ACTIONS (3 par an) : chaque action est un mini-événement à un seul choix
   // =====================================================================
