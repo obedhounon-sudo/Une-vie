@@ -612,16 +612,18 @@ var EN = {}, ES = {}, PT = {};
     if (!d) return T("Cette entreprise n'existe pas.");
     if (P.businesses.length >= 3) return T("Vous pouvez posséder 3 entreprises au maximum.");
     if (P.businesses.some(function (b) { return b.id === id; })) return T("Vous possédez déjà cette entreprise.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
     if (P.money < d.cost) return T("Vous n'avez pas assez d'argent pour investir.");
-    P.money -= d.cost; P.businesses.push({ id: id, level: 1, rep: 50, years: 0, boost: 0 });
+    P.acts--; P.money -= d.cost; P.businesses.push({ id: id, level: 1, rep: 50, years: 0, boost: 0 });
     log(TF("Vous lancez votre entreprise : {0}.", T(d.n))); return null;
   }
   function upgradeBusiness(i) {
     var b = (P.businesses || [])[i], d = b && businessDef(b.id); if (!b || !d) return T("Entreprise introuvable.");
     if (b.level >= 5) return T("Cette entreprise a déjà atteint le niveau maximal.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
     var cost = Math.round(d.cost * (0.45 + b.level * 0.18));
     if (P.money < cost) return T("Vous n'avez pas assez d'argent pour cette amélioration.");
-    P.money -= cost; b.level++; b.rep = clamp(b.rep + 5, 0, 100);
+    P.acts--; P.money -= cost; b.level++; b.rep = clamp(b.rep + 5, 0, 100);
     log(TF("Vous développez {0} : niveau {1}.", T(d.n), b.level)); return null;
   }
   function marketBusiness(i) {
@@ -930,7 +932,7 @@ var EN = {}, ES = {}, PT = {};
   }
   function makeHeir(i) {
     var k = P.kids[i], d = P.dead;
-    var share = Math.round(d.estate * 0.75 / Math.max(1, P.kids.length));
+    var share = Math.round(Math.max(0, d.estate - businessesValue()) * 0.75 / Math.max(1, P.kids.length));
     var sib = P.kids.filter(function (_, j) { return j !== i; });
     var other = P.partner ? { name: P.partner.name, age: P.partner.age, bond: 80, alive: true } : null;
     var mom = P.g === "f" ? { name: P.name, age: P.age, bond: 0, alive: false } : other || { name: firstName("f") + " " + P.last, age: P.age, bond: 50, alive: false };
@@ -9296,7 +9298,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
         var d = businessDef(b.id), estimate = businessValue(b), expected = Math.round(d.revenue * (0.58 + b.rep / 110) * (1 + (b.level - 1) * 0.32) - d.expenses * (1 + (b.level - 1) * 0.2));
         h += '<div class="card"><h3>' + d.ico + ' ' + T(d.n) + '</h3><p>' + T(d.desc) + '</p><p>' + TF("Niveau {0}/5 · Réputation {1}/100 · {2} an(s) d'activité", b.level, b.rep, b.years) + '</p><p>' + TF("Bénéfice annuel estimé : {0}", money(expected)) + '</p><p class="muted">' + TF("Valeur de revente estimée : {0}", money(estimate)) + '</p>';
         var upCost = Math.round(d.cost * (0.45 + b.level * 0.18));
-        h += '<button class="btn sec" data-a="bizup:' + i + '"' + (b.level >= 5 || P.money < upCost ? ' disabled' : '') + '><span>Améliorer <small>Augmente la capacité · ' + money(upCost) + '</small></span></button>';
+        h += '<button class="btn sec" data-a="bizup:' + i + '"' + (b.level >= 5 || P.money < upCost || P.acts <= 0 ? ' disabled' : '') + '><span>Améliorer <small>Augmente la capacité · ' + money(upCost) + '</small></span></button>';
         h += '<button class="btn sec" data-a="bizmarket:' + i + '"' + (P.acts <= 0 || P.money < 1000 ? ' disabled' : '') + '><span>📣 Faire du marketing <small>1 action + ' + money(1000) + '</small></span></button>';
         h += '<button class="btn sec" data-a="bizclose:' + i + '"><span>Revendre l’entreprise</span><span class="r">' + money(Math.round(estimate * 0.72)) + '</span></button></div>';
       });
@@ -9304,7 +9306,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       h += '<div class="sec-t">' + T("Créer une entreprise") + '</div>';
       BUSINESSES.forEach(function (d) {
         var owned = (P.businesses || []).some(function (b) { return b.id === d.id; });
-        h += '<button class="btn sec" data-a="bizstart:' + d.id + '"' + (owned || P.businesses.length >= 3 || P.money < d.cost ? ' disabled' : '') + '><span>' + d.ico + ' ' + T(d.n) + '<small>' + T(d.desc) + '</small></span><span class="r">' + money(d.cost) + '</span></button>';
+        h += '<button class="btn sec" data-a="bizstart:' + d.id + '"' + (owned || P.businesses.length >= 3 || P.money < d.cost || P.acts <= 0 ? ' disabled' : '') + '><span>' + d.ico + ' ' + T(d.n) + '<small>' + T(d.desc) + '</small></span><span class="r">' + money(d.cost) + '</span></button>';
       });
     } else {
       h += '<div class="sec-t">' + T("Véhicule") + "</div>";
