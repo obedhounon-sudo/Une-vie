@@ -392,6 +392,29 @@ var EN = {}, ES = {}, PT = {};
   function codeValid(c) { c = String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return c.length === 11 && c.slice(0, 2) === "UV" && codeSum(c.slice(2, 8)) === c.slice(8) ? true : false; }
   function newGlobal() { return { legacy: 0, spent: 0, lives: 0, perks: {}, ach: {}, best: 0, hist: [], settings: { lang: "auto", pref: "a" }, yearNow: 0, tuto: 0, premium: false }; }
   function perk(id) { return (G && G.perks[id]) || 0; }
+  function economyOf() {
+    if (!G.economy || typeof G.economy !== "object") G.economy = { index: 1, phase: "stable", years: 0 };
+    G.economy.index = clamp(Number(G.economy.index) || 1, 0.7, 2.5);
+    G.economy.years = Math.max(0, Number(G.economy.years) || 0);
+    if (["stable", "boom", "recession"].indexOf(G.economy.phase) < 0) G.economy.phase = "stable";
+    return G.economy;
+  }
+  function economyYear() {
+    var e = economyOf(), previous = e.phase, roll = rnd();
+    e.years++;
+    if (roll < 0.08) e.phase = "recession";
+    else if (roll < 0.22) e.phase = "boom";
+    else e.phase = "stable";
+    var rate = e.phase === "recession" ? 0.012 + rnd() * 0.018 : e.phase === "boom" ? 0.008 + rnd() * 0.02 : 0.004 + rnd() * 0.018;
+    e.index = clamp(e.index * (1 + rate), 0.7, 2.5);
+    if (e.phase !== previous || e.years % 5 === 0) {
+      var msg = e.phase === "recession" ? T("Une récession frappe l'économie : l'emploi devient plus difficile et les entreprises souffrent.") :
+        e.phase === "boom" ? T("L'économie connaît une période de croissance : les opportunités se multiplient.") :
+        T("L'économie retrouve un rythme relativement stable.");
+      log(msg);
+    }
+  }
+  function economyCostFactor() { return 0.82 + economyOf().index * 0.18; }
   function mkPerson(g, age, last) {
     return { name: firstName(g) + " " + (last || lastName()), g: g, age: age };
   }
@@ -547,7 +570,7 @@ var EN = {}, ES = {}, PT = {};
   }
   function addKid() {
     var g = chance(0.5) ? "f" : "h";
-    var k = { name: firstName(g), g: g, age: 0, bond: 75 };
+    var k = { name: firstName(g), g: g, age: 0, bond: 75, trait: pick(["ambitieux", "créatif", "curieux", "sociable", "réservé", "prudent"]), future: null };
     P.kids.push(k); log(TF("Naissance de {0} ! Vous êtes {1}.", k.name, P.g === "f" ? T("maman") : T("papa")));
     P.bonheur = clamp(P.bonheur + 12, 0, 100); P.stress = clamp(P.stress + 8, 0, 100);
     return k;
@@ -585,7 +608,7 @@ var EN = {}, ES = {}, PT = {};
     var minors = P.kids.filter(function (k) { return k.age < 18; }).length;
     base += minors * 6500;
     if (has("econome")) base *= 0.92;
-    base *= diffOf().cost;
+    base *= diffOf().cost * economyCostFactor();
     if (P.car) base += carDef().upkeep;
     if (P.pet) base += PETS.filter(function (x) { return x.id === P.pet.id; })[0].up;
     base += Math.max(0, wealth() - 150000) * 0.012;
@@ -704,6 +727,8 @@ var EN = {}, ES = {}, PT = {};
     (P.businesses || []).forEach(function (b) {
       var d = businessDef(b.id); if (!d) return;
       var stats = businessStats(b), profit = stats.profit;
+      if (economyOf().phase === "recession") profit = Math.round(profit * 0.88);
+      else if (economyOf().phase === "boom") profit = Math.round(profit * 1.08);
       if (chance(0.10)) { profit = Math.round(profit * 0.55); b.rep = clamp(b.rep - ri(3, 8), 0, 100); log(TF("Une année difficile touche {0} : les bénéfices diminuent.", T(d.n))); }
       else if (chance(0.08)) { profit += Math.round(d.revenue * 0.18); b.rep = clamp(b.rep + ri(4, 8), 0, 100); log(TF("Belle opportunité pour {0} : un contrat exceptionnel augmente les bénéfices.", T(d.n))); }
       else b.rep = clamp(b.rep + ri(0, 2), 0, 100);
@@ -780,6 +805,8 @@ var EN = {}, ES = {}, PT = {};
   function careerChance(c) {
     var p = 0.42 + (P.esprit - 50) / 200 + (P.charme - 50) / 300 + (P.edu - c.edu) * 0.07 + skillOf(c.sk) / 300 - (P.crim ? 0.12 : 0) + (P.flags.recentJobLoss ? -0.05 : 0);
     if (c.risky) p *= 0.5;
+    if (economyOf().phase === "recession") p *= 0.82;
+    if (economyOf().phase === "boom") p = Math.min(0.9, p + 0.06);
     return clamp(p, 0.05, 0.9);
   }
   // exigences particulières (compétences, charme, âge) : renvoie un texte si elles ne sont pas remplies
@@ -815,7 +842,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.wmult < 1.25) P.wmult = Math.round((P.wmult + 0.012) * 1000) / 1000;
     var pr = 0.04 + P.job.perf / 420 + (P.edu - d.edu) * 0.02 + (P.job.yrs >= 3 ? 0.05 : -0.03) + (has("ambitieux") ? 0.04 : 0);
     if (P.job.yrs >= 2 && chance(clamp(pr, 0, 0.35))) promote();
-    else if (chance(0.015 + Math.max(0, 40 - P.job.perf) / 700 + (P.flags.crash === P.year ? 0.05 : 0) + (P.age > 55 ? 0.01 : 0))) {
+    else if (chance(0.015 + Math.max(0, 40 - P.job.perf) / 700 + (P.flags.crash === P.year ? 0.05 : 0) + (P.age > 55 ? 0.01 : 0) + (economyOf().phase === "recession" ? 0.055 : 0))) {
       log(TF("Vous êtes licencié ({0}).", jobTitle())); P.job = null; P.unemp = 0; P.bonheur = clamp(P.bonheur - 10, 0, 100); P.stress = clamp(P.stress + 10, 0, 100); P.flags.recentJobLoss = P.year;
     }
   }
@@ -884,6 +911,38 @@ var EN = {}, ES = {}, PT = {};
     if (P.pendingBirth) { P.pendingBirth = false; addKid(); }
   }
 
+  function childrenFutureYear() {
+    (P.kids || []).forEach(function (k) {
+      if (k.age < 18) return;
+      if (!k.future) {
+        var education = ri(0, 5);
+        var options = CAREERS.filter(function (c) { return c.edu <= education && !c.risky; });
+        var chosen = options.length ? pick(options) : null;
+        k.future = { education: education, career: chosen ? chosen.id : null, years: 0, salary: chosen ? chosen.lv[0].s : 0, status: chosen ? "active" : "seeking", level: 0 };
+        log(chosen ? TF("{0} devient adulte et commence une carrière comme {1}.", k.name, T(chosen.n)) : TF("{0} devient adulte et cherche encore sa voie professionnelle.", k.name));
+      } else if (k.future.career) {
+        var def = CAREERS.filter(function (c) { return c.id === k.future.career; })[0];
+        if (!def) return;
+        k.future.years++;
+        k.future.salary = Math.round(k.future.salary * 1.025);
+        if (k.future.years >= 2 && k.future.level < def.lv.length - 1 && chance(0.13 + (k.trait === "ambitieux" ? 0.08 : 0))) {
+          k.future.level++;
+          k.future.salary = def.lv[k.future.level].s;
+          log(TF("{0} obtient une promotion dans son travail.", k.name));
+        }
+        if (k.future.years % 6 === 0 && chance(0.18)) {
+          k.future.status = "change";
+          log(TF("{0} envisage une reconversion professionnelle.", k.name));
+        } else if (k.future.status === "change" && chance(0.35)) {
+          var next = options = CAREERS.filter(function (c) { return c.edu <= k.future.education && !c.risky && c.id !== k.future.career; });
+          if (next.length) { var newCareer = pick(next); k.future.career = newCareer.id; k.future.level = 0; k.future.years = 0; k.future.salary = newCareer.lv[0].s; k.future.status = "active"; log(TF("{0} change de métier et devient {1}.", k.name, T(newCareer.n))); }
+        }
+      } else if (chance(0.25)) {
+        var jobs = CAREERS.filter(function (c) { return c.edu <= (k.future.education || 0) && !c.risky; });
+        if (jobs.length) { var firstJob = pick(jobs); k.future.career = firstJob.id; k.future.salary = firstJob.lv[0].s; k.future.status = "active"; log(TF("{0} trouve enfin un emploi comme {1}.", k.name, T(firstJob.n))); }
+      }
+    });
+  }
   // ---------- Événements ----------
   function E(ev) { EVENTS.push(ev); }
   function evOk(ev) {
@@ -943,6 +1002,8 @@ var EN = {}, ES = {}, PT = {};
     // 1) vieillissement du calendrier
     P.yl = [];
     P.acts = 3; P.age++; P.year++; P.lifeYears++; if (P.year > G.yearNow) G.yearNow = P.year;
+    economyYear();
+    politicsYear();
     setSchoolForAge();
     // 2) argent
     if (P.jail > 0) { jailYear(); P.school = null; }
@@ -957,7 +1018,7 @@ var EN = {}, ES = {}, PT = {};
     else if (!P.retired && !P.school && P.age >= 18 && P.age < RETIRE_AGE) P.unemp++;
     if (!P.retired && P.age >= RETIRE_FORCED) retire();
     // 4) santé et relations
-    relationsYear(); agingYear(); petYear();
+    relationsYear(); childrenFutureYear(); agingYear(); petYear();
     if (P.car) P.bonheur = clamp(P.bonheur + carDef().joy - 1, 0, 100);
     if (P.skillBoost) P.skillBoost = 0;
     if (P.flags.recentJobLoss && P.year - P.flags.recentJobLoss > 2) delete P.flags.recentJobLoss;
@@ -1394,6 +1455,24 @@ var EN = {}, ES = {}, PT = {};
     ch: [
       { l: "Accepter", o: [o(50, "Ça marche... cette fois. Vous empochez {argent}.", { argent: [1500, 4000], crim: 1, stress: 8 }), o(50, "Vous êtes arrêté(e). Amende et casier judiciaire.", { argent: -2000, crim: 2, bonheur: -15, stress: 15 })] },
       { l: "Refuser", o: [o(1, "Vous gardez les mains propres.", { bonheur: 2 })] }] });
+  E({ id: "recession_modern", w: 18, tag: "monde", cd: 4, ico: "📉", t: "Une économie en crise", when: function () { return economyOf().phase === "recession"; },
+    x: "La récession s'installe. Les entreprises réduisent leurs dépenses et les ménages surveillent leur budget.",
+    ch: [
+      { l: "Se former pour rebondir", o: [o(1, "Vous profitez de cette période pour renforcer vos compétences.", { esprit: 2, skill: { info: 3 }, stress: 3 })] },
+      { l: "Réduire les dépenses", o: [o(1, "Vous adaptez votre train de vie à la situation.", { argent: 900, bonheur: -2, stress: -2 })] }
+    ] });
+  E({ id: "boom_modern", w: 14, tag: "monde", cd: 4, ico: "📈", t: "Une période de croissance", when: function () { return economyOf().phase === "boom"; },
+    x: "La confiance revient. De nouvelles entreprises recrutent et les projets trouvent plus facilement des financements.",
+    ch: [
+      { l: "Saisir une opportunité", o: [o(1, "Vous profitez de la dynamique économique.", { argent: [700, 2400], bonheur: 4, skill: { finance: 2 } })] },
+      { l: "Rester prudent", o: [o(1, "Vous consolidez vos acquis sans prendre de risque.", { stress: -3, bonheur: 2 })] }
+    ] });
+  E({ id: "political_debate", w: 9, age: [18, 100], tag: "politique", cd: 5, when: function () { return politicsOf().party; }, ico: "🎙️", t: "Un débat public",
+    x: "Une radio locale vous invite à débattre des priorités de votre communauté.",
+    ch: [
+      { l: "Défendre vos idées", o: [o(1, "Votre intervention est remarquée et votre popularité progresse.", { fn: "polCampaign", skill: { social: 3 }, stress: 2 })] },
+      { l: "Écouter avant de parler", o: [o(1, "Vous gagnez le respect de plusieurs habitants.", { charme: 2, bonheur: 2, skill: { social: 2 } })] }
+    ] });
   // =====================================================================
   //  ACTIONS (3 par an) : chaque action est un mini-événement à un seul choix
   // =====================================================================
@@ -1430,7 +1509,60 @@ var EN = {}, ES = {}, PT = {};
   A({ id: "vacances", cat: "loisirs", ico: "🏝️", n: "Partir en vacances", d: "Grand break", c: 1800, age: [18, 100], o: [o(1, "Des vacances inoubliables.", { bonheur: 11, stress: -18, sante: 2 })] });
   A({ id: "benevolat", cat: "loisirs", ico: "🫶", n: "Faire du bénévolat", d: "Se rendre utile", age: [14, 100], o: [o(1, "Vous vous sentez utile.", { bonheur: 5, skill: { social: 3 }, charme: 1 })] });
   A({ id: "beaute", cat: "loisirs", ico: "💇", n: "Prendre soin de soi", d: "Charme", c: 200, age: [12, 100], o: [o(1, "Vous vous sentez resplendissant(e).", { charme: 4, bonheur: 2 })] });
-  var CATS = [["sante", "❤️", "Santé"], ["esprit", "🧠", "Esprit"], ["social", "🤝", "Relations"], ["travail", "💼", "Travail"], ["loisirs", "🎈", "Loisirs"]];
+  FN.polCampaign = function () { politicsCampaign(); };
+  FN.polElection = function () { politicsElection(); };
+  A({ id: "politics_join", cat: "politique", ico: "🏛️", n: "Rejoindre un parti politique", d: "Commencer un engagement public", age: [18, 100], ok: function (P) { return !politicsOf().party; }, o: [o(1, "Vous vous engagez dans la vie politique locale.", { fn: "polCampaign", skill: { social: 2 }, bonheur: 2 })] });
+  A({ id: "politics_campaign", cat: "politique", ico: "📣", n: "Faire campagne", d: "Rencontrer les habitants et défendre vos idées", c: 500, age: [18, 100], ok: function (P) { return politicsOf().party; }, o: [o(1, "Votre présence sur le terrain renforce votre popularité.", { fn: "polCampaign", skill: { social: 3 }, stress: 2 })] });
+  A({ id: "politics_election", cat: "politique", ico: "🗳️", n: "Se présenter aux élections", d: "Tenter de gagner un mandat", c: 2000, age: [21, 100], ok: function (P) { return politicsOf().party && politicsOf().popularity >= 20 && politicsOf().office < 5; }, o: [o(1, "La campagne électorale est terminée. Le résultat tombe.", { fn: "polElection" })] });
+  function politicsOf() {
+    if (!P.politics || typeof P.politics !== "object") P.politics = { party: false, popularity: 0, office: 0, years: 0, scandals: 0 };
+    var p = P.politics;
+    p.popularity = clamp(Number(p.popularity) || 0, 0, 100);
+    p.office = clamp(Math.round(Number(p.office) || 0), 0, 5);
+    p.years = Math.max(0, Number(p.years) || 0);
+    p.scandals = Math.max(0, Number(p.scandals) || 0);
+    return p;
+  }
+  function politicsCampaign() {
+    var p = politicsOf();
+    if (!p.party) { p.party = true; p.popularity = 12; log(T("Vous rejoignez un mouvement politique local.")); }
+    else { p.popularity = clamp(p.popularity + ri(7, 15) + Math.floor((P.skills.social || 0) / 20), 0, 100); log(T("Votre campagne de terrain gagne en visibilité.")); }
+  }
+  function politicsElection() {
+    var p = politicsOf();
+    if (!p.party) return;
+    var chanceWin = clamp(0.12 + p.popularity / 150 + P.charme / 500 + (P.skills.social || 0) / 400 - P.crim * 0.035 - p.scandals * 0.04, 0.08, 0.82);
+    if (chance(chanceWin)) {
+      p.office = Math.min(5, p.office + 1); p.popularity = 28; p.years = 0;
+      P.bonheur = clamp(P.bonheur + 10, 0, 100);
+      log(TF("Victoire électorale ! Vous devenez {0}.", ["", "conseiller(ère) municipal(e)", "maire", "député(e)", "ministre", "chef(fe) du gouvernement"][p.office]));
+    } else {
+      p.popularity = clamp(p.popularity - ri(8, 18), 0, 100); p.scandals = Math.max(0, p.scandals - 1);
+      log(T("Vous perdez l'élection. Votre mouvement prépare la prochaine campagne."));
+    }
+  }
+  function politicsYear() {
+    var p = politicsOf();
+    if (!p.office) return;
+    p.years++;
+    var pay = [0, 6500, 15000, 22000, 36000, 52000][p.office];
+    P.money += Math.round(pay * economyCostFactor());
+    if (p.years % 4 === 0) {
+      if (chance(0.58 + P.charme / 400 + (P.skills.social || 0) / 500)) {
+        p.office = Math.min(5, p.office + 1); p.years = 0;
+        log(TF("Votre bilan convainc les électeurs : vous accédez au poste de {0}.", ["", "conseiller(ère) municipal(e)", "maire", "député(e)", "ministre", "chef(fe) du gouvernement"][p.office]));
+      } else {
+        p.popularity = clamp(p.popularity - 12, 0, 100);
+        log(T("Votre popularité baisse après un mandat difficile."));
+      }
+    }
+    if (p.office >= 3 && chance(0.025 + p.scandals * 0.02)) {
+      p.scandals++; p.popularity = clamp(p.popularity - 12, 0, 100);
+      P.stress = clamp(P.stress + 8, 0, 100);
+      log(T("Une controverse politique fragilise votre réputation."));
+    }
+  }
+  var CATS = [["sante", "❤️", "Santé"], ["esprit", "🧠", "Esprit"], ["social", "🤝", "Relations"], ["travail", "💼", "Travail"], ["politique", "🏛️", "Politique"], ["loisirs", "🎈", "Loisirs"]];
   function actionOk(a) { return P.age >= a.age[0] && P.age <= a.age[1] && (!a.ok || a.ok(P)); }
   function doAction(id) {
     var a = ACTIONS.filter(function (x) { return x.id === id; })[0];
@@ -9329,6 +9461,12 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       });
     }
     h += "</div>";
+    var pol = politicsOf(), economy = economyOf();
+    h += '<div class="card"><h3>🏛️ ' + T("Vie politique") + '</h3><p>' + T("Économie nationale") + ' : <b>' + T(economy.phase === "recession" ? "Récession" : economy.phase === "boom" ? "Croissance" : "Stable") + '</b> · ' + T("Indice des prix") + ' : <b>' + Math.round(economy.index * 100) + '</b></p>';
+    if (pol.party) {
+      h += '<p>' + T("Popularité") + ' : <b>' + pol.popularity + '/100</b></p><div class="pr"><div class="ic">🏅</div><div class="tx">' + (pol.office ? T(["", "Conseiller municipal", "Maire", "Député", "Ministre", "Chef du gouvernement"][pol.office]) : T("Militant(e) politique")) + '<small>' + (pol.office ? TF("{0} année(s) de mandat", pol.years) : T("Aucun mandat pour le moment")) + '</small></div></div>';
+    } else h += '<p class="muted">' + T("Vous pouvez entrer en politique à partir de 18 ans.") + '</p>';
+    h += '</div>';
     if (P.job) {
       var d = jobDef(), lv = P.job.lv;
       h += '<div class="card"><h3>' + d.ico + " " + jobTitle() + "</h3><p>" + T(d.n) + " · " + TF("{0} an(s) à ce poste", P.job.yrs) + "</p><p>" + TF("Salaire brut : {0} / an (net : {1})", money(grossNow()), money(netOf(grossNow()))) + "</p><div class=\"row\">" + T("Performance") + bar(P.job.perf) + "</div>";
@@ -9362,7 +9500,10 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     if (P.mother) h += person("👩", P.mother, P.mother.alive ? "" : " · † ");
     if (P.father) h += person("👨", P.father, P.father.alive ? "" : " · † ");
     h += "</div>";
-    if (P.kids.length) h += '<div class="card"><h3>🧒 ' + T("Enfants") + "</h3>" + P.kids.map(function (k) { return person(k.g === "f" ? "👧" : "👦", k); }).join("") + "</div>";
+    if (P.kids.length) h += '<div class="card"><h3>🧒 ' + T("Enfants") + "</h3>" + P.kids.map(function (k) {
+      var extra = k.future ? (k.future.career ? " · " + T((CAREERS.filter(function (c) { return c.id === k.future.career; })[0] || { n: "Actif" }).n) + " · " + money(k.future.salary) + "/an" : " · " + T("En recherche d'emploi")) : (k.age >= 18 ? " · " + T("Débute sa vie adulte") : " · " + T(k.trait || "Enfant"));
+      return person(k.g === "f" ? "👧" : "👦", k, extra);
+    }).join("") + "</div>";
     if (P.pet) { var pd = PETS.filter(function (x) { return x.id === P.pet.id; })[0]; h += '<div class="card"><h3>' + pd.ico + " " + T("Animal de compagnie") + '</h3><div class="pr"><div class="ic">' + pd.ico + '</div><div class="tx">' + esc(P.pet.name) + "<small>" + T(pd.n) + " · " + TF("{0} ans", P.pet.age) + "</small></div></div></div>"; }
     else if (P.age >= 10) h += '<div class="card"><h3>🐾 ' + T("Adopter un animal") + '</h3><div class="tabrow">' + PETS.map(function (x) { return '<button class="btn sec" data-a="pet:' + x.id + '">' + x.ico + " " + T(x.n) + "</button>"; }).join("") + "</div></div>";
     h += '<div class="card"><h3>🍻 ' + T("Amis") + "</h3>" + (P.friends.length ? P.friends.map(function (f) { return person("🙂", f); }).join("") : "<p>" + T("Aucun ami pour l'instant. Sortez, rencontrez du monde !") + "</p>") + "</div>";
