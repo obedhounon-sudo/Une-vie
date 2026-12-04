@@ -233,7 +233,11 @@ var EN = {}, ES = {}, PT = {};
   // Entreprises : coûts et flux annuels exprimés dans la monnaie de référence du jeu.
   var BUSINESSES = [
     { id: "cafe", n: "Café de quartier", ico: "☕", cost: 12000, revenue: 8200, expenses: 5100, desc: "Un commerce de proximité, accessible mais sensible à la concurrence." },
+    { id: "bakery", n: "Boulangerie artisanale", ico: "🥖", cost: 18000, revenue: 11800, expenses: 7600, desc: "Une activité quotidienne, fidèle à sa clientèle mais exigeante en production." },
+    { id: "salon", n: "Salon de coiffure", ico: "💈", cost: 22000, revenue: 14000, expenses: 8600, desc: "Un service de proximité où la qualité et la fidélité font la différence." },
     { id: "market", n: "Épicerie & supérette", ico: "🛒", cost: 28000, revenue: 18500, expenses: 11800, desc: "Une boutique régulière qui dépend de sa réputation et de sa gestion." },
+    { id: "restaurant", n: "Restaurant familial", ico: "🍽️", cost: 48000, revenue: 34000, expenses: 25500, desc: "Un établissement à fort passage, avec des charges et une organisation plus lourdes." },
+    { id: "delivery", n: "Entreprise de livraison", ico: "🚚", cost: 55000, revenue: 39000, expenses: 28000, desc: "Une activité logistique évolutive, sensible aux coûts de transport." },
     { id: "studio", n: "Studio numérique", ico: "💻", cost: 65000, revenue: 43000, expenses: 26500, desc: "Une activité de services à fort potentiel, mais qui demande du capital." }
   ];
 
@@ -604,7 +608,7 @@ var EN = {}, ES = {}, PT = {};
     return Math.round(inc);
   }
   function businessDef(id) { return BUSINESSES.filter(function (b) { return b.id === id; })[0]; }
-  function businessValue(b) { var d = businessDef(b.id); return d ? Math.round(d.cost * (0.35 + b.level * 0.42) * (0.65 + b.rep / 200)) : 0; }
+  function businessValue(b) { var d = businessDef(b.id); return d ? Math.round(d.cost * (0.35 + b.level * 0.42) * (0.65 + b.rep / 200) * (1 + Math.min(8, b.staff || 0) * 0.035 + Math.min(100, b.quality || 50) / 1000 + Math.min(3, b.tech || 0) * 0.08)) : 0; }
   function businessesValue() { return (P.businesses || []).reduce(function (sum, b) { return sum + businessValue(b); }, 0); }
   function startBusiness(id) {
     var d = businessDef(id); P.businesses = P.businesses || [];
@@ -614,7 +618,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.businesses.some(function (b) { return b.id === id; })) return T("Vous possédez déjà cette entreprise.");
     if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
     if (P.money < d.cost) return T("Vous n'avez pas assez d'argent pour investir.");
-    P.acts--; P.money -= d.cost; P.businesses.push({ id: id, level: 1, rep: 50, years: 0, boost: 0 });
+    P.acts--; P.money -= d.cost; P.businesses.push({ id: id, level: 1, rep: 50, years: 0, boost: 0, staff: 0, quality: 50, tech: 0, rivalry: ri(8, 18) });
     log(TF("Vous lancez votre entreprise : {0}.", T(d.n))); return null;
   }
   function upgradeBusiness(i) {
@@ -633,6 +637,63 @@ var EN = {}, ES = {}, PT = {};
     P.acts--; P.money -= 1000; b.rep = clamp(b.rep + ri(7, 13), 0, 100); b.boost = 1;
     log(TF("Votre campagne attire de nouveaux clients pour {0}.", T(businessDef(b.id).n))); return null;
   }
+  function signBusinessContract(i) {
+    var b = (P.businesses || [])[i]; if (!b) return T("Entreprise introuvable.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if (b.contract) return T("Un contrat commercial est déjà actif pour cette année.");
+    if (P.money < 1500) return T("Il faut 1 500 pour préparer et sécuriser ce contrat.");
+    P.acts--; P.money -= 1500; b.contract = 1;
+    log(TF("Vous signez un contrat commercial pour {0} : le chiffre d'affaires pourra progresser cette année.", T(businessDef(b.id).n)));
+    return null;
+  }
+  function differentiateBusiness(i) {
+    var b = (P.businesses || [])[i]; if (!b) return T("Entreprise introuvable.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if (P.money < 2500) return T("Il faut 2 500 pour financer cette stratégie.");
+    if ((b.rivalry === undefined ? 12 : b.rivalry) <= 2) return T("Votre entreprise se distingue déjà très bien de ses concurrents.");
+    P.acts--; P.money -= 2500;
+    b.rivalry = clamp((b.rivalry === undefined ? 12 : b.rivalry) - 8, 2, 40);
+    b.quality = clamp((b.quality || 50) + 5, 0, 100);
+    log(TF("Vous différenciez {0} avec une offre plus reconnaissable : la pression concurrentielle diminue.", T(businessDef(b.id).n)));
+    return null;
+  }
+  function businessStats(b) {
+    var d = b && businessDef(b.id); if (!d) return { revenue: 0, expenses: 0, profit: 0, demand: 0 };
+    var level = 1 + Math.max(0, (b.level || 1) - 1) * 0.32;
+    var staff = 1 + Math.min(8, Math.max(0, b.staff || 0)) * 0.13;
+    var tech = 1 + Math.min(3, Math.max(0, b.tech || 0)) * 0.09;
+    var rivalry = clamp(b.rivalry === undefined ? 12 : b.rivalry, 2, 40);
+    var demand = clamp(0.58 + (b.rep || 50) / 110 + ((b.quality || 50) - 50) / 250, 0.35, 1.35);
+    var revenue = d.revenue * demand * level * staff * tech * (1 - rivalry / 100) * (b.boost ? 1.22 : 1) * (b.contract ? 1.25 : 1);
+    var expenses = d.expenses * (1 + Math.max(0, (b.level || 1) - 1) * 0.2)
+      + Math.max(0, b.staff || 0) * 1200 + Math.max(0, b.tech || 0) * 450;
+    return { revenue: Math.round(revenue), expenses: Math.round(expenses), profit: Math.round(revenue - expenses), demand: demand };
+  }
+  function hireBusinessStaff(i) {
+    var b = (P.businesses || [])[i]; if (!b) return T("Entreprise introuvable.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if ((b.staff || 0) >= 8) return T("Votre entreprise a atteint son effectif maximal.");
+    if (P.money < 1800) return T("Il faut 1 800 pour recruter et intégrer un employé.");
+    P.acts--; P.money -= 1800; b.staff = (b.staff || 0) + 1;
+    b.rep = clamp((b.rep || 50) + 2, 0, 100);
+    log(TF("Vous recrutez un employé pour {0}.", T(businessDef(b.id).n))); return null;
+  }
+  function trainBusiness(i) {
+    var b = (P.businesses || [])[i]; if (!b) return T("Entreprise introuvable.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if ((b.quality || 50) >= 100) return T("La qualité est déjà au maximum.");
+    if (P.money < 1200) return T("Il faut 1 200 pour financer cette formation.");
+    P.acts--; P.money -= 1200; b.quality = clamp((b.quality || 50) + 12, 0, 100);
+    log(TF("Vous formez votre équipe chez {0} : la qualité progresse.", T(businessDef(b.id).n))); return null;
+  }
+  function digitizeBusiness(i) {
+    var b = (P.businesses || [])[i]; if (!b) return T("Entreprise introuvable.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if ((b.tech || 0) >= 3) return T("Votre entreprise utilise déjà le meilleur niveau d'outils numériques.");
+    if (P.money < 4500) return T("Il faut 4 500 pour moderniser les outils de l'entreprise.");
+    P.acts--; P.money -= 4500; b.tech = (b.tech || 0) + 1;
+    log(TF("Vous modernisez {0} avec de nouveaux outils numériques.", T(businessDef(b.id).n))); return null;
+  }
   function closeBusiness(i) {
     var b = (P.businesses || [])[i]; if (!b) return;
     var d = businessDef(b.id), resale = Math.round(businessValue(b) * 0.72);
@@ -642,14 +703,16 @@ var EN = {}, ES = {}, PT = {};
   function businessYear() {
     (P.businesses || []).forEach(function (b) {
       var d = businessDef(b.id); if (!d) return;
-      var demand = 0.58 + b.rep / 110;
-      var revenue = d.revenue * demand * (1 + (b.level - 1) * 0.32) * (b.boost ? 1.22 : 1);
-      var expenses = d.expenses * (1 + (b.level - 1) * 0.2);
-      var profit = Math.round(revenue - expenses);
-      if (chance(0.12)) { profit = Math.round(profit * 0.55); b.rep = clamp(b.rep - ri(2, 7), 0, 100); log(TF("Une année difficile touche {0} : les bénéfices diminuent.", T(d.n))); }
+      var stats = businessStats(b), profit = stats.profit;
+      if (chance(0.10)) { profit = Math.round(profit * 0.55); b.rep = clamp(b.rep - ri(3, 8), 0, 100); log(TF("Une année difficile touche {0} : les bénéfices diminuent.", T(d.n))); }
+      else if (chance(0.08)) { profit += Math.round(d.revenue * 0.18); b.rep = clamp(b.rep + ri(4, 8), 0, 100); log(TF("Belle opportunité pour {0} : un contrat exceptionnel augmente les bénéfices.", T(d.n))); }
       else b.rep = clamp(b.rep + ri(0, 2), 0, 100);
-      P.money += profit; b.years++; b.boost = 0;
-      log(TF("{0} : résultat annuel {1}.", T(d.n), money(profit)));
+      var rivalryBefore = b.rivalry === undefined ? 12 : b.rivalry;
+      if (chance(0.12)) { b.rivalry = clamp(rivalryBefore + ri(3, 7), 2, 40); log(TF("Un concurrent renforce sa présence autour de {0} : la pression sur les prix augmente.", T(d.n))); }
+      else if (chance(0.14)) { b.rivalry = clamp(rivalryBefore - ri(2, 5), 2, 40); log(TF("Un concurrent de {0} réduit son activité : une occasion de gagner des clients.", T(d.n))); }
+      else b.rivalry = clamp(rivalryBefore + ri(-2, 2), 2, 40);
+      P.money += profit; b.years++; b.boost = 0; b.contract = 0;
+      log(TF("{0} : chiffre d'affaires {1}, charges {2}, résultat net {3}.", T(d.n), money(stats.revenue), money(stats.expenses), money(profit)));
     });
   }
   function wealth() {
@@ -1058,6 +1121,17 @@ var EN = {}, ES = {}, PT = {};
     if (!q.props) q.props = [];
     if (q.owned && !q.homeYear) q.homeYear = q.year;
     if (!Array.isArray(q.businesses)) q.businesses = [];
+    q.businesses.forEach(function (b) {
+      if (!b || typeof b !== "object") return;
+      if (b.staff === undefined) b.staff = 0;
+      if (b.quality === undefined) b.quality = 50;
+      if (b.tech === undefined) b.tech = 0;
+      if (b.rivalry === undefined) b.rivalry = 12;
+      b.rivalry = clamp(+b.rivalry || 12, 2, 40);
+      b.staff = clamp(Math.floor(+b.staff || 0), 0, 8);
+      b.quality = clamp(+b.quality || 50, 0, 100);
+      b.tech = clamp(Math.floor(+b.tech || 0), 0, 3);
+    });
     if (q.car === undefined) q.car = null;
     if (q.pet === undefined) q.pet = null;
     if (!q.jail) q.jail = 0;
@@ -9034,6 +9108,8 @@ Object.assign(EN, {
   "Supercar": "Supercar", "Voiture de collection": "Collector car", "Hypercar": "Hypercar", "Immobilier": "Real estate"
 });
 Object.assign(EN, {"🔒 Débloqué à 18 ans : bourse, cryptos, immobilier, voitures. Encore {0} an(s).": "🔒 Unlocked at 18: stocks, crypto, real estate, cars. {0} year(s) to go."});
+  Object.assign(EN, {"Pression concurrentielle : {0} %":"Competitive pressure: {0}%","Se différencier":"Stand out from competitors","Réduit la concurrence de 8 points et améliore la qualité · 1 action + ":"Reduces competition by 8 points and improves quality · 1 action + ","Il faut 2 500 pour financer cette stratégie.":"You need 2,500 to fund this strategy.","Votre entreprise se distingue déjà très bien de ses concurrents.":"Your business already stands out from its competitors.","Vous différenciez {0} avec une offre plus reconnaissable : la pression concurrentielle diminue.":"You differentiate {0} with a more distinctive offer: competitive pressure decreases.","Un concurrent renforce sa présence autour de {0} : la pression sur les prix augmente.":"A competitor expands around {0}: pressure on prices increases.","Un concurrent de {0} réduit son activité : une occasion de gagner des clients.":"A competitor of {0} scales back: an opportunity to win customers."});
+  Object.assign(EN, {"Café de quartier":"Neighbourhood café","Boulangerie artisanale":"Artisan bakery","Salon de coiffure":"Hair salon","Épicerie & supérette":"Grocery store","Restaurant familial":"Family restaurant","Entreprise de livraison":"Delivery company","Studio numérique":"Digital studio","Un commerce de proximité, accessible mais sensible à la concurrence.":"An accessible local business, but sensitive to competition.","Une activité quotidienne, fidèle à sa clientèle mais exigeante en production.":"A daily business with loyal customers but demanding production.","Un service de proximité où la qualité et la fidélité font la différence.":"A local service where quality and loyalty make the difference.","Une boutique régulière qui dépend de sa réputation et de sa gestion.":"A steady shop that depends on its reputation and management.","Un établissement à fort passage, avec des charges et une organisation plus lourdes.":"A busy venue with higher expenses and more demanding operations.","Une activité logistique évolutive, sensible aux coûts de transport.":"A scalable logistics business, sensitive to transport costs.","Une activité de services à fort potentiel, mais qui demande du capital.":"A high-potential service business that requires capital.","Signer un contrat commercial":"Sign a business contract","+25 % de chiffre d’affaires cette année · 1 action + ":"+25% revenue this year · 1 action + "," · Contrat actif":" · Contract active","Il faut 1 500 pour préparer et sécuriser ce contrat.":"You need 1,500 to prepare and secure this contract.","Un contrat commercial est déjà actif pour cette année.":"A business contract is already active this year.","Vous signez un contrat commercial pour {0} : le chiffre d'affaires pourra progresser cette année.":"You sign a business contract for {0}: revenue can increase this year.","Entreprise introuvable.":"Business not found.","Vous n'avez plus d'action cette année.":"You have no actions left this year."});
 Object.assign(EN, {"Vous avez déjà le permis.":"You already have a licence.","Il faut 1 800 pour l'auto-école.":"You need 1,800 for driving school.","Vous obtenez votre permis de conduire !":"You get your driving licence!","Permis obtenu ! 🎉":"Licence obtained! 🎉","Vous ratez l'examen du permis. Il faudra le repasser.":"You fail the driving test. You'll have to retake it.","Examen raté, réessayez.":"Test failed, try again.","Passer le permis de conduire":"Take the driving test","Auto-école : 1 800, réussite probable":"Driving school: 1,800, likely to pass"});
 Object.assign(EN, {"Soutenir le jeu":"Support the game","Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.":"The game is free. If you like it, a small donation helps it grow.","Faire un don":"Donate"});
 Object.assign(EN, {"Modifiez librement vos jauges, votre argent et vos traits. Le mode Dieu se débloque pour 1 $ (une seule fois, pour toutes vos vies).":"Freely edit your stats, money and traits. God Mode unlocks for $1 (one time, for all your lives).","Débloquer le mode Dieu":"Unlock God Mode","1. Faites un don de 1 $ (ou plus) via le bouton ci-dessous.":"1. Donate $1 (or more) with the button below.","2. Vous recevez un code dans le message de remerciement.":"2. You receive a code in the thank-you message.","3. Entrez-le ici.":"3. Enter it here.","Donner 1 $":"Donate $1","Valider le code":"Validate code","Mode Dieu débloqué ! Merci 💛":"God Mode unlocked! Thank you 💛","Code invalide.":"Invalid code."});
@@ -9295,11 +9371,17 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     } else if (PSUB === "entreprise") {
       h += '<div class="card"><h3>🏢 ' + T("Entreprendre") + '</h3><p>' + T("Créez une activité, développez sa réputation et investissez ses bénéfices. Les résultats varient chaque année.") + '</p><p class="muted">' + TF("Valeur estimée de vos entreprises : {0}", money(businessesValue())) + '</p></div>';
       if (P.businesses && P.businesses.length) P.businesses.forEach(function (b, i) {
-        var d = businessDef(b.id), estimate = businessValue(b), expected = Math.round(d.revenue * (0.58 + b.rep / 110) * (1 + (b.level - 1) * 0.32) - d.expenses * (1 + (b.level - 1) * 0.2));
-        h += '<div class="card"><h3>' + d.ico + ' ' + T(d.n) + '</h3><p>' + T(d.desc) + '</p><p>' + TF("Niveau {0}/5 · Réputation {1}/100 · {2} an(s) d'activité", b.level, b.rep, b.years) + '</p><p>' + TF("Bénéfice annuel estimé : {0}", money(expected)) + '</p><p class="muted">' + TF("Valeur de revente estimée : {0}", money(estimate)) + '</p>';
+        var d = businessDef(b.id), estimate = businessValue(b), stats = businessStats(b), expected = stats.profit;
+        h += '<div class="card"><h3>' + d.ico + ' ' + T(d.n) + '</h3><p>' + T(d.desc) + '</p><p>' + TF("Niveau {0}/5 · Réputation {1}/100 · {2} an(s) d'activité", b.level, b.rep, b.years) + '</p><p>' + TF("Bénéfice annuel estimé : {0}", money(expected)) + '</p><p class="muted">' + TF("Chiffre d'affaires : {0} · Charges : {1}", money(stats.revenue), money(stats.expenses)) + '</p><p class="muted">' + TF("Employés : {0}/8 · Qualité : {1}/100 · Outils numériques : niveau {2}/3", b.staff || 0, b.quality || 50, b.tech || 0) + '</p><p class="muted">' + TF("Valeur de revente estimée : {0}", money(estimate)) + '</p>';
         var upCost = Math.round(d.cost * (0.45 + b.level * 0.18));
         h += '<button class="btn sec" data-a="bizup:' + i + '"' + (b.level >= 5 || P.money < upCost || P.acts <= 0 ? ' disabled' : '') + '><span>Améliorer <small>Augmente la capacité · ' + money(upCost) + '</small></span></button>';
         h += '<button class="btn sec" data-a="bizmarket:' + i + '"' + (P.acts <= 0 || P.money < 1000 ? ' disabled' : '') + '><span>📣 Faire du marketing <small>1 action + ' + money(1000) + '</small></span></button>';
+        h += '<p class="muted">🏁 ' + TF("Pression concurrentielle : {0} %", Math.round(b.rivalry === undefined ? 12 : b.rivalry)) + '</p>';
+        h += '<button class="btn sec" data-a="bizdifferentiate:' + i + '"' + (P.acts <= 0 || P.money < 2500 || (b.rivalry !== undefined && b.rivalry <= 2) ? ' disabled' : '') + '><span>✨ Se différencier <small>Réduit la concurrence de 8 points et améliore la qualité · 1 action + ' + money(2500) + '</small></span></button>';
+        h += '<button class="btn sec" data-a="bizcontract:' + i + '"' + (P.acts <= 0 || P.money < 1500 || b.contract ? ' disabled' : '') + '><span>📄 Signer un contrat commercial <small>+25 % de chiffre d’affaires cette année · 1 action + ' + money(1500) + (b.contract ? ' · Contrat actif' : '') + '</small></span></button>';
+        h += '<button class="btn sec" data-a="bizstaff:' + i + '"' + (P.acts <= 0 || P.money < 1800 || (b.staff || 0) >= 8 ? ' disabled' : '') + '><span>👥 Recruter un employé <small>+13 % de capacité · salaire annuel 1 200 · coût 1 800</small></span></button>';
+        h += '<button class="btn sec" data-a="biztrain:' + i + '"' + (P.acts <= 0 || P.money < 1200 || (b.quality || 50) >= 100 ? ' disabled' : '') + '><span>🎓 Former l’équipe <small>+12 qualité · coût 1 200</small></span></button>';
+        h += '<button class="btn sec" data-a="biztech:' + i + '"' + (P.acts <= 0 || P.money < 4500 || (b.tech || 0) >= 3 ? ' disabled' : '') + '><span>💡 Moderniser les outils <small>+9 % de revenus · maintenance annuelle 450 · coût 4 500</small></span></button>';
         h += '<button class="btn sec" data-a="bizclose:' + i + '"><span>Revendre l’entreprise</span><span class="r">' + money(Math.round(estimate * 0.72)) + '</span></button></div>';
       });
       else h += '<div class="card"><p>' + T("Vous ne possédez aucune entreprise pour le moment.") + '</p></div>';
@@ -9643,6 +9725,11 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "bizstart": r = startBusiness(v); if (r) toast(r); break;
       case "bizup": r = upgradeBusiness(+v); if (r) toast(r); break;
       case "bizmarket": r = marketBusiness(+v); if (r) toast(r); break;
+      case "bizcontract": r = signBusinessContract(+v); if (r) toast(r); break;
+      case "bizdifferentiate": r = differentiateBusiness(+v); if (r) toast(r); break;
+      case "bizstaff": r = hireBusinessStaff(+v); if (r) toast(r); break;
+      case "biztrain": r = trainBusiness(+v); if (r) toast(r); break;
+      case "biztech": r = digitizeBusiness(+v); if (r) toast(r); break;
       case "bizclose": showConfirm(T("Revendre cette entreprise ?"), function () { closeBusiness(+v); saveAll(); render(); }); return;
       case "sellprop": showConfirm(T("Vendre ce bien ?"), function () { sellProp(+v); saveAll(); render(); }); return;
       case "sell": showConfirm(T("Vendre votre logement ?"), function () { sellHome(); saveAll(); render(); }); return;
