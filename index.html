@@ -831,6 +831,7 @@ var EN = {}, ES = {}, PT = {};
     // 3) études, travail, retraite
     if (P.school && !P.jail) schoolYear();
     if (P.job && !P.jail) workYear();
+    if (P.mob) mobYear();
     else if (!P.retired && !P.school && P.age >= 18 && P.age < RETIRE_AGE) P.unemp++;
     if (!P.retired && P.age >= RETIRE_FORCED) retire();
     // 4) santé et relations
@@ -855,13 +856,14 @@ var EN = {}, ES = {}, PT = {};
     var sc = avgH * 0.6 + Math.min(40, w / 15000) + P.edu * 4 + P.maxJob * 4 + P.kids.length * 3 + Math.min(10, P.friends.length * 2) + P.age * 0.5 + (P.partner ? 4 : 0) - P.crim * 3;
     d.score = Math.max(5, Math.round(sc)); d.pts = Math.max(1, Math.round(d.score / 9)); d.avgH = Math.round(avgH);
     d.estate = Math.max(0, wealth());
+    try { d.rib = ribbonsFor(d); checkChal(true); } catch (e) { d.rib = []; }
     if (P.cheat) d.pts = Math.max(1, Math.round(d.pts / 2));
     return d;
   }
   // enregistre la mort (points d'héritage, historique) une seule fois, quand le joueur quitte l'écran de décès
   function commitDeath() {
     var d = P && P.dead; if (!d || d.committed) return;
-    d.committed = true; G.legacy += d.pts; G.lives++; aiNewLife(); G.best = Math.max(G.best, d.score);
+    d.committed = true; G.rib = G.rib || {}; (d.rib || []).forEach(function (id) { G.rib[id] = (G.rib[id] || 0) + 1; }); G.legacy += d.pts; G.lives++; aiNewLife(); G.best = Math.max(G.best, d.score);
     G.hist.unshift({ n: P.name, a: P.age, s: d.score, y: P.startYear, g: P.gen }); if (G.hist.length > 12) G.hist.pop();
     checkAch(true);
   }
@@ -9243,8 +9245,9 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += chalCard() + pegreCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
+    h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
     h += '<div class="card"><h3>⚙️ ' + T("Réglages") + '</h3><div class="tabrow">' + [["auto", "Auto"], ["fr", "Français"], ["en", "English"], ["es", "Español"], ["pt", "Português"]].map(function (l) { return '<button class="btn ' + (G.settings.lang === l[0] ? "" : "sec") + '" data-a="lang:' + l[0] + '">' + l[1] + "</button>"; }).join("") + "</div>";
     h += '<button class="btn sec" data-a="savenow">💾 ' + T("Sauvegarder maintenant") + '</button>';
@@ -9263,6 +9266,114 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var a0 = P.hist[0][0], a1 = P.hist[n - 1][0];
     return '<div class="card"><h3>📈 ' + T("Courbe de ma vie") + '</h3><svg viewBox="0 0 ' + W + " " + (H + 14) + '" style="width:100%;height:auto"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="' + pts(1) + '"/><polyline fill="none" stroke="var(--accent2)" stroke-width="2" points="' + pts(2) + '"/><polyline fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3" points="' + pts(3) + '"/><text x="0" y="' + (H + 11) + '" font-size="9" fill="var(--muted)">' + a0 + " " + T("ans") + '</text><text x="' + W + '" y="' + (H + 11) + '" font-size="9" text-anchor="end" fill="var(--muted)">' + a1 + " " + T("ans") + '</text></svg><p class="muted"><span style="color:var(--accent)">━</span> ' + T("Bonheur") + ' &nbsp; <span style="color:var(--accent2)">━</span> ' + T("Santé") + ' &nbsp; ┅ ' + T("Patrimoine") + "</p></div>";
   }
+  // =====================================================================
+  //  PACK 2.0 : pègre, défis, rubans de fin de vie
+  // =====================================================================
+  // ----- La pègre -----
+  var MOB_RANKS = ["Petite main", "Soldat", "Capo", "Sous-chef", "Parrain"], MOB_NEED = [25, 50, 75, 95], MOB_PAY = [0, 2000, 5000, 11000, 25000];
+  function mobRank() { return P.mob ? P.mob.rank : -1; }
+  FN.mobJoin = function () { P.mob = { rank: 0, rep: 8, heat: 0, since: P.year }; P.flags.mobster = P.year; P.crim += 1; log(T("Vous entrez dans la pègre en tant que petite main.")); };
+  FN.mobWin = function (ctx) {
+    var g = Math.round(ri(1200, 3500) * (P.mob.rank + 1) * (has("chanceux") ? 1.1 : 1)); P.money += g; if (ctx) ctx.argent = g;
+    P.mob.rep = clamp(P.mob.rep + ri(4, 9), 0, 100); P.mob.heat = clamp(P.mob.heat + ri(3, 8), 0, 100);
+  };
+  FN.mobHurt = function () { P.mob.rep = clamp(P.mob.rep + 2, 0, 100); P.mob.heat = clamp(P.mob.heat + 6, 0, 100); };
+  FN.mobPromo = function () { P.mob.rank++; P.mob.rep = clamp(P.mob.rep - 5, 0, 100); P.bonheur = clamp(P.bonheur + 6, 0, 100); log(TF("Promotion dans la pègre : vous êtes maintenant {0}.", T(MOB_RANKS[P.mob.rank]))); };
+  FN.mobSnub = function () { P.mob.rep = clamp(P.mob.rep - 8, 0, 100); };
+  FN.mobQuit = function () { P.mob = null; log(T("Vous quittez la pègre.")); };
+  FN.mobQuitBad = function () { P.mob = null; P.crim += 1; log(T("Vous quittez la pègre, mais elle se venge.")); };
+  function mobYear() {
+    if (!P.mob || P.jail > 0) return;
+    var m = P.mob, pay = Math.round(MOB_PAY[m.rank] * (0.6 + Math.random() * 0.8));
+    if (pay) { P.money += pay; log(TF("La pègre vous verse {0}.", money(pay))); }
+    m.heat = clamp(m.heat + m.rank * 2 - 4, 0, 100); m.rep = clamp(m.rep - 2, 0, 100);
+    if (Math.random() < 0.03 + m.heat / 450 + m.rank * 0.01) {
+      log(T("Un coup de filet de la police !")); if (m.rank >= 3) FN.jail3(); else FN.jail2(); m.heat = 20;
+    } else if (m.rank >= 2 && Math.random() < 0.05) {
+      log(T("Un clan rival vous tire dessus. Vous survivez de justesse.")); P.sante = clamp(P.sante - 25, 0, 100); P.stress = clamp(P.stress + 15, 0, 100);
+    }
+  }
+  A({ id: "mafiajoin", cat: "risque", ico: "🕴️", n: "Rejoindre la pègre", d: "Un monde dangereux, mais payant", age: [16, 70], ok: function (P) { return !P.mob && !(P.jail > 0); }, o: [o(65, "Un parrain vous accueille : bienvenue dans la famille.", { fn: "mobJoin", stress: 6 }), o(35, "On vous rit au nez : revenez quand vous aurez fait vos preuves.", { stress: 4 })] });
+  A({ id: "mafiajob", cat: "risque", ico: "💼", n: "Mission pour la pègre", d: "Respect et argent (ou prison)", age: [16, 80], ok: function (P) { return !!P.mob && !(P.jail > 0); }, o: [o(58, "Mission accomplie : vous empochez {argent} et gagnez du respect.", { fn: "mobWin", stress: 6 }), o(22, "Ça tourne mal : blessé(e), mais vous vous en sortez.", { fn: "mobHurt", sante: -12, stress: 12 }), o(20, "La police vous cueille en pleine mission !", { fn: "jail2" })] });
+  A({ id: "mafiapromo", cat: "risque", ico: "🎖️", n: "Réclamer une promotion", d: "Il faut assez de respect", age: [16, 90], ok: function (P) { return !!P.mob && P.mob.rank < 4 && P.mob.rep >= MOB_NEED[P.mob.rank] && !(P.jail > 0); }, o: [o(72, "Le boss vous élève au rang supérieur !", { fn: "mobPromo" }), o(28, "On vous trouve trop gourmand(e) : vous perdez du respect.", { fn: "mobSnub", stress: 6 })] });
+  A({ id: "mafiaquit", cat: "risque", ico: "🚪", n: "Quitter la pègre", d: "Pas toujours sans conséquences", age: [16, 100], ok: function (P) { return !!P.mob && !(P.jail > 0); }, o: [o(55, "On vous laisse partir… à contrecœur.", { fn: "mobQuit", bonheur: 4 }), o(45, "Vous partez, mais la pègre se venge : blessé(e) et en partie ruiné(e).", { fn: "mobQuitBad", sante: -15, argent: -3000 })] });
+  function pegreCard() {
+    if (!P.mob) return "";
+    var m = P.mob, need = m.rank < 4 ? MOB_NEED[m.rank] : 100;
+    return '<div class="card"><h3>🕴️ ' + T("La pègre") + '</h3><div class="pr"><div class="ic">🎖️</div><div class="tx">' + T(MOB_RANKS[m.rank]) + "<small>" + TF("Depuis {0}", m.since) + "</small></div></div>" +
+      '<div class="pr"><div class="ic">🤝</div><div class="tx">' + T("Respect") + (m.rank < 4 ? "<small>" + TF("Promotion à {0}", need) + "</small>" : "") + "</div>" + bar(m.rep) + '</div><div class="pr"><div class="ic">🚨</div><div class="tx">' + T("Chaleur (police)") + "</div>" + bar(100 - m.heat) + "</div></div>";
+  }
+
+  // ----- Défis -----
+  var CHALS = [
+    { id: "milli40", ico: "💰", n: "Millionnaire avant 40 ans", d: "Atteindre 1 000 000 € de patrimoine avant 40 ans", rew: 10, t: function () { return P.maxMoney >= 1000000; }, f: function () { return P.age > 40; } },
+    { id: "doc30", ico: "🎓", n: "Docteur avant 30 ans", d: "Obtenir un doctorat avant 30 ans", rew: 8, t: function () { return P.edu >= 6; }, f: function () { return P.age > 30; } },
+    { id: "famille6", ico: "👨‍👩‍👧‍👦", n: "Six enfants", d: "Avoir 6 enfants ou plus", rew: 8, t: function () { return P.kids.length >= 6; }, f: function () { return P.age > 65; } },
+    { id: "parrain", ico: "🕴️", n: "Devenir Parrain", d: "Atteindre le rang de Parrain dans la pègre", rew: 12, t: function () { return mobRank() >= 4; }, f: function () { return P.age > 75; } },
+    { id: "saint", ico: "😇", n: "Vie sans péché", d: "Atteindre 70 ans sans aucun casier judiciaire", rew: 6, t: function () { return P.age >= 70 && P.crim === 0; }, f: function () { return P.crim > 0; } },
+    { id: "centenaire", ico: "💯", n: "Centenaire", d: "Vivre jusqu'à 100 ans", rew: 10, t: function () { return P.age >= 100; }, f: function () { return false; } },
+    { id: "rentier45", ico: "🏘️", n: "Rentier précoce", d: "Posséder 3 biens locatifs avant 45 ans", rew: 8, t: function () { return (P.props || []).length >= 3; }, f: function () { return P.age > 45; } },
+    { id: "noces30", ico: "💍", n: "Amour durable", d: "30 ans de mariage avec la même personne", rew: 7, t: function () { return !!(P.partner && P.partner.married && P.partner.years >= 30); }, f: function () { return false; } },
+    { id: "legende", ico: "⛓️", n: "Casier de légende", d: "Cumuler 6 condamnations ou plus", rew: 6, t: function () { return P.crim >= 6; }, f: function () { return P.age > 70; } },
+    { id: "heureux", ico: "😊", n: "Toujours heureux", d: "Atteindre 60 ans avec plus de 70 de bonheur", rew: 7, t: function () { return P.age >= 60 && P.bonheur >= 70; }, f: function () { return P.age > 60; } }
+  ];
+  function chalDef(id) { for (var i = 0; i < CHALS.length; i++) if (CHALS[i].id === id) return CHALS[i]; return null; }
+  function checkChal(final) {
+    if (!P || !P.chal || P.chalState) return null;
+    var c = chalDef(P.chal); if (!c) return null;
+    var ok = false, ko = false; try { ok = c.t(); ko = c.f(); } catch (e) {}
+    if (ok) {
+      P.chalState = "ok"; G.chd = G.chd || {}; G.chd[c.id] = (G.chd[c.id] || 0) + 1; G.legacy += c.rew; log(TF("Défi réussi : {0} (+{1} ⭐)", T(c.n), c.rew)); return "ok";
+    }
+    if (ko || final) { P.chalState = "ko"; log(TF("Défi échoué : {0}", T(c.n))); return "ko"; }
+    return null;
+  }
+  function chalCard() {
+    var h = "", c = P.chal ? chalDef(P.chal) : null;
+    if (c) h += '<div class="card"><h3>🎯 ' + T("Défi de cette vie") + '</h3><div class="pr"><div class="ic">' + c.ico + '</div><div class="tx">' + T(c.n) + "<small>" + T(c.d) + "</small></div><div>" + (P.chalState === "ok" ? "✅" : P.chalState === "ko" ? "❌" : "⏳") + "</div></div></div>";
+    return h;
+  }
+  function chalLine(d) {
+    var c = P.chal ? chalDef(P.chal) : null; if (!c) return "";
+    return '<div class="card"><p>' + (P.chalState === "ok" ? "✅ " + TF("Défi réussi : {0} (+{1} ⭐)", T(c.n), c.rew) : "❌ " + TF("Défi échoué : {0}", T(c.n))) + "</p></div>";
+  }
+
+  // ----- Rubans de fin de vie -----
+  var RIBBONS = [
+    { id: "parrain", ico: "🕴️", n: "Parrain", d: "Devenir chef de la pègre", t: function (P) { return !!P.mob && P.mob.rank >= 4; } },
+    { id: "bagnard", ico: "⛓️", n: "Bagnard", d: "Cumuler 5 condamnations", t: function (P) { return P.crim >= 5; } },
+    { id: "centenaire", ico: "💯", n: "Centenaire", d: "Mourir à 100 ans ou plus", t: function (P) { return P.age >= 100; } },
+    { id: "magnat", ico: "💎", n: "Magnat", d: "Atteindre 5 000 000 € de patrimoine", t: function (P) { return P.maxMoney >= 5000000; } },
+    { id: "riche", ico: "💰", n: "Riche", d: "Atteindre 1 000 000 € de patrimoine", t: function (P) { return P.maxMoney >= 1000000; } },
+    { id: "erudit", ico: "🎓", n: "Érudit", d: "Obtenir un doctorat", t: function (P) { return P.edu >= 6; } },
+    { id: "dynastie", ico: "👑", n: "Dynastie", d: "Mourir à la 3e génération ou plus", t: function (P) { return P.gen >= 3; } },
+    { id: "patriarche", ico: "👨‍👩‍👧‍👦", n: "Grande famille", d: "Laisser 4 enfants ou plus", t: function (P) { return P.kids.length >= 4; } },
+    { id: "fidele", ico: "💍", n: "Fidèle", d: "40 ans de mariage", t: function (P) { return !!(P.partner && P.partner.married && P.partner.years >= 40); } },
+    { id: "saint", ico: "😇", n: "Vie exemplaire", d: "Vivre 80 ans sans casier, heureux", t: function (P, d) { return P.age >= 80 && P.crim === 0 && d.avgH >= 60; } },
+    { id: "heureux", ico: "😊", n: "Heureux", d: "Bonheur moyen de 75 ou plus", t: function (P, d) { return d.avgH >= 75; } },
+    { id: "sage", ico: "🧓", n: "Vieux sage", d: "Mourir à 90 ans ou plus", t: function (P) { return P.age >= 90; } },
+    { id: "fauche", ico: "🪙", n: "Sans un sou", d: "Mourir sans rien après 40 ans", t: function (P, d) { return P.age >= 40 && d.estate <= 0; } },
+    { id: "filante", ico: "⚡", n: "Étoile filante", d: "Mourir avant 30 ans", t: function (P) { return P.age < 30; } },
+    { id: "ordinaire", ico: "🌿", n: "Vie ordinaire", d: "Une vie tout simplement humaine", t: function () { return true; } }
+  ];
+  function ribbonsFor(d) { var out = []; RIBBONS.forEach(function (r) { var ok = false; try { ok = r.t(P, d); } catch (e) {} if (ok) out.push(r.id); }); if (out.length > 1) out = out.filter(function (x) { return x !== "ordinaire"; }); return out; }
+  function ribDef(id) { for (var i = 0; i < RIBBONS.length; i++) if (RIBBONS[i].id === id) return RIBBONS[i]; return RIBBONS[RIBBONS.length - 1]; }
+  function ribbonBlock(d) {
+    if (!d.rib || !d.rib.length) return "";
+    var main = ribDef(d.rib[0]), h = '<div class="card" style="text-align:center"><div style="font-size:54px">' + main.ico + '</div><h3 style="margin:4px 0">🎖️ ' + T("Ruban") + " : " + T(main.n) + "</h3><p class=\"muted\">" + T(main.d) + "</p>";
+    if (d.rib.length > 1) h += '<p class="muted">' + d.rib.slice(1).map(function (id) { var r = ribDef(id); return r.ico + " " + T(r.n); }).join(" · ") + "</p>";
+    return h + "</div>";
+  }
+  function ribbonCard() {
+    G.rib = G.rib || {}; var n = 0; RIBBONS.forEach(function (r) { if (G.rib[r.id]) n++; });
+    return '<div class="card"><h3>🎖️ ' + TF("Rubans de fin de vie ({0}/{1})", n, RIBBONS.length) + "</h3>" + RIBBONS.map(function (r) { return '<div class="pr"><div class="ic">' + (G.rib[r.id] ? r.ico : "🔒") + '</div><div class="tx">' + T(r.n) + "<small>" + T(r.d) + "</small></div>" + (G.rib[r.id] > 1 ? "<div>×" + G.rib[r.id] + "</div>" : "") + "</div>"; }).join("") + "</div>";
+  }
+  function chalSelect(cr) {
+    var h = '<div class="sec-t">' + T("Défi (facultatif)") + "</div>" + '<select data-f="chal"><option value="">' + T("Aucun défi") + "</option>" + CHALS.map(function (c) { return '<option value="' + c.id + '"' + (cr.chal === c.id ? " selected" : "") + ">" + c.ico + " " + T(c.n) + "</option>"; }).join("") + "</select>";
+    var c = cr.chal ? chalDef(cr.chal) : null; if (c) h += '<p class="muted">' + T(c.d) + " · +" + c.rew + " ⭐</p>";
+    return h;
+  }
+
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }
   function renderStart() {
@@ -9279,6 +9390,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     h += lab("Famille de naissance") + '<select data-f="cls">' + [["", "🎲 " + T("Au hasard")], ["modeste", T("Modeste")], ["moyenne", T("Classe moyenne")], ["aisee", T("Aisée")], ["elite", "👑 " + T("Dynastie richissime")]].map(function (o) { return '<option value="' + o[0] + '"' + ((cr.cls || "") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>";
     h += lab("Teint") + '<div class="tabrow">' + SK.map(function (e, n) { return '<button class="btn ' + ((cr.skin || 0) === n ? "" : "sec") + '" data-a="cr:skin:' + n + '" style="font-size:22px;padding:8px 0">' + e + "</button>"; }).join("") + "</div>";
     h += lab("Difficulté") + seg("diff", [["relax", T("Détendu")], ["normal", T("Réaliste")], ["hard", T("Difficile")]]);
+    h += chalSelect(cr);
     h += lab("Je préfère rencontrer…") + '<div class="tabrow">' + [["f", "Des femmes"], ["h", "Des hommes"], ["a", "Peu importe"]].map(function (p) { return '<button class="btn ' + (G.settings.pref === p[0] ? "" : "sec") + '" data-a="pref:' + p[0] + '">' + T(p[1]) + "</button>"; }).join("") + "</div>";
     h += '<button class="btn big" data-a="newlife">' + T("Commencer une vie") + "</button></div>";
     h += '<div class="card"><h3>⭐ ' + TF("Points d'héritage : {0}", G.legacy - G.spent) + "</h3>" + PERKS.map(function (p) {
@@ -9303,7 +9415,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var id = P.evq && P.evq.shift();
     if (!id) {
       closeModal();
-      var got = checkAch(); if (got.length) toast("🏆 " + T(got[0].n));
+      var got = checkAch(); if (got.length) toast("🏆 " + T(got[0].n)); var cs = checkChal(); if (cs === "ok") toast("🎯 " + T("Défi réussi !")); else if (cs === "ko") toast("❌ " + T("Défi échoué"));
       if (P.age === 18 && !P.flags.majeur) { P.flags.majeur = 1; }
       saveAll(); render(); return;
     }
@@ -9332,7 +9444,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var d = afterDeath(); saveAll();
     var kids = heirOptions();
     var h = '<div class="ico">🕊️</div><h2>' + esc(P.name) + "</h2><div class=\"tx\" style=\"text-align:center\">" + TF("Décédé(e) à {0} ans ({1}) des suites de : {2}.", d.age, d.year, d.cause) + "</div>";
-    h += '<div class="card"><p style="font-family:var(--display);font-style:italic">' + esc(obituary()) + "</p></div>" + lifeChart() + '<div class="card"><p>' + TF("Bonheur moyen : {0}/100", d.avgH) + "</p><p>" + TF("Patrimoine transmis : {0}", money(d.estate)) + "</p><p>" + TF("Score de vie : <b>{0}</b>", d.score) + "</p><p>" + TF("Points d'héritage gagnés : <b>+{0} ⭐</b>", d.pts) + "</p></div>";
+    h += '<div class="card"><p style="font-family:var(--display);font-style:italic">' + esc(obituary()) + "</p></div>" + ribbonBlock(d) + chalLine(d) + lifeChart() + '<div class="card"><p>' + TF("Bonheur moyen : {0}/100", d.avgH) + "</p><p>" + TF("Patrimoine transmis : {0}", money(d.estate)) + "</p><p>" + TF("Score de vie : <b>{0}</b>", d.score) + "</p><p>" + TF("Points d'héritage gagnés : <b>+{0} ⭐</b>", d.pts) + "</p></div>";
     if (kids.length) {
       h += '<div class="sec-t">' + T("Continuer avec un héritier") + "</div>";
       kids.forEach(function (i) { var k = P.kids[i]; h += '<button class="btn" data-m="heir' + i + '"><span>' + (k.g === "f" ? "👧" : "👦") + " " + esc(k.name) + "<small>" + TF("{0} ans", k.age) + '</small></span><span class="r">' + money(Math.round(d.estate * 0.75 / P.kids.length)) + "</span></button>"; });
@@ -9392,6 +9504,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "newlife": {
         var c = G.settings.cr || {}; G.settings.country = c.country || DEFC; TM = []; saveTM();
         newLife(null, { first: (c.first || "").trim() || undefined, last: (c.last || "").trim() || undefined, g: c.g || undefined, country: c.country || DEFC, cls: c.cls || undefined, skin: c.skin || 0, diff: c.diff || "normal" });
+        if (c.chal) { P.chal = c.chal; P.chalState = ""; }
         TAB = "vie"; break; }
       case "god": godAction(v, p[2]); break;
       case "rewind": rewind(); return;

@@ -48,3 +48,8 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Écran de décès : « Partager ma vie » crée maintenant une carte image 1080×1350 (nom, années, cause, score, bonheur moyen, enfants, génération, courbe bonheur/santé, nécrologie) via `lifeCard()` ; partage natif (plugins @capacitor/filesystem + share ajoutés à package.json) ou téléchargement sur le web.
 - Nationalité par défaut selon le fuseau horaire (`DEFC` : Africa/Lome → Togo, etc.), sinon France.
 - Test bot (5 vies complètes en navigateur sans interface) : aucune erreur JS.
+
+## Mise à jour 4 déc. 2026 — Pack 2.0
+- Pègre (P.mob : rang, respect, chaleur ; actions mafiajoin/mafiajob/mafiapromo/mafiaquit ; mobYear() annuel).
+- Défis (CHALS, sélecteur à la création, P.chal / P.chalState, récompense ⭐, carte dans l'onglet Moi).
+- Rubans de fin de vie (RIBBONS, G.rib, bloc sur l'écran de décès, collection dans Moi).
