@@ -410,7 +410,7 @@ var EN = {}, ES = {}, PT = {};
       cls: heir ? heir.cls : cls.id,
       sante: clamp(70 + ri(-12, 12) + perk("genes") * 3, 20, 100), bonheur: 60, esprit: clamp(45 + ri(-15, 20) + perk("cerveau") * 3, 10, 100),
       charme: clamp(45 + ri(-18, 22) + perk("allure") * 3, 5, 100), forme: clamp(60 + ri(-12, 15), 20, 100), stress: 20,
-      money: heir ? heir.money : cls.money + perk("fonds") * 1500, debt: 0, invest: 0, mortgage: null,
+      money: heir ? heir.money : cls.money + perk("fonds") * 1500, debt: 0, invest: 0, bank: { savings: 0, credit: 650, loan: null, defaults: 0 }, mortgage: null,
       edu: 0, school: null, study: 0, job: null, workYears: 0, lastGross: 0, wmult: 1, pension: 0, retired: false, unemp: 0,
       home: "parents", owned: null, lifestyle: 1, skills: {}, businesses: heir && heir.businesses ? heir.businesses : [],
       mother: null, father: null, partner: null, exes: 0, kids: [], friends: [],
@@ -717,7 +717,7 @@ var EN = {}, ES = {}, PT = {};
   }
   function wealth() {
     var home = homeValue();
-    return P.money + P.invest + home + carValue() + portValue() + propsNet() + businessesValue() - P.debt - (P.mortgage ? P.mortgage.bal : 0);
+    return P.money + bankOf().savings + P.invest + home + carValue() + portValue() + propsNet() + businessesValue() - P.debt - (bankOf().loan ? bankOf().loan.balance : 0) - (P.mortgage ? P.mortgage.bal : 0);
   }
   function settleMoney() {
     var inc = incomeNow(), out = livingCost() + housingCost();
@@ -733,6 +733,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.debt > 0) P.debt = Math.round(P.debt * 1.08);
     if (P.money < 0) { P.debt += Math.round(-P.money); P.money = 0; }
     if (P.debt > 0 && P.money > 1500) { var pay = Math.min(P.debt, P.money - 1500); P.debt -= pay; P.money -= pay; }
+    bankYear();
     marketYear();
     if (P.debt > 10000) P.flags.bigDebt = 1;
     P.maxMoney = Math.max(P.maxMoney, wealth());
@@ -1458,6 +1459,74 @@ var EN = {}, ES = {}, PT = {};
     if (!P.owned) return;
     var net = Math.round(homeValue() * 0.95 - (P.mortgage ? P.mortgage.bal : 0));
     P.money += net; P.mortgage = null; P.owned = null; P.home = "appart"; log(TF("Vous vendez votre logement : {0} récupérés.", money(net)));
+  }
+  function bankOf() {
+    if (!P.bank || typeof P.bank !== "object") P.bank = { savings: 0, credit: 650, loan: null, defaults: 0 };
+    P.bank.savings = Math.max(0, Math.round(Number(P.bank.savings) || 0));
+    P.bank.credit = clamp(Math.round(Number(P.bank.credit) || 650), 300, 850);
+    P.bank.defaults = Math.max(0, Math.round(Number(P.bank.defaults) || 0));
+    return P.bank;
+  }
+  function bankLimit() {
+    var b = bankOf(), income = Math.max(0, incomeNow());
+    if (b.credit < 560 || income < 2500) return 0;
+    var cap = b.credit >= 740 ? 30000 : b.credit >= 680 ? 18000 : b.credit >= 620 ? 9000 : 4000;
+    return Math.min(cap, Math.round(income * 1.2));
+  }
+  function bankLoanPayment(balance, rate, years) {
+    return Math.round(balance * rate / (1 - Math.pow(1 + rate, -years)));
+  }
+  function requestBankLoan(amount) {
+    var b = bankOf(), limit = bankLimit();
+    if (P.age < 21) return T("Il faut avoir au moins 21 ans pour demander un crédit bancaire.");
+    if (b.loan) return T("Vous avez déjà un crédit bancaire en cours.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if (!limit || amount > limit) return T("Votre profil ne permet pas d'obtenir ce montant.");
+    var rate = b.credit >= 740 ? 0.065 : b.credit >= 680 ? 0.085 : b.credit >= 620 ? 0.11 : 0.15;
+    b.loan = { balance: amount, rate: rate, yearsLeft: 5, payment: bankLoanPayment(amount, rate, 5), missed: 0, original: amount };
+    P.acts--; P.money += amount;
+    log(TF("La banque accepte votre crédit de {0}, à {1} % sur 5 ans.", money(amount), Math.round(rate * 1000) / 10));
+    return null;
+  }
+  function repayBankLoan(amount) {
+    var b = bankOf(), loan = b.loan;
+    if (!loan) return T("Vous n'avez aucun crédit bancaire en cours.");
+    amount = Math.min(Math.max(0, Math.round(amount)), P.money, loan.balance);
+    if (!amount) return T("Vous ne disposez pas d'assez d'argent pour ce remboursement.");
+    P.money -= amount; loan.balance -= amount; b.credit = clamp(b.credit + 2, 300, 850);
+    if (loan.balance <= 0) { b.loan = null; b.credit = clamp(b.credit + 12, 300, 850); log(T("Vous avez entièrement remboursé votre crédit bancaire.")); }
+    else log(TF("Remboursement anticipé : {0} versés à la banque.", money(amount)));
+    return null;
+  }
+  function bankDeposit(amount) {
+    var b = bankOf(); amount = Math.min(Math.max(0, Math.round(amount)), P.money);
+    if (!amount) return T("Vous ne disposez pas de cette somme.");
+    P.money -= amount; b.savings += amount; return null;
+  }
+  function bankWithdraw(amount) {
+    var b = bankOf(); amount = Math.min(Math.max(0, Math.round(amount)), b.savings);
+    if (!amount) return T("Votre compte épargne est vide.");
+    b.savings -= amount; P.money += amount; return null;
+  }
+  function bankYear() {
+    var b = bankOf(), interest = Math.round(b.savings * 0.025);
+    if (interest > 0) { b.savings += interest; log(TF("Votre compte épargne rapporte {0} d'intérêts.", money(interest))); }
+    if (!b.loan) return;
+    var loan = b.loan, dueInterest = Math.round(loan.balance * loan.rate), payment = Math.min(loan.payment, loan.balance + dueInterest);
+    if (P.money >= payment) {
+      P.money -= payment; loan.balance = Math.max(0, loan.balance + dueInterest - payment);
+      loan.yearsLeft--; loan.missed = 0; b.credit = clamp(b.credit + 7, 300, 850);
+      log(TF("Échéance bancaire réglée : {0}. Solde restant : {1}.", money(payment), money(loan.balance)));
+      if (loan.yearsLeft <= 0 || loan.balance <= 0) { b.loan = null; b.credit = clamp(b.credit + 10, 300, 850); log(T("Votre crédit bancaire est entièrement remboursé.")); }
+    } else {
+      loan.missed++; b.credit = clamp(b.credit - 28, 300, 850); P.stress = clamp(P.stress + 4, 0, 100);
+      log(TF("Échéance bancaire impayée ({0}/2). Votre cote de crédit diminue.", loan.missed));
+      if (loan.missed >= 2) {
+        P.debt += loan.balance + dueInterest; b.loan = null; b.defaults++;
+        b.credit = clamp(b.credit - 65, 300, 850);
+        log(T("La banque clôture le crédit après plusieurs impayés. Le solde devient une dette."));
+      }
+    }
   }
   function invest(amount) { amount = Math.min(amount, P.money); if (amount <= 0) return; P.money -= amount; P.invest += amount; }
   function withdraw(amount) { amount = Math.min(amount, P.invest); if (amount <= 0) return; P.invest -= amount; P.money += amount; }
@@ -9334,15 +9403,33 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     if (portValue() > 0) h += "<p>" + T("Portefeuille bourse & crypto") + " : <b>" + money(Math.round(portValue())) + "</b></p>";
     if (P.owned || (P.props || []).length) h += "<p>" + T("Immobilier") + " : <b>" + money(homeValue() + propsNet() + (P.mortgage ? 0 : 0)) + "</b></p>";
     if (P.debt) h += "<p>" + T("Dettes") + ' : <b style="color:var(--bad)">' + money(P.debt) + "</b> (8 %)</p>";
+    var bank = bankOf();
+    h += "<p>🏦 " + T("Épargne bancaire") + " : <b>" + money(bank.savings) + "</b> · " + T("Cote de crédit") + " : <b>" + bank.credit + "/850</b></p>";
+    if (bank.loan) h += "<p>" + TF("Crédit bancaire : {0} · échéance annuelle {1} · {2} an(s) restant(s)", money(bank.loan.balance), money(bank.loan.payment), bank.loan.yearsLeft) + "</p>";
     if (P.mortgage) h += "<p>" + TF("Prêt immobilier : {0} ({1} an(s))", money(P.mortgage.bal), P.mortgage.left) + "</p>";
     h += "<p>" + T("Patrimoine net") + " : <b>" + money(wealth()) + "</b></p>";
     h += '<p class="muted">' + TF("Revenus ≈ {0} / an · Dépenses ≈ {1} / an", money(inc), money(out)) + "</p></div>";
     if (P.age < 18) return h + '<div class="card"><p>' + T("La gestion de l'argent commencera à votre majorité.") + "</p><p class=\"muted\">" + TF("🔒 Débloqué à 18 ans : bourse, cryptos, immobilier, voitures. Encore {0} an(s).", Math.max(1, 18 - P.age)) + "</p></div>";
-    h += '<div class="tabrow" style="flex-wrap:wrap">' + [["fin", "💶", "Argent"], ["bourse", "📈", "Bourse"], ["crypto", "₿", "Crypto"], ["immo", "🏠", "Immobilier"], ["auto", "🚗", "Auto"], ["entreprise", "🏢", "Entreprises"]].map(function (t) { return '<button class="btn ' + (PSUB === t[0] ? "" : "sec") + '" data-a="psub:' + t[0] + '">' + t[1] + " " + T(t[2]) + "</button>"; }).join("") + "</div>";
+    h += '<div class="tabrow" style="flex-wrap:wrap">' + [["fin", "💶", "Argent"], ["banque", "🏦", "Banque"], ["bourse", "📈", "Bourse"], ["crypto", "₿", "Crypto"], ["immo", "🏠", "Immobilier"], ["auto", "🚗", "Auto"], ["entreprise", "🏢", "Entreprises"]].map(function (t) { return '<button class="btn ' + (PSUB === t[0] ? "" : "sec") + '" data-a="psub:' + t[0] + '">' + t[1] + " " + T(t[2]) + "</button>"; }).join("") + "</div>";
     if (PSUB === "fin") {
       h += '<div class="sec-t">' + T("Placements (risqués : ±)") + '</div><div class="tabrow"><button class="btn sec" data-a="inv:1000">+1 000</button><button class="btn sec" data-a="inv:5000">+5 000</button><button class="btn sec" data-a="inv:20000">+20 000</button><button class="btn sec" data-a="wd:all">' + T("Tout retirer") + "</button></div>";
       if (P.debt > 0) h += '<div class="sec-t">' + T("Rembourser les dettes") + '</div><div class="tabrow"><button class="btn sec" data-a="rep:1000">1 000</button><button class="btn sec" data-a="rep:all">' + T("Tout") + "</button></div>";
       h += '<div class="sec-t">' + T("Train de vie") + '</div><div class="tabrow">' + [T("Économe"), T("Normal"), T("Luxueux")].map(function (n, i) { return '<button class="btn ' + (P.lifestyle === i ? "" : "sec") + '" data-a="life:' + i + '">' + n + "</button>"; }).join("") + "</div>";
+    } else if (PSUB === "banque") {
+      var bank = bankOf(), limit = bankLimit();
+      h += '<div class="card"><h3>🏦 ' + T("Votre banque") + '</h3><p>' + T("Compte épargne") + ' : <b>' + money(bank.savings) + '</b></p><p>' + T("Taux annuel de l'épargne") + ' : <b>2,5 %</b></p><p>' + T("Cote de crédit") + ' : <b>' + bank.credit + '/850</b></p><p class="muted">' + T("Une bonne cote facilite l'accès au crédit. Les retards de paiement la font baisser.") + '</p>';
+      if (bank.defaults) h += '<p class="muted">' + TF("Défauts de paiement enregistrés : {0}", bank.defaults) + '</p>';
+      h += '</div><div class="sec-t">' + T("Épargner") + '</div><div class="tabrow">';
+      [1000, 5000, 20000].forEach(function (n) { h += '<button class="btn sec" data-a="bankdep:' + n + '"' + (P.money < n ? ' disabled' : '') + '>+' + money(n) + '</button>'; });
+      h += '<button class="btn sec" data-a="bankwd:all"' + (bank.savings <= 0 ? ' disabled' : '') + '>' + T("Tout retirer") + '</button></div>';
+      h += '<div class="sec-t">' + T("Crédit personnel") + '</div>';
+      if (bank.loan) {
+        h += '<div class="card"><p>' + TF("Capital restant : {0}", money(bank.loan.balance)) + '</p><p>' + TF("Taux annuel : {0} % · échéance : {1}", Math.round(bank.loan.rate * 1000) / 10, money(bank.loan.payment)) + '</p><p>' + TF("Durée restante : {0} an(s)", bank.loan.yearsLeft) + '</p><p class="muted">' + TF("Retards de paiement : {0}/2", bank.loan.missed || 0) + '</p><button class="btn sec" data-a="bankrep:all"' + (P.money <= 0 ? ' disabled' : '') + '>' + T("Rembourser par anticipation") + '</button></div>';
+      } else {
+        h += '<p class="muted">' + TF("Montant maximal estimé selon votre profil : {0}", money(limit)) + '</p>';
+        [5000, 15000, 30000].forEach(function (n) { var allowed = n <= limit && P.age >= 21 && P.acts > 0; var rate = bank.credit >= 740 ? 6.5 : bank.credit >= 680 ? 8.5 : bank.credit >= 620 ? 11 : 15; h += '<button class="btn sec" data-a="bankloan:' + n + '"' + (allowed ? '' : ' disabled') + '><span>' + T("Demander") + ' ' + money(n) + '<small>' + TF("Taux indicatif {0} % · 5 ans · 1 action", rate) + '</small></span></button>'; });
+      }
+      h += '<p class="muted">' + T("Un crédit augmente votre argent disponible, mais les échéances sont prélevées chaque année. Deux impayés consécutifs entraînent un défaut et une baisse importante de la cote.") + '</p>';
     } else if (PSUB === "bourse" || PSUB === "crypto") {
       var kinds = PSUB === "bourse" ? ["refuge", "bourse"] : ["crypto"];
       if (P.lastMkt && (P.lastMkt.div || P.lastMkt.rent)) h += '<p class="muted">' + TF("Dividendes reçus l'an dernier : {0}", money(P.lastMkt.div)) + "</p>";
@@ -9708,6 +9795,10 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "inv": invest(+v); break;
       case "wd": withdraw(P.invest); break;
       case "rep": repay(v === "all" ? P.debt : +v); break;
+      case "bankdep": r = bankDeposit(+v); if (r) toast(r); break;
+      case "bankwd": r = bankWithdraw(bankOf().savings); if (r) toast(r); break;
+      case "bankloan": r = requestBankLoan(+v); if (r) toast(r); break;
+      case "bankrep": r = repayBankLoan(v === "all" ? bankOf().loan.balance : +v); if (r) toast(r); break;
       case "life": P.lifestyle = +v; break;
       case "home": P.home = v; break;
       case "buy": r = buyHome(v); if (r) toast(r); break;
