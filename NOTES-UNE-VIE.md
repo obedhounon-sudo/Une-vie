@@ -43,3 +43,8 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Utilisation : bouton « Regarder une pub » (+20 % de clients ce jour ; bonus de fin de journée). Visible uniquement dans l'APK (plugin boutique/android-plugin/AdmobPlugin.java, pont « AdmobBridge »).
 - Attention : Une Vie utilise une AUTRE application AdMob (~7245883743) ; ses blocs sont encore à créer.
 - Capacitor 'latest' exige Node >=24 : mettre node-version: 24 dans un workflow build-*.yml avant de le relancer (seuls build-dettes.yml est déjà à jour).
+
+## Mise à jour 3 déc. 2026
+- Écran de décès : « Partager ma vie » crée maintenant une carte image 1080×1350 (nom, années, cause, score, bonheur moyen, enfants, génération, courbe bonheur/santé, nécrologie) via `lifeCard()` ; partage natif (plugins @capacitor/filesystem + share ajoutés à package.json) ou téléchargement sur le web.
+- Nationalité par défaut selon le fuseau horaire (`DEFC` : Africa/Lome → Togo, etc.), sinon France.
+- Test bot (5 vies complètes en navigateur sans interface) : aucune erreur JS.

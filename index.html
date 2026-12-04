@@ -352,6 +352,12 @@ var EN = {}, ES = {}, PT = {};
   }
   // ---------- Pays, monnaie, noms ----------
   var CCODE = "fr";
+  var DEFC = (function () {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "", m = { "Africa/Lome": "tg", "Africa/Porto-Novo": "bj", "Africa/Abidjan": "ci", "Africa/Dakar": "sn", "Africa/Lagos": "ng", "Africa/Accra": "gh", "Africa/Douala": "cm", "Africa/Casablanca": "ma", "Africa/Tunis": "tn", "Europe/Brussels": "be", "Europe/Zurich": "ch" };
+      return m[tz] || "fr";
+    } catch (e) { return "fr"; }
+  })();
   function countryDef(id) { id = id || CCODE; for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].id === id) return COUNTRIES[i]; return COUNTRIES[0]; }
   function firstName(g) { var c = countryDef(); return pick(g === "f" ? c.f : c.m); }
   function lastName() { return pick(countryDef().l); }
@@ -9262,13 +9268,13 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   function renderStart() {
     $("hdr").innerHTML = '<div><div class="nm">Une Vie</div><div class="sub">' + T("Simulation de vie, génération après génération") + "</div></div><div class=\"mo\">" + G.legacy + " ⭐</div>";
     $("stats").innerHTML = ""; $("tabs").innerHTML = "";
-    var cr = G.settings.cr = G.settings.cr || {}; CCODE = cr.country || "fr";
+    var cr = G.settings.cr = G.settings.cr || {}; CCODE = cr.country || DEFC;
     var SK = ["🧑", "🧑🏻", "🧑🏼", "🧑🏽", "🧑🏾", "🧑🏿"];
     function lab(t) { return '<div class="sec-t">' + T(t) + "</div>"; }
     function seg(key, opts) { return '<div class="tabrow">' + opts.map(function (o) { return '<button class="btn ' + ((cr[key] || "") === o[0] ? "" : "sec") + '" data-a="cr:' + key + ":" + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>"; }
     var h = accountCard() + '<div class="card"><h3>' + T("Créer mon personnage") + "</h3>" + lab("Prénom") + '<input data-f="first" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.first || "") + '">' + lab("Nom de famille") + '<input data-f="last" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.last || "") + '">';
     h += lab("Genre") + seg("g", [["", "🎲 " + T("Au hasard")], ["f", "♀ " + T("Femme")], ["h", "♂ " + T("Homme")]]);
-    h += lab("Nationalité") + '<select data-f="country">' + COUNTRIES.map(function (c) { return '<option value="' + c.id + '"' + (c.id === (cr.country || "fr") ? " selected" : "") + ">" + c.flag + " " + T(c.n) + "</option>"; }).join("") + "</select>";
+    h += lab("Nationalité") + '<select data-f="country">' + COUNTRIES.map(function (c) { return '<option value="' + c.id + '"' + (c.id === (cr.country || DEFC) ? " selected" : "") + ">" + c.flag + " " + T(c.n) + "</option>"; }).join("") + "</select>";
     h += '<p class="muted">' + TF("Monnaie : {0} · espérance de vie, noms et protection sociale propres au pays.", countryDef().sym.trim()) + "</p>";
     h += lab("Famille de naissance") + '<select data-f="cls">' + [["", "🎲 " + T("Au hasard")], ["modeste", T("Modeste")], ["moyenne", T("Classe moyenne")], ["aisee", T("Aisée")], ["elite", "👑 " + T("Dynastie richissime")]].map(function (o) { return '<option value="' + o[0] + '"' + ((cr.cls || "") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>";
     h += lab("Teint") + '<div class="tabrow">' + SK.map(function (e, n) { return '<button class="btn ' + ((cr.skin || 0) === n ? "" : "sec") + '" data-a="cr:skin:' + n + '" style="font-size:22px;padding:8px 0">' + e + "</button>"; }).join("") + "</div>";
@@ -9384,8 +9390,8 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "perk": if (G.legacy - G.spent >= perkCost(v) && perk(v) < 5) { G.spent += perkCost(v); G.perks[v] = perk(v) + 1; } break;
       case "cr": G.settings.cr = G.settings.cr || {}; G.settings.cr[v] = p[2] === undefined ? "" : (v === "skin" ? +p[2] : p[2]); break;
       case "newlife": {
-        var c = G.settings.cr || {}; G.settings.country = c.country || "fr"; TM = []; saveTM();
-        newLife(null, { first: (c.first || "").trim() || undefined, last: (c.last || "").trim() || undefined, g: c.g || undefined, country: c.country || "fr", cls: c.cls || undefined, skin: c.skin || 0, diff: c.diff || "normal" });
+        var c = G.settings.cr || {}; G.settings.country = c.country || DEFC; TM = []; saveTM();
+        newLife(null, { first: (c.first || "").trim() || undefined, last: (c.last || "").trim() || undefined, g: c.g || undefined, country: c.country || DEFC, cls: c.cls || undefined, skin: c.skin || 0, diff: c.diff || "normal" });
         TAB = "vie"; break; }
       case "god": godAction(v, p[2]); break;
       case "rewind": rewind(); return;
@@ -9411,10 +9417,66 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     h += '<button class="btn sec" data-m="no">' + T("Renoncer") + "</button>"; hd.no = function () { closeModal(); render(); };
     showModal(h, hd);
   }
+  function lifeText() {
+    var d = P.dead || {};
+    return TF("J'ai vécu {0} ans dans « Une Vie » : score {1}, {2} enfant(s), génération {3}.", P.age, d.score || 0, P.kids.length, P.gen) + " https://obedhounon-sudo.github.io/Une-vie/";
+  }
+  function wrapLines(g, t, mw, max) {
+    var w = String(t).split(/\s+/), l = "", out = [];
+    for (var i = 0; i < w.length; i++) { var tt = l ? l + " " + w[i] : w[i]; if (g.measureText(tt).width > mw && l) { out.push(l); l = w[i]; if (out.length >= max) { l = ""; out[max - 1] = out[max - 1].replace(/.{0,2}$/, "…"); break; } } else l = tt; }
+    if (l && out.length < max) out.push(l);
+    return out;
+  }
+  function lifeCard() {
+    var d = afterDeath() || {}, W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, "#1b5e55"); gr.addColorStop(1, "#0d2f2b"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.textAlign = "center"; g.fillStyle = "#ffffff"; g.font = "bold 44px Georgia, serif"; g.globalAlpha = .85; g.fillText("UNE VIE", W / 2, 96); g.globalAlpha = 1;
+    g.font = "120px sans-serif"; g.fillText("🕊️", W / 2, 250);
+    g.font = "bold 76px Georgia, serif"; var nm = wrapLines(g, P.name, W - 120, 2); nm.forEach(function (l, i) { g.fillText(l, W / 2, 360 + i * 84); });
+    var y0 = 360 + nm.length * 84;
+    g.font = "36px sans-serif"; g.fillStyle = "#cfe9e4"; g.fillText(TF("{0} – {1} · {2} ans", P.startYear, d.year, d.age), W / 2, y0 + 10);
+    g.font = "italic 32px Georgia, serif"; var cl = wrapLines(g, TF("Décédé(e) des suites de : {0}", d.cause || "?"), W - 160, 2); cl.forEach(function (l, i) { g.fillText(l, W / 2, y0 + 62 + i * 40); });
+    var y1 = y0 + 62 + cl.length * 40 + 30;
+    // score + statistiques
+    g.fillStyle = "#ffffff1a"; g.beginPath(); g.moveTo(60 + 30, y1); g.arcTo(W - 60, y1, W - 60, y1 + 190, 30); g.arcTo(W - 60, y1 + 190, 60, y1 + 190, 30); g.arcTo(60, y1 + 190, 60, y1, 30); g.arcTo(60, y1, W - 60, y1, 30); g.closePath(); g.fill();
+    var cells = [[String(d.score || 0), T("Score")], [d.avgH + "/100", T("Bonheur moyen")], [String(P.kids.length), T("Enfants")], [String(P.gen), T("Génération")]];
+    cells.forEach(function (cz, i) { var x = 60 + (W - 120) * (i + .5) / 4; g.fillStyle = "#ffd75e"; g.font = "bold 58px sans-serif"; g.fillText(cz[0], x, y1 + 95); g.fillStyle = "#cfe9e4"; g.font = "26px sans-serif"; g.fillText(cz[1], x, y1 + 142); });
+    var y2 = y1 + 250;
+    // courbe de vie (bonheur et santé)
+    if (P.hist && P.hist.length > 2) {
+      var n = P.hist.length, cw = W - 160, ch = 190, cx = 80;
+      g.strokeStyle = "#ffffff30"; g.lineWidth = 2; g.strokeRect(cx, y2, cw, ch);
+      [[1, "#ffd75e"], [2, "#7be0b9"]].forEach(function (s0) {
+        g.strokeStyle = s0[1]; g.lineWidth = 5; g.lineJoin = "round"; g.beginPath();
+        P.hist.forEach(function (r, j) { var x = cx + j / (n - 1) * cw, y = y2 + ch - Math.max(0, Math.min(100, r[s0[0]])) / 100 * ch; j ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+      });
+      g.font = "24px sans-serif"; g.fillStyle = "#ffd75e"; g.textAlign = "left"; g.fillText("● " + T("Bonheur"), cx, y2 + ch + 34); g.fillStyle = "#7be0b9"; g.fillText("● " + T("Santé"), cx + 190, y2 + ch + 34); g.textAlign = "center";
+      y2 += ch + 80;
+    }
+    g.fillStyle = "#ffffff"; g.font = "italic 33px Georgia, serif"; g.textAlign = "center";
+    wrapLines(g, obituary(), W - 160, Math.max(2, Math.floor((H - 150 - y2) / 46))).forEach(function (l, i) { g.fillText(l, W / 2, y2 + 20 + i * 46); });
+    g.fillStyle = "#ffffff22"; g.fillRect(0, H - 110, W, 110); g.fillStyle = "#fff"; g.font = "bold 34px sans-serif"; g.fillText(T("Et toi, quelle vie vas-tu vivre ?"), W / 2, H - 58);
+    g.font = "26px sans-serif"; g.globalAlpha = .8; g.fillText("obedhounon-sudo.github.io/Une-vie · Uptodown · itch.io", W / 2, H - 22); g.globalAlpha = 1;
+    return c;
+  }
   function shareLife() {
-    var d = P.dead || {}, txt = TF("J'ai vécu {0} ans dans « Une Vie » : score {1}, {2} enfant(s), génération {3}.", P.age, d.score || 0, P.kids.length, P.gen);
-    if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); return; }
-    showModal("<h2>" + T("Partager ma vie") + '</h2><textarea id="code" readonly>' + esc(txt) + '</textarea><button class="btn" data-m="copy">' + T("Copier") + '</button><button class="btn sec" data-m="x">' + T("Fermer") + "</button>", { copy: function () { var t = $("code"); t.select(); try { document.execCommand("copy"); toast(T("Copié !")); } catch (e) {} }, x: closeModal });
+    var txt = lifeText(), done = false;
+    function fallback() {
+      if (done) return; done = true;
+      if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); return; }
+      showModal("<h2>" + T("Partager ma vie") + '</h2><textarea id="code" readonly>' + esc(txt) + '</textarea><button class="btn" data-m="copy">' + T("Copier") + '</button><button class="btn sec" data-m="x">' + T("Fermer") + "</button>", { copy: function () { var t = $("code"); t.select(); try { document.execCommand("copy"); toast(T("Copié !")); } catch (e) {} }, x: closeModal });
+    }
+    var cvs; try { cvs = lifeCard(); } catch (e) { fallback(); return; }
+    cvs.toBlob(function (blob) {
+      if (!blob) { fallback(); return; }
+      var name = "ma-vie-" + String(P.name || "vie").replace(/[^\w]+/g, "-").slice(0, 24) + ".png", C = window.Capacitor, P0 = C && C.Plugins || {};
+      if (C && C.isNativePlatform && C.isNativePlatform() && P0.Filesystem && P0.Share) {
+        var fr = new FileReader(); fr.onload = function () { P0.Filesystem.writeFile({ path: name, data: String(fr.result).split(",")[1], directory: "CACHE" }).then(function (r) { return P0.Share.share({ title: name, text: txt, files: [r.uri] }); }).catch(function () { fallback(); }); }; fr.readAsDataURL(blob); return;
+      }
+      try { var f = new File([blob], name, { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: txt, title: "Une Vie" }).catch(function () {}); return; } } catch (e) {}
+      try { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast(T("Image enregistrée.")); } catch (e) { fallback(); }
+    }, "image/png");
   }
   // ---------- Remonter le temps ----------
   var TM = [];
