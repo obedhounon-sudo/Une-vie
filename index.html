@@ -9248,7 +9248,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += updCard() + dailyCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += admCard() + updCard() + dailyCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
     h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
@@ -9519,7 +9519,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
   // ----- Mise à jour -----
-  var APP_VER = 60, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
+  var APP_VER = 62, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
   function isNativeApp() { try { var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } }
   function updCheck(manual) {
     if (UPD.busy) return; UPD.busy = true;
@@ -9567,6 +9567,35 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     return '<div class="card"><h3>🎁 ' + T("Récompense quotidienne") + "</h3>" + dailyRewardHtml(s.can ? s.streak % 7 : (G.daily.streak - 1 + 7) % 7 + 1) + (s.can ? '<button class="btn" data-a="daily">' + T("Récupérer") + "</button>" : '<p class="muted">' + T("Déjà récupérée aujourd'hui. Reviens demain !") + "</p>") + "</div>";
   }
   function dailyTry(n) { if ($("ov").className === "on") { if (n < 8) setTimeout(function () { dailyTry(n + 1); }, 2500); return; } dailyShow(); }
+
+  // ----- Admin (compte administrateur uniquement) -----
+  var ADMINS = ["obedhounon@gmail.com"];
+  function isAdmin() { return !!(AUTH && AUTH.email && ADMINS.indexOf(String(AUTH.email).toLowerCase()) >= 0); }
+  function admAction(k) {
+    var alive = P && !P.dead;
+    if (k === "star100") G.legacy += 100; else if (k === "star1000") G.legacy += 1000; else if (k === "star100000") G.legacy += 100000;
+    else if (alive) {
+      if (k === "m1m") P.money += 1000000; else if (k === "m100m") P.money += 100000000;
+      else if (k === "debt") { P.debt = 0; P.money = Math.max(P.money, 0); }
+      else if (k === "max") { STATS.forEach(function (st) { P[st.k] = st.k === "stress" ? 0 : 100; }); }
+      else if (k === "young") P.age = Math.max(0, P.age - 10);
+      else if (k === "free") { P.jail = 0; P.crim = 0; }
+      else if (k === "mob") { P.mob = P.mob || { rank: 0, rep: 0, heat: 0, since: P.year }; P.mob.rank = 4; P.mob.rep = 100; }
+      else if (k === "fame") { P.fame = P.fame || { path: "musique", lv: 0, buzz: 0, scandal: 0, since: P.year }; P.fame.lv = 5; P.fame.buzz = 100; }
+      else if (k === "pol") { P.pol = P.pol || { lv: 0, pop: 0, since: P.year }; P.pol.lv = 5; P.pol.pop = 100; }
+      else if (k === "mil") { P.mil = P.mil || { lv: 0, glory: 0, since: P.year }; P.mil.lv = 5; P.mil.glory = 100; }
+      else if (k === "acts") P.acts = 9;
+      else if (k === "country") { var o = COUNTRIES.filter(function (c) { return c.id !== P.country; }); var c = pick(o); P.country = c.id; CCODE = c.id; toast(c.flag + " " + c.n); }
+    } else { toast(T("Aucune vie en cours.")); return; }
+    saveAll(); if (isAdmin()) cloudPush(false); toast("✅ OK"); render();
+  }
+  function admCard() {
+    if (!isAdmin()) return "";
+    function b(k, t) { return '<button class="btn sec" data-a="adm:' + k + '" style="flex:1 1 46%">' + t + "</button>"; }
+    return '<div class="card"><h3>🛠️ ' + T("Administrateur") + '</h3><p class="muted">' + T("Outils réservés à ton compte : aucune pénalité de points.") + '</p><div class="sec-t">⭐ ' + T("Points d'héritage") + '</div><div class="tabrow" style="flex-wrap:wrap">' + b("star100", "+100 ⭐") + b("star1000", "+1 000 ⭐") + b("star100000", "+100 000 ⭐") + "</div>" +
+      '<div class="sec-t">💰 ' + T("Argent et santé") + '</div><div class="tabrow" style="flex-wrap:wrap">' + b("m1m", "+" + money(1000000)) + b("m100m", "+" + money(100000000)) + b("debt", T("Effacer les dettes")) + b("max", T("Tout au maximum")) + "</div>" +
+      '<div class="sec-t">🌀 ' + T("Changer le cours de la vie") + '</div><div class="tabrow" style="flex-wrap:wrap">' + b("young", T("Rajeunir de 10 ans")) + b("free", T("Libre et casier vierge")) + b("mob", T("Devenir Parrain")) + b("fame", T("Légende mondiale")) + b("pol", T("Chef de l'État")) + b("mil", T("Général")) + b("country", T("Changer de pays")) + b("acts", T("9 actions cette année")) + "</div></div>";
+  }
 
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }
@@ -9685,6 +9714,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "logout": showConfirm(T("Se déconnecter ? Votre partie reste sur cet appareil."), function () { doSignOut(); render(); }); return;
       case "lb": lbShow(); return;
       case "daily": dailyShow(); return;
+      case "adm": if (isAdmin()) admAction(v); return;
       case "updopen": updOpen(); return;
       case "updcheck": updCheck(true); return;
       case "cloudsync": cloudPush(false).then(function () { toast(syncState === "ok" ? T("Synchronisé.") : T("Échec de la synchronisation.") + (syncErr ? " " + syncErr : "")); render(); }); return;
