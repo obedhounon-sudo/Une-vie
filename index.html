@@ -35,8 +35,8 @@
   .bar.bad i { background: var(--accent2); }
   .bar.low i { background: var(--bad); }
   #main { flex: 1; overflow-y: auto; padding: 4px 16px 14px; -webkit-overflow-scrolling: touch; }
-  #tabs { display: flex; border-top: 1px solid var(--line); background: var(--panel); }
-  #tabs button { flex: 1; border: 0; background: none; padding: 7px 0 6px; font-size: 10px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  #tabs { display: flex; overflow-x: auto; flex: 0 0 auto; border-top: 1px solid var(--line); background: var(--panel); scrollbar-width: none; }\n  #tabs::-webkit-scrollbar { display: none; }\n  #tabs button { flex: 0 0 14.2%; min-width: 58px; }
+  #tabs button { flex: 0 0 14.2%; min-width: 58px; border: 0; background: none; padding: 7px 0 6px; font-size: 10px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1px; }
   #tabs button span { font-size: 19px; line-height: 1.1; }
   #tabs button.on { color: var(--accent); font-weight: 700; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; margin: 8px 0; }
@@ -399,7 +399,7 @@ var EN = {}, ES = {}, PT = {};
       cls: heir ? heir.cls : cls.id,
       sante: clamp(70 + ri(-12, 12) + perk("genes") * 3, 20, 100), bonheur: 60, esprit: clamp(45 + ri(-15, 20) + perk("cerveau") * 3, 10, 100),
       charme: clamp(45 + ri(-18, 22) + perk("allure") * 3, 5, 100), forme: clamp(60 + ri(-12, 15), 20, 100), stress: 20,
-      money: heir ? heir.money : cls.money + perk("fonds") * 1500, debt: 0, invest: 0, mortgage: null,
+      money: heir ? heir.money : cls.money + perk("fonds") * 1500, debt: 0, invest: 0, mortgage: null, company: heir && heir.company ? JSON.parse(JSON.stringify(heir.company)) : null,
       edu: 0, school: null, study: 0, job: null, workYears: 0, lastGross: 0, wmult: 1, pension: 0, retired: false, unemp: 0,
       home: "parents", owned: null, lifestyle: 1, skills: {},
       mother: null, father: null, partner: null, exes: 0, kids: [], friends: [],
@@ -598,7 +598,7 @@ var EN = {}, ES = {}, PT = {};
   }
   function wealth() {
     var home = homeValue();
-    return P.money + P.invest + home + carValue() + portValue() + propsNet() - P.debt - (P.mortgage ? P.mortgage.bal : 0);
+    return P.money + P.invest + home + carValue() + portValue() + propsNet() + companyValue() - P.debt - (P.mortgage ? P.mortgage.bal : 0);
   }
   function settleMoney() {
     var inc = incomeNow(), out = livingCost() + housingCost();
@@ -615,9 +615,88 @@ var EN = {}, ES = {}, PT = {};
     if (P.money < 0) { P.debt += Math.round(-P.money); P.money = 0; }
     if (P.debt > 0 && P.money > 1500) { var pay = Math.min(P.debt, P.money - 1500); P.debt -= pay; P.money -= pay; }
     marketYear();
+    settleCompany();
     if (P.debt > 10000) P.flags.bigDebt = 1;
     P.maxMoney = Math.max(P.maxMoney, wealth());
     return { inc: inc, out: out };
+  }
+
+
+  // ---------- Gestion d'entreprise ----------
+  var COMPANY_SECTORS = [
+    { id: "commerce", n: "Commerce", ico: "🛍️", base: 8200, desc: "Boutique, achats et ventes" },
+    { id: "restauration", n: "Restauration", ico: "🍽️", base: 9000, desc: "Restaurant, café ou livraison" },
+    { id: "tech", n: "Technologie", ico: "💻", base: 10500, desc: "Applications et services numériques" },
+    { id: "artisanat", n: "Artisanat", ico: "🔨", base: 7800, desc: "Atelier et prestations" },
+    { id: "transport", n: "Transport", ico: "🚚", base: 9600, desc: "Livraison et mobilité" }
+  ];
+  function companyDef() {
+    return P && P.company ? COMPANY_SECTORS.filter(function (s) { return s.id === P.company.sector; })[0] || COMPANY_SECTORS[0] : null;
+  }
+  function companyValue() {
+    var c = P && P.company; if (!c) return 0;
+    return Math.max(0, Math.round(c.cash + c.level * 6200 + c.employees * 2100 + c.quality * 35 + c.reputation * 30));
+  }
+  function companyReady() { return !!(P && P.company && P.company.lastActionYear !== P.year); }
+  function createCompany(sector) {
+    var d = COMPANY_SECTORS.filter(function (s) { return s.id === sector; })[0];
+    if (P.age < 18 || P.school || P.company || P.money < 8000 || !d) return T("Création impossible : vérifiez l'âge, les études et les 8 000 nécessaires.");
+    P.money -= 8000;
+    P.company = { name: d.n, sector: d.id, level: 1, employees: 0, quality: 50, reputation: 35, cash: 3500, createdYear: P.year, lastActionYear: 0, lastRevenue: 0, lastProfit: 0, years: 0 };
+    P.flags.entrepreneur = P.year;
+    log(TF("Vous créez votre entreprise : {0}.", T(d.n)));
+    return T("Votre entreprise est créée. À vous de la faire grandir !");
+  }
+  function companyAction(kind) {
+    var c = P.company, d = companyDef();
+    if (!c) return T("Vous ne possédez pas encore d'entreprise.");
+    if (kind === "withdraw") {
+      var amount = Math.max(0, Math.floor(c.cash));
+      if (!amount) return T("La trésorerie est vide.");
+      c.cash -= amount; P.money += amount;
+      return TF("Vous retirez {0} de la trésorerie.", money(amount));
+    }
+    if (kind === "sell") {
+      var price = Math.round(companyValue() * 0.82);
+      P.money += price; P.company = null; delete P.flags.entrepreneur;
+      log(TF("Vous vendez votre entreprise pour {0}.", money(price)));
+      return TF("Entreprise vendue : {0} encaissés.", money(price));
+    }
+    if (!companyReady()) return T("Une décision stratégique par année : revenez l'année prochaine.");
+    if (kind === "hire") {
+      if (c.employees >= 20) return T("Votre entreprise compte déjà 20 employés.");
+      if (P.money < 1800) return T("Il vous faut 1 800 pour recruter.");
+      P.money -= 1800; c.employees++; c.reputation = clamp(c.reputation + 2, 0, 100);
+    } else if (kind === "quality") {
+      if (c.quality >= 100) return T("La qualité est déjà au maximum.");
+      if (P.money < 2500) return T("Il vous faut 2 500 pour améliorer la qualité.");
+      P.money -= 2500; c.quality = clamp(c.quality + 15, 0, 100);
+    } else if (kind === "marketing") {
+      if (P.money < 1200) return T("Il vous faut 1 200 pour financer la campagne.");
+      P.money -= 1200; c.reputation = clamp(c.reputation + 12, 0, 100);
+    } else if (kind === "expand") {
+      if (c.level >= 5) return T("Votre entreprise a atteint le niveau maximal.");
+      if (P.money < 7000) return T("Il vous faut 7 000 pour développer une nouvelle capacité.");
+      P.money -= 7000; c.level++; c.reputation = clamp(c.reputation + 4, 0, 100);
+    } else return T("Action inconnue.");
+    c.lastActionYear = P.year;
+    saveAll();
+    return T("Décision enregistrée. Les résultats seront calculés à la prochaine année.");
+  }
+  function settleCompany() {
+    var c = P.company; if (!c) return;
+    var d = companyDef(); if (!d) return;
+    var revenue = Math.round(d.base * c.level * (0.55 + c.reputation / 100) * (0.65 + c.quality / 200) * (1 + c.employees * 0.075));
+    var costs = Math.round(2200 * c.level + c.employees * 1650 + c.level * 850);
+    var profit = revenue - costs;
+    c.lastRevenue = revenue; c.lastProfit = profit; c.cash += profit; c.years++;
+    c.reputation = clamp(c.reputation + (profit > 0 ? 1 : -2), 0, 100);
+    if (c.cash < -12000) {
+      P.debt += 2500; P.company = null; delete P.flags.entrepreneur;
+      log(T("Votre entreprise fait faillite. Les dettes restantes pèsent sur votre patrimoine."));
+    } else {
+      log(TF("Bilan de {0} : chiffre d'affaires {1}, résultat {2}.", T(d.n), money(revenue), money(profit)));
+    }
   }
 
   // ---------- Études ----------
@@ -875,14 +954,14 @@ var EN = {}, ES = {}, PT = {};
   }
   function makeHeir(i) {
     var k = P.kids[i], d = P.dead;
-    var share = Math.round(d.estate * 0.75 / Math.max(1, P.kids.length));
+    var share = Math.max(0, Math.round((d.estate - companyValue()) * 0.75 / Math.max(1, P.kids.length)));
     var sib = P.kids.filter(function (_, j) { return j !== i; });
     var other = P.partner ? { name: P.partner.name, age: P.partner.age, bond: 80, alive: true } : null;
     var mom = P.g === "f" ? { name: P.name, age: P.age, bond: 0, alive: false } : other || { name: firstName("f") + " " + P.last, age: P.age, bond: 50, alive: false };
     var dad = P.g === "h" ? { name: P.name, age: P.age, bond: 0, alive: false } : other || { name: firstName("h") + " " + P.last, age: P.age, bond: 50, alive: false };
     var mixedEdu = k.age >= 22 ? Math.min(6, Math.max(2, P.edu - 1 + ri(0, 1))) : k.age >= 18 ? 3 : k.age >= 15 ? 2 : k.age >= 11 ? 1 : 0;
     var cl = d.estate > 400000 ? "aisee" : d.estate > 60000 ? "moyenne" : "modeste";
-    var heir = { country: P.country, skin: P.skin, diff: P.diff, traits: P.traits ? [pick(P.traits)] : [], first: k.name, last: P.last, g: k.g, age: k.age, gen: P.gen + 1, cls: cl, money: share, edu: mixedEdu, fam: { mother: mom, father: dad }, skills: {}, friends: [], partner: null, kids: [],
+    var heir = { country: P.country, skin: P.skin, diff: P.diff, company: P.company ? JSON.parse(JSON.stringify(P.company)) : null, traits: P.traits ? [pick(P.traits)] : [], first: k.name, last: P.last, g: k.g, age: k.age, gen: P.gen + 1, cls: cl, money: share, edu: mixedEdu, fam: { mother: mom, father: dad }, skills: {}, friends: [], partner: null, kids: [],
       sante: clamp(P.sante * 0.4 + 40 + ri(-8, 8), 30, 100), esprit: clamp(P.esprit * 0.5 + 25 + ri(-10, 12), 15, 100), charme: clamp(P.charme * 0.5 + 25 + ri(-10, 12), 10, 100), forme: clamp(65 + ri(-10, 10), 25, 100) };
     return heir;
   }
@@ -998,6 +1077,7 @@ var EN = {}, ES = {}, PT = {};
     if (q.cheat === undefined) q.cheat = false;
     if (!q.hold) q.hold = {};
     if (!q.cost) q.cost = {};
+    if (q.company === undefined) q.company = null;
     if (!q.props) q.props = [];
     if (q.owned && !q.homeYear) q.homeYear = q.year;
     if (q.car === undefined) q.car = null;
@@ -9027,7 +9107,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   // =====================================================================
   var $ = function (id) { return document.getElementById(id); };
   var TAB = "vie", resetScroll = false;
-  var TABS = [["vie", "📖", "Vie"], ["actions", "⚡", "Actions"], ["carriere", "💼", "Carrière"], ["rel", "👪", "Relations"], ["patri", "🏠", "Patrimoine"], ["moi", "🙋", "Moi"]];
+  var TABS = [["vie", "📖", "Vie"], ["actions", "⚡", "Actions"], ["carriere", "💼", "Carrière"], ["entreprise", "🏢", "Entreprise"], ["rel", "👪", "Relations"], ["patri", "🏠", "Patrimoine"], ["moi", "🙋", "Moi"]];
   var PERKS = [
     { id: "genes", ico: "🧬", n: "Bons gènes", d: "+3 santé de départ et moins de dégâts de santé par niveau" },
     { id: "cerveau", ico: "🧠", n: "Esprit vif", d: "+3 esprit de départ par niveau" },
@@ -9068,7 +9148,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     if (!P) { renderStart(); return; }
     renderHead();
     $("tabs").innerHTML = TABS.map(function (t) { return '<button data-a="tab:' + t[0] + '" class="' + (TAB === t[0] ? "on" : "") + '"><span>' + t[1] + "</span>" + T(t[2]) + "</button>"; }).join("");
-    var f = { vie: tabVie, actions: tabActions, carriere: tabCarriere, rel: tabRel, patri: tabPatri, moi: tabMoi }[TAB];
+    var f = { vie: tabVie, actions: tabActions, carriere: tabCarriere, entreprise: tabCompany, rel: tabRel, patri: tabPatri, moi: tabMoi }[TAB];
     var sc = resetScroll ? 0 : $("main").scrollTop, html; resetScroll = false;
     try { html = f(); } catch (e) { html = '<div class="card"><h3>⚠️</h3><p>' + esc(String(e && e.message || e)) + '</p><button class="btn sec" data-a="tab:vie">' + T("Retour") + "</button></div>"; }
     $("main").innerHTML = html; $("main").scrollTop = sc;
@@ -9144,6 +9224,37 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     } else if (P.job) h += '<p class="muted">' + T("Astuce : « Travailler dur » et « Réseauter » (onglet Actions) favorisent les promotions.") + "</p>";
     return h;
   }
+
+  function tabCompany() {
+    var h = "", c = P.company, d = companyDef();
+    h += '<div class="card"><h3>🏢 ' + T("Votre entreprise") + '</h3>';
+    if (P.age < 18 || P.school) return h + '<p>' + T("La création d'entreprise sera disponible à partir de 18 ans, après les études en cours.") + '</p></div>';
+    if (!c) {
+      h += '<p>' + T("Créez votre première entreprise, choisissez un secteur et développez une activité qui pourra enrichir votre famille.") + '</p><p class="muted">' + TF("Capital de départ requis : {0}.", money(8000)) + '</p>';
+      COMPANY_SECTORS.forEach(function (s) {
+        h += '<button class="btn sec" ' + (P.money < 8000 ? "disabled " : "") + 'data-a="co:create:' + s.id + '"><span>' + s.ico + ' ' + T(s.n) + '<small>' + T(s.desc) + '</small></span><span class="r">' + money(8000) + '</span></button>';
+      });
+      return h + '</div>';
+    }
+    h += '<p><b>' + d.ico + ' ' + T(c.name) + '</b> · ' + TF("Niveau {0}/5", c.level) + '</p>';
+    h += '<div class="pr"><div class="ic">💰</div><div class="tx">' + T("Trésorerie") + '<small>' + TF("Valeur estimée : {0}", money(companyValue())) + '</small></div><b>' + money(c.cash) + '</b></div>';
+    h += '<div class="pr"><div class="ic">👥</div><div class="tx">' + T("Employés") + '</div><b>' + c.employees + '/20</b></div>';
+    h += '<div class="pr"><div class="ic">⭐</div><div class="tx">' + T("Réputation") + '</div>' + bar(c.reputation) + '</div>';
+    h += '<div class="pr"><div class="ic">🛠️</div><div class="tx">' + T("Qualité") + '</div>' + bar(c.quality) + '</div>';
+    h += '<p class="muted">' + TF("Dernier chiffre d'affaires : {0} · résultat : {1}", money(c.lastRevenue || 0), money(c.lastProfit || 0)) + '</p>';
+    h += '</div><div class="card"><h3>📈 ' + T("Développer l'activité") + '</h3>';
+    var locked = !companyReady();
+    h += '<p class="muted">' + T(locked ? "Vous avez déjà pris une décision stratégique cette année." : "Une décision stratégique est autorisée par année. Les résultats arrivent au prochain bilan annuel.") + '</p>';
+    h += '<button class="btn sec" ' + (locked || c.employees >= 20 || P.money < 1800 ? "disabled " : "") + 'data-a="co:hire"><span>👥 ' + T("Recruter un employé") + '<small>' + T("Augmente la capacité, ajoute des salaires") + '</small></span><span class="r">' + money(1800) + '</span></button>';
+    h += '<button class="btn sec" ' + (locked || c.quality >= 100 || P.money < 2500 ? "disabled " : "") + 'data-a="co:quality"><span>🛠️ ' + T("Améliorer la qualité") + '<small>' + T("Meilleure satisfaction des clients") + '</small></span><span class="r">' + money(2500) + '</span></button>';
+    h += '<button class="btn sec" ' + (locked || P.money < 1200 ? "disabled " : "") + 'data-a="co:marketing"><span>📣 ' + T("Lancer une campagne marketing") + '<small>' + T("Développe la réputation") + '</small></span><span class="r">' + money(1200) + '</span></button>';
+    h += '<button class="btn sec" ' + (locked || c.level >= 5 || P.money < 7000 ? "disabled " : "") + 'data-a="co:expand"><span>🏗️ ' + T("Développer l'entreprise") + '<small>' + T("Augmente le chiffre d'affaires potentiel") + '</small></span><span class="r">' + money(7000) + '</span></button>';
+    h += '</div><div class="card"><h3>🏦 ' + T("Gestion financière") + '</h3>';
+    h += '<button class="btn" ' + (c.cash <= 0 ? "disabled " : "") + 'data-a="co:withdraw">💶 ' + T("Retirer toute la trésorerie") + '</button>';
+    h += '<button class="btn sec" data-a="co:sell">🤝 ' + T("Vendre l'entreprise") + '</button></div>';
+    return h;
+  }
+
   function person(ico, p, extra) {
     return '<div class="pr"><div class="ic">' + ico + '</div><div class="tx">' + esc(p.name) + "<small>" + TF("{0} ans", p.age) + (extra || "") + "</small></div>" + (p.bond !== undefined ? bar(p.bond) : "") + "</div>";
   }
@@ -9531,6 +9642,12 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var p = a.split(":"), k = p[0], v = p[1], r;
     switch (k) {
       case "tab": TAB = v; resetScroll = true; break;
+      case "co":
+        if (v === "create") r = createCompany(p[2]);
+        else if (v === "sell") { showConfirm(T("Vendre votre entreprise ? Vous perdrez son contrôle."), function () { var msg = companyAction("sell"); saveAll(); render(); toast(msg); }); return; }
+        else r = companyAction(v);
+        if (r) toast(r);
+        break;
       case "tuto": G.tuto++; break;
       case "amb": chooseAmb(v); break;
       case "next": startYear(); return;
