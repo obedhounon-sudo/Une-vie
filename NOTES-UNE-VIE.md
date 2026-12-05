@@ -61,3 +61,4 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Prison : actions limitées (évasion, bonne conduite, appel, étudier ; propriété a.jail) ; 1 action/an en prison.
 - Armée (P.mil : Recrue → Général, gloire, solde, blessures ; milYear) + rubans Général/Vétéran.
 - Émigration (action Loisirs, change de pays) + ruban Expatrié(e).
+- Mise à jour : APP_VER dans index.html (59) + version.json à la racine ({latest, url}). L'app (Android seulement) lit https://obedhounon-sudo.github.io/Une-vie/version.json ; si latest > APP_VER, bouton « Mettre à jour » → Uptodown. RÈGLE : après avoir publié un APK sur Uptodown, incrémenter APP_VER dans le code de la version suivante et mettre version.json.latest = APP_VER de la version publiée sur Uptodown.

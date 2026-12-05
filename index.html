@@ -9248,7 +9248,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += updCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
     h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
@@ -9518,6 +9518,25 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   };
   A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
+  // ----- Mise à jour -----
+  var APP_VER = 59, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
+  function isNativeApp() { try { var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } }
+  function updCheck(manual) {
+    if (UPD.busy) return; UPD.busy = true;
+    fetch("https://obedhounon-sudo.github.io/Une-vie/version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      UPD.busy = false; UPD.checked = true; UPD.latest = +j.latest || 0; if (j.url) UPD_URL = j.url;
+      if (UPD.latest > APP_VER) { if (!manual) toast("🔄 " + T("Mise à jour disponible")); } else if (manual) toast(T("Vous avez la dernière version."));
+      if (!(P && P.dead) && $("ov").className !== "on") render();
+    }).catch(function () { UPD.busy = false; if (manual) toast(T("Vérification impossible (connexion ?).")); });
+  }
+  function updOpen() { try { window.open(UPD_URL, "_system"); } catch (e) { location.href = UPD_URL; } }
+  function updCard() {
+    if (!isNativeApp()) return "";
+    var newer = UPD.latest > APP_VER;
+    return '<div class="card"' + (newer ? ' style="border:2px solid var(--accent,#2a8a7a)"' : "") + '><h3>🔄 ' + T(newer ? "Mise à jour disponible" : "Mise à jour") + '</h3><p class="muted">' + (newer ? T("Une nouvelle version est prête sur Uptodown.") : TF("Version installée : {0}", APP_VER)) + '</p>' +
+      (newer ? '<button class="btn" data-a="updopen">' + T("Mettre à jour") + "</button>" : '<button class="btn sec" data-a="updcheck">' + T("Rechercher une mise à jour") + "</button>") + "</div>";
+  }
+
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }
   function renderStart() {
@@ -9527,7 +9546,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var SK = ["🧑", "🧑🏻", "🧑🏼", "🧑🏽", "🧑🏾", "🧑🏿"];
     function lab(t) { return '<div class="sec-t">' + T(t) + "</div>"; }
     function seg(key, opts) { return '<div class="tabrow">' + opts.map(function (o) { return '<button class="btn ' + ((cr[key] || "") === o[0] ? "" : "sec") + '" data-a="cr:' + key + ":" + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>"; }
-    var h = accountCard() + '<div class="card"><h3>' + T("Créer mon personnage") + "</h3>" + lab("Prénom") + '<input data-f="first" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.first || "") + '">' + lab("Nom de famille") + '<input data-f="last" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.last || "") + '">';
+    var h = updCard() + accountCard() + '<div class="card"><h3>' + T("Créer mon personnage") + "</h3>" + lab("Prénom") + '<input data-f="first" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.first || "") + '">' + lab("Nom de famille") + '<input data-f="last" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.last || "") + '">';
     h += lab("Genre") + seg("g", [["", "🎲 " + T("Au hasard")], ["f", "♀ " + T("Femme")], ["h", "♂ " + T("Homme")]]);
     h += lab("Nationalité") + '<select data-f="country">' + COUNTRIES.map(function (c) { return '<option value="' + c.id + '"' + (c.id === (cr.country || DEFC) ? " selected" : "") + ">" + c.flag + " " + T(c.n) + "</option>"; }).join("") + "</select>";
     h += '<p class="muted">' + TF("Monnaie : {0} · espérance de vie, noms et protection sociale propres au pays.", countryDef().sym.trim()) + "</p>";
@@ -9634,6 +9653,8 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "login": authMode = "in"; showLogin(); return;
       case "logout": showConfirm(T("Se déconnecter ? Votre partie reste sur cet appareil."), function () { doSignOut(); render(); }); return;
       case "lb": lbShow(); return;
+      case "updopen": updOpen(); return;
+      case "updcheck": updCheck(true); return;
       case "cloudsync": cloudPush(false).then(function () { toast(syncState === "ok" ? T("Synchronisé.") : T("Échec de la synchronisation.") + (syncErr ? " " + syncErr : "")); render(); }); return;
       case "shop": shopBuy(v); return;
       case "shopchk": shopClaim(false); return;
@@ -9819,6 +9840,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   window.addEventListener("pagehide", function () { saveAll(true); if (typeof AUTH !== "undefined" && AUTH) cloudPush(true); });
   document.addEventListener("visibilitychange", function () { if (document.hidden) { saveAll(true); if (AUTH) cloudPush(true); } });
   render();
+  if (isNativeApp()) setTimeout(function () { updCheck(false); }, 2500);
   if (cloudOn() && !AUTH && !G.guest) {
     var ab = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ab) ab.abort(); }, 5000);
     fetch(CLOUD.url + "/auth/v1/settings", { headers: { apikey: CLOUD.key }, signal: ab ? ab.signal : undefined }).then(function (r) { clearTimeout(tm); if (r.ok && !AUTH && !G.guest && !(P && P.dead) && $("ov").className !== "on") showLogin(); }).catch(function () {});

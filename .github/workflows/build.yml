@@ -18,6 +18,7 @@ on:
       - 'braises/**'
       - 'zangbeto/**'
       - 'penalty/**'
+      - 'version.json'
       - 'promo/**'
       - '.github/workflows/build-boutique.yml'
       - '.github/workflows/build-tontine.yml'
