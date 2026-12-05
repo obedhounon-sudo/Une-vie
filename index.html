@@ -833,6 +833,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.job && !P.jail) workYear();
     if (P.mob) mobYear();
     if (P.fame) fameYear();
+    if (P.pol) polYear();
     else if (!P.retired && !P.school && P.age >= 18 && P.age < RETIRE_AGE) P.unemp++;
     if (!P.retired && P.age >= RETIRE_FORCED) retire();
     // 4) santé et relations
@@ -1395,7 +1396,7 @@ var EN = {}, ES = {}, PT = {};
   FN.jail3 = function () { P.crim += 3; jailNow(ri(4, 9)); };
   FN.beauty = function () { };
   function jailYear() {
-    P.jail--; P.stress = clamp(P.stress + 5, 0, 100); P.bonheur = clamp(P.bonheur - 8, 0, 100); P.sante = clamp(P.sante - 2, 0, 100); P.acts = 0;
+    P.jail--; P.stress = clamp(P.stress + 5, 0, 100); P.bonheur = clamp(P.bonheur - 8, 0, 100); P.sante = clamp(P.sante - 2, 0, 100); P.acts = 1;
     P.friends.forEach(function (f) { f.bond -= 4; });
     if (P.jail <= 0) { P.jail = 0; log(T("Vous sortez de prison. Il faut reconstruire sa vie.")); P.bonheur = clamp(P.bonheur + 8, 0, 100); }
   }
@@ -1410,7 +1411,7 @@ var EN = {}, ES = {}, PT = {};
   CATS.push(["risque", "🕶️", "Zone grise"]);
   var JAIL_OK = function (a) { return !P.jail; };
   // les actions sont indisponibles en prison
-  var _actionOk = actionOk; actionOk = function (a) { return !P.jail && _actionOk(a); };
+  var _actionOk = actionOk; actionOk = function (a) { return (P.jail ? !!a.jail : !a.jail) && _actionOk(a); };
   // ----- Rencontres : 3 candidats -----
   var DATE_TRAITS = ["drôle", "sportif(ve)", "ambitieux(se)", "calme", "artiste", "cultivé(e)", "aventurier(ère)", "généreux(se)"];
   function makeCandidates() {
@@ -9102,8 +9103,8 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     return h;
   }
   function tabActions() {
-    var h = P.age < 6 ? '<div class="card"><p>' + T("Vous êtes trop jeune pour agir seul(e). Laissez les années passer…") + "</p></div>" : P.jail ? '<div class="card"><p>⛓️ ' + T("En prison : aucune action possible.") + "</p></div>" : pips();
-    if (P.age < 6 || P.jail) return h;
+    var h = P.age < 6 ? '<div class="card"><p>' + T("Vous êtes trop jeune pour agir seul(e). Laissez les années passer…") + "</p></div>" : P.jail ? '<div class="card"><p>⛓️ ' + T("En prison : actions limitées.") + "</p></div>" + pips() : pips();
+    if (P.age < 6) return h;
     CATS.forEach(function (c) {
       var list = ACTIONS.filter(function (a) { return a.cat === c[0] && actionOk(a); });
       if (!list.length) return;
@@ -9246,7 +9247,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += lbCard() + chalCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += lbCard() + chalCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
     h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
@@ -9312,6 +9313,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     { id: "famille6", ico: "👨‍👩‍👧‍👦", n: "Six enfants", d: "Avoir 6 enfants ou plus", rew: 8, t: function () { return P.kids.length >= 6; }, f: function () { return P.age > 65; } },
     { id: "parrain", ico: "🕴️", n: "Devenir Parrain", d: "Atteindre le rang de Parrain dans la pègre", rew: 12, t: function () { return mobRank() >= 4; }, f: function () { return P.age > 75; } },
     { id: "saint", ico: "😇", n: "Vie sans péché", d: "Atteindre 70 ans sans aucun casier judiciaire", rew: 6, t: function () { return P.age >= 70 && P.crim === 0; }, f: function () { return P.crim > 0; } },
+    { id: "pres", ico: "🏛️", n: "Président(e)", d: "Devenir chef(fe) de l'État", rew: 12, t: function () { return polLv() >= 5; }, f: function () { return P.age > 80; } },
     { id: "star5", ico: "🌟", n: "Légende mondiale", d: "Atteindre le sommet de la gloire", rew: 12, t: function () { return fameLv() >= 5; }, f: function () { return P.age > 70; } },
     { id: "centenaire", ico: "💯", n: "Centenaire", d: "Vivre jusqu'à 100 ans", rew: 10, t: function () { return P.age >= 100; }, f: function () { return false; } },
     { id: "rentier45", ico: "🏘️", n: "Rentier précoce", d: "Posséder 3 biens locatifs avant 45 ans", rew: 8, t: function () { return (P.props || []).length >= 3; }, f: function () { return P.age > 45; } },
@@ -9356,6 +9358,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     { id: "sage", ico: "🧓", n: "Vieux sage", d: "Mourir à 90 ans ou plus", t: function (P) { return P.age >= 90; } },
     { id: "fauche", ico: "🪙", n: "Sans un sou", d: "Mourir sans rien après 40 ans", t: function (P, d) { return P.age >= 40 && d.estate <= 0; } },
     { id: "filante", ico: "⚡", n: "Étoile filante", d: "Mourir avant 30 ans", t: function (P) { return P.age < 30; } },
+    { id: "president", ico: "🏛️", n: "Chef(fe) de l'État", d: "Accéder à la plus haute fonction", t: function (P) { return !!P.pol && P.pol.lv >= 5; } },
     { id: "star", ico: "🌟", n: "Star", d: "Devenir une star (niveau 4)", t: function (P) { return !!P.fame && P.fame.lv >= 4; } },
     { id: "ordinaire", ico: "🌿", n: "Vie ordinaire", d: "Une vie tout simplement humaine", t: function () { return true; } }
   ];
@@ -9443,6 +9446,40 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     if (!cloudOn()) return "";
     return '<div class="card"><h3>🏆 ' + T("Classement mondial") + '</h3><p class="muted">' + T(AUTH ? "Ton meilleur score est envoyé automatiquement à chaque fin de vie." : "Connecte-toi pour inscrire tes scores.") + '</p><button class="btn" data-a="lb">' + T("Voir le classement") + "</button></div>";
   }
+
+  // ----- Politique -----
+  var POL_LV = ["Militant(e)", "Conseiller(ère) local(e)", "Maire", "Député(e)", "Ministre", "Chef(fe) de l'État"], POL_NEED = [15, 35, 55, 75, 90], POL_PAY = [0, 1500, 6000, 15000, 40000, 90000];
+  function polLv() { return P.pol ? P.pol.lv : -1; }
+  FN.polStart = function () { P.pol = { lv: 0, pop: 12, since: P.year }; log(T("Vous prenez votre carte dans un parti : début d'une carrière politique.")); };
+  FN.polCamp = function () { P.pol.pop = clamp(P.pol.pop + ri(7, 14), 0, 100); P.stress = clamp(P.stress + 4, 0, 100); };
+  FN.polGaffe = function () { P.pol.pop = clamp(P.pol.pop - ri(8, 15), 0, 100); P.stress = clamp(P.stress + 8, 0, 100); };
+  FN.polWin = function () { P.pol.lv++; P.pol.pop = clamp(P.pol.pop - 20, 0, 100); P.bonheur = clamp(P.bonheur + 10, 0, 100); log(TF("Élu(e) ! Vous devenez : {0}.", T(POL_LV[P.pol.lv]))); };
+  FN.polLose = function () { P.pol.pop = clamp(P.pol.pop - 15, 0, 100); P.bonheur = clamp(P.bonheur - 6, 0, 100); };
+  FN.polQuit = function () { P.pol = null; log(T("Vous quittez la vie politique.")); };
+  function polYear() {
+    if (!P.pol || P.jail > 0) return;
+    var m = P.pol, pay = POL_PAY[m.lv]; if (pay) { P.money += pay; log(TF("Votre mandat vous rapporte {0}.", money(pay))); }
+    m.pop = clamp(m.pop - 4 - m.lv, 0, 100);
+    if (m.lv >= 2 && Math.random() < 0.04 + m.lv * 0.01) { log(T("Une affaire éclabousse votre nom dans la presse.")); m.pop = clamp(m.pop - 25, 0, 100); P.stress = clamp(P.stress + 15, 0, 100); if (m.lv >= 3 && Math.random() < 0.25) { log(T("La justice vous rattrape.")); FN.jail1(); m.lv = Math.max(0, m.lv - 2); } }
+  }
+  CATS.push(["politique", "🏛️", "Politique"]);
+  A({ id: "polstart", cat: "politique", ico: "🏛️", n: "S'engager dans un parti", d: "Le début d'une carrière publique", age: [20, 80], ok: function (P) { return !P.pol && !(P.jail > 0); }, o: [o(100, "Vous adhérez à un parti et distribuez vos premiers tracts.", { fn: "polStart" })] });
+  A({ id: "polcamp", cat: "politique", ico: "📣", n: "Faire campagne", d: "Gagner en popularité", age: [20, 99], ok: function (P) { return !!P.pol && !(P.jail > 0); }, o: [o(75, "Meetings et poignées de main : votre popularité grimpe.", { fn: "polCamp" }), o(25, "Une gaffe fait le tour des réseaux.", { fn: "polGaffe" })] });
+  A({ id: "polelect", cat: "politique", ico: "🗳️", n: "Se présenter à l'élection", d: "Il faut assez de popularité", age: [20, 99], ok: function (P) { return !!P.pol && P.pol.lv < 5 && P.pol.pop >= POL_NEED[P.pol.lv] && !(P.jail > 0); }, o: [o(function (P) { return 30 + P.pol.pop * 0.5 - P.pol.lv * 4; }, "Victoire dans les urnes !", { fn: "polWin" }), o(function (P) { return 70 - P.pol.pop * 0.5 + P.pol.lv * 4; }, "Défaite : les électeurs ont choisi un autre.", { fn: "polLose" })] });
+  A({ id: "polquit", cat: "politique", ico: "🚪", n: "Quitter la politique", d: "Retour à la vie privée", age: [20, 100], ok: function (P) { return !!P.pol; }, o: [o(100, "Vous rendez votre mandat.", { fn: "polQuit", bonheur: 3 })] });
+  function polCard() {
+    if (!P.pol) return ""; var m = P.pol;
+    return '<div class="card"><h3>🏛️ ' + T("Politique") + '</h3><div class="pr"><div class="ic">🎖️</div><div class="tx">' + T(POL_LV[m.lv]) + "<small>" + TF("Depuis {0}", m.since) + "</small></div></div>" + '<div class="pr"><div class="ic">👍</div><div class="tx">' + T("Popularité") + (m.lv < 5 ? "<small>" + TF("Élection possible à {0}", POL_NEED[m.lv]) + "</small>" : "") + "</div>" + bar(m.pop) + "</div></div>";
+  }
+  // ----- Prison : actions possibles derrière les barreaux -----
+  FN.jailEscape = function () { P.jail = 0; P.crim += 1; P.flags.exCon = P.year; log(T("Évasion réussie : vous voilà en cavale.")); P.stress = clamp(P.stress + 15, 0, 100); };
+  FN.jailEscapeFail = function () { P.jail += 2; P.stress = clamp(P.stress + 10, 0, 100); };
+  FN.jailGood = function () { P.jail = Math.max(1, P.jail - 1); };
+  FN.jailAppeal = function () { P.jail = Math.max(1, P.jail - ri(1, 3)); };
+  A({ id: "jailescape", cat: "risque", jail: true, ico: "🪂", n: "Tenter de s'évader", d: "Quitte ou double", age: [14, 90], o: [o(18, "Vous passez entre les mailles : vous êtes dehors !", { fn: "jailEscape" }), o(82, "Évasion ratée : peine allongée.", { fn: "jailEscapeFail", sante: -6 })] });
+  A({ id: "jailgood", cat: "risque", jail: true, ico: "🤝", n: "Bonne conduite", d: "Gagner une remise de peine", age: [14, 100], o: [o(50, "Les gardiens apprécient : un an de moins.", { fn: "jailGood", stress: -3 }), o(50, "Rien ne change, mais le temps passe plus doucement.", { stress: -3 })] });
+  A({ id: "jailappeal", cat: "risque", jail: true, ico: "⚖️", n: "Faire appel", d: "Avocat : 3 000", c: 3000, age: [14, 100], o: [o(40, "L'appel aboutit : la peine est réduite.", { fn: "jailAppeal", bonheur: 5 }), o(60, "L'appel est rejeté.", { stress: 6 })] });
+  A({ id: "jailstudy", cat: "esprit", jail: true, ico: "📚", n: "Étudier en cellule", d: "Se reconstruire", age: [14, 100], o: [o(100, "Vous lisez et apprenez : un avenir se dessine.", { esprit: 6, bonheur: 2 })] });
 
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }

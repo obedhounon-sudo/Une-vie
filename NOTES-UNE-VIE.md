@@ -57,3 +57,5 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Arbre généalogique (carte dans Moi : ancêtres G.hist, partenaire, enfants).
 - Classement mondial : table Supabase public.uv_scores (RLS : lecture publique, écriture par son propriétaire), lbSubmit() à chaque fin de vie (compte requis), lbShow() / lbCard() dans Moi.
 - Animaux, voitures et permis existaient déjà.
+- Politique (P.pol : Militant → Chef de l'État, popularité, élections, affaires ; polYear) + ruban/défi Président.
+- Prison : actions limitées (évasion, bonne conduite, appel, étudier ; propriété a.jail) ; 1 action/an en prison.
