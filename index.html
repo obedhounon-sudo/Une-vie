@@ -87,6 +87,85 @@
   input[type=text], input:not([type]), select { width: 100%; font-size: 15px; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-family: inherit; }
   input[type=range] { accent-color: var(--accent); }
   textarea { width: 100%; height: 70px; font-size: 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); padding: 6px; }
+
+  /* Interface mobile compacte : typographie plus discrète et navigation horizontale */
+  #hdr { padding: 8px 13px 5px; }
+  #hdr .nm, #hdr .mo { font-size: 18px; }
+  #stats { padding: 3px 13px 6px; gap: 5px 8px; }
+  #main { padding: 3px 12px 12px; font-size: 13px; }
+  .card { padding: 10px; margin: 7px 0; }
+  .card h3 { font-size: 15px; }
+  .card p { font-size: 13px; line-height: 1.35; }
+  .btn { font-size: 13px; padding: 9px 11px; }
+  .btn.big { font-size: 15px; padding: 12px; }
+  .btn small, .btn .r { font-size: 10px; }
+  .muted { font-size: 11px; }
+  .log { font-size: 12px; }
+  .sec-t { font-size: 10px; }
+  .chip { font-size: 11px; }
+  .pr { font-size: 13px; }
+  .pr .ic { font-size: 21px; }
+  .av { font-size: 30px; width: 48px; height: 48px; }
+  .av i { font-size: 16px; width: 21px; height: 21px; }
+  #modal { padding: 15px 13px 18px; }
+  #modal .ico { font-size: 34px; }
+  #modal h2 { font-size: 19px; }
+  #modal .tx { font-size: 14px; line-height: 1.4; }
+  input[type=text], input:not([type]), select { font-size: 14px; padding: 9px 10px; }
+
+  #tabs {
+    display: flex;
+    flex: 0 0 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    cursor: grab;
+    overscroll-behavior-x: contain;
+  }
+  #tabs::-webkit-scrollbar { display: none; }
+  #tabs button {
+    flex: 0 0 76px;
+    min-width: 76px;
+    padding: 6px 2px 5px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  #tabs button span { font-size: 17px; }
+
+
+  /* Finition tactile, accessibilité et confort sur petits écrans */
+  #tabs {
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    padding-bottom: max(3px, env(safe-area-inset-bottom));
+  }
+  #tabs button {
+    scroll-snap-align: center;
+    min-height: 48px;
+    flex: 0 0 clamp(68px, 20vw, 78px);
+    transition: color .16s ease, background-color .16s ease;
+  }
+  #tabs button:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  #tabs button.on { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  #main { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .card, .btn, #modal { overflow-wrap: anywhere; }
+  @media (max-width: 380px) {
+    #hdr { padding-left: 10px; padding-right: 10px; }
+    #stats { padding-left: 10px; padding-right: 10px; }
+    #main { padding-left: 9px; padding-right: 9px; }
+    .card { padding: 9px; }
+    .btn { gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -9067,7 +9146,9 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   function render() {
     if (!P) { renderStart(); return; }
     renderHead();
-    $("tabs").innerHTML = TABS.map(function (t) { return '<button data-a="tab:' + t[0] + '" class="' + (TAB === t[0] ? "on" : "") + '"><span>' + t[1] + "</span>" + T(t[2]) + "</button>"; }).join("");
+    var tabsScroll = $("tabs").scrollLeft;
+    $("tabs").innerHTML = TABS.map(function (t) { var active = TAB === t[0]; return '<button type="button" role="tab" aria-selected="' + active + '" data-a="tab:' + t[0] + '" class="' + (active ? "on" : "") + '"><span aria-hidden="true">' + t[1] + "</span>" + T(t[2]) + "</button>"; }).join("");
+    $("tabs").scrollLeft = tabsScroll;
     var f = { vie: tabVie, actions: tabActions, carriere: tabCarriere, rel: tabRel, patri: tabPatri, moi: tabMoi }[TAB];
     var sc = resetScroll ? 0 : $("main").scrollTop, html; resetScroll = false;
     try { html = f(); } catch (e) { html = '<div class="card"><h3>⚠️</h3><p>' + esc(String(e && e.message || e)) + '</p><button class="btn sec" data-a="tab:vie">' + T("Retour") + "</button></div>"; }
