@@ -45,7 +45,7 @@ jobs:
         run: |
           D=android/app/src/main/java/com/obedklein/cvexpress
           ls $D
-          for f in UnityAdsPlugin MainActivity; do sed 's/com.obedklein.uneviejeu/com.obedklein.cvexpress/' ../android-plugin/$f.java > $D/$f.java; done
+          for f in UnityAdsPlugin MainActivity; do sed 's/com.uneviejeu.simulation/com.obedklein.cvexpress/' ../android-plugin/$f.java > $D/$f.java; done
           sed -i '/AdmobPlugin/d' $D/MainActivity.java
           python3 - <<'PY'
           p='android/app/build.gradle'; s=open(p).read()

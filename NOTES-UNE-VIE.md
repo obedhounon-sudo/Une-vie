@@ -63,3 +63,4 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Émigration (action Loisirs, change de pays) + ruban Expatrié(e).
 - Mise à jour : APP_VER dans index.html (59) + version.json à la racine ({latest, url}). L'app (Android seulement) lit https://obedhounon-sudo.github.io/Une-vie/version.json ; si latest > APP_VER, bouton « Mettre à jour » → Uptodown. RÈGLE : après avoir publié un APK sur Uptodown, incrémenter APP_VER dans le code de la version suivante et mettre version.json.latest = APP_VER de la version publiée sur Uptodown.
 - Récompense quotidienne : G.daily {last, streak}, cycle 7 jours [1,1,2,2,3,3,8] ⭐ (+500 en vie le jour 7), fenêtre au lancement + carte dans Moi. APP_VER = 60.
+- PACKAGE : l'APK Une Vie doit garder com.uneviejeu.simulation (Uptodown refuse com.obedklein.uneviejeu). Les workflows des autres apps copient android-plugin en remplaçant ce nom.
