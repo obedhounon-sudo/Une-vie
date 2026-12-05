@@ -834,6 +834,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.mob) mobYear();
     if (P.fame) fameYear();
     if (P.pol) polYear();
+    if (P.mil) milYear();
     else if (!P.retired && !P.school && P.age >= 18 && P.age < RETIRE_AGE) P.unemp++;
     if (!P.retired && P.age >= RETIRE_FORCED) retire();
     // 4) santé et relations
@@ -9247,7 +9248,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += lbCard() + chalCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
     h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
@@ -9358,6 +9359,9 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     { id: "sage", ico: "🧓", n: "Vieux sage", d: "Mourir à 90 ans ou plus", t: function (P) { return P.age >= 90; } },
     { id: "fauche", ico: "🪙", n: "Sans un sou", d: "Mourir sans rien après 40 ans", t: function (P, d) { return P.age >= 40 && d.estate <= 0; } },
     { id: "filante", ico: "⚡", n: "Étoile filante", d: "Mourir avant 30 ans", t: function (P) { return P.age < 30; } },
+    { id: "general", ico: "🎖️", n: "Général", d: "Atteindre le sommet de l'armée", t: function (P) { return !!P.mil && P.mil.lv >= 5; } },
+    { id: "veteran", ico: "🏅", n: "Vétéran", d: "Blessé(e) au service de l'armée", t: function (P) { return !!P.flags.vet; } },
+    { id: "expat", ico: "✈️", n: "Expatrié(e)", d: "Émigrer au moins une fois", t: function (P) { return !!P.flags.emig; } },
     { id: "president", ico: "🏛️", n: "Chef(fe) de l'État", d: "Accéder à la plus haute fonction", t: function (P) { return !!P.pol && P.pol.lv >= 5; } },
     { id: "star", ico: "🌟", n: "Star", d: "Devenir une star (niveau 4)", t: function (P) { return !!P.fame && P.fame.lv >= 4; } },
     { id: "ordinaire", ico: "🌿", n: "Vie ordinaire", d: "Une vie tout simplement humaine", t: function () { return true; } }
@@ -9480,6 +9484,39 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "jailgood", cat: "risque", jail: true, ico: "🤝", n: "Bonne conduite", d: "Gagner une remise de peine", age: [14, 100], o: [o(50, "Les gardiens apprécient : un an de moins.", { fn: "jailGood", stress: -3 }), o(50, "Rien ne change, mais le temps passe plus doucement.", { stress: -3 })] });
   A({ id: "jailappeal", cat: "risque", jail: true, ico: "⚖️", n: "Faire appel", d: "Avocat : 3 000", c: 3000, age: [14, 100], o: [o(40, "L'appel aboutit : la peine est réduite.", { fn: "jailAppeal", bonheur: 5 }), o(60, "L'appel est rejeté.", { stress: 6 })] });
   A({ id: "jailstudy", cat: "esprit", jail: true, ico: "📚", n: "Étudier en cellule", d: "Se reconstruire", age: [14, 100], o: [o(100, "Vous lisez et apprenez : un avenir se dessine.", { esprit: 6, bonheur: 2 })] });
+
+  // ----- Armée -----
+  var MIL_LV = ["Recrue", "Soldat", "Sergent", "Lieutenant", "Colonel", "Général"], MIL_NEED = [10, 25, 45, 65, 85], MIL_PAY = [900, 1800, 3200, 6500, 14000, 30000];
+  function milLv() { return P.mil ? P.mil.lv : -1; }
+  FN.milStart = function () { P.mil = { lv: 0, glory: 5, since: P.year }; if (P.job) { P.job = null; log(T("Vous quittez votre emploi civil pour l'uniforme.")); } log(T("Vous signez votre engagement dans l'armée.")); };
+  FN.milMission = function () { P.mil.glory = clamp(P.mil.glory + ri(6, 12), 0, 100); P.stress = clamp(P.stress + 8, 0, 100); P.sante = clamp(P.sante - 4, 0, 100); };
+  FN.milWound = function () { P.mil.glory = clamp(P.mil.glory + 8, 0, 100); P.sante = clamp(P.sante - ri(18, 35), 0, 100); P.stress = clamp(P.stress + 18, 0, 100); P.flags.vet = P.year; };
+  FN.milPromo = function () { P.mil.lv++; P.mil.glory = clamp(P.mil.glory - 12, 0, 100); P.bonheur = clamp(P.bonheur + 7, 0, 100); log(TF("Promotion militaire : {0}.", T(MIL_LV[P.mil.lv]))); };
+  FN.milQuit = function () { var pen = P.mil.lv >= 2 ? Math.round(MIL_PAY[P.mil.lv] * 3) : 0; P.mil = null; if (pen) { P.money += pen; log(TF("Prime de départ : {0}.", money(pen))); } log(T("Vous quittez l'armée.")); };
+  function milYear() {
+    if (!P.mil || P.jail > 0) return;
+    var m = P.mil; P.money += MIL_PAY[m.lv]; log(TF("Votre solde militaire : {0}.", money(MIL_PAY[m.lv])));
+    P.stress = clamp(P.stress + 3, 0, 100); P.forme = clamp((P.forme || 50) + 1, 0, 100);
+    if (Math.random() < 0.03 + m.lv * 0.005) { log(T("Une opération tourne mal : vous êtes blessé(e).")); FN.milWound(); }
+  }
+  CATS.push(["armee", "🎖️", "Armée"]);
+  A({ id: "milstart", cat: "armee", ico: "🪖", n: "S'engager dans l'armée", d: "Discipline, solde, uniforme", age: [18, 38], ok: function (P) { return !P.mil && !(P.jail > 0) && P.sante >= 40; }, o: [o(80, "Le centre de recrutement vous accepte.", { fn: "milStart" }), o(20, "Refusé(e) à la visite médicale.", { stress: 4 })] });
+  A({ id: "milmission", cat: "armee", ico: "🛡️", n: "Partir en mission", d: "Gloire, danger", age: [18, 65], ok: function (P) { return !!P.mil && !(P.jail > 0); }, o: [o(70, "Mission réussie : votre réputation grandit.", { fn: "milMission" }), o(30, "Vous êtes blessé(e) au combat mais décoré(e).", { fn: "milWound" })] });
+  A({ id: "milpromo", cat: "armee", ico: "🎖️", n: "Demander un galon", d: "Il faut assez de gloire", age: [18, 70], ok: function (P) { return !!P.mil && P.mil.lv < 5 && P.mil.glory >= MIL_NEED[P.mil.lv] && !(P.jail > 0); }, o: [o(75, "L'état-major valide votre promotion.", { fn: "milPromo" }), o(25, "Pas de poste disponible cette année.", { stress: 4 })] });
+  A({ id: "milquit", cat: "armee", ico: "🚪", n: "Quitter l'armée", d: "Retour à la vie civile", age: [18, 100], ok: function (P) { return !!P.mil; }, o: [o(100, "Vous rendez l'uniforme.", { fn: "milQuit", bonheur: 2 })] });
+  function milCard() {
+    if (!P.mil) return ""; var m = P.mil;
+    return '<div class="card"><h3>🎖️ ' + T("Armée") + '</h3><div class="pr"><div class="ic">🪖</div><div class="tx">' + T(MIL_LV[m.lv]) + "<small>" + TF("Depuis {0}", m.since) + "</small></div></div>" + '<div class="pr"><div class="ic">🏅</div><div class="tx">' + T("Gloire militaire") + (m.lv < 5 ? "<small>" + TF("Promotion à {0}", MIL_NEED[m.lv]) + "</small>" : "") + "</div>" + bar(m.glory) + "</div></div>";
+  }
+  // ----- Émigration -----
+  FN.emigrate = function () {
+    var others = COUNTRIES.filter(function (c) { return c.id !== P.country; }), c = pick(others);
+    P.country = c.id; CCODE = c.id; P.flags.emig = (P.flags.emig || 0) + 1; P.bonheur = clamp(P.bonheur + 5, 0, 100); P.stress = clamp(P.stress + 8, 0, 100);
+    P.friends.forEach(function (f) { f.bond = Math.max(0, f.bond - 15); });
+    if (P.job) { P.job = null; log(T("Vous perdez votre emploi en quittant le pays.")); }
+    log(TF("Vous émigrez : nouvelle vie en {0} {1}.", c.flag, c.n));
+  };
+  A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }

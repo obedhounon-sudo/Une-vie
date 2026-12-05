@@ -59,3 +59,5 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Animaux, voitures et permis existaient déjà.
 - Politique (P.pol : Militant → Chef de l'État, popularité, élections, affaires ; polYear) + ruban/défi Président.
 - Prison : actions limitées (évasion, bonne conduite, appel, étudier ; propriété a.jail) ; 1 action/an en prison.
+- Armée (P.mil : Recrue → Général, gloire, solde, blessures ; milYear) + rubans Général/Vétéran.
+- Émigration (action Loisirs, change de pays) + ruban Expatrié(e).
