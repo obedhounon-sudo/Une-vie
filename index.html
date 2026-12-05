@@ -425,7 +425,7 @@ var EN = {}, ES = {}, PT = {};
       q.mother.bond = 70; q.father.bond = 65; q.mother.alive = true; q.father.alive = true;
       q.mother.age = q.age + q.mother.age; q.father.age = q.age + q.father.age;
     }
-    if (heir) { q.edu = heir.edu; q.skills = heir.skills || {}; q.friends = heir.friends || []; q.partner = heir.partner || null; q.kids = heir.kids || []; q.sante = heir.sante; q.esprit = heir.esprit; q.charme = heir.charme; q.forme = heir.forme; }
+    if (heir) { q.edu = heir.edu; q.skills = heir.skills || {}; q.friends = heir.friends || []; q.partner = heir.partner || null; q.kids = heir.kids || []; q.sante = heir.sante; q.esprit = heir.esprit; q.charme = heir.charme; q.forme = heir.forme; q.familyLegacy = heir.familyLegacy || null; }
     q.traits = [];
     if (heir && heir.traits && heir.traits.length) q.traits.push(heir.traits[0]);
     while (q.traits.length < 2) { var tt = pick(TRAITS).id; if (q.traits.indexOf(tt) < 0) q.traits.push(tt); }
@@ -438,7 +438,13 @@ var EN = {}, ES = {}, PT = {};
     if (q.traits.indexOf("charismatique") >= 0) q.charme = clamp(q.charme + 12, 5, 100);
     P = q;
     if (!heir) log(TF("{0} naît dans une {1}.", q.name, T(cls.n)));
-    else log(TF("{0} reprend le flambeau de la famille {1}.", q.first, last));
+    else {
+      log(TF("{0} reprend le flambeau de la famille {1}.", q.first, last));
+      if (q.businesses && q.businesses.length) {
+        var inheritedDebt = q.businesses.reduce(function (sum, b) { return sum + (b.loan ? Math.max(0, Number(b.loan.balance) || 0) : 0); }, 0);
+        log(TF("{0} entreprise(s) familiale(s) sont transmises à la nouvelle génération.", q.businesses.length) + (inheritedDebt ? " " + TF("Les crédits professionnels restants représentent {0}.", money(inheritedDebt)) : ""));
+      }
+    }
     setSchoolForAge();
     return q;
   }
@@ -1034,7 +1040,24 @@ var EN = {}, ES = {}, PT = {};
     var dad = P.g === "h" ? { name: P.name, age: P.age, bond: 0, alive: false } : other || { name: firstName("h") + " " + P.last, age: P.age, bond: 50, alive: false };
     var mixedEdu = k.age >= 22 ? Math.min(6, Math.max(2, P.edu - 1 + ri(0, 1))) : k.age >= 18 ? 3 : k.age >= 15 ? 2 : k.age >= 11 ? 1 : 0;
     var cl = d.estate > 400000 ? "aisee" : d.estate > 60000 ? "moyenne" : "modeste";
-    var heir = { country: P.country, skin: P.skin, diff: P.diff, traits: P.traits ? [pick(P.traits)] : [], first: k.name, last: P.last, g: k.g, age: k.age, gen: P.gen + 1, cls: cl, money: share, edu: mixedEdu, fam: { mother: mom, father: dad }, skills: {}, friends: [], partner: null, kids: [], businesses: (P.businesses || []).map(function (b) { return { id: b.id, level: b.level, rep: b.rep, years: b.years, boost: 0 }; }),
+    var inheritedBusinesses = (P.businesses || []).map(function (b) {
+      return {
+        id: b.id, level: b.level, rep: b.rep, years: b.years, boost: 0,
+        staff: b.staff || 0, quality: b.quality || 50, tech: b.tech || 0,
+        rivalry: b.rivalry || 12, contract: 0,
+        founder: b.founder || P.name, inheritedFrom: P.name, generation: P.gen + 1,
+        loan: b.loan ? {
+          balance: Math.max(0, Number(b.loan.balance) || 0),
+          rate: clamp(Number(b.loan.rate) || 0, 0, 1),
+          yearsLeft: Math.max(0, Math.floor(Number(b.loan.yearsLeft) || 0)),
+          payment: Math.max(0, Number(b.loan.payment) || 0),
+          missed: Math.max(0, Math.floor(Number(b.loan.missed) || 0)),
+          original: Math.max(0, Number(b.loan.original) || Number(b.loan.balance) || 0)
+        } : null
+      };
+    });
+    var heir = { country: P.country, skin: P.skin, diff: P.diff, traits: P.traits ? [pick(P.traits)] : [], first: k.name, last: P.last, g: k.g, age: k.age, gen: P.gen + 1, cls: cl, money: share, edu: mixedEdu, fam: { mother: mom, father: dad }, skills: {}, friends: [], partner: null, kids: [], businesses: inheritedBusinesses,
+      familyLegacy: { founder: P.familyLegacy && P.familyLegacy.founder ? P.familyLegacy.founder : P.name, generation: P.gen + 1, inheritedFrom: P.name },
       sante: clamp(P.sante * 0.4 + 40 + ri(-8, 8), 30, 100), esprit: clamp(P.esprit * 0.5 + 25 + ri(-10, 12), 15, 100), charme: clamp(P.charme * 0.5 + 25 + ri(-10, 12), 10, 100), forme: clamp(65 + ri(-10, 10), 25, 100) };
     return heir;
   }
@@ -1153,9 +1176,21 @@ var EN = {}, ES = {}, PT = {};
     if (!q.props) q.props = [];
     if (q.owned && !q.homeYear) q.homeYear = q.year;
     if (!Array.isArray(q.businesses)) q.businesses = [];
+    if (q.familyLegacy === undefined) q.familyLegacy = null;
     q.businesses.forEach(function (b) {
       if (!b || typeof b !== "object") return;
       if (b.loan === undefined) b.loan = null;
+      if (b.founder === undefined) b.founder = null;
+      if (b.inheritedFrom === undefined) b.inheritedFrom = null;
+      if (b.generation === undefined) b.generation = q.gen || 1;
+      if (b.loan) {
+        b.loan.balance = Math.max(0, Number(b.loan.balance) || 0);
+        b.loan.rate = clamp(Number(b.loan.rate) || 0, 0, 1);
+        b.loan.yearsLeft = Math.max(0, Math.floor(Number(b.loan.yearsLeft) || 0));
+        b.loan.payment = Math.max(0, Number(b.loan.payment) || 0);
+        b.loan.missed = Math.max(0, Math.floor(Number(b.loan.missed) || 0));
+        b.loan.original = Math.max(0, Number(b.loan.original) || b.loan.balance);
+      }
       if (b.staff === undefined) b.staff = 0;
       if (b.quality === undefined) b.quality = 50;
       if (b.tech === undefined) b.tech = 0;
@@ -9800,10 +9835,12 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var d = afterDeath(); saveAll();
     var kids = heirOptions();
     var h = '<div class="ico">🕊️</div><h2>' + esc(P.name) + "</h2><div class=\"tx\" style=\"text-align:center\">" + TF("Décédé(e) à {0} ans ({1}) des suites de : {2}.", d.age, d.year, d.cause) + "</div>";
-    h += '<div class="card"><p style="font-family:var(--display);font-style:italic">' + esc(obituary()) + "</p></div>" + ribbonBlock(d) + chalLine(d) + lifeChart() + '<div class="card"><p>' + TF("Bonheur moyen : {0}/100", d.avgH) + "</p><p>" + TF("Patrimoine transmis : {0}", money(d.estate)) + "</p><p>" + TF("Score de vie : <b>{0}</b>", d.score) + "</p><p>" + TF("Points d'héritage gagnés : <b>+{0} ⭐</b>", d.pts) + "</p></div>";
+    var familyBusinesses = P.businesses || [];
+    var familyBusinessDebt = familyBusinesses.reduce(function (sum, b) { return sum + (b.loan ? Math.max(0, Number(b.loan.balance) || 0) : 0); }, 0);
+    h += '<div class="card"><p style="font-family:var(--display);font-style:italic">' + esc(obituary()) + "</p></div>" + ribbonBlock(d) + chalLine(d) + lifeChart() + '<div class="card"><p>' + TF("Bonheur moyen : {0}/100", d.avgH) + "</p><p>" + TF("Patrimoine transmis : {0}", money(d.estate)) + "</p><p>" + TF("Entreprises familiales à transmettre : {0}", familyBusinesses.length) + "</p>" + (familyBusinessDebt ? "<p>" + TF("Crédits professionnels à reprendre : {0}", money(familyBusinessDebt)) + "</p>" : "") + "<p>" + TF("Score de vie : <b>{0}</b>", d.score) + "</p><p>" + TF("Points d'héritage gagnés : <b>+{0} ⭐</b>", d.pts) + "</p></div>";
     if (kids.length) {
       h += '<div class="sec-t">' + T("Continuer avec un héritier") + "</div>";
-      kids.forEach(function (i) { var k = P.kids[i]; h += '<button class="btn" data-m="heir' + i + '"><span>' + (k.g === "f" ? "👧" : "👦") + " " + esc(k.name) + "<small>" + TF("{0} ans", k.age) + '</small></span><span class="r">' + money(Math.round(d.estate * 0.75 / P.kids.length)) + "</span></button>"; });
+      kids.forEach(function (i) { var k = P.kids[i]; h += '<button class="btn" data-m="heir' + i + '"><span>' + (k.g === "f" ? "👧" : "👦") + " " + esc(k.name) + "<small>" + TF("{0} ans", k.age) + (familyBusinesses.length ? " · " + TF("{0} entreprise(s) à reprendre", familyBusinesses.length) : "") + (familyBusinessDebt ? " · " + TF("crédits : {0}", money(familyBusinessDebt)) : "") + '</small></span><span class="r">' + money(Math.round(Math.max(0, d.estate - businessesValue()) * 0.75 / Math.max(1, P.kids.length))) + "</span></button>"; });
     }
     if (TM.length) h += '<button class="btn sec" data-m="rewind">⏪ ' + T("Remonter d'un an") + "</button>";
     h += '<button class="btn sec" data-m="share">📤 ' + T("Partager ma vie") + '</button><button class="btn sec" data-m="fresh">' + T("Nouvelle famille (menu)") + "</button>";
