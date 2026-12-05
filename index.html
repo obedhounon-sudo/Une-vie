@@ -710,9 +710,10 @@ var EN = {}, ES = {}, PT = {};
   }
   function closeBusiness(i) {
     var b = (P.businesses || [])[i]; if (!b) return;
-    var d = businessDef(b.id), resale = Math.round(businessValue(b) * 0.72), balance = b.loan ? b.loan.balance : 0;
-    P.money += resale - balance;
-    if (resale < balance) { P.debt += balance - resale; log(TF("La revente de {0} ne couvre pas son crédit : le solde devient une dette personnelle de {1}.", T(d.n), money(balance - resale))); }
+    var d = businessDef(b.id), resale = Math.round(businessValue(b) * 0.72), balance = b.loan ? Math.max(0, b.loan.balance) : 0;
+    var netSale = resale - balance;
+    if (netSale >= 0) P.money += netSale;
+    else { P.debt += -netSale; log(TF("La revente de {0} ne couvre pas son crédit : le solde devient une dette personnelle de {1}.", T(d.n), money(-netSale))); }
     P.businesses.splice(i, 1);
     log(TF("Vous revendez {0} pour {1}, avant règlement du financement.", T(d.n), money(resale)));
   }
