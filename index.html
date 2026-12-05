@@ -833,6 +833,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.job && !P.jail) workYear();
     if (P.mob) mobYear();
     if (P.fame) fameYear();
+    if (P.tont) tontYear();
     if (P.pol) polYear();
     if (P.mil) milYear();
     else if (!P.retired && !P.school && P.age >= 18 && P.age < RETIRE_AGE) P.unemp++;
@@ -866,7 +867,7 @@ var EN = {}, ES = {}, PT = {};
   // enregistre la mort (points d'héritage, historique) une seule fois, quand le joueur quitte l'écran de décès
   function commitDeath() {
     var d = P && P.dead; if (!d || d.committed) return;
-    d.committed = true; G.rib = G.rib || {}; (d.rib || []).forEach(function (id) { G.rib[id] = (G.rib[id] || 0) + 1; }); G.legacy += d.pts; G.lives++; try { lbSubmit(d); } catch (e) {}  aiNewLife(); G.best = Math.max(G.best, d.score);
+    d.committed = true; G.karmaLast = karmaScore(); G.rib = G.rib || {}; (d.rib || []).forEach(function (id) { G.rib[id] = (G.rib[id] || 0) + 1; }); G.legacy += d.pts; G.lives++; try { lbSubmit(d); } catch (e) {}  aiNewLife(); G.best = Math.max(G.best, d.score);
     G.hist.unshift({ n: P.name, a: P.age, s: d.score, y: P.startYear, g: P.gen }); if (G.hist.length > 12) G.hist.pop();
     checkAch(true);
   }
@@ -1308,6 +1309,7 @@ var EN = {}, ES = {}, PT = {};
     var ev = { t: a.n, ch: [{ c: a.c || 0, o: a.o }] };
     var r = resolveChoice(ev, 0);
     if (a.id === "fete" && has("fetard")) { P.bonheur = clamp(P.bonheur + 3, 0, 100); P.sante = clamp(P.sante - 1, 0, 100); r.chips.push({ k: "bonheur", d: 3 }); }
+    if (KARMA_GOOD.test(a.id)) P.flags.good = (P.flags.good || 0) + 1;
     return { title: a.n, ico: a.ico, text: r.text, chips: r.chips };
   }
   // ---------- Patrimoine ----------
@@ -9248,7 +9250,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += admCard() + updCard() + dailyCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += tontCard() + journalCard() + admCard() + updCard() + dailyCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
     h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
@@ -9519,7 +9521,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
   // ----- Mise à jour -----
-  var APP_VER = 64, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
+  var APP_VER = 65, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
   function isNativeApp() { try { var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } }
   function updCheck(manual) {
     if (UPD.busy) return; UPD.busy = true;
@@ -9604,6 +9606,61 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "benevole2", cat: "social", ico: "🤲", n: "Distribuer des repas aux démunis", d: "Un geste qui compte", age: [12, 100], o: [o(70, "Les sourires valent tout l'or du monde.", { bonheur: 7, stress: -5 }), o(30, "Une rencontre marquante vous touche profondément.", { bonheur: 5, esprit: 2 })] });
   A({ id: "marathon2", cat: "sante", ico: "🏃", n: "Courir un semi-marathon", d: "Un vrai défi sportif", age: [16, 65], ok: function (P) { return P.sante >= 50; }, o: [o(75, "Vous franchissez la ligne : fierté et forme au top !", { forme: 8, sante: 4, bonheur: 8 }), o(25, "Vous abandonnez au 15e km, courbaturé(e).", { forme: 2, sante: -4, stress: 4 })] });
 
+  // ----- Karma et réincarnation -----
+  var KARMA_GOOD = /benevol|don\b|charit|aide|repas|^foi$|pelerin|parents|solidar|orphelin|mentor/;
+  function karmaScore(pp) {
+    pp = pp || P; var f = pp.flags || {};
+    var k = (f.good || 0) * 6 - (pp.crim || 0) * 9 - (pp.mob ? 12 + pp.mob.rank * 4 : 0) + Math.min(20, (pp.kids || []).length * 5) + (pp.age >= 70 ? 6 : 0) - (f.mobster ? 6 : 0);
+    return Math.max(-100, Math.min(100, Math.round(k)));
+  }
+  function karmaTier(k) { return k >= 50 ? ["Âme éclairée", "🌟", "+8 santé, esprit et bonheur au départ"] : k >= 15 ? ["Âme sereine", "🕊️", "+4 santé, esprit et bonheur au départ"] : k > -15 ? ["Âme ordinaire", "🌿", "Aucun bonus ni malus"] : ["Âme tourmentée", "🌑", "Départ plus stressé, mais une soif de rédemption"]; }
+  function karmaBlock(d) {
+    var k = karmaScore(), t = karmaTier(k);
+    return '<div class="card" style="text-align:center"><div style="font-size:44px">' + t[1] + "</div><h3 style=\"margin:4px 0\">☯️ " + TF("Karma : {0}", k) + " · " + T(t[0]) + '</h3><p class="muted">' + T("Votre prochaine vie en gardera la trace.") + "</p></div>";
+  }
+  function applyReincarnation(k) {
+    if (k === undefined || k === null) return;
+    var t = karmaTier(k)[0], b = t === "Âme éclairée" ? 8 : t === "Âme sereine" ? 4 : 0;
+    if (b) { P.sante = clamp(P.sante + b, 0, 100); P.esprit = clamp(P.esprit + b, 0, 100); P.bonheur = clamp(P.bonheur + b, 0, 100); }
+    if (t === "Âme tourmentée") { P.stress = clamp(P.stress + 10, 0, 100); P.flags.redemption = 1; }
+    P.flags.reinc = k; log(TF("Une âme se réincarne : {0}.", T(t)));
+  }
+  function reincCard(cr) {
+    if (G.karmaLast === undefined || G.karmaLast === null) return "";
+    var t = karmaTier(G.karmaLast);
+    return '<div class="card"><h3>☯️ ' + T("Réincarnation") + '</h3><div class="pr"><div class="ic">' + t[1] + '</div><div class="tx">' + T(t[0]) + " (" + G.karmaLast + ")<small>" + T(t[2]) + "</small></div></div></div>";
+  }
+  // ----- Tontine -----
+  FN.tontJoin = function () { var mise = Math.round(Math.max(200, Math.min(P.money * 0.08, 20000)) / 50) * 50; P.tont = { mise: mise, turn: ri(2, 9), yr: 0, paid: 0, got: false }; log(TF("Vous rejoignez une tontine de 10 membres : {0} par an.", money(mise))); };
+  FN.tontQuit = function () { var t = P.tont; P.tont = null; log(TF("Vous quittez la tontine : vous perdez vos cotisations ({0}).", money(t ? t.paid : 0))); P.stress = clamp(P.stress + 4, 0, 100); };
+  function tontYear() {
+    var t = P.tont; if (!t) return; t.yr++;
+    if (P.money >= t.mise) { P.money -= t.mise; t.paid += t.mise; }
+    else { log(T("Vous n'avez pas pu cotiser cette année : le groupe vous met la pression.")); P.stress = clamp(P.stress + 6, 0, 100); t.turn += 1; }
+    if (!t.got && t.yr >= t.turn) {
+      t.got = true;
+      if (Math.random() < 0.12) { log(T("Le trésorier de la tontine a disparu avec la caisse…")); P.stress = clamp(P.stress + 14, 0, 100); P.bonheur = clamp(P.bonheur - 8, 0, 100); P.tont = null; return; }
+      var pay = t.mise * 10; P.money += pay; log(TF("C'est votre tour : la tontine vous verse {0} !", money(pay))); P.bonheur = clamp(P.bonheur + 8, 0, 100);
+    }
+    if (t.yr >= 10) { log(T("La tontine arrive à son terme.")); P.tont = null; }
+  }
+  A({ id: "tontjoin", cat: "travail", ico: "🤝", n: "Rejoindre une tontine", d: "10 membres, un tour pour chacun", age: [18, 95], ok: function (P) { return !P.tont && P.money >= 300; }, o: [o(100, "Vous entrez dans une tontine de 10 personnes.", { fn: "tontJoin", bonheur: 2 })] });
+  A({ id: "tontquit", cat: "travail", ico: "🚪", n: "Quitter la tontine", d: "Vous perdez vos cotisations", age: [18, 100], ok: function (P) { return !!P.tont; }, o: [o(100, "Vous quittez le groupe.", { fn: "tontQuit" })] });
+  function tontCard() {
+    if (!P.tont) return ""; var t = P.tont;
+    return '<div class="card"><h3>🤝 ' + T("Tontine") + '</h3><div class="pr"><div class="ic">💶</div><div class="tx">' + TF("{0} par an", money(t.mise)) + "<small>" + TF("Année {0}/10 · cotisé : {1}", t.yr, money(t.paid)) + "</small></div></div><div class=\"pr\"><div class=\"ic\">" + (t.got ? "✅" : "⏳") + '</div><div class="tx">' + T(t.got ? "Vous avez déjà reçu la cagnotte" : "Votre tour n'est pas encore venu") + "</div></div></div>";
+  }
+  // ----- Fêtes et cérémonies -----
+  A({ id: "fetefam", cat: "social", ico: "🎉", n: "Grande fête de famille", d: "Musique, plats, voisins : 800", c: 800, age: [14, 110], o: [o(80, "Toute la famille et le quartier dansent jusqu'au matin !", { bonheur: 10, stress: -8 }), o(20, "La fête est animée mais fatigante.", { bonheur: 4, sante: -2 })] });
+  A({ id: "fetevillage", cat: "social", ico: "🥁", n: "Fête du village", d: "Tambours, danses et traditions", age: [6, 110], o: [o(85, "Vous retrouvez vos racines au rythme des tambours.", { bonheur: 7, stress: -6 }), o(15, "Il pleut, mais l'ambiance est belle.", { bonheur: 3 })] });
+  A({ id: "mentor", cat: "social", ico: "🧑‍🏫", n: "Parrainer un jeune", d: "Transmettre son expérience", age: [25, 110], o: [o(80, "Votre filleul(e) réussit grâce à vos conseils : quelle fierté !", { bonheur: 8, esprit: 2 }), o(20, "Le jeune ne suit pas vos conseils, mais vous avez essayé.", { bonheur: 2 })] });
+  // ----- Journal de vie -----
+  function journalShow() {
+    var items = (P.log || []).slice(-45).reverse();
+    showModal('<div class="ico">📖</div><h2>' + T("Journal de vie") + '</h2><div style="max-height:55vh;overflow:auto;text-align:left">' + (items.length ? items.map(function (e) { return '<div class="pr"><div class="ic">' + e.a + '</div><div class="tx" style="font-size:13px">' + esc(e.t) + "</div></div>"; }).join("") : '<p class="muted">' + T("Rien pour l'instant.") + "</p>") + '</div><button class="btn sec" data-m="x">' + T("Fermer") + "</button>", { x: function () { closeModal(); } });
+  }
+  function journalCard() { return '<div class="card"><h3>📖 ' + T("Journal de vie") + '</h3><p class="muted">' + T("Tous les souvenirs de cette vie, du plus récent au plus ancien.") + '</p><button class="btn sec" data-a="journal">' + T("Ouvrir le journal") + "</button></div>"; }
+
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }
   function renderStart() {
@@ -9613,7 +9670,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var SK = ["🧑", "🧑🏻", "🧑🏼", "🧑🏽", "🧑🏾", "🧑🏿"];
     function lab(t) { return '<div class="sec-t">' + T(t) + "</div>"; }
     function seg(key, opts) { return '<div class="tabrow">' + opts.map(function (o) { return '<button class="btn ' + ((cr[key] || "") === o[0] ? "" : "sec") + '" data-a="cr:' + key + ":" + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>"; }
-    var h = updCard() + dailyCard() + accountCard() + '<div class="card"><h3>' + T("Créer mon personnage") + "</h3>" + lab("Prénom") + '<input data-f="first" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.first || "") + '">' + lab("Nom de famille") + '<input data-f="last" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.last || "") + '">';
+    var h = updCard() + dailyCard() + reincCard() + accountCard() + '<div class="card"><h3>' + T("Créer mon personnage") + "</h3>" + lab("Prénom") + '<input data-f="first" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.first || "") + '">' + lab("Nom de famille") + '<input data-f="last" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.last || "") + '">';
     h += lab("Genre") + seg("g", [["", "🎲 " + T("Au hasard")], ["f", "♀ " + T("Femme")], ["h", "♂ " + T("Homme")]]);
     h += lab("Nationalité") + '<select data-f="country">' + COUNTRIES.map(function (c) { return '<option value="' + c.id + '"' + (c.id === (cr.country || DEFC) ? " selected" : "") + ">" + c.flag + " " + T(c.n) + "</option>"; }).join("") + "</select>";
     h += '<p class="muted">' + TF("Monnaie : {0} · espérance de vie, noms et protection sociale propres au pays.", countryDef().sym.trim()) + "</p>";
@@ -9674,7 +9731,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var d = afterDeath(); saveAll();
     var kids = heirOptions();
     var h = '<div class="ico">🕊️</div><h2>' + esc(P.name) + "</h2><div class=\"tx\" style=\"text-align:center\">" + TF("Décédé(e) à {0} ans ({1}) des suites de : {2}.", d.age, d.year, d.cause) + "</div>";
-    h += '<div class="card"><p style="font-family:var(--display);font-style:italic">' + esc(obituary()) + "</p></div>" + ribbonBlock(d) + chalLine(d) + lifeChart() + '<div class="card"><p>' + TF("Bonheur moyen : {0}/100", d.avgH) + "</p><p>" + TF("Patrimoine transmis : {0}", money(d.estate)) + "</p><p>" + TF("Score de vie : <b>{0}</b>", d.score) + "</p><p>" + TF("Points d'héritage gagnés : <b>+{0} ⭐</b>", d.pts) + "</p></div>";
+    h += '<div class="card"><p style="font-family:var(--display);font-style:italic">' + esc(obituary()) + "</p></div>" + ribbonBlock(d) + karmaBlock(d) + chalLine(d) + lifeChart() + '<div class="card"><p>' + TF("Bonheur moyen : {0}/100", d.avgH) + "</p><p>" + TF("Patrimoine transmis : {0}", money(d.estate)) + "</p><p>" + TF("Score de vie : <b>{0}</b>", d.score) + "</p><p>" + TF("Points d'héritage gagnés : <b>+{0} ⭐</b>", d.pts) + "</p></div>";
     if (kids.length) {
       h += '<div class="sec-t">' + T("Continuer avec un héritier") + "</div>";
       kids.forEach(function (i) { var k = P.kids[i]; h += '<button class="btn" data-m="heir' + i + '"><span>' + (k.g === "f" ? "👧" : "👦") + " " + esc(k.name) + "<small>" + TF("{0} ans", k.age) + '</small></span><span class="r">' + money(Math.round(d.estate * 0.75 / P.kids.length)) + "</span></button>"; });
@@ -9721,6 +9778,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "logout": showConfirm(T("Se déconnecter ? Votre partie reste sur cet appareil."), function () { doSignOut(); render(); }); return;
       case "lb": lbShow(); return;
       case "daily": dailyShow(); return;
+      case "journal": journalShow(); return;
       case "adm": if (isAdmin()) admAction(v); return;
       case "updopen": updOpen(); return;
       case "updcheck": updCheck(true); return;
@@ -9740,6 +9798,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
         var c = G.settings.cr || {}; G.settings.country = c.country || DEFC; TM = []; saveTM();
         newLife(null, { first: (c.first || "").trim() || undefined, last: (c.last || "").trim() || undefined, g: c.g || undefined, country: c.country || DEFC, cls: c.cls || undefined, skin: c.skin || 0, diff: c.diff || "normal" });
         if (c.chal) { P.chal = c.chal; P.chalState = ""; }
+        applyReincarnation(G.karmaLast);
         TAB = "vie"; break; }
       case "god": godAction(v, p[2]); break;
       case "rewind": rewind(); return;

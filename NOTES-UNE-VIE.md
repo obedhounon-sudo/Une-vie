@@ -66,3 +66,4 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - PACKAGE : l'APK Une Vie doit garder com.uneviejeu.simulation (Uptodown refuse com.obedklein.uneviejeu). Les workflows des autres apps copient android-plugin en remplaçant ce nom.
 - Admin : carte « Administrateur » dans Moi, visible seulement si AUTH.email ∈ ADMINS (obedhounon@gmail.com) : ⭐, argent, stats, pègre/gloire/politique/armée au max, pays, rajeunir. Contrôle côté client uniquement. APP_VER = 62.
 - Hasard et foi : loterie, prière, pèlerinage, repas aux démunis, semi-marathon (actions). APP_VER = 64.
+- Karma + réincarnation (karmaScore, G.karmaLast, bonus de départ), tontine (P.tont, 10 membres), fêtes (famille/village), parrainer un jeune, Journal de vie (modal). APP_VER = 65.
