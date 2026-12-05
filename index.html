@@ -1463,7 +1463,7 @@ var EN = {}, ES = {}, PT = {};
   function bankOf() {
     if (!P.bank || typeof P.bank !== "object") P.bank = { savings: 0, credit: 650, loan: null, defaults: 0 };
     P.bank.savings = Math.max(0, Math.round(Number(P.bank.savings) || 0));
-    P.bank.credit = clamp(Math.round(Number(P.bank.credit) || 650), 300, 850);
+    var creditScore = Number(P.bank.credit); P.bank.credit = clamp(isFinite(creditScore) ? Math.round(creditScore) : 650, 300, 850);
     P.bank.defaults = Math.max(0, Math.round(Number(P.bank.defaults) || 0));
     return P.bank;
   }
