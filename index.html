@@ -618,7 +618,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.businesses.some(function (b) { return b.id === id; })) return T("Vous possédez déjà cette entreprise.");
     if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
     if (P.money < d.cost) return T("Vous n'avez pas assez d'argent pour investir.");
-    P.acts--; P.money -= d.cost; P.businesses.push({ id: id, level: 1, rep: 50, years: 0, boost: 0, staff: 0, quality: 50, tech: 0, rivalry: ri(8, 18) });
+    P.acts--; P.money -= d.cost; P.businesses.push({ id: id, level: 1, rep: 50, years: 0, boost: 0, staff: 0, quality: 50, tech: 0, rivalry: ri(8, 18), loan: null });
     log(TF("Vous lancez votre entreprise : {0}.", T(d.n))); return null;
   }
   function upgradeBusiness(i) {
@@ -694,11 +694,27 @@ var EN = {}, ES = {}, PT = {};
     P.acts--; P.money -= 4500; b.tech = (b.tech || 0) + 1;
     log(TF("Vous modernisez {0} avec de nouveaux outils numériques.", T(businessDef(b.id).n))); return null;
   }
+  function requestBusinessLoan(i, amount) {
+    var b = (P.businesses || [])[i], d = b && businessDef(b.id);
+    if (!b || !d) return T("Entreprise introuvable.");
+    if (P.age < 21) return T("Il faut avoir au moins 21 ans pour demander un financement professionnel.");
+    if (P.acts <= 0) return T("Vous n'avez plus d'action cette année.");
+    if (b.loan) return T("Cette entreprise a déjà un crédit professionnel en cours.");
+    var stats = businessStats(b), limit = Math.min(50000, Math.max(0, Math.round(stats.revenue * 0.55)));
+    if (amount <= 0 || amount > limit) return TF("Votre entreprise peut emprunter jusqu'à {0} selon son activité.", money(limit));
+    var credit = bankOf().credit, rate = credit >= 740 ? 0.085 : credit >= 680 ? 0.105 : credit >= 620 ? 0.13 : 0.16;
+    b.loan = { balance: amount, rate: rate, yearsLeft: 5, payment: bankLoanPayment(amount, rate, 5), missed: 0, original: amount };
+    P.acts--; P.money += amount;
+    log(TF("La banque accorde à {0} un financement professionnel de {1}, à {2} % sur 5 ans.", T(d.n), money(amount), Math.round(rate * 1000) / 10));
+    return null;
+  }
   function closeBusiness(i) {
     var b = (P.businesses || [])[i]; if (!b) return;
-    var d = businessDef(b.id), resale = Math.round(businessValue(b) * 0.72);
-    P.money += resale; P.businesses.splice(i, 1);
-    log(TF("Vous revendez {0} pour {1}.", T(d.n), money(resale)));
+    var d = businessDef(b.id), resale = Math.round(businessValue(b) * 0.72), balance = b.loan ? b.loan.balance : 0;
+    P.money += resale - balance;
+    if (resale < balance) { P.debt += balance - resale; log(TF("La revente de {0} ne couvre pas son crédit : le solde devient une dette personnelle de {1}.", T(d.n), money(balance - resale))); }
+    P.businesses.splice(i, 1);
+    log(TF("Vous revendez {0} pour {1}, avant règlement du financement.", T(d.n), money(resale)));
   }
   function businessYear() {
     (P.businesses || []).forEach(function (b) {
@@ -711,13 +727,27 @@ var EN = {}, ES = {}, PT = {};
       if (chance(0.12)) { b.rivalry = clamp(rivalryBefore + ri(3, 7), 2, 40); log(TF("Un concurrent renforce sa présence autour de {0} : la pression sur les prix augmente.", T(d.n))); }
       else if (chance(0.14)) { b.rivalry = clamp(rivalryBefore - ri(2, 5), 2, 40); log(TF("Un concurrent de {0} réduit son activité : une occasion de gagner des clients.", T(d.n))); }
       else b.rivalry = clamp(rivalryBefore + ri(-2, 2), 2, 40);
+      if (b.loan) {
+        var loan = b.loan, interest = Math.round(loan.balance * loan.rate), due = Math.min(loan.payment, loan.balance + interest);
+        if (profit >= due) {
+          profit -= due; loan.balance = Math.max(0, loan.balance + interest - due); loan.yearsLeft--; loan.missed = 0;
+          bankOf().credit = clamp(bankOf().credit + 3, 300, 850);
+          log(TF("Crédit professionnel de {0} réglé : {1}. Capital restant : {2}.", T(d.n), money(due), money(loan.balance)));
+          if (loan.balance <= 0 || loan.yearsLeft <= 0) { b.loan = null; bankOf().credit = clamp(bankOf().credit + 5, 300, 850); log(TF("Le crédit professionnel de {0} est entièrement remboursé.", T(d.n))); }
+        } else {
+          loan.missed = (loan.missed || 0) + 1; bankOf().credit = clamp(bankOf().credit - 18, 300, 850);
+          log(TF("Votre entreprise {0} ne peut pas payer son échéance ({1}/2).", T(d.n), loan.missed));
+          if (loan.missed >= 2) { P.debt += loan.balance + interest; b.loan = null; bankOf().defaults++; bankOf().credit = clamp(bankOf().credit - 45, 300, 850); log(TF("Le crédit professionnel de {0} est déclaré en défaut. Le solde devient une dette personnelle.", T(d.n))); }
+        }
+      }
       P.money += profit; b.years++; b.boost = 0; b.contract = 0;
       log(TF("{0} : chiffre d'affaires {1}, charges {2}, résultat net {3}.", T(d.n), money(stats.revenue), money(stats.expenses), money(profit)));
     });
   }
   function wealth() {
     var home = homeValue();
-    return P.money + bankOf().savings + P.invest + home + carValue() + portValue() + propsNet() + businessesValue() - P.debt - (bankOf().loan ? bankOf().loan.balance : 0) - (P.mortgage ? P.mortgage.bal : 0);
+    var businessDebt = (P.businesses || []).reduce(function (sum, b) { return sum + (b.loan ? b.loan.balance : 0); }, 0);
+    return P.money + bankOf().savings + P.invest + home + carValue() + portValue() + propsNet() + businessesValue() - P.debt - businessDebt - (bankOf().loan ? bankOf().loan.balance : 0) - (P.mortgage ? P.mortgage.bal : 0);
   }
   function settleMoney() {
     var inc = incomeNow(), out = livingCost() + housingCost();
@@ -1124,6 +1154,7 @@ var EN = {}, ES = {}, PT = {};
     if (!Array.isArray(q.businesses)) q.businesses = [];
     q.businesses.forEach(function (b) {
       if (!b || typeof b !== "object") return;
+      if (b.loan === undefined) b.loan = null;
       if (b.staff === undefined) b.staff = 0;
       if (b.quality === undefined) b.quality = 50;
       if (b.tech === undefined) b.tech = 0;
@@ -9821,6 +9852,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "bizstaff": r = hireBusinessStaff(+v); if (r) toast(r); break;
       case "biztrain": r = trainBusiness(+v); if (r) toast(r); break;
       case "biztech": r = digitizeBusiness(+v); if (r) toast(r); break;
+      case "bizloan": r = requestBusinessLoan(+v, +p[2]); if (r) toast(r); break;
       case "bizclose": showConfirm(T("Revendre cette entreprise ?"), function () { closeBusiness(+v); saveAll(); render(); }); return;
       case "sellprop": showConfirm(T("Vendre ce bien ?"), function () { sellProp(+v); saveAll(); render(); }); return;
       case "sell": showConfirm(T("Vendre votre logement ?"), function () { sellHome(); saveAll(); render(); }); return;
