@@ -9500,6 +9500,17 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
         h += '<button class="btn sec" data-a="bizstaff:' + i + '"' + (P.acts <= 0 || P.money < 1800 || (b.staff || 0) >= 8 ? ' disabled' : '') + '><span>👥 Recruter un employé <small>+13 % de capacité · salaire annuel 1 200 · coût 1 800</small></span></button>';
         h += '<button class="btn sec" data-a="biztrain:' + i + '"' + (P.acts <= 0 || P.money < 1200 || (b.quality || 50) >= 100 ? ' disabled' : '') + '><span>🎓 Former l’équipe <small>+12 qualité · coût 1 200</small></span></button>';
         h += '<button class="btn sec" data-a="biztech:' + i + '"' + (P.acts <= 0 || P.money < 4500 || (b.tech || 0) >= 3 ? ' disabled' : '') + '><span>💡 Moderniser les outils <small>+9 % de revenus · maintenance annuelle 450 · coût 4 500</small></span></button>';
+        if (b.loan) {
+          h += '<div class="card"><p>🏦 ' + T("Crédit professionnel en cours") + '</p><p>' + TF("Capital restant : {0} · taux annuel : {1} %", money(b.loan.balance), Math.round(b.loan.rate * 1000) / 10) + '</p><p>' + TF("Échéance annuelle : {0} · durée restante : {1} an(s)", money(b.loan.payment), b.loan.yearsLeft) + '</p><p class="muted">' + TF("Impayés consécutifs : {0}/2", b.loan.missed || 0) + '</p></div>';
+        } else {
+          var bizLimit = Math.min(50000, Math.max(0, Math.round(stats.revenue * 0.55)));
+          h += '<div class="sec-t">🏦 ' + T("Financement professionnel") + '</div><p class="muted">' + TF("Montant maximal estimé : {0}. Le remboursement dépend des bénéfices annuels de l'entreprise.", money(bizLimit)) + '</p>';
+          [5000, 15000, 30000, 50000].forEach(function (n) {
+            if (n > bizLimit) return;
+            var bizRate = bankOf().credit >= 740 ? 8.5 : bankOf().credit >= 680 ? 10.5 : bankOf().credit >= 620 ? 13 : 16;
+            h += '<button class="btn sec" data-a="bizloan:' + i + ':' + n + '"' + (P.acts <= 0 || P.age < 21 ? ' disabled' : '') + '><span>' + T("Emprunter") + ' ' + money(n) + '<small>' + TF("Taux indicatif {0} % · 5 ans · 1 action", bizRate) + '</small></span></button>';
+          });
+        }
         h += '<button class="btn sec" data-a="bizclose:' + i + '"><span>Revendre l’entreprise</span><span class="r">' + money(Math.round(estimate * 0.72)) + '</span></button></div>';
       });
       else h += '<div class="card"><p>' + T("Vous ne possédez aucune entreprise pour le moment.") + '</p></div>';
