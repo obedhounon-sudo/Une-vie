@@ -9519,7 +9519,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
   // ----- Mise à jour -----
-  var APP_VER = 62, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
+  var APP_VER = 64, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
   function isNativeApp() { try { var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } }
   function updCheck(manual) {
     if (UPD.busy) return; UPD.busy = true;
@@ -9596,6 +9596,13 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       '<div class="sec-t">💰 ' + T("Argent et santé") + '</div><div class="tabrow" style="flex-wrap:wrap">' + b("m1m", "+" + money(1000000)) + b("m100m", "+" + money(100000000)) + b("debt", T("Effacer les dettes")) + b("max", T("Tout au maximum")) + "</div>" +
       '<div class="sec-t">🌀 ' + T("Changer le cours de la vie") + '</div><div class="tabrow" style="flex-wrap:wrap">' + b("young", T("Rajeunir de 10 ans")) + b("free", T("Libre et casier vierge")) + b("mob", T("Devenir Parrain")) + b("fame", T("Légende mondiale")) + b("pol", T("Chef de l'État")) + b("mil", T("Général")) + b("country", T("Changer de pays")) + b("acts", T("9 actions cette année")) + "</div></div>";
   }
+
+  // ----- Hasard et foi -----
+  A({ id: "loterie", cat: "loisirs", ico: "🎟️", n: "Acheter un ticket de loterie", d: "Miser 5 €", c: 5, age: [18, 100], o: [o(88, "Perdu… ce sera pour la prochaine fois.", { bonheur: -1 }), o(10, "Petit gain : 50 € !", { argent: 50, bonheur: 4 }), o(1.8, "Beau lot : 1 500 € !", { argent: 1500, bonheur: 10 }), o(0.2, "LE GROS LOT : 250 000 € !!!", { argent: 250000, bonheur: 30 })] });
+  A({ id: "foi", cat: "esprit", ico: "🙏", n: "Prier et méditer", d: "Un moment de paix intérieure", age: [8, 110], o: [o(75, "Vous vous sentez apaisé(e).", { stress: -12, bonheur: 3 }), o(25, "Un moment calme, sans plus.", { stress: -4 })] });
+  A({ id: "pelerinage", cat: "loisirs", ico: "🕋", n: "Faire un pèlerinage", d: "Voyage spirituel : 1 800 €", c: 1800, age: [16, 100], ok: function (P) { return P.sante >= 35; }, o: [o(80, "Un voyage inoubliable : vous revenez transformé(e).", { bonheur: 14, stress: -18, esprit: 4 }), o(20, "Voyage éprouvant, mais riche de rencontres.", { bonheur: 5, sante: -6, stress: -6 })] });
+  A({ id: "benevole2", cat: "social", ico: "🤲", n: "Distribuer des repas aux démunis", d: "Un geste qui compte", age: [12, 100], o: [o(70, "Les sourires valent tout l'or du monde.", { bonheur: 7, stress: -5 }), o(30, "Une rencontre marquante vous touche profondément.", { bonheur: 5, esprit: 2 })] });
+  A({ id: "marathon2", cat: "sante", ico: "🏃", n: "Courir un semi-marathon", d: "Un vrai défi sportif", age: [16, 65], ok: function (P) { return P.sante >= 50; }, o: [o(75, "Vous franchissez la ligne : fierté et forme au top !", { forme: 8, sante: 4, bonheur: 8 }), o(25, "Vous abandonnez au 15e km, courbaturé(e).", { forme: 2, sante: -4, stress: 4 })] });
 
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }
