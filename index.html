@@ -134,6 +134,38 @@
   }
   #tabs button span { font-size: 17px; }
 
+
+  /* Finition tactile, accessibilité et confort sur petits écrans */
+  #tabs {
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    padding-bottom: max(3px, env(safe-area-inset-bottom));
+  }
+  #tabs button {
+    scroll-snap-align: center;
+    min-height: 48px;
+    flex: 0 0 clamp(68px, 20vw, 78px);
+    transition: color .16s ease, background-color .16s ease;
+  }
+  #tabs button:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  #tabs button.on { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  #main { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .card, .btn, #modal { overflow-wrap: anywhere; }
+  @media (max-width: 380px) {
+    #hdr { padding-left: 10px; padding-right: 10px; }
+    #stats { padding-left: 10px; padding-right: 10px; }
+    #main { padding-left: 9px; padding-right: 9px; }
+    .card { padding: 9px; }
+    .btn { gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -9115,7 +9147,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     if (!P) { renderStart(); return; }
     renderHead();
     var tabsScroll = $("tabs").scrollLeft;
-    $("tabs").innerHTML = TABS.map(function (t) { return '<button data-a="tab:' + t[0] + '" class="' + (TAB === t[0] ? "on" : "") + '"><span>' + t[1] + "</span>" + T(t[2]) + "</button>"; }).join("");
+    $("tabs").innerHTML = TABS.map(function (t) { var active = TAB === t[0]; return '<button type="button" role="tab" aria-selected="' + active + '" data-a="tab:' + t[0] + '" class="' + (active ? "on" : "") + '"><span aria-hidden="true">' + t[1] + "</span>" + T(t[2]) + "</button>"; }).join("");
     $("tabs").scrollLeft = tabsScroll;
     var f = { vie: tabVie, actions: tabActions, carriere: tabCarriere, rel: tabRel, patri: tabPatri, moi: tabMoi }[TAB];
     var sc = resetScroll ? 0 : $("main").scrollTop, html; resetScroll = false;
