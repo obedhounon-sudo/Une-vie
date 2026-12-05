@@ -1,4 +1,4 @@
-package com.obedklein.uneviejeu;
+package com.uneviejeu.simulation;
 
 import android.app.Activity;
 
