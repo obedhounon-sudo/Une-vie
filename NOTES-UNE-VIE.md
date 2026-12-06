@@ -70,3 +70,4 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Entreprise (P.biz : 6 secteurs, employés, réputation, bilan annuel bizYear, agrandir/vendre/fermer ; valeur ajoutée au patrimoine) + rubans Chef d'entreprise/Patron de groupe/Serial entrepreneur. Correctif shareLife (P null). APP_VER = 66.
 - Maladies (P.ill : paludisme, typhoïde, grippe, hypertension, diabète, TB, cancer) + action hôpital ; Défi du jour (×2 ⭐, même pour tous, hash de la date) ; fêtes togolaises (Evala, Épé-Ékpé, ignames, fête nationale). APP_VER = 67.
 - Médias : media/audio (5 musiques MP3 générées par code : menu, life, tension, joy, sad), media/img (16 illustrations JPG dessinées par code). Sons (clic, année, victoire, mort) synthétisés via WebAudio. Réglages Son dans Moi (G.settings.mus / snd). build.yml copie media/ dans www/. APP_VER = 68.
+- Illustrations v2 : personnages avec visage, bras, ombres, grain (script /tmp/au/art.py non conservé). APP_VER = 69.
