@@ -835,6 +835,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.fame) fameYear();
     if (P.tont) tontYear();
     if (P.biz) bizYear();
+    illYear();
     if (P.pol) polYear();
     if (P.mil) milYear();
     else if (!P.retired && !P.school && P.age >= 18 && P.age < RETIRE_AGE) P.unemp++;
@@ -9251,7 +9252,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += bizCard() + tontCard() + journalCard() + admCard() + updCard() + dailyCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += illCard() + bizCard() + tontCard() + journalCard() + admCard() + updCard() + dailyCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
     h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
@@ -9332,7 +9333,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var c = chalDef(P.chal); if (!c) return null;
     var ok = false, ko = false; try { ok = c.t(); ko = c.f(); } catch (e) {}
     if (ok) {
-      P.chalState = "ok"; G.chd = G.chd || {}; G.chd[c.id] = (G.chd[c.id] || 0) + 1; G.legacy += c.rew; log(TF("Défi réussi : {0} (+{1} ⭐)", T(c.n), c.rew)); return "ok";
+      P.chalState = "ok"; G.chd = G.chd || {}; G.chd[c.id] = (G.chd[c.id] || 0) + 1; var rw = P.chalDaily ? c.rew * 2 : c.rew; G.legacy += rw; log(TF("Défi réussi : {0} (+{1} ⭐)", T(c.n), rw)); return "ok";
     }
     if (ko || final) { P.chalState = "ko"; log(TF("Défi échoué : {0}", T(c.n))); return "ko"; }
     return null;
@@ -9526,7 +9527,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
   // ----- Mise à jour -----
-  var APP_VER = 66, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
+  var APP_VER = 67, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
   function isNativeApp() { try { var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } }
   function updCheck(manual) {
     if (UPD.busy) return; UPD.busy = true;
@@ -9715,6 +9716,51 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       '<div class="pr"><div class="ic">⭐</div><div class="tx">' + T("Réputation") + "</div>" + bar(b.rep) + "</div></div>";
   }
 
+  // ----- Maladies et hôpital -----
+  var DIS = {
+    palu: { n: "Paludisme", ico: "🦟", ch: false, dmg: 14, cure: 0.9, cost: 150, w: 5 },
+    typho: { n: "Fièvre typhoïde", ico: "🤒", ch: false, dmg: 12, cure: 0.85, cost: 250, w: 3 },
+    grippe: { n: "Grippe sévère", ico: "🤧", ch: false, dmg: 7, cure: 0.95, cost: 60, w: 5 },
+    tension: { n: "Hypertension", ico: "🩺", ch: true, dmg: 4, cure: 0, cost: 120, w: 3, minAge: 35 },
+    diabete: { n: "Diabète", ico: "🩸", ch: true, dmg: 5, cure: 0, cost: 200, w: 2, minAge: 35 },
+    tb: { n: "Tuberculose", ico: "🫁", ch: false, dmg: 12, cure: 0.7, cost: 600, w: 1 },
+    cancer: { n: "Cancer", ico: "🎗️", ch: false, dmg: 16, cure: 0.45, cost: 15000, w: 1, minAge: 40 }
+  };
+  function illPick() {
+    var keys = Object.keys(DIS).filter(function (k) { return !DIS[k].minAge || P.age >= DIS[k].minAge; }), tot = 0; keys.forEach(function (k) { tot += DIS[k].w; });
+    var r = Math.random() * tot; for (var i = 0; i < keys.length; i++) { r -= DIS[keys[i]].w; if (r <= 0) return keys[i]; } return keys[0];
+  }
+  function illYear() {
+    if (P.ill) {
+      var d = DIS[P.ill.k], i = P.ill, dmg = Math.round(d.dmg * (i.treated ? 0.3 : 1) * (1 + (i.sev - 1) * 0.3));
+      P.sante = clamp(P.sante - dmg, 0, 100); P.stress = clamp(P.stress + 3, 0, 100);
+      log(TF("{0} : votre santé baisse de {1}.", T(d.n), dmg));
+      if (!d.ch) { if (i.treated) { if (Math.random() < d.cure) { log(TF("Vous êtes guéri(e) : {0}.", T(d.n))); P.ill = null; P.flags.survived = (P.flags.survived || 0) + 1; return; } } else { i.yrs++; if (i.yrs >= 1 && Math.random() < 0.4) i.sev = Math.min(3, i.sev + 1); } }
+      if (P.ill) { i.treated = 0; }
+      return;
+    }
+    var pr = 0.03 + (P.age > 50 ? 0.03 : 0) + (P.age > 70 ? 0.04 : 0) + (P.sante < 40 ? 0.05 : 0) + (P.stress > 70 ? 0.02 : 0);
+    if (Math.random() < pr) { var k = illPick(); P.ill = { k: k, sev: 1, yrs: 0, treated: 0, since: P.year }; log(TF("Diagnostic : {0}.", T(DIS[k].n))); P.stress = clamp(P.stress + 10, 0, 100); }
+  }
+  FN.illTreat = function (ctx) { var i = P.ill, d = DIS[i.k]; P.money -= d.cost; i.treated = 1; var ok = !d.ch && Math.random() < d.cure; if (ok) { log(TF("Vous guérissez : {0}.", T(d.n))); P.ill = null; P.flags.survived = (P.flags.survived || 0) + 1; P.bonheur = clamp(P.bonheur + 6, 0, 100); P.sante = clamp(P.sante + 8, 0, 100); } else if (d.ch) { log(T("Le traitement stabilise votre état.")); } else { log(T("Le traitement est en cours : il faudra patienter.")); } };
+  A({ id: "hopital", cat: "sante", ico: "🏥", n: "Se faire soigner à l'hôpital", d: "Consultation et traitement", age: [0, 120], ok: function (P) { return !!P.ill && P.money >= DIS[P.ill.k].cost; }, o: [o(100, "Les médecins s'occupent de vous.", { fn: "illTreat", stress: -3 })] });
+  function illCard() {
+    if (!P.ill) return ""; var i = P.ill, d = DIS[i.k];
+    return '<div class="card"><h3>🏥 ' + T("Santé : maladie") + '</h3><div class="pr"><div class="ic">' + d.ico + '</div><div class="tx">' + T(d.n) + "<small>" + T(d.ch ? "Maladie chronique" : "Maladie aiguë") + " · " + TF("Depuis {0}", i.since) + " · " + TF("Gravité {0}/3", i.sev) + "</small></div></div><p class=\"muted\">" + TF("Traitement : {0}", money(d.cost)) + "</p></div>";
+  }
+  // ----- Défi du jour -----
+  function dayHash() { var t = todayKey(), h = 7; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 100003; return h; }
+  function dailyChalDef() { return CHALS[dayHash() % CHALS.length]; }
+  function dailyChalCard() {
+    var c = dailyChalDef(), done = G.chdDay === todayKey();
+    return '<div class="card"><h3>🎯 ' + T("Défi du jour") + '</h3><div class="pr"><div class="ic">' + c.ico + '</div><div class="tx">' + T(c.n) + "<small>" + T(c.d) + " · +" + (c.rew * 2) + " ⭐ (×2)</small></div></div>" + (done ? '<p class="muted">✅ ' + T("Relevé aujourd'hui !") + "</p>" : '<button class="btn sec" data-a="dailychal">' + T("Relever ce défi") + "</button>") + "</div>";
+  }
+  // ----- Traditions -----
+  A({ id: "evala", cat: "social", ico: "🤼", n: "Assister à l'Evala", d: "Lutte traditionnelle et initiation (Kara)", age: [8, 100], ok: function (P) { return P.country === "tg"; }, o: [o(85, "Les lutteurs, les chants, la ferveur : un moment fort de la culture togolaise.", { bonheur: 8, stress: -6 }), o(15, "La foule est immense, mais vous y trouvez votre place.", { bonheur: 4 })] });
+  A({ id: "epeekpe", cat: "social", ico: "🥁", n: "Fête Épé-Ékpé", d: "Célébration traditionnelle sur la côte", age: [8, 100], ok: function (P) { return P.country === "tg" || P.country === "bj"; }, o: [o(85, "Danses, tambours et retrouvailles : toute la ville est en fête.", { bonheur: 8, stress: -6 }), o(15, "Vous vous contentez de regarder le cortège.", { bonheur: 3 })] });
+  A({ id: "ignames", cat: "social", ico: "🍠", n: "Fête des ignames", d: "Remercier la terre et les ancêtres", age: [6, 110], ok: function (P) { return ["tg", "bj", "gh", "ng", "ci"].indexOf(P.country) >= 0; }, o: [o(90, "On partage l'igname pilée en famille : une belle tradition.", { bonheur: 7, stress: -5 }), o(10, "Vous mangez un peu trop…", { bonheur: 4, sante: -1 })] });
+  A({ id: "independance", cat: "social", ico: "🎖️", n: "Défilé de la fête nationale", d: "Fanfares, drapeaux et fierté", age: [6, 110], o: [o(85, "Les drapeaux flottent : vous êtes fier(ère) de votre pays.", { bonheur: 6, stress: -3 }), o(15, "Il fait chaud et la foule est dense.", { bonheur: 2, stress: 3 })] });
+
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }
   function renderStart() {
@@ -9724,7 +9770,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var SK = ["🧑", "🧑🏻", "🧑🏼", "🧑🏽", "🧑🏾", "🧑🏿"];
     function lab(t) { return '<div class="sec-t">' + T(t) + "</div>"; }
     function seg(key, opts) { return '<div class="tabrow">' + opts.map(function (o) { return '<button class="btn ' + ((cr[key] || "") === o[0] ? "" : "sec") + '" data-a="cr:' + key + ":" + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>"; }
-    var h = updCard() + dailyCard() + reincCard() + accountCard() + '<div class="card"><h3>' + T("Créer mon personnage") + "</h3>" + lab("Prénom") + '<input data-f="first" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.first || "") + '">' + lab("Nom de famille") + '<input data-f="last" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.last || "") + '">';
+    var h = updCard() + dailyCard() + dailyChalCard() + reincCard() + accountCard() + '<div class="card"><h3>' + T("Créer mon personnage") + "</h3>" + lab("Prénom") + '<input data-f="first" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.first || "") + '">' + lab("Nom de famille") + '<input data-f="last" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.last || "") + '">';
     h += lab("Genre") + seg("g", [["", "🎲 " + T("Au hasard")], ["f", "♀ " + T("Femme")], ["h", "♂ " + T("Homme")]]);
     h += lab("Nationalité") + '<select data-f="country">' + COUNTRIES.map(function (c) { return '<option value="' + c.id + '"' + (c.id === (cr.country || DEFC) ? " selected" : "") + ">" + c.flag + " " + T(c.n) + "</option>"; }).join("") + "</select>";
     h += '<p class="muted">' + TF("Monnaie : {0} · espérance de vie, noms et protection sociale propres au pays.", countryDef().sym.trim()) + "</p>";
@@ -9833,6 +9879,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "lb": lbShow(); return;
       case "daily": dailyShow(); return;
       case "journal": journalShow(); return;
+      case "dailychal": G.settings.cr = G.settings.cr || {}; G.settings.cr.chal = dailyChalDef().id; G.settings.cr.chalDay = todayKey(); toast("🎯 " + T("Défi du jour sélectionné")); break;
       case "adm": if (isAdmin()) admAction(v); return;
       case "updopen": updOpen(); return;
       case "updcheck": updCheck(true); return;
@@ -9851,7 +9898,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "newlife": {
         var c = G.settings.cr || {}; G.settings.country = c.country || DEFC; TM = []; saveTM();
         newLife(null, { first: (c.first || "").trim() || undefined, last: (c.last || "").trim() || undefined, g: c.g || undefined, country: c.country || DEFC, cls: c.cls || undefined, skin: c.skin || 0, diff: c.diff || "normal" });
-        if (c.chal) { P.chal = c.chal; P.chalState = ""; }
+        if (c.chal) { P.chal = c.chal; P.chalState = ""; if (c.chalDay === todayKey() && c.chal === dailyChalDef().id) { P.chalDaily = true; G.chdDay = todayKey(); } }
         applyReincarnation(G.karmaLast);
         TAB = "vie"; break; }
       case "god": godAction(v, p[2]); break;

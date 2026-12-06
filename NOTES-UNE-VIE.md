@@ -68,3 +68,4 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Hasard et foi : loterie, prière, pèlerinage, repas aux démunis, semi-marathon (actions). APP_VER = 64.
 - Karma + réincarnation (karmaScore, G.karmaLast, bonus de départ), tontine (P.tont, 10 membres), fêtes (famille/village), parrainer un jeune, Journal de vie (modal). APP_VER = 65.
 - Entreprise (P.biz : 6 secteurs, employés, réputation, bilan annuel bizYear, agrandir/vendre/fermer ; valeur ajoutée au patrimoine) + rubans Chef d'entreprise/Patron de groupe/Serial entrepreneur. Correctif shareLife (P null). APP_VER = 66.
+- Maladies (P.ill : paludisme, typhoïde, grippe, hypertension, diabète, TB, cancer) + action hôpital ; Défi du jour (×2 ⭐, même pour tous, hash de la date) ; fêtes togolaises (Evala, Épé-Ékpé, ignames, fête nationale). APP_VER = 67.
