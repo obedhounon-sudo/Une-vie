@@ -598,7 +598,7 @@ var EN = {}, ES = {}, PT = {};
   }
   function wealth() {
     var home = homeValue();
-    return P.money + P.invest + home + carValue() + portValue() + propsNet() - P.debt - (P.mortgage ? P.mortgage.bal : 0);
+    return P.money + P.invest + home + carValue() + (P.biz ? P.biz.cap : 0) + portValue() + propsNet() - P.debt - (P.mortgage ? P.mortgage.bal : 0);
   }
   function settleMoney() {
     var inc = incomeNow(), out = livingCost() + housingCost();
@@ -834,6 +834,7 @@ var EN = {}, ES = {}, PT = {};
     if (P.mob) mobYear();
     if (P.fame) fameYear();
     if (P.tont) tontYear();
+    if (P.biz) bizYear();
     if (P.pol) polYear();
     if (P.mil) milYear();
     else if (!P.retired && !P.school && P.age >= 18 && P.age < RETIRE_AGE) P.unemp++;
@@ -9250,7 +9251,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += tontCard() + journalCard() + admCard() + updCard() + dailyCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += bizCard() + tontCard() + journalCard() + admCard() + updCard() + dailyCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
     h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
@@ -9316,6 +9317,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     { id: "famille6", ico: "👨‍👩‍👧‍👦", n: "Six enfants", d: "Avoir 6 enfants ou plus", rew: 8, t: function () { return P.kids.length >= 6; }, f: function () { return P.age > 65; } },
     { id: "parrain", ico: "🕴️", n: "Devenir Parrain", d: "Atteindre le rang de Parrain dans la pègre", rew: 12, t: function () { return mobRank() >= 4; }, f: function () { return P.age > 75; } },
     { id: "saint", ico: "😇", n: "Vie sans péché", d: "Atteindre 70 ans sans aucun casier judiciaire", rew: 6, t: function () { return P.age >= 70 && P.crim === 0; }, f: function () { return P.crim > 0; } },
+    { id: "patron2", ico: "🏢", n: "Bâtisseur", d: "Diriger une grande entreprise avant 50 ans", rew: 9, t: function () { return !!P.biz && bizLv() >= 3; }, f: function () { return P.age > 50; } },
     { id: "pres", ico: "🏛️", n: "Président(e)", d: "Devenir chef(fe) de l'État", rew: 12, t: function () { return polLv() >= 5; }, f: function () { return P.age > 80; } },
     { id: "star5", ico: "🌟", n: "Légende mondiale", d: "Atteindre le sommet de la gloire", rew: 12, t: function () { return fameLv() >= 5; }, f: function () { return P.age > 70; } },
     { id: "centenaire", ico: "💯", n: "Centenaire", d: "Vivre jusqu'à 100 ans", rew: 10, t: function () { return P.age >= 100; }, f: function () { return false; } },
@@ -9364,6 +9366,9 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     { id: "general", ico: "🎖️", n: "Général", d: "Atteindre le sommet de l'armée", t: function (P) { return !!P.mil && P.mil.lv >= 5; } },
     { id: "veteran", ico: "🏅", n: "Vétéran", d: "Blessé(e) au service de l'armée", t: function (P) { return !!P.flags.vet; } },
     { id: "expat", ico: "✈️", n: "Expatrié(e)", d: "Émigrer au moins une fois", t: function (P) { return !!P.flags.emig; } },
+    { id: "patron", ico: "🏪", n: "Chef d'entreprise", d: "Diriger une PME ou plus", t: function (P) { return !!P.biz && bizLv() >= 2; } },
+    { id: "groupe", ico: "🏢", n: "Patron de groupe", d: "Bâtir un groupe de plus de 600 000", t: function (P) { return !!P.biz && bizLv() >= 4; } },
+    { id: "serial", ico: "🔁", n: "Serial entrepreneur", d: "Vendre une entreprise", t: function (P) { return !!(P.flags.bizSold); } },
     { id: "president", ico: "🏛️", n: "Chef(fe) de l'État", d: "Accéder à la plus haute fonction", t: function (P) { return !!P.pol && P.pol.lv >= 5; } },
     { id: "star", ico: "🌟", n: "Star", d: "Devenir une star (niveau 4)", t: function (P) { return !!P.fame && P.fame.lv >= 4; } },
     { id: "ordinaire", ico: "🌿", n: "Vie ordinaire", d: "Une vie tout simplement humaine", t: function () { return true; } }
@@ -9521,7 +9526,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
   // ----- Mise à jour -----
-  var APP_VER = 65, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
+  var APP_VER = 66, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
   function isNativeApp() { try { var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } }
   function updCheck(manual) {
     if (UPD.busy) return; UPD.busy = true;
@@ -9660,6 +9665,55 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     showModal('<div class="ico">📖</div><h2>' + T("Journal de vie") + '</h2><div style="max-height:55vh;overflow:auto;text-align:left">' + (items.length ? items.map(function (e) { return '<div class="pr"><div class="ic">' + e.a + '</div><div class="tx" style="font-size:13px">' + esc(e.t) + "</div></div>"; }).join("") : '<p class="muted">' + T("Rien pour l'instant.") + "</p>") + '</div><button class="btn sec" data-m="x">' + T("Fermer") + "</button>", { x: function () { closeModal(); } });
   }
   function journalCard() { return '<div class="card"><h3>📖 ' + T("Journal de vie") + '</h3><p class="muted">' + T("Tous les souvenirs de cette vie, du plus récent au plus ancien.") + '</p><button class="btn sec" data-a="journal">' + T("Ouvrir le journal") + "</button></div>"; }
+
+  // ----- Entreprise -----
+  var BIZ = {
+    boutique: { ico: "🛒", n: "Boutique de quartier", c: 3000, rev: 9000, wage: 2500, risk: 0.10 },
+    maquis: { ico: "🍻", n: "Maquis-restaurant", c: 6000, rev: 15000, wage: 2800, risk: 0.12 },
+    taxi: { ico: "🏍️", n: "Transport (taxi-moto)", c: 5000, rev: 12000, wage: 2200, risk: 0.15 },
+    agri: { ico: "🌽", n: "Ferme et cultures", c: 4000, rev: 8000, wage: 1800, risk: 0.20 },
+    tech: { ico: "💻", n: "Agence digitale", c: 8000, rev: 22000, wage: 4000, risk: 0.18 },
+    btp: { ico: "🏗️", n: "Entreprise de BTP", c: 15000, rev: 40000, wage: 3500, risk: 0.15 }
+  };
+  var BIZ_LV = [[0, "Micro-entreprise"], [10000, "Petite entreprise"], [40000, "PME"], [150000, "Grande entreprise"], [600000, "Groupe"]];
+  function bizLv() { if (!P.biz) return -1; var l = 0; BIZ_LV.forEach(function (x, i) { if (P.biz.cap >= x[0]) l = i; }); return l; }
+  Object.keys(BIZ).forEach(function (k) {
+    FN["bizStart_" + k] = function () { var b = BIZ[k]; P.biz = { k: k, staff: 1, rep: 30, cap: b.c, profit: 0, since: P.year, years: 0 }; P.flags.entrepreneur = P.year; log(TF("Vous lancez votre entreprise : {0}.", T(b.n))); };
+    A({ id: "biz_" + k, cat: "travail", ico: BIZ[k].ico, n: "Ouvrir : " + BIZ[k].n, d: "Capital " + BIZ[k].c + " €", c: BIZ[k].c, age: [18, 80], ok: function (P) { return !P.biz && !(P.jail > 0); }, o: [o(85, "L'entreprise ouvre ses portes : les premiers clients arrivent !", { fn: "bizStart_" + k, bonheur: 6, stress: 6 }), o(15, "Les autorisations traînent : le lancement est repoussé et votre capital fond.", { stress: 10 })] });
+  });
+  FN.bizHire = function () { P.biz.staff++; P.biz.rep = clamp(P.biz.rep + 2, 0, 100); };
+  FN.bizAd = function () { P.biz.rep = clamp(P.biz.rep + ri(8, 14), 0, 100); };
+  FN.bizGrow = function () { P.biz.staff += 2; P.biz.cap += 6000; P.biz.rep = clamp(P.biz.rep + 3, 0, 100); log(T("Vous agrandissez l'entreprise : nouveaux locaux, nouveaux employés.")); };
+  FN.bizSell = function (ctx) { var b = P.biz, v = Math.round(b.cap * 1.1 + Math.max(0, b.profit) * 2); P.money += v; if (ctx) ctx.argent = v; P.biz = null; P.flags.bizSold = (P.flags.bizSold || 0) + 1; log(TF("Vous vendez l'entreprise pour {0}.", money(v))); };
+  FN.bizClose = function () { var v = Math.round(P.biz.cap * 0.3); P.money += v; P.biz = null; log(TF("Vous fermez l'entreprise : liquidation de {0}.", money(v))); };
+  A({ id: "bizhire", cat: "travail", ico: "🧑‍🔧", n: "Embaucher un employé", d: "1 500 €", c: 1500, age: [18, 90], ok: function (P) { return !!P.biz && P.biz.staff < 60; }, o: [o(100, "Un nouvel employé rejoint l'équipe.", { fn: "bizHire", stress: -2 })] });
+  A({ id: "bizad", cat: "travail", ico: "📢", n: "Campagne de publicité", d: "800 €", c: 800, age: [18, 90], ok: function (P) { return !!P.biz; }, o: [o(80, "La campagne marche : la clientèle afflue.", { fn: "bizAd" }), o(20, "Peu d'effet cette fois.", { stress: 3 })] });
+  A({ id: "bizgrow", cat: "travail", ico: "🏢", n: "Agrandir l'entreprise", d: "5 000 €", c: 5000, age: [18, 90], ok: function (P) { return !!P.biz; }, o: [o(85, "Nouveaux locaux, nouveaux employés : l'activité grandit.", { fn: "bizGrow", stress: 5 }), o(15, "Les travaux prennent du retard et coûtent cher.", { stress: 10, argent: -1000 })] });
+  A({ id: "bizsell", cat: "travail", ico: "💰", n: "Vendre l'entreprise", d: "Encaisser le fruit du travail", age: [18, 110], ok: function (P) { return !!P.biz; }, o: [o(100, "L'entreprise est vendue : vous empochez {argent}.", { fn: "bizSell", bonheur: 6 })] });
+  A({ id: "bizclose", cat: "travail", ico: "🔒", n: "Fermer l'entreprise", d: "Liquidation partielle", age: [18, 110], ok: function (P) { return !!P.biz; }, o: [o(100, "Vous fermez boutique.", { fn: "bizClose", stress: 6 })] });
+  function bizYear() {
+    var b = P.biz; if (!b) return; if (P.jail > 0) return; var d = BIZ[b.k]; b.years++;
+    var base = d.rev * (0.5 + b.staff * 0.5) * (0.5 + b.rep / 100) * (0.6 + Math.random() * 0.8), cost = b.staff * d.wage + b.cap * 0.03, profit = Math.round(base - cost);
+    var ev = Math.random() < d.risk + (b.rep < 20 ? 0.08 : 0);
+    if (ev) {
+      var r = Math.random();
+      if (r < 0.3) { log(T("Un cambriolage frappe l'entreprise.")); b.cap = Math.round(b.cap * 0.9); profit -= Math.round(d.rev * 0.1); }
+      else if (r < 0.55) { log(T("Un contrôle fiscal vous coûte cher.")); profit -= Math.round(d.rev * 0.25); P.stress = clamp(P.stress + 8, 0, 100); }
+      else if (r < 0.75) { log(T("Une grève paralyse l'activité.")); profit = Math.round(profit * 0.4); b.rep = clamp(b.rep - 8, 0, 100); }
+      else { log(T("Un gros contrat tombe : année exceptionnelle !")); profit = Math.round(profit * 1.8) + Math.round(d.rev * 0.2); b.rep = clamp(b.rep + 6, 0, 100); }
+    }
+    b.profit = profit; P.money += profit; if (profit > 0) b.cap += Math.round(profit * 0.25);
+    log(TF("Bilan de l'entreprise : {0}.", (profit >= 0 ? "+" : "") + money(profit)));
+    b.rep = clamp(b.rep - 2, 0, 100); P.stress = clamp(P.stress + 2 + (b.staff > 10 ? 2 : 0), 0, 100);
+    if (b.cap < d.c * 0.25 && profit < 0 && P.money < 0) { log(T("L'entreprise fait faillite.")); P.biz = null; P.stress = clamp(P.stress + 15, 0, 100); P.flags.faillite = (P.flags.faillite || 0) + 1; }
+  }
+  function bizCard() {
+    if (!P.biz) return ""; var b = P.biz, d = BIZ[b.k];
+    return '<div class="card"><h3>🏪 ' + T("Mon entreprise") + '</h3><div class="pr"><div class="ic">' + d.ico + '</div><div class="tx">' + T(d.n) + "<small>" + T(BIZ_LV[bizLv()][1]) + " · " + TF("Depuis {0}", b.since) + "</small></div></div>" +
+      '<div class="pr"><div class="ic">👥</div><div class="tx">' + TF("{0} employé(s)", b.staff) + "<small>" + TF("Valeur : {0}", money(b.cap)) + "</small></div></div>" +
+      '<div class="pr"><div class="ic">📈</div><div class="tx">' + T("Dernier bilan") + "<small>" + (b.profit >= 0 ? "+" : "") + money(b.profit) + "</small></div></div>" +
+      '<div class="pr"><div class="ic">⭐</div><div class="tx">' + T("Réputation") + "</div>" + bar(b.rep) + "</div></div>";
+  }
 
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }
@@ -9868,7 +9922,8 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     return c;
   }
   function shareLife() {
-    var txt = lifeText(), done = false;
+    if (!P) return;
+    var txt = lifeText(), done = false, nmLife = P.name;
     function fallback() {
       if (done) return; done = true;
       if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); return; }
@@ -9877,7 +9932,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var cvs; try { cvs = lifeCard(); } catch (e) { fallback(); return; }
     cvs.toBlob(function (blob) {
       if (!blob) { fallback(); return; }
-      var name = "ma-vie-" + String(P.name || "vie").replace(/[^\w]+/g, "-").slice(0, 24) + ".png", C = window.Capacitor, P0 = C && C.Plugins || {};
+      var name = "ma-vie-" + String(nmLife || "vie").replace(/[^\w]+/g, "-").slice(0, 24) + ".png", C = window.Capacitor, P0 = C && C.Plugins || {};
       if (C && C.isNativePlatform && C.isNativePlatform() && P0.Filesystem && P0.Share) {
         var fr = new FileReader(); fr.onload = function () { P0.Filesystem.writeFile({ path: name, data: String(fr.result).split(",")[1], directory: "CACHE" }).then(function (r) { return P0.Share.share({ title: name, text: txt, files: [r.uri] }); }).catch(function () { fallback(); }); }; fr.readAsDataURL(blob); return;
       }

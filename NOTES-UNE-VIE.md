@@ -67,3 +67,4 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Admin : carte « Administrateur » dans Moi, visible seulement si AUTH.email ∈ ADMINS (obedhounon@gmail.com) : ⭐, argent, stats, pègre/gloire/politique/armée au max, pays, rajeunir. Contrôle côté client uniquement. APP_VER = 62.
 - Hasard et foi : loterie, prière, pèlerinage, repas aux démunis, semi-marathon (actions). APP_VER = 64.
 - Karma + réincarnation (karmaScore, G.karmaLast, bonus de départ), tontine (P.tont, 10 membres), fêtes (famille/village), parrainer un jeune, Journal de vie (modal). APP_VER = 65.
+- Entreprise (P.biz : 6 secteurs, employés, réputation, bilan annuel bizYear, agrandir/vendre/fermer ; valeur ajoutée au patrimoine) + rubans Chef d'entreprise/Patron de groupe/Serial entrepreneur. Correctif shareLife (P null). APP_VER = 66.
