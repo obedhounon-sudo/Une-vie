@@ -40,6 +40,7 @@
   #tabs button span { font-size: 19px; line-height: 1.1; }
   #tabs button.on { color: var(--accent); font-weight: 700; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; margin: 8px 0; }
+  .scene { display: block; width: 100%; border-radius: 14px; margin: 0 0 10px; aspect-ratio: 16/9; object-fit: cover; background: #00000010; }
   .card h3 { margin: 0 0 6px; font-family: var(--display); font-size: 16px; }
   .card p { margin: 4px 0; font-size: 14px; line-height: 1.4; }
   .muted { color: var(--muted); font-size: 12px; }
@@ -1312,7 +1313,7 @@ var EN = {}, ES = {}, PT = {};
     var r = resolveChoice(ev, 0);
     if (a.id === "fete" && has("fetard")) { P.bonheur = clamp(P.bonheur + 3, 0, 100); P.sante = clamp(P.sante - 1, 0, 100); r.chips.push({ k: "bonheur", d: 3 }); }
     if (KARMA_GOOD.test(a.id)) P.flags.good = (P.flags.good || 0) + 1;
-    return { title: a.n, ico: a.ico, text: r.text, chips: r.chips };
+    return { title: a.n, ico: a.ico, text: r.text, chips: r.chips, scene: sceneFor(a.id, a.n, a.cat), id: a.id };
   }
   // ---------- Patrimoine ----------
   function annuity(bal, n) { var r = 0.035; return Math.round(bal * r / (1 - Math.pow(1 + r, -n))); }
@@ -9043,7 +9044,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     { id: "sagesse", ico: "☮️", n: "Sagesse", d: "+2 de bonheur durable par niveau" }
   ];
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function toast(t) { var e = $("toast"); e.textContent = t; e.className = "on"; clearTimeout(toast.t); toast.t = setTimeout(function () { e.className = ""; }, 2200); }
+  function toast(t) { if (/^(🏆|🎯|🎁|✅)/.test(t)) sfx("win"); var e = $("toast"); e.textContent = t; e.className = "on"; clearTimeout(toast.t); toast.t = setTimeout(function () { e.className = ""; }, 2200); }
   function bar(v, bad) { var c = (bad ? v > 70 : v < 25) ? " low" : bad ? " bad" : ""; return '<div class="bar' + (bad ? " bad" : "") + c + '"><i style="width:' + clamp(v, 0, 100) + '%"></i></div>'; }
   function chipsHtml(chips) {
     return chips.map(function (c) {
@@ -9071,6 +9072,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   }
   function moodFace() { var b = P.bonheur; return P.sante < 20 ? "🤒" : P.stress > 80 ? "😫" : b >= 75 ? "😄" : b >= 55 ? "🙂" : b >= 35 ? "😐" : "😢"; }
   function render() {
+    try { audioMood(); } catch (e) {}
     if (!P) { renderStart(); return; }
     renderHead();
     $("tabs").innerHTML = TABS.map(function (t) { return '<button data-a="tab:' + t[0] + '" class="' + (TAB === t[0] ? "on" : "") + '"><span>' + t[1] + "</span>" + T(t[2]) + "</button>"; }).join("");
@@ -9252,7 +9254,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var h = '<div class="card"><h3>' + esc(P.name) + '</h3><p class="muted">' + TF("Génération {0}", P.gen) + " · " + T("Né(e) en") + " " + P.startYear + "</p></div>";
     h += '<div class="card"><h3>🧬 ' + T("Personnalité") + "</h3>" + P.traits.map(function (id) { var t = TRAITS.filter(function (x) { return x.id === id; })[0]; return '<div class="pr"><div class="ic">' + t.ico + '</div><div class="tx">' + T(t.n) + "<small>" + T(t.d) + "</small></div></div>"; }).join("") + "</div>";
     if (SUPPORT_URL) h += '<div class="card"><h3>☕ ' + T("Soutenir le jeu") + "</h3><p>" + T("Le jeu est gratuit. Si il vous plaît, un petit don aide à le faire grandir.") + '</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + T("Faire un don") + "</a></div>";
-    h += illCard() + bizCard() + tontCard() + journalCard() + admCard() + updCard() + dailyCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
+    h += soundCard() + illCard() + bizCard() + tontCard() + journalCard() + admCard() + updCard() + dailyCard() + lbCard() + chalCard() + milCard() + polCard() + fameCard() + pegreCard() + treeCard() + accountCard() + shopCard() + godCard() + timeCard() + lifeChart();
     h += '<div class="card"><h3>🛠️ ' + T("Compétences") + "</h3>" + SKILLS.map(function (s) { return '<div class="pr"><div class="ic">' + s.ico + '</div><div class="tx">' + T(s.name) + "</div>" + bar(skillOf(s.k)) + "</div>"; }).join("") + "</div>";
     h += ribbonCard();
     h += '<div class="card"><h3>🏆 ' + T("Succès") + "</h3>" + ACH.map(function (a) { return '<div class="pr"><div class="ic">' + (G.ach[a.id] ? "🏆" : "🔒") + '</div><div class="tx">' + T(a.n) + "<small>" + T(a.d) + "</small></div></div>"; }).join("") + "</div>";
@@ -9527,7 +9529,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
   // ----- Mise à jour -----
-  var APP_VER = 67, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
+  var APP_VER = 68, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
   function isNativeApp() { try { var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } }
   function updCheck(manual) {
     if (UPD.busy) return; UPD.busy = true;
@@ -9761,6 +9763,77 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "ignames", cat: "social", ico: "🍠", n: "Fête des ignames", d: "Remercier la terre et les ancêtres", age: [6, 110], ok: function (P) { return ["tg", "bj", "gh", "ng", "ci"].indexOf(P.country) >= 0; }, o: [o(90, "On partage l'igname pilée en famille : une belle tradition.", { bonheur: 7, stress: -5 }), o(10, "Vous mangez un peu trop…", { bonheur: 4, sante: -1 })] });
   A({ id: "independance", cat: "social", ico: "🎖️", n: "Défilé de la fête nationale", d: "Fanfares, drapeaux et fierté", age: [6, 110], o: [o(85, "Les drapeaux flottent : vous êtes fier(ère) de votre pays.", { bonheur: 6, stress: -3 }), o(15, "Il fait chaud et la foule est dense.", { bonheur: 2, stress: 3 })] });
 
+  // ----- Son, musique et illustrations -----
+  var SND = { ctx: null, started: false, cur: null, curName: "", tracks: {}, vol: 0.5, fade: null, over: "", overUntil: 0 };
+  function sndOn(k) { return !G.settings || G.settings[k] !== false; }
+  function actx() { if (!SND.ctx) { try { var C = window.AudioContext || window.webkitAudioContext; if (C) SND.ctx = new C(); } catch (e) {} } if (SND.ctx && SND.ctx.state === "suspended") { try { SND.ctx.resume(); } catch (e) {} } return SND.ctx; }
+  function tone(f, t0, dur, type, vol, f2) {
+    var c = actx(); if (!c) return; var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function sfx(n) {
+    if (!sndOn("snd")) return;
+    try {
+      switch (n) {
+        case "tap": tone(660, 0, 0.05, "triangle", 0.05, 520); break;
+        case "year": tone(392, 0, 0.18, "sine", 0.07); tone(523, 0.09, 0.22, "sine", 0.07); tone(659, 0.18, 0.3, "sine", 0.06); break;
+        case "page": tone(440, 0, 0.1, "triangle", 0.06, 560); break;
+        case "win": [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.09, 0.28, "triangle", 0.08); }); break;
+        case "lose": tone(330, 0, 0.35, "sawtooth", 0.05, 160); break;
+        case "coin": tone(988, 0, 0.08, "square", 0.04); tone(1319, 0.07, 0.25, "square", 0.04); break;
+        case "birth": [784, 988, 1175].forEach(function (f, i) { tone(f, i * 0.14, 0.6, "sine", 0.07); }); break;
+        case "death": tone(196, 0, 1.6, "sine", 0.09); tone(147, 0.25, 1.8, "sine", 0.07); break;
+      }
+    } catch (e) {}
+  }
+  function trackFor(name) {
+    if (!SND.tracks[name]) { var a = new Audio("media/audio/" + name + ".mp3"); a.loop = true; a.preload = "auto"; a.volume = 0; SND.tracks[name] = a; }
+    return SND.tracks[name];
+  }
+  function wantMood() {
+    if (SND.over && Date.now() < SND.overUntil && !(SND.over === "sad" && P && !P.dead)) return SND.over;
+    if (!P) return "menu";
+    if (P.dead) return "sad";
+    if (P.jail > 0 || (P.mob && P.mob.rank >= 1) || (P.mil && P.jail >= 0 && false)) return "tension";
+    return "life";
+  }
+  function audioMood() {
+    if (!SND.started || !sndOn("mus") || document.hidden) return;
+    var m = wantMood(); if (m === SND.curName) return;
+    var nx = trackFor(m), old = SND.cur; SND.cur = nx; SND.curName = m;
+    try { nx.currentTime = 0; var pr = nx.play(); if (pr && pr.catch) pr.catch(function () { SND.started = false; SND.curName = ""; }); } catch (e) {}
+    clearInterval(SND.fade); var st = 0;
+    SND.fade = setInterval(function () {
+      st++; var k = Math.min(1, st / 20); nx.volume = SND.vol * k; if (old && old !== nx) old.volume = SND.vol * (1 - k);
+      if (k >= 1) { clearInterval(SND.fade); if (old && old !== nx) { try { old.pause(); } catch (e) {} } }
+    }, 60);
+  }
+  function audioStop() { clearInterval(SND.fade); Object.keys(SND.tracks).forEach(function (k) { try { SND.tracks[k].pause(); } catch (e) {} }); SND.curName = ""; SND.cur = null; }
+  function moodOver(name, ms) { SND.over = name; SND.overUntil = Date.now() + ms; audioMood(); setTimeout(audioMood, ms + 100); }
+  function audioKick() { if (!SND.started) { SND.started = true; actx(); } if (sndOn("mus")) audioMood(); }
+  document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("button") : null; if (b) { audioKick(); sfx("tap"); } }, true);
+  document.addEventListener("touchend", function () { if (!SND.started) audioKick(); }, { passive: true });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { audioStop(); } else { audioMood(); } });
+  var FETE_RE = /^(fete|fetefam|fetevillage|evala|epeekpe|ignames|independance|mariage|noces)/;
+  function sceneFor(id, title, cat) {
+    id = id || ""; title = String(title || "");
+    if (/^biz|^tont/.test(id)) return "entreprise"; if (/^mafia|^mob/.test(id)) return "pegre"; if (/^pol/.test(id)) return "politique"; if (/^mil/.test(id)) return "armee"; if (/^fame/.test(id)) return "gloire";
+    if (/^jail/.test(id)) return "prison"; if (/^hopital/.test(id)) return "hopital"; if (FETE_RE.test(id)) return "fete"; if (/^(emigrer|voyage|vacances)/.test(id)) return "voyage";
+    if (/mariage|noces|fianc|épous|amoureu|rencontre/i.test(title)) return "mariage"; if (/naissance|bébé|enceinte|accouch/i.test(title)) return "naissance";
+    if (/prison|condamn|arrêt|police|cambriol/i.test(title)) return "prison"; if (/école|examen|diplôme|études|université|bac\b|classe/i.test(title)) return "ecole";
+    if (/hôpital|maladie|diagnostic|opération|médecin/i.test(title)) return "hopital"; if (/entreprise|boutique|commerce|client|affaires/i.test(title)) return "entreprise";
+    if (/famille|enfant|maison|parents|frère|sœur/i.test(title)) return "famille"; if (/fête|danse|concert|anniversaire/i.test(title)) return "fete"; if (/emploi|travail|patron|collègue|salaire|promotion/i.test(title)) return "travail";
+    if (cat === "travail") return "travail"; if (cat === "social") return "famille";
+    return "";
+  }
+  function sceneHtml(n) { return n ? '<img class="scene" alt="" loading="lazy" src="media/img/' + n + '.jpg" onerror="this.style.display=\'none\'">' : ""; }
+  function soundCard() {
+    function row(k, ico, t) { var on = sndOn(k); return '<div class="pr"><div class="ic">' + ico + '</div><div class="tx">' + T(t) + "</div><button class=\"btn " + (on ? "" : "sec") + "\" style=\"flex:0 0 auto;min-width:76px\" data-a=\"snd:" + k + "\">" + (on ? "ON" : "OFF") + "</button></div>"; }
+    return '<div class="card"><h3>🔊 ' + T("Son") + "</h3>" + row("mus", "🎵", "Musique") + row("snd", "🔔", "Effets sonores") + "</div>";
+  }
+
   // ---------- Écran de démarrage / héritage ----------
   function perkCost(id) { return 8 * (perk(id) + 1); }
   function renderStart() {
@@ -9770,7 +9843,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     var SK = ["🧑", "🧑🏻", "🧑🏼", "🧑🏽", "🧑🏾", "🧑🏿"];
     function lab(t) { return '<div class="sec-t">' + T(t) + "</div>"; }
     function seg(key, opts) { return '<div class="tabrow">' + opts.map(function (o) { return '<button class="btn ' + ((cr[key] || "") === o[0] ? "" : "sec") + '" data-a="cr:' + key + ":" + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>"; }
-    var h = updCard() + dailyCard() + dailyChalCard() + reincCard() + accountCard() + '<div class="card"><h3>' + T("Créer mon personnage") + "</h3>" + lab("Prénom") + '<input data-f="first" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.first || "") + '">' + lab("Nom de famille") + '<input data-f="last" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.last || "") + '">';
+    var h = sceneHtml("menu") + updCard() + dailyCard() + dailyChalCard() + reincCard() + accountCard() + '<div class="card"><h3>' + T("Créer mon personnage") + "</h3>" + lab("Prénom") + '<input data-f="first" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.first || "") + '">' + lab("Nom de famille") + '<input data-f="last" maxlength="18" placeholder="' + esc(T("Au hasard")) + '" value="' + esc(cr.last || "") + '">';
     h += lab("Genre") + seg("g", [["", "🎲 " + T("Au hasard")], ["f", "♀ " + T("Femme")], ["h", "♂ " + T("Homme")]]);
     h += lab("Nationalité") + '<select data-f="country">' + COUNTRIES.map(function (c) { return '<option value="' + c.id + '"' + (c.id === (cr.country || DEFC) ? " selected" : "") + ">" + c.flag + " " + T(c.n) + "</option>"; }).join("") + "</select>";
     h += '<p class="muted">' + TF("Monnaie : {0} · espérance de vie, noms et protection sociale propres au pays.", countryDef().sym.trim()) + "</p>";
@@ -9825,12 +9898,14 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     showModal(h, hd);
   }
   function showResult(r) {
-    showModal('<div class="ico">' + (r.ico || "✨") + "</div><h2>" + esc(T(r.title)) + '</h2><div class="tx">' + esc(r.text) + '</div><div class="eff">' + chipsHtml(r.chips) + '</div><button class="btn big" data-m="go">' + T("Continuer") + "</button>", { go: function () { closeModal(); if (P.dead) showDeath(); else { saveAll(); render(); } } });
+    var scn = r.scene !== undefined ? r.scene : sceneFor("", r.title, ""); if (FETE_RE.test(r.id || "")) moodOver("joy", 25000); sfx(scn === "mort" ? "death" : "page");
+    showModal(sceneHtml(scn) + '<div class="ico">' + (r.ico || "✨") + "</div><h2>" + esc(T(r.title)) + '</h2><div class="tx">' + esc(r.text) + '</div><div class="eff">' + chipsHtml(r.chips) + '</div><button class="btn big" data-m="go">' + T("Continuer") + "</button>", { go: function () { closeModal(); if (P.dead) showDeath(); else { saveAll(); render(); } } });
   }
   function showDeath() {
     var d = afterDeath(); saveAll();
     var kids = heirOptions();
-    var h = '<div class="ico">🕊️</div><h2>' + esc(P.name) + "</h2><div class=\"tx\" style=\"text-align:center\">" + TF("Décédé(e) à {0} ans ({1}) des suites de : {2}.", d.age, d.year, d.cause) + "</div>";
+    sfx("death"); moodOver("sad", 600000);
+    var h = sceneHtml("mort") + '<div class="ico">🕊️</div><h2>' + esc(P.name) + "</h2><div class=\"tx\" style=\"text-align:center\">" + TF("Décédé(e) à {0} ans ({1}) des suites de : {2}.", d.age, d.year, d.cause) + "</div>";
     h += '<div class="card"><p style="font-family:var(--display);font-style:italic">' + esc(obituary()) + "</p></div>" + ribbonBlock(d) + karmaBlock(d) + chalLine(d) + lifeChart() + '<div class="card"><p>' + TF("Bonheur moyen : {0}/100", d.avgH) + "</p><p>" + TF("Patrimoine transmis : {0}", money(d.estate)) + "</p><p>" + TF("Score de vie : <b>{0}</b>", d.score) + "</p><p>" + TF("Points d'héritage gagnés : <b>+{0} ⭐</b>", d.pts) + "</p></div>";
     if (kids.length) {
       h += '<div class="sec-t">' + T("Continuer avec un héritier") + "</div>";
@@ -9850,7 +9925,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "tab": TAB = v; resetScroll = true; break;
       case "tuto": G.tuto++; break;
       case "amb": chooseAmb(v); break;
-      case "next": startYear(); return;
+      case "next": sfx("year"); startYear(); return;
       case "act":
         if (v === "chercher") { if (P.acts > 0 && actionOk(ACTIONS.filter(function (x) { return x.id === "chercher"; })[0]) && P.money >= 30) { P.acts--; P.money -= 30; saveAll(); render(); showDating(); return; } break; }
         r = doAction(v); if (r) { saveAll(); render(); showResult(r); return; } break;
@@ -9879,6 +9954,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
       case "lb": lbShow(); return;
       case "daily": dailyShow(); return;
       case "journal": journalShow(); return;
+      case "snd": G.settings[v] = !sndOn(v); saveAll(); if (v === "mus") { if (sndOn("mus")) { SND.curName = ""; audioKick(); } else audioStop(); } break;
       case "dailychal": G.settings.cr = G.settings.cr || {}; G.settings.cr.chal = dailyChalDef().id; G.settings.cr.chalDay = todayKey(); toast("🎯 " + T("Défi du jour sélectionné")); break;
       case "adm": if (isAdmin()) admAction(v); return;
       case "updopen": updOpen(); return;

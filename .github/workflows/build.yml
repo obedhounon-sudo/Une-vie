@@ -56,6 +56,7 @@ jobs:
         run: |
           mkdir -p www assets
           cp index.html www/index.html
+          cp -r media www/media
           cp icon-only.png icon-foreground.png icon-background.png splash.png assets/
           cp splash.png assets/splash-dark.png
 
