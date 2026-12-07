@@ -1,182 +1,302 @@
 {
   "Trois semaines, un budget minuscule, une carte et une envie de bouger. Vos amis hésitent, votre compte aussi, et un billet pas cher n'attendra pas.": {
-    "en": "Three weeks, a tiny budget, a map, and a desire to get moving. Your friends hesitate, so does your bank account, and a cheap ticket won't wait."
+    "en": "Three weeks, a tiny budget, a map, and a desire to get moving. Your friends hesitate, so does your bank account, and a cheap ticket won't wait.",
+    "es": "Tres semanas, un presupuesto mínimo, un mapa y ganas de moverse. Sus amigos dudan, su cuenta bancaria también, y un billete barato no esperará.",
+    "pt": "Três semanas, um orçamento minúsculo, um mapa e vontade de viajar. Seus amigos hesitam, sua conta bancária também, e uma passagem barata não vai esperar."
   },
   "Trois séances par semaine : vos muscles se renforcent, votre équilibre aussi.": {
-    "en": "Three sessions a week: your muscles grow stronger, and so does your balance."
+    "en": "Three sessions a week: your muscles grow stronger, and so does your balance.",
+    "es": "Tres sesiones por semana: sus músculos se fortalecen y también mejora su equilibrio.",
+    "pt": "Três sessões por semana: seus músculos ficam mais fortes e seu equilíbrio também melhora."
   },
   "Trois séances par semaine pendant des mois : vous vous sentez plus solide et plus léger.": {
-    "en": "Three sessions a week for months: you feel stronger and lighter."
+    "en": "Three sessions a week for months: you feel stronger and lighter.",
+    "es": "Tres sesiones por semana durante meses: se siente más fuerte y ligero(a).",
+    "pt": "Três sessões por semana durante meses: você se sente mais forte e leve."
   },
   "Trois week-ends de travail, quelques jurons, et une cuisine dont vous êtes fier(e).": {
-    "en": "Three weekends of work, a few swear words, and a kitchen you're proud of."
+    "en": "Three weekends of work, a few swear words, and a kitchen you're proud of.",
+    "es": "Tres fines de semana de trabajo, algunas palabrotas y una cocina de la que se siente orgulloso(a).",
+    "pt": "Três fins de semana de trabalho, alguns palavrões e uma cozinha da qual você se orgulha."
   },
   "Trop d'attention gêne {ami}, qui préfère un peu d'ordinaire.": {
-    "en": "Too much attention makes {ami} uncomfortable, who prefers a little normality."
+    "en": "Too much attention makes {ami} uncomfortable, who prefers a little normality.",
+    "es": "Demasiada atención incomoda a {ami}, que prefiere algo de normalidad.",
+    "pt": "A atenção excessiva deixa {ami} desconfortável, pois prefere um pouco de normalidade."
   },
   "Trop de boutons, trop de mots : vous abandonnez.": {
-    "en": "Too many buttons, too many words: you give up."
+    "en": "Too many buttons, too many words: you give up.",
+    "es": "Demasiados botones, demasiadas palabras: se rinde.",
+    "pt": "Muitos botões, muitas palavras: você desiste."
   },
   "Trop loin pour être là": {
-    "en": "Too far away to be there"
+    "en": "Too far away to be there",
+    "es": "Demasiado lejos para estar presente",
+    "pt": "Longe demais para estar presente"
   },
   "Trop tard : la note reste insuffisante.": {
-    "en": "Too late: the grade remains insufficient."
+    "en": "Too late: the grade remains insufficient.",
+    "es": "Demasiado tarde: la nota sigue siendo insuficiente.",
+    "pt": "Tarde demais: a nota continua insuficiente."
   },
   "Trop timide : ni les anciens ni les nouveaux clients ne sont satisfaits.": {
-    "en": "Too shy: neither old nor new customers are satisfied."
+    "en": "Too shy: neither old nor new customers are satisfied.",
+    "es": "Demasiada timidez: ni los clientes habituales ni los nuevos están satisfechos.",
+    "pt": "Tímido(a) demais: nem os clientes antigos nem os novos estão satisfeitos."
   },
   "Trop vite, trop fort : vous reglissez dans les vieilles habitudes.": {
-    "en": "Too fast, too intense: you slip back into old habits."
+    "en": "Too fast, too intense: you slip back into old habits.",
+    "es": "Demasiado rápido, demasiado intenso: vuelve a caer en los viejos hábitos.",
+    "pt": "Rápido demais, intenso demais: você volta aos velhos hábitos."
   },
   "Trouver une voiture à plusieurs": {
-    "en": "Find a car to share"
+    "en": "Find a car to share",
+    "es": "Encontrar un coche para compartir",
+    "pt": "Encontrar um carro para dividir"
   },
   "Très mauvaise note, mais vous décidez de travailler davantage.": {
-    "en": "Very poor grade, but you decide to work harder."
+    "en": "Very poor grade, but you decide to work harder.",
+    "es": "Una nota muy baja, pero decide trabajar más.",
+    "pt": "Uma nota muito baixa, mas você decide estudar mais."
   },
   "Témoin à la barre": {
-    "en": "Witness in the dock"
+    "en": "Witness in the dock",
+    "es": "Testigo en el banquillo",
+    "pt": "Testemunha no banco das testemunhas"
   },
   "Un CV qui ne passe pas": {
-    "en": "A CV that doesn't make the cut"
+    "en": "A CV that doesn't make the cut",
+    "es": "Un currículum que no convence",
+    "pt": "Um currículo que não convence"
   },
   "Un accord : moins de déplacements, une prime plus modeste.": {
-    "en": "An agreement: fewer trips, a smaller bonus."
+    "en": "An agreement: fewer trips, a smaller bonus.",
+    "es": "Un acuerdo: menos desplazamientos y una prima más modesta.",
+    "pt": "Um acordo: menos deslocamentos e um bônus mais modesto."
   },
   "Un accord est trouvé : seulement un point par semestre. Chacun y gagne.": {
-    "en": "An agreement is reached: only one point per semester. Everyone benefits."
+    "en": "An agreement is reached: only one point per semester. Everyone benefits.",
+    "es": "Se llega a un acuerdo: solo un punto por semestre. Todos salen ganando.",
+    "pt": "Chega-se a um acordo: apenas um ponto por semestre. Todos saem ganhando."
   },
   "Un accord est trouvé : une heure par jour, le week-end plus long. Vous vous y tenez presque.": {
-    "en": "An agreement is reached: one hour a day, a longer weekend. You almost stick to it."
+    "en": "An agreement is reached: one hour a day, a longer weekend. You almost stick to it.",
+    "es": "Se llega a un acuerdo: una hora al día y un fin de semana más largo. Casi consigue cumplirlo.",
+    "pt": "Chega-se a um acordo: uma hora por dia e um fim de semana mais longo. Você quase consegue cumprir."
   },
   "Un accord est trouvé, moins avantageux mais rapide.": {
-    "en": "An agreement is reached, less advantageous but quick."
+    "en": "An agreement is reached, less advantageous but quick.",
+    "es": "Se llega a un acuerdo menos ventajoso, pero rápido.",
+    "pt": "Chega-se a um acordo menos vantajoso, mas rápido."
   },
   "Un accord sur douze mensualités. Votre budget respire, mais la facture reste présente à l'esprit.": {
-    "en": "An agreement over twelve monthly installments. Your budget can breathe, but the bill remains on your mind."
+    "en": "An agreement over twelve monthly installments. Your budget can breathe, but the bill remains on your mind.",
+    "es": "Un acuerdo en doce cuotas mensuales. Su presupuesto respira, pero no deja de pensar en la factura.",
+    "pt": "Um acordo em doze parcelas mensais. Seu orçamento respira, mas a conta continua na sua cabeça."
   },
   "Un accord tendu mais net : on ne franchit pas la ligne. L'ambiance reste froide.": {
-    "en": "A tense but clear agreement: no crossing the line. The atmosphere remains cold."
+    "en": "A tense but clear agreement: no crossing the line. The atmosphere remains cold.",
+    "es": "Un acuerdo tenso pero claro: no se cruza el límite. El ambiente sigue siendo frío.",
+    "pt": "Um acordo tenso, mas claro: ninguém ultrapassa o limite. O clima continua frio."
   },
   "Un acheteur vous reprend l'estimation à la baisse après examen.": {
-    "en": "A buyer revises your estimate downward after inspection."
+    "en": "A buyer revises your estimate downward after inspection.",
+    "es": "Un comprador rebaja la tasación después de examinarlo.",
+    "pt": "Um comprador reduz a avaliação depois de examinar o produto."
   },
   "Un acte radical, mais salutaire. Le silence aide à guérir.": {
-    "en": "A radical but healthy step. The silence helps you heal."
+    "en": "A radical but healthy step. The silence helps you heal.",
+    "es": "Una medida radical, pero beneficiosa. El silencio ayuda a sanar.",
+    "pt": "Uma atitude radical, mas benéfica. O silêncio ajuda a curar."
   },
   "Un adieu solennel, quelques larmes, et un grand calme revient.": {
-    "en": "A solemn farewell, a few tears, and a great calm returns."
+    "en": "A solemn farewell, a few tears, and a great calm returns.",
+    "es": "Una despedida solemne, algunas lágrimas y vuelve una gran calma.",
+    "pt": "Uma despedida solene, algumas lágrimas e uma grande tranquilidade retorna."
   },
   "Un adulte prend le relais et trouve de l'aide. Vous avez peur d'avoir trahi, mais vous avez fait ce qu'il fallait.": {
-    "en": "An adult takes over and finds help. You're afraid you've betrayed them, but you did the right thing."
+    "en": "An adult takes over and finds help. You're afraid you've betrayed them, but you did the right thing.",
+    "es": "Un adulto toma el relevo y encuentra ayuda. Teme haber traicionado la confianza, pero hizo lo correcto.",
+    "pt": "Um adulto assume a situação e encontra ajuda. Você teme ter traído a confiança, mas fez o que era certo."
   },
   "Un adulte récupère le chien et vous félicite de votre sang-froid. C'est la bonne décision.": {
-    "en": "An adult takes the dog and praises your composure. It was the right decision."
+    "en": "An adult takes the dog and praises your composure. It was the right decision.",
+    "es": "Un adulto se lleva al perro y le felicita por mantener la calma. Es la decisión correcta.",
+    "pt": "Um adulto leva o cachorro e elogia sua calma. Foi a decisão certa."
   },
   "Un adulte vous récupère avec une échelle. Vous êtes secoué(e), mais entier(ère).": {
-    "en": "An adult comes to get you with a ladder. You're shaken, but unharmed."
+    "en": "An adult comes to get you with a ladder. You're shaken, but unharmed.",
+    "es": "Un adulto viene a rescatarle con una escalera. Está conmocionado(a), pero ileso(a).",
+    "pt": "Um adulto vem buscá-lo com uma escada. Você está abalado(a), mas sem ferimentos."
   },
   "Un agenda qui déborde de réunions": {
-    "en": "A calendar overflowing with meetings"
+    "en": "A calendar overflowing with meetings",
+    "es": "Una agenda repleta de reuniones",
+    "pt": "Uma agenda lotada de reuniões"
   },
   "Un agent compatissant vous glisse dans un vol du soir.": {
-    "en": "A compassionate agent gets you onto an evening flight."
+    "en": "A compassionate agent gets you onto an evening flight.",
+    "es": "Un agente comprensivo consigue incluirle en un vuelo nocturno.",
+    "pt": "Um agente compreensivo consegue colocá-lo(a) em um voo noturno."
   },
   "Un album de photos et d'anecdotes, signé de tous. Votre parent le feuillette en silence.": {
-    "en": "A photo album of stories, signed by everyone. Your parent leafs through it silently."
+    "en": "A photo album of stories, signed by everyone. Your parent leafs through it silently.",
+    "es": "Un álbum de fotos y anécdotas, firmado por todos. Su familiar lo hojea en silencio.",
+    "pt": "Um álbum de fotos e histórias, assinado por todos. Seu familiar folheia o álbum em silêncio."
   },
   "Un album, quelques pages jaunies. Le voyage se fait par la mémoire.": {
-    "en": "An album, a few yellowed pages. The journey takes place through memories."
+    "en": "An album, a few yellowed pages. The journey takes place through memories.",
+    "es": "Un álbum, algunas páginas amarillentas. El viaje se hace a través de los recuerdos.",
+    "pt": "Um álbum, algumas páginas amareladas. A viagem acontece pelas lembranças."
   },
   "Un ami de longue date vient de disparaître. Il fut le dernier d'un trio de copains d'enfance. Ses enfants vous demandent de dire quelques mots.": {
-    "en": "A longtime friend has just passed away. He was the last of a trio of childhood friends. His children ask you to say a few words."
+    "en": "A longtime friend has just passed away. He was the last of a trio of childhood friends. His children ask you to say a few words.",
+    "es": "Un amigo de toda la vida acaba de fallecer. Era el último de un trío de amigos de la infancia. Sus hijos le piden que diga unas palabras.",
+    "pt": "Um amigo de longa data acabou de falecer. Ele era o último de um trio de amigos de infância. Seus filhos pedem que você diga algumas palavras."
   },
   "Un ami emménage au cinquième étage sans ascenseur. Il offre pizzas et bières à qui viendra, et promet que « ça va aller vite ».": {
-    "en": "A friend is moving to the fifth floor with no elevator. He offers pizza and beer to anyone who helps, promising it'll be quick."
+    "en": "A friend is moving to the fifth floor with no elevator. He offers pizza and beer to anyone who helps, promising it'll be quick.",
+    "es": "Un amigo se muda al quinto piso sin ascensor. Ofrece pizza y cerveza a quienes le ayuden y promete que «será rápido».",
+    "pt": "Um amigo está se mudando para o quinto andar de um prédio sem elevador. Oferece pizza e cerveja a quem ajudar e promete que «vai ser rápido»."
   },
   "Un ami glisse votre nom à la bonne personne : un entretien est fixé.": {
-    "en": "A friend puts your name in front of the right person: an interview is scheduled."
+    "en": "A friend puts your name in front of the right person: an interview is scheduled.",
+    "es": "Un amigo recomienda su nombre a la persona indicada: se programa una entrevista.",
+    "pt": "Um amigo indica seu nome à pessoa certa: uma entrevista é marcada."
   },
   "Un ami lâche tout": {
-    "en": "A friend drops everything"
+    "en": "A friend drops everything",
+    "es": "Un amigo lo deja todo",
+    "pt": "Um amigo larga tudo"
   },
   "Un ami proche vous confie un secret lourd : une histoire de famille qui le dépasse. Il vous fait jurer de n'en parler à personne.": {
-    "en": "A close friend confides a heavy secret: a family matter beyond his control. He makes you swear not to tell anyone."
+    "en": "A close friend confides a heavy secret: a family matter beyond his control. He makes you swear not to tell anyone.",
+    "es": "Un amigo cercano le confía un secreto difícil: un problema familiar que le supera. Le hace prometer que no se lo contará a nadie.",
+    "pt": "Um amigo próximo confidencia um segredo difícil: um problema familiar que está além de suas forças. Ele faz você jurar que não contará a ninguém."
   },
   "Un ami que personne ne voit": {
-    "en": "A friend nobody ever sees"
+    "en": "A friend nobody ever sees",
+    "es": "Un amigo al que nadie ve",
+    "pt": "Um amigo que ninguém vê"
   },
   "Un ami qui a trop bu": {
-    "en": "A friend who has had too much to drink"
+    "en": "A friend who has had too much to drink",
+    "es": "Un amigo que ha bebido demasiado",
+    "pt": "Um amigo que bebeu demais"
   },
   "Un ami qui oublie de rembourser": {
-    "en": "A friend who forgets to pay you back"
+    "en": "A friend who forgets to pay you back",
+    "es": "Un amigo que se olvida de devolver el dinero",
+    "pt": "Um amigo que se esquece de devolver o dinheiro"
   },
   "Un ami qui va mal": {
-    "en": "A friend who's doing badly"
+    "en": "A friend who's doing badly",
+    "es": "Un amigo que lo está pasando mal",
+    "pt": "Um amigo que não está bem"
   },
   "Un ami remarque la retouche et la commente. La honte est fugace mais réelle.": {
-    "en": "A friend notices the retouching and comments on it. The shame is fleeting but real."
+    "en": "A friend notices the retouching and comments on it. The shame is fleeting but real.",
+    "es": "Un amigo nota el retoque y hace un comentario. La vergüenza dura poco, pero es real.",
+    "pt": "Um amigo percebe o retoque e comenta. A vergonha passa rápido, mas é real."
   },
   "Un ami vous assure que la cigarette électronique l'a sauvé(e). Le médecin, lui, parle plutôt de substituts ou d'un accompagnement. La toux du matin, elle, ne s'améliore pas.": {
-    "en": "A friend assures you that vaping saved them. The doctor, however, talks about substitutes or support. The morning cough isn't getting any better."
+    "en": "A friend assures you that vaping saved them. The doctor, however, talks about substitutes or support. The morning cough isn't getting any better.",
+    "es": "Un amigo le asegura que el cigarrillo electrónico le salvó. El médico, en cambio, habla de sustitutos o de acompañamiento. La tos matutina no mejora.",
+    "pt": "Um amigo garante que o cigarro eletrônico o(a) salvou. O médico, por sua vez, fala em substitutos ou acompanhamento. A tosse matinal não melhora."
   },
   "Un ami vous convainc d'essayer une application de rencontre. Votre profil est en ligne, avec une photo flatteuse et une phrase d'accroche presque drôle.": {
-    "en": "A friend convinces you to try a dating app. Your profile is online, with a flattering photo and an almost-funny opening line."
+    "en": "A friend convinces you to try a dating app. Your profile is online, with a flattering photo and an almost-funny opening line.",
+    "es": "Un amigo le convence de probar una aplicación de citas. Su perfil está en línea, con una foto favorecedora y una frase de presentación casi graciosa.",
+    "pt": "Um amigo convence você a experimentar um aplicativo de relacionamentos. Seu perfil está on-line, com uma foto favorável e uma frase de apresentação quase engraçada."
   },
   "Un ami vous demande de l'aide pour déménager le week-end : un cinquième étage sans ascenseur, un canapé de cent kilos, et la promesse de pizzas.": {
-    "en": "A friend asks you to help move this weekend: a fifth floor with no elevator, a hundred-kilo sofa, and the promise of pizza."
+    "en": "A friend asks you to help move this weekend: a fifth floor with no elevator, a hundred-kilo sofa, and the promise of pizza.",
+    "es": "Un amigo le pide ayuda para mudarse el fin de semana: un quinto piso sin ascensor, un sofá de cien kilos y la promesa de pizza.",
+    "pt": "Um amigo pede sua ajuda para se mudar no fim de semana: quinto andar sem elevador, um sofá de cem quilos e a promessa de pizza."
   },
   "Un ami vous prête de quoi payer. Vous le rembourserez avec reconnaissance.": {
-    "en": "A friend lends you enough to pay. You'll repay them gratefully."
+    "en": "A friend lends you enough to pay. You'll repay them gratefully.",
+    "es": "Un amigo le presta el dinero necesario para pagar. Se lo devolverá con gratitud.",
+    "pt": "Um amigo empresta o dinheiro necessário para pagar. Você o reembolsará com gratidão."
   },
   "Un ami vous rassure : tout va bien. Vous respirez.": {
-    "en": "A friend reassures you: everything is fine. You breathe easier."
+    "en": "A friend reassures you: everything is fine. You breathe easier.",
+    "es": "Un amigo le tranquiliza: todo está bien. Respira aliviado(a).",
+    "pt": "Um amigo tranquiliza você: está tudo bem. Você respira aliviado(a)."
   },
   "Un amphithéâtre de cinq cents places": {
-    "en": "A five-hundred-seat lecture hall"
+    "en": "A five-hundred-seat lecture hall",
+    "es": "Un auditorio de quinientas plazas",
+    "pt": "Um auditório com quinhentos lugares"
   },
   "Un aménagement de poste, des conseils précis : l'écoute change vraiment les choses.": {
-    "en": "A workplace adjustment and precise advice: being heard really changes things."
+    "en": "A workplace adjustment and precise advice: being heard really changes things.",
+    "es": "Una adaptación del puesto y consejos concretos: sentirse escuchado(a) cambia realmente las cosas.",
+    "pt": "Uma adaptação no trabalho e conselhos precisos: ser ouvido(a) realmente faz diferença."
   },
   "Un an après votre embauche, votre travail est reconnu mais votre fiche de paie n'a pas bougé. Un rendez-vous avec votre responsable est à portée de main.": {
-    "en": "A year after you were hired, your work is recognized but your paycheck hasn't changed. A meeting with your manager is within reach."
+    "en": "A year after you were hired, your work is recognized but your paycheck hasn't changed. A meeting with your manager is within reach.",
+    "es": "Un año después de su contratación, reconocen su trabajo, pero su salario no ha cambiado. Puede concertar una cita con su responsable.",
+    "pt": "Um ano após sua contratação, seu trabalho é reconhecido, mas seu salário não mudou. Uma conversa com seu responsável está ao alcance."
   },
   "Un an de l'autre côté du monde": {
-    "en": "A year on the other side of the world"
+    "en": "A year on the other side of the world",
+    "es": "Un año al otro lado del mundo",
+    "pt": "Um ano do outro lado do mundo"
   },
   "Un ancien collègue passé chez un concurrent vous appelle : « On cherche quelqu'un comme toi. » Salaire plus haut, équipe inconnue, trajet plus long.": {
-    "en": "A former colleague now working for a competitor calls you: “We're looking for someone like you.” Higher salary, unfamiliar team, longer commute."
+    "en": "A former colleague now working for a competitor calls you: “We're looking for someone like you.” Higher salary, unfamiliar team, longer commute.",
+    "es": "Un antiguo compañero que ahora trabaja para la competencia le llama: «Buscamos a alguien como tú». Mejor sueldo, equipo desconocido y trayecto más largo.",
+    "pt": "Um antigo colega que foi trabalhar para um concorrente liga: «Estamos procurando alguém como você». Salário maior, equipe desconhecida e trajeto mais longo."
   },
   "Un ancien employeur vous doit des primes jamais versées. Le délai pour agir se rapproche, mais la procédure prend des mois.": {
-    "en": "A former employer owes you unpaid bonuses. The deadline to take action is approaching, but the process takes months."
+    "en": "A former employer owes you unpaid bonuses. The deadline to take action is approaching, but the process takes months.",
+    "es": "Un antiguo empleador le debe primas que nunca pagó. Se acerca el plazo para actuar, pero el procedimiento lleva meses.",
+    "pt": "Um antigo empregador deve bônus que nunca pagou. O prazo para agir está se aproximando, mas o processo leva meses."
   },
   "Un appareil de nuit est prescrit. Après une semaine d'adaptation, vous retrouvez vos matins.": {
-    "en": "A nighttime device is prescribed. After a week of adjustment, your mornings return."
+    "en": "A nighttime device is prescribed. After a week of adjustment, your mornings return.",
+    "es": "Le recetan un dispositivo para usar por la noche. Tras una semana de adaptación, recupera sus mañanas.",
+    "pt": "Um aparelho para usar à noite é prescrito. Depois de uma semana de adaptação, você recupera suas manhãs."
   },
   "Un appareil dentaire": {
-    "en": "A dental appliance"
+    "en": "A dental appliance",
+    "es": "Un aparato dental",
+    "pt": "Um aparelho dentário"
   },
   "Un appartement face à la mer, à moitié prix. Le propriétaire est charmant, mais il veut un virement d'acompte avant tout.": {
-    "en": "An apartment facing the sea, half price. The landlord is charming, but wants a deposit transfer before anything else."
+    "en": "An apartment facing the sea, half price. The landlord is charming, but wants a deposit transfer before anything else.",
+    "es": "Un apartamento frente al mar a mitad de precio. El propietario es encantador, pero exige una transferencia de depósito antes de cualquier otra cosa.",
+    "pt": "Um apartamento de frente para o mar pela metade do preço. O proprietário é simpático, mas exige uma transferência de sinal antes de qualquer coisa."
   },
   "Un appartement lumineux est trouvé à dix minutes à pied. Les repas du dimanche prennent une autre dimension.": {
-    "en": "A bright apartment is found ten minutes' walk away. Sunday meals take on a whole new meaning."
+    "en": "A bright apartment is found ten minutes' walk away. Sunday meals take on a whole new meaning.",
+    "es": "Se encuentra un apartamento luminoso a diez minutos a pie. Las comidas de los domingos adquieren otra dimensión.",
+    "pt": "Um apartamento iluminado é encontrado a dez minutos a pé. Os almoços de domingo ganham outra dimensão."
   },
   "Un appartement pour deux": {
-    "en": "An apartment for two"
+    "en": "An apartment for two",
+    "es": "Un apartamento para dos",
+    "pt": "Um apartamento para duas pessoas"
   },
   "Un appartement vide trop longtemps": {
-    "en": "An apartment left empty for too long"
+    "en": "An apartment left empty for too long",
+    "es": "Un apartamento vacío desde hace demasiado tiempo",
+    "pt": "Um apartamento vazio há tempo demais"
   },
   "Un appel d'offres": {
-    "en": "A call for tenders"
+    "en": "A call for tenders",
+    "es": "Una licitación",
+    "pt": "Uma licitação"
   },
   "Un appel urgent de {enfant}": {
-    "en": "An urgent call from {enfant}"
+    "en": "An urgent call from {enfant}",
+    "es": "Una llamada urgente de {enfant}",
+    "pt": "Uma ligação urgente de {enfant}"
   },
   "Un après-midi tranquille au parc, loin de la politique. La conscience, elle, grommelle un peu.": {
-    "en": "A quiet afternoon in the park, far from politics. Your conscience grumbles a little, though."
+    "en": "A quiet afternoon in the park, far from politics. Your conscience grumbles a little, though.",
+    "es": "Una tarde tranquila en el parque, lejos de la política. Su conciencia, eso sí, protesta un poco.",
+    "pt": "Uma tarde tranquila no parque, longe da política. Sua consciência, porém, reclama um pouco."
   }
 }
