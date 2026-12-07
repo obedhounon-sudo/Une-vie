@@ -1,182 +1,302 @@
 {
   "Un arrêt maladie qui se prolonge": {
-    "en": "An extended sick leave"
+    "en": "An extended sick leave",
+    "es": "Una baja médica que se prolonga",
+    "pt": "Um afastamento médico que se prolonga"
   },
   "Un artisan propose de vous prendre en alternance : trois semaines en entreprise, une en cours, un petit salaire, et une vraie responsabilité.": {
-    "en": "A craftsperson offers you an apprenticeship: three weeks at the company, one week in class, a modest salary, and real responsibility."
+    "en": "A craftsperson offers you an apprenticeship: three weeks at the company, one week in class, a modest salary, and real responsibility.",
+    "es": "Un artesano le ofrece una formación en alternancia: tres semanas en la empresa, una semana de clases, un pequeño sueldo y responsabilidades reales.",
+    "pt": "Um artesão oferece uma formação em alternância: três semanas na empresa, uma semana de aulas, um pequeno salário e responsabilidades reais."
   },
   "Un artisan à la porte": {
-    "en": "A craftsperson at the door"
+    "en": "A craftsperson at the door",
+    "es": "Un artesano en la puerta",
+    "pt": "Um artesão à porta"
   },
   "Un artiste que vous aimez passe en ville, mais les billets coûtent cher et la salle est loin. Une amie propose d'y aller ensemble.": {
-    "en": "An artist you love is coming to town, but tickets are expensive and the venue is far away. A friend suggests going together."
+    "en": "An artist you love is coming to town, but tickets are expensive and the venue is far away. A friend suggests going together.",
+    "es": "Un artista que le gusta viene a la ciudad, pero las entradas son caras y el recinto está lejos. Una amiga propone ir juntos.",
+    "pt": "Um artista de quem você gosta vem à cidade, mas os ingressos são caros e o local fica longe. Uma amiga sugere irem juntos."
   },
   "Un assistant qui fait votre travail": {
-    "en": "An assistant who does your job"
+    "en": "An assistant who does your job",
+    "es": "Un asistente que hace su trabajo",
+    "pt": "Um assistente que faz o seu trabalho"
   },
   "Un atelier de poterie": {
-    "en": "A pottery workshop"
+    "en": "A pottery workshop",
+    "es": "Un taller de cerámica",
+    "pt": "Uma oficina de cerâmica"
   },
   "Un autre candidat avec de meilleures garanties passe devant. Vous recommencez vos recherches.": {
-    "en": "Another candidate with better guarantees gets ahead of you. You start your search again."
+    "en": "Another candidate with better guarantees gets ahead of you. You start your search again.",
+    "es": "Otro candidato con mejores garantías obtiene el puesto. Usted vuelve a buscar.",
+    "pt": "Outro candidato com melhores garantias consegue a vaga. Você recomeça a busca."
   },
   "Un autre chirurgien confirme et vous explique mieux. Vous vous décidez, rassuré(e), dans la foulée.": {
-    "en": "Another surgeon confirms the diagnosis and explains it better. Reassured, you make your decision right away."
+    "en": "Another surgeon confirms the diagnosis and explains it better. Reassured, you make your decision right away.",
+    "es": "Otro cirujano confirma el diagnóstico y se lo explica mejor. Tranquilizado(a), toma la decisión enseguida.",
+    "pt": "Outro cirurgião confirma o diagnóstico e explica melhor. Tranquilizado(a), você toma a decisão logo em seguida."
   },
   "Un autre est élu. Vous gardez vos récréations pour vous.": {
-    "en": "Someone else is elected. You keep your recesses to yourself."
+    "en": "Someone else is elected. You keep your recesses to yourself.",
+    "es": "Eligen a otra persona. Usted se reserva los recreos.",
+    "pt": "Outra pessoa é eleita. Você guarda seus recreios para si."
   },
   "Un autre groupe vous accueille, plus calme. Vous y trouvez de vraies discussions.": {
-    "en": "Another group welcomes you, calmer. You find genuine discussions there."
+    "en": "Another group welcomes you, calmer. You find genuine discussions there.",
+    "es": "Otro grupo, más tranquilo, le da la bienvenida. Allí encuentra conversaciones auténticas.",
+    "pt": "Outro grupo, mais tranquilo, recebe você. Lá, encontra conversas verdadeiras."
   },
   "Un avocat commun, des concessions de part et d'autre. Les papiers signés, vous respirez enfin.": {
-    "en": "A shared lawyer, concessions on both sides. Once the papers are signed, you can finally breathe."
+    "en": "A shared lawyer, concessions on both sides. Once the papers are signed, you can finally breathe.",
+    "es": "Un abogado para ambos y concesiones de las dos partes. Una vez firmados los documentos, por fin respira.",
+    "pt": "Um advogado para ambos e concessões dos dois lados. Depois de assinar os documentos, você finalmente respira aliviado(a)."
   },
   "Un baptême de plongée": {
-    "en": "A first scuba diving experience"
+    "en": "A first scuba diving experience",
+    "es": "Una primera experiencia de buceo",
+    "pt": "Uma primeira experiência de mergulho"
   },
   "Un beau-parent s'installe": {
-    "en": "A stepparent moves in"
+    "en": "A stepparent moves in",
+    "es": "Un padrastro o una madrastra se muda a casa",
+    "pt": "Um padrasto ou uma madrasta vai morar com vocês"
   },
   "Un bilan de compétences vous aide à voir clair. Pas de réponse magique, mais une piste solide.": {
-    "en": "A skills assessment helps you see clearly. No magic answer, but a solid lead."
+    "en": "A skills assessment helps you see clearly. No magic answer, but a solid lead.",
+    "es": "Una evaluación de competencias le ayuda a aclararse. No hay una respuesta mágica, pero sí una pista sólida.",
+    "pt": "Uma avaliação de competências ajuda você a enxergar melhor. Não há resposta mágica, mas existe uma boa pista."
   },
   "Un billet dans la machine à laver": {
-    "en": "A banknote in the washing machine"
+    "en": "A banknote in the washing machine",
+    "es": "Un billete en la lavadora",
+    "pt": "Uma nota na máquina de lavar"
   },
   "Un billet pour le spectacle": {
-    "en": "A ticket to the show"
+    "en": "A ticket to the show",
+    "es": "Una entrada para el espectáculo",
+    "pt": "Um ingresso para o espetáculo"
   },
   "Un bluff magnifique : vous raflez tout.": {
-    "en": "A magnificent bluff: you take it all!"
+    "en": "A magnificent bluff: you take it all!",
+    "es": "Un farol magnífico: ¡se lleva todo!",
+    "pt": "Um blefe magnífico: você leva tudo!"
   },
   "Un bon café et le journal, c'est aussi bien.": {
-    "en": "A good coffee and the newspaper are just as nice."
+    "en": "A good coffee and the newspaper are just as nice.",
+    "es": "Un buen café y el periódico también están bien.",
+    "pt": "Um bom café e o jornal também são uma ótima opção."
   },
   "Un bon compromis : assez pour goûter, pas assez pour s'user.": {
-    "en": "A good compromise: enough to enjoy a taste, not enough to wear yourself out."
+    "en": "A good compromise: enough to enjoy a taste, not enough to wear yourself out.",
+    "es": "Un buen equilibrio: suficiente para probar, no tanto como para agotarse.",
+    "pt": "Um bom meio-termo: o suficiente para experimentar, sem se desgastar."
   },
   "Un bon compromis : belle sortie, jambes encore en état.": {
-    "en": "A good compromise: a great outing, and your legs are still in good shape."
+    "en": "A good compromise: a great outing, and your legs are still in good shape.",
+    "es": "Un buen equilibrio: una salida estupenda y las piernas todavía en forma.",
+    "pt": "Um bom meio-termo: um ótimo passeio e suas pernas ainda estão bem."
   },
   "Un bonbon dans la poche": {
-    "en": "A candy in your pocket"
+    "en": "A candy in your pocket",
+    "es": "Un caramelo en el bolsillo",
+    "pt": "Uma bala no bolso"
   },
   "Un bonhomme avec une carotte et une vieille écharpe. Les voisins viennent le photographier.": {
-    "en": "A snowman with a carrot and an old scarf. The neighbors come to take pictures."
+    "en": "A snowman with a carrot and an old scarf. The neighbors come to take pictures.",
+    "es": "Un muñeco de nieve con una zanahoria y una bufanda vieja. Los vecinos vienen a fotografiarlo.",
+    "pt": "Um boneco de neve com uma cenoura e um cachecol velho. Os vizinhos vêm fotografá-lo."
   },
   "Un bouchon sur la rocade ruine l'opération.": {
-    "en": "A traffic jam on the ring road ruins the operation."
+    "en": "A traffic jam on the ring road ruins the operation.",
+    "es": "Un atasco en la circunvalación arruina la operación.",
+    "pt": "Um congestionamento no anel viário acaba com a operação."
   },
   "Un bras cassé, un plâtre à signer par toute la classe. Vous n'oublierez pas.": {
-    "en": "A broken arm, a cast signed by the whole class. You won't forget it."
+    "en": "A broken arm, a cast signed by the whole class. You won't forget it.",
+    "es": "Un brazo roto y una escayola que toda la clase firma. No lo olvidará.",
+    "pt": "Um braço quebrado e um gesso assinado por toda a turma. Você não vai esquecer."
   },
   "Un brouillard qui ne part pas": {
-    "en": "A fog that won't lift"
+    "en": "A fog that won't lift",
+    "es": "Una niebla que no se disipa",
+    "pt": "Uma neblina que não vai embora"
   },
   "Un budget de formation à utiliser": {
-    "en": "A training budget to use"
+    "en": "A training budget to use",
+    "es": "Un presupuesto de formación que debe utilizar",
+    "pt": "Um orçamento de formação para utilizar"
   },
   "Un cadeau de client un peu trop beau": {
-    "en": "A customer gift that's a little too generous"
+    "en": "A customer gift that's a little too generous",
+    "es": "Un regalo de un cliente demasiado generoso",
+    "pt": "Um presente de cliente um pouco generoso demais"
   },
   "Un cadeau sacrifié, la conscience tranquille.": {
-    "en": "A gift sacrificed, with a clear conscience."
+    "en": "A gift sacrificed, with a clear conscience.",
+    "es": "Un regalo sacrificado, con la conciencia tranquila.",
+    "pt": "Um presente sacrificado, com a consciência tranquila."
   },
   "Un cadeau, un stage de poterie d'une journée. Les mains dans l'argile, vous vous sentez à la fois ridicule et très calme. Le professeur propose de continuer.": {
-    "en": "A gift: a one-day pottery workshop. With your hands in the clay, you feel both ridiculous and very calm. The teacher suggests continuing."
+    "en": "A gift: a one-day pottery workshop. With your hands in the clay, you feel both ridiculous and very calm. The teacher suggests continuing.",
+    "es": "Un regalo: un taller de cerámica de un día. Con las manos en el barro, se siente ridículo(a) y muy tranquilo(a) a la vez. El profesor le propone continuar.",
+    "pt": "Um presente: uma oficina de cerâmica de um dia. Com as mãos na argila, você se sente ridículo(a) e muito tranquilo(a) ao mesmo tempo. O professor sugere continuar."
   },
   "Un cadeau, une montre connectée. Chaque soir, elle vous félicite ou vous gronde. Bientôt, vous marchez le long du canapé pour atteindre l'objectif.": {
-    "en": "A gift: a smartwatch. Every evening, it congratulates or scolds you. Soon, you're walking beside the couch to reach your goal."
+    "en": "A gift: a smartwatch. Every evening, it congratulates or scolds you. Soon, you're walking beside the couch to reach your goal.",
+    "es": "Un regalo: un reloj inteligente. Cada noche le felicita o le regaña. Pronto camina junto al sofá para alcanzar el objetivo.",
+    "pt": "Um presente: um relógio inteligente. Todas as noites, ele parabeniza ou repreende você. Logo, você caminha ao lado do sofá para alcançar a meta."
   },
   "Un cadet passe devant vous": {
-    "en": "A younger colleague gets ahead of you"
+    "en": "A younger colleague gets ahead of you",
+    "es": "Un compañero más joven le adelanta",
+    "pt": "Um colega mais jovem passa à sua frente"
   },
   "Un cadre plus calme, des enfants attentifs. Un rendez-vous du mercredi très prisé.": {
-    "en": "A calmer setting, attentive children. A highly sought-after Wednesday appointment."
+    "en": "A calmer setting, attentive children. A highly sought-after Wednesday appointment.",
+    "es": "Un entorno más tranquilo y niños atentos. Una cita de los miércoles muy solicitada.",
+    "pt": "Um ambiente mais tranquilo e crianças atentas. Um horário de quarta-feira muito disputado."
   },
   "Un café et un accord : l'affaire est classée.": {
-    "en": "A coffee and an agreement: the matter is settled."
+    "en": "A coffee and an agreement: the matter is settled.",
+    "es": "Un café y un acuerdo: asunto cerrado.",
+    "pt": "Um café e um acordo: assunto encerrado."
   },
   "Un café le midi, une marche le soir : vous retrouvez le goût des autres.": {
-    "en": "A coffee at noon, a walk in the evening: you rediscover the pleasure of being around others."
+    "en": "A coffee at noon, a walk in the evening: you rediscover the pleasure of being around others.",
+    "es": "Un café al mediodía, un paseo por la noche: vuelve a disfrutar de la compañía de los demás.",
+    "pt": "Um café ao meio-dia, uma caminhada à noite: você volta a apreciar a companhia das pessoas."
   },
   "Un café, deux fiches et des idées dans la tête. L'épreuve se passe mieux que prévu.": {
-    "en": "A coffee, two study sheets, and ideas in your head. The test goes better than expected."
+    "en": "A coffee, two study sheets, and ideas in your head. The test goes better than expected.",
+    "es": "Un café, dos fichas de estudio y muchas ideas. La prueba sale mejor de lo esperado.",
+    "pt": "Um café, duas fichas de estudo e ideias na cabeça. A prova vai melhor do que o esperado."
   },
   "Un café, une balade dans le parc. Un dimanche ordinaire devient presque joyeux.": {
-    "en": "A coffee, a walk in the park. An ordinary Sunday becomes almost joyful."
+    "en": "A coffee, a walk in the park. An ordinary Sunday becomes almost joyful.",
+    "es": "Un café y un paseo por el parque. Un domingo normal se vuelve casi alegre.",
+    "pt": "Um café e um passeio no parque. Um domingo comum fica quase alegre."
   },
   "Un cahier de rattrapage, un peu d'effort : la dictée suivante est bien meilleure.": {
-    "en": "A remedial workbook and a little effort: the next dictation is much better."
+    "en": "A remedial workbook and a little effort: the next dictation is much better.",
+    "es": "Un cuaderno de recuperación y un poco de esfuerzo: el siguiente dictado sale mucho mejor.",
+    "pt": "Um caderno de recuperação e um pouco de esforço: o próximo ditado sai muito melhor."
   },
   "Un camarade de classe vous annonce, l'air grave, que le Père Noël n'existe pas, et que ce sont les parents qui... Vous ne savez plus quoi croire.": {
-    "en": "A classmate solemnly tells you that Santa Claus doesn't exist, and that it's the parents who... You no longer know what to believe."
+    "en": "A classmate solemnly tells you that Santa Claus doesn't exist, and that it's the parents who... You no longer know what to believe.",
+    "es": "Un compañero de clase le anuncia muy serio que Papá Noel no existe y que son los padres quienes... Ya no sabe qué creer.",
+    "pt": "Um colega de classe anuncia, com ar sério, que Papai Noel não existe e que são os pais que... Você já não sabe em que acreditar."
   },
   "Un camarade le « perd » : vous êtes sans téléphone pendant des mois.": {
-    "en": "A classmate “loses” it: you're without a phone for months."
+    "en": "A classmate “loses” it: you're without a phone for months.",
+    "es": "Un compañero lo «pierde»: se queda sin teléfono durante meses.",
+    "pt": "Um colega o «perde»: você fica sem telefone durante meses."
   },
   "Un camarade pris pour cible": {
-    "en": "A classmate being targeted"
+    "en": "A classmate being targeted",
+    "es": "Un compañero que está siendo acosado",
+    "pt": "Um colega sendo alvo de perseguição"
   },
   "Un camping, des tentes, un barbecue. Moins confortable mais plus authentique.": {
-    "en": "A campsite, tents, a barbecue. Less comfortable, but more authentic."
+    "en": "A campsite, tents, a barbecue. Less comfortable, but more authentic.",
+    "es": "Un camping, tiendas de campaña y una barbacoa. Menos cómodo, pero más auténtico.",
+    "pt": "Um camping, barracas e churrasco. Menos confortável, mas mais autêntico."
   },
   "Un cerisier vous tend ses branches, et vos camarades vous défient de grimper tout en haut. Vous voyez l'horizon. En redescendant, la branche vous trahit.": {
-    "en": "A cherry tree stretches out its branches, and your classmates dare you to climb all the way to the top. You can see the horizon. On the way down, the branch lets you down."
+    "en": "A cherry tree stretches out its branches, and your classmates dare you to climb all the way to the top. You can see the horizon. On the way down, the branch lets you down.",
+    "es": "Un cerezo extiende sus ramas y sus compañeros le retan a subir hasta arriba. Ve el horizonte. Al bajar, la rama le falla.",
+    "pt": "Uma cerejeira estende seus galhos, e seus colegas desafiam você a subir até o topo. Você vê o horizonte. Na descida, o galho falha."
   },
   "Un changement d'équipe vous soulage.": {
-    "en": "A team change brings you relief."
+    "en": "A team change brings you relief.",
+    "es": "Un cambio de equipo le alivia.",
+    "pt": "Uma mudança de equipe traz alívio."
   },
   "Un chantier de quelques jours et une douche accessible. Vous vous sentez en sécurité et indépendant(e).": {
-    "en": "A worksite lasting a few days and an accessible shower. You feel safe and independent."
+    "en": "A worksite lasting a few days and an accessible shower. You feel safe and independent.",
+    "es": "Una obra de unos días y una ducha accesible. Se siente seguro(a) e independiente.",
+    "pt": "Uma obra de alguns dias e um chuveiro acessível. Você se sente seguro(a) e independente."
   },
   "Un chantier à deux, des disputes de papier peint, et un nouveau cadre pour la suite.": {
-    "en": "A renovation project for two, wallpaper arguments, and a new setting for what's next."
+    "en": "A renovation project for two, wallpaper arguments, and a new setting for what's next.",
+    "es": "Una obra entre dos, discusiones sobre el papel pintado y un nuevo escenario para el futuro.",
+    "pt": "Uma reforma a dois, discussões sobre o papel de parede e um novo cenário para o futuro."
   },
   "Un chapitre le soir : un vrai plaisir de petite lumière.": {
-    "en": "A chapter in the evening: a real pleasure in the soft light."
+    "en": "A chapter in the evening: a real pleasure in the soft light.",
+    "es": "Un capítulo por la noche: el placer de una pequeña luz.",
+    "pt": "Um capítulo à noite: o prazer de uma luz suave."
   },
   "Un chat ou un chien : une présence qui rythme vos journées et vous oblige à sortir.": {
-    "en": "A cat or a dog: a companion that gives your days a rhythm and makes you go outside."
+    "en": "A cat or a dog: a companion that gives your days a rhythm and makes you go outside.",
+    "es": "Un gato o un perro: una compañía que da ritmo a sus días y le obliga a salir.",
+    "pt": "Um gato ou um cachorro: uma companhia que dá ritmo aos seus dias e obriga você a sair."
   },
   "Un chaton dans la cage d'escalier": {
-    "en": "A kitten in the stairwell"
+    "en": "A kitten in the stairwell",
+    "es": "Un gatito en la escalera del edificio",
+    "pt": "Um gatinho na escada do prédio"
   },
   "Un chaton miaule dans l'escalier de l'immeuble depuis hier. Personne ne le réclame, et le vétérinaire du coin parle d'un coût de cent cinquante euros pour les premiers soins.": {
-    "en": "A kitten has been meowing in the building's stairwell since yesterday. Nobody claims it, and the local vet estimates the first treatments will cost one hundred and fifty euros."
+    "en": "A kitten has been meowing in the building's stairwell since yesterday. Nobody claims it, and the local vet estimates the first treatments will cost one hundred and fifty euros.",
+    "es": "Un gatito maúlla en la escalera del edificio desde ayer. Nadie lo reclama y el veterinario del barrio calcula ciento cincuenta euros para los primeros cuidados.",
+    "pt": "Um gatinho mia na escada do prédio desde ontem. Ninguém aparece para buscá-lo, e o veterinário local estima em cento e cinquenta euros os primeiros cuidados."
   },
   "Un chaton sur le trottoir": {
-    "en": "A kitten on the sidewalk"
+    "en": "A kitten on the sidewalk",
+    "es": "Un gatito en la acera",
+    "pt": "Um gatinho na calçada"
   },
   "Un chef-d'oeuvre au clair de lune, sans témoin.": {
-    "en": "A masterpiece under the moonlight, with no witnesses."
+    "en": "A masterpiece under the moonlight, with no witnesses.",
+    "es": "Una obra maestra a la luz de la luna, sin testigos.",
+    "pt": "Uma obra-prima ao luar, sem testemunhas."
   },
   "Un chien âgé à adopter": {
-    "en": "An elderly dog to adopt"
+    "en": "An elderly dog to adopt",
+    "es": "Un perro mayor en adopción",
+    "pt": "Um cão idoso para adoção"
   },
   "Un choc pour la famille, un soulagement pour vous, et beaucoup d'incertitudes.": {
-    "en": "A shock for the family, a relief for you, and lots of uncertainty."
+    "en": "A shock for the family, a relief for you, and lots of uncertainty.",
+    "es": "Un golpe para la familia, un alivio para usted y muchas incertidumbres.",
+    "pt": "Um choque para a família, um alívio para você e muitas incertezas."
   },
   "Un choc violent.": {
-    "en": "A violent shock."
+    "en": "A violent shock.",
+    "es": "Un impacto violento.",
+    "pt": "Um choque violento."
   },
   "Un choix de fermeté, qui laisse un goût amer.": {
-    "en": "A firm choice that leaves a bitter taste."
+    "en": "A firm choice that leaves a bitter taste.",
+    "es": "Una decisión firme que deja un sabor amargo.",
+    "pt": "Uma decisão firme, que deixa um gosto amargo."
   },
   "Un chèque et un mot d'encouragement. L'association vous remercie chaleureusement.": {
-    "en": "A check and a word of encouragement. The association thanks you warmly."
+    "en": "A check and a word of encouragement. The association thanks you warmly.",
+    "es": "Un cheque y unas palabras de ánimo. La asociación se lo agradece sinceramente.",
+    "pt": "Um cheque e uma mensagem de incentivo. A associação agradece calorosamente."
   },
   "Un chèque, un soupir. Au moins l'affaire est close.": {
-    "en": "A check, a sigh. At least the matter is closed."
+    "en": "A check, a sigh. At least the matter is closed.",
+    "es": "Un cheque, un suspiro. Al menos el asunto está cerrado.",
+    "pt": "Um cheque, um suspiro. Pelo menos o assunto está encerrado."
   },
   "Un classique qui ne déçoit personne. La soirée est chaleureuse, sans stress.": {
-    "en": "A classic that never disappoints. The evening is warm and stress-free."
+    "en": "A classic that never disappoints. The evening is warm and stress-free.",
+    "es": "Un clásico que no decepciona a nadie. La velada es cálida y sin estrés.",
+    "pt": "Um clássico que não decepciona ninguém. A noite é agradável e sem estresse."
   },
   "Un client agressif, des heures sans pause. Vous rentrez épuisé(e).": {
-    "en": "An aggressive customer, hours without a break. You come home exhausted."
+    "en": "An aggressive customer, hours without a break. You come home exhausted.",
+    "es": "Un cliente agresivo y horas sin descanso. Vuelve a casa agotado(a).",
+    "pt": "Um cliente agressivo, horas sem pausa. Você chega em casa exausto(a)."
   },
   "Un client disparaît sans payer.": {
-    "en": "A customer disappears without paying."
+    "en": "A customer disappears without paying.",
+    "es": "Un cliente desaparece sin pagar.",
+    "pt": "Um cliente desaparece sem pagar."
   }
 }
