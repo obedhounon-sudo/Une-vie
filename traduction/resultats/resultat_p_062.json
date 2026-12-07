@@ -1,119 +1,197 @@
 {
   "Ça ne marche pas : toute la famille se retrouve contaminée.": {
-    "en": "The whole family ends up infected; it doesn't work out."
+    "en": "The whole family ends up infected; it doesn't work out.",
+    "es": "Al final, toda la familia acaba contagiada: no funciona.",
+    "pt": "Afinal, toda a família acaba contaminada: não dá certo."
   },
   "Ça passe en quelques jours, grâce à votre robustesse.": {
-    "en": "It clears up in a few days, thanks to your resilience."
+    "en": "It clears up in a few days, thanks to your resilience.",
+    "es": "Se pasa en unos días, gracias a su resistencia.",
+    "pt": "Passa em alguns dias, graças à sua resistência."
   },
   "Ça passe, à force de café et d'entêtement.": {
-    "en": "You get through it with coffee and sheer stubbornness."
+    "en": "You get through it with coffee and sheer stubbornness.",
+    "es": "Lo supera a base de café y pura terquedad.",
+    "pt": "Você consegue superar isso à base de café e pura teimosia."
   },
   "Ça reste verbal, mais le cœur bat fort.": {
-    "en": "It remains verbal, but your heart is pounding."
+    "en": "It remains verbal, but your heart is pounding.",
+    "es": "Sigue siendo verbal, pero el corazón late con fuerza.",
+    "pt": "Continua sendo apenas verbal, mas o coração bate forte."
   },
   "Ça saigne un peu, vous pleurez, puis vous riez de votre propre peur.": {
-    "en": "It bleeds a little; you cry, then laugh at your own fear."
+    "en": "It bleeds a little; you cry, then laugh at your own fear.",
+    "es": "Sangra un poco, usted llora y luego se ríe de su propio miedo.",
+    "pt": "Sangra um pouco, você chora e depois ri do próprio medo."
   },
   "Ça vient tout seul, de toute façon. Pas de dégâts.": {
-    "en": "It happens naturally anyway. No damage."
+    "en": "It happens naturally anyway. No damage.",
+    "es": "Al final sucede por sí solo. No hay daños.",
+    "pt": "Acontece naturalmente, de qualquer forma. Sem danos."
   },
   "Éclater de rire": {
-    "en": "Burst out laughing"
+    "en": "Burst out laughing",
+    "es": "Soltar una carcajada",
+    "pt": "Cair na gargalhada"
   },
   "Économiser avec petits boulots": {
-    "en": "Save money through odd jobs"
+    "en": "Save money through odd jobs",
+    "es": "Ahorrar con trabajos ocasionales",
+    "pt": "Economizar com trabalhos temporários"
   },
   "Économiser jusqu'au bout": {
-    "en": "Save every last bit"
+    "en": "Save every last bit",
+    "es": "Ahorrar hasta el último céntimo",
+    "pt": "Economizar até o último centavo"
   },
   "Économiser pendant des mois": {
-    "en": "Save for months"
+    "en": "Save for months",
+    "es": "Ahorrar durante meses",
+    "pt": "Economizar durante meses"
   },
   "Écourter, on vous attend en ville": {
-    "en": "Cut it short; they're waiting for you in town"
+    "en": "Cut it short; they're waiting for you in town",
+    "es": "Acortar la visita; le esperan en la ciudad",
+    "pt": "Encurtar a visita; estão esperando por você na cidade"
   },
   "Écouter depuis la clôture": {
-    "en": "Listen from behind the fence"
+    "en": "Listen from behind the fence",
+    "es": "Escuchar desde detrás de la valla",
+    "pt": "Escutar de trás da cerca"
   },
   "Écouter et poser des questions": {
-    "en": "Listen and ask questions"
+    "en": "Listen and ask questions",
+    "es": "Escuchar y hacer preguntas",
+    "pt": "Ouvir e fazer perguntas"
   },
   "Écouter sans interrompre": {
-    "en": "Listen without interrupting"
+    "en": "Listen without interrupting",
+    "es": "Escuchar sin interrumpir",
+    "pt": "Ouvir sem interromper"
   },
   "Écouter sans s'engager davantage": {
-    "en": "Listen without getting further involved"
+    "en": "Listen without getting further involved",
+    "es": "Escuchar sin involucrarse más",
+    "pt": "Ouvir sem se envolver mais"
   },
   "Écouter vos parents": {
-    "en": "Listen to your parents"
+    "en": "Listen to your parents",
+    "es": "Escuchar a sus padres",
+    "pt": "Ouvir seus pais"
   },
   "Écrire jour et nuit": {
-    "en": "Write day and night"
+    "en": "Write day and night",
+    "es": "Escribir día y noche",
+    "pt": "Escrever dia e noite"
   },
   "Écrire le mot": {
-    "en": "Write the word"
+    "en": "Write the word",
+    "es": "Escribir la palabra",
+    "pt": "Escrever a palavra"
   },
   "Écrire un message": {
-    "en": "Write a message"
+    "en": "Write a message",
+    "es": "Escribir un mensaje",
+    "pt": "Escrever uma mensagem"
   },
   "Écrire un message acide": {
-    "en": "Write a scathing message"
+    "en": "Write a scathing message",
+    "es": "Escribir un mensaje mordaz",
+    "pt": "Escrever uma mensagem ácida"
   },
   "Écrire un mot touchant": {
-    "en": "Write a touching note"
+    "en": "Write a touching note",
+    "es": "Escribir una nota conmovedora",
+    "pt": "Escrever um bilhete comovente"
   },
   "Écrire une lettre sincère": {
-    "en": "Write a sincere letter"
+    "en": "Write a sincere letter",
+    "es": "Escribir una carta sincera",
+    "pt": "Escrever uma carta sincera"
   },
   "Écrire une lettre à sa famille": {
-    "en": "Write a letter to the family"
+    "en": "Write a letter to the family",
+    "es": "Escribir una carta a su familia",
+    "pt": "Escrever uma carta para sua família"
   },
   "Écrire à l'animateur": {
-    "en": "Write to the host"
+    "en": "Write to the host",
+    "es": "Escribir al presentador",
+    "pt": "Escrever para o apresentador"
   },
   "Élection des délégués": {
-    "en": "Class representative election"
+    "en": "Class representative election",
+    "es": "Elección de representantes de clase",
+    "pt": "Eleição dos representantes de turma"
   },
   "Élimination dès le deuxième tour, et trois semaines de sommeil perdues.": {
-    "en": "Eliminated in the second round, and three weeks of lost sleep."
+    "en": "Eliminated in the second round, and three weeks of lost sleep.",
+    "es": "Eliminado(a) en la segunda ronda y tres semanas de sueño perdido.",
+    "pt": "Eliminado(a) já na segunda rodada, com três semanas de sono perdido."
   },
   "Épuisé(e), vous peinez à vous concentrer. La copie est inégale.": {
-    "en": "Exhausted, you struggle to concentrate. The paper is uneven."
+    "en": "Exhausted, you struggle to concentrate. The paper is uneven.",
+    "es": "Agotado(a), le cuesta concentrarse. El examen queda irregular.",
+    "pt": "Exausto(a), você tem dificuldade para se concentrar. A prova fica irregular."
   },
   "Épuisé(e), vous renoncez avant la fin de la première année.": {
-    "en": "Exhausted, you give up before the end of the first year."
+    "en": "Exhausted, you give up before the end of the first year.",
+    "es": "Agotado(a), abandona antes de terminar el primer año.",
+    "pt": "Exausto(a), você desiste antes do fim do primeiro ano."
   },
   "Établir un budget strict": {
-    "en": "Set a strict budget"
+    "en": "Set a strict budget",
+    "es": "Establecer un presupuesto estricto",
+    "pt": "Estabelecer um orçamento rigoroso"
   },
   "Établir un plan de remboursement": {
-    "en": "Set up a repayment plan"
+    "en": "Set up a repayment plan",
+    "es": "Establecer un plan de reembolso",
+    "pt": "Estabelecer um plano de reembolso"
   },
   "Étaler le paiement": {
-    "en": "Spread out the payment"
+    "en": "Spread out the payment",
+    "es": "Repartir el pago en varias cuotas",
+    "pt": "Dividir o pagamento em parcelas"
   },
   "Étaler les soins sur plusieurs années": {
-    "en": "Spread the treatments over several years"
+    "en": "Spread the treatments over several years",
+    "es": "Distribuir los tratamientos a lo largo de varios años",
+    "pt": "Distribuir os tratamentos ao longo de vários anos"
   },
   "Étudier sérieusement avant de décider": {
-    "en": "Study carefully before deciding"
+    "en": "Study carefully before deciding",
+    "es": "Estudiar seriamente antes de decidir",
+    "pt": "Estudar com seriedade antes de decidir"
   },
   "Évidemment, vous perdez encore. Le trou se creuse.": {
-    "en": "Of course, you lose again. The hole gets deeper."
+    "en": "Of course, you lose again. The hole gets deeper.",
+    "es": "Como era de esperar, vuelve a perder. El agujero se hace más profundo.",
+    "pt": "Como era de esperar, você perde novamente. O buraco fica ainda maior."
   },
   "Éviter le sujet": {
-    "en": "Avoid the subject"
+    "en": "Avoid the subject",
+    "es": "Evitar el tema",
+    "pt": "Evitar o assunto"
   },
   "Être honnête sur vos difficultés": {
-    "en": "Be honest about your difficulties"
+    "en": "Be honest about your difficulties",
+    "es": "Ser sincero(a) sobre sus dificultades",
+    "pt": "Ser sincero(a) sobre suas dificuldades"
   },
   "Être là, simplement": {
-    "en": "Simply be there"
+    "en": "Simply be there",
+    "es": "Simplemente estar presente",
+    "pt": "Simplesmente estar presente"
   },
   "L'université propose des clubs de sport gratuits. Le volley a une équipe sympa, le rugby est plus rude, et l'escalade demande une certaine endurance. Les créneaux sont tentants, mais vos cours vous laissent peu de temps.": {
-    "en": "The university offers free sports clubs. Volleyball has a friendly team, rugby is rougher, and climbing requires some stamina. The time slots are tempting, but your classes leave you little time."
+    "en": "The university offers free sports clubs. Volleyball has a friendly team, rugby is rougher, and climbing requires some stamina. The time slots are tempting, but your classes leave you little time.",
+    "es": "La universidad ofrece clubes deportivos gratuitos. El voleibol tiene un equipo muy agradable, el rugby es más exigente y la escalada requiere cierta resistencia. Los horarios son tentadores, pero las clases le dejan poco tiempo.",
+    "pt": "A universidade oferece clubes esportivos gratuitos. O vôlei tem uma equipe acolhedora, o rúgbi é mais intenso e a escalada exige certa resistência. Os horários são tentadores, mas as aulas deixam pouco tempo livre."
   },
   "Un bar du centre-ville cherche quelqu'un pour les soirées du jeudi au samedi. Le salaire est correct, les pourboires parfois bons, les nuits très longues, et les cours le lendemain matin vous attendent.": {
-    "en": "A downtown bar is looking for someone for Thursday to Saturday evenings. The pay is decent, tips can be good, nights are very long, and classes the next morning await you."
+    "en": "A downtown bar is looking for someone for Thursday to Saturday evenings. The pay is decent, tips can be good, nights are very long, and classes the next morning await you.",
+    "es": "Un bar del centro busca a alguien para trabajar las noches de jueves a sábado. El sueldo es aceptable, las propinas a veces son buenas, las noches muy largas y las clases de la mañana siguiente le esperan.",
+    "pt": "Um bar no centro da cidade procura alguém para trabalhar nas noites de quinta a sábado. O salário é razoável, as gorjetas às vezes são boas, as noites são muito longas e as aulas da manhã seguinte esperam por você."
   }
 }
