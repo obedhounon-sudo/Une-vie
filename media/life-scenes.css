@@ -348,3 +348,50 @@
 .scene-frame[data-scene="politique"]::after { content:"🧑‍⚖️"; }
 .scene-frame[data-scene="armee"]::after { content:"🪖"; }
 .scene-frame[data-scene="menu"]::after { content:"🧑‍🤝‍🧑"; }
+
+/* V9 — silhouettes plus lisibles et animation de personnages */
+.scene-frame::after {
+  text-shadow:0 8px 12px rgba(22,35,43,.3),0 2px 2px rgba(22,35,43,.22);
+  transform-origin:50% 100%;
+  animation:characterBounce 3.8s ease-in-out infinite;
+}
+.scene-frame[data-scene="naissance"]::after { filter:drop-shadow(0 5px 5px rgba(85,48,65,.22)); }
+.scene-frame[data-scene="famille"]::after,
+.scene-frame[data-scene="mariage"]::after { letter-spacing:-12px; }
+.scene-frame[data-scene="voyage"]::before {
+  background:
+    radial-gradient(ellipse at 18% 73%,#3b917f 0 12%,transparent 12.5%),
+    radial-gradient(ellipse at 84% 76%,#3b917f 0 14%,transparent 14.5%),
+    linear-gradient(0deg,rgba(30,88,78,.3) 0 20%,transparent 20%);
+}
+.scene-frame[data-scene="ecole"]::before,
+.scene-frame[data-scene="entreprise"]::before,
+.scene-frame[data-scene="politique"]::before {
+  background:
+    linear-gradient(90deg,transparent 0 10%,rgba(39,62,74,.26) 10% 11%,transparent 11% 89%,rgba(39,62,74,.26) 89% 90%,transparent 90%),
+    repeating-linear-gradient(90deg,transparent 0 74px,rgba(255,255,255,.16) 75px 78px,transparent 79px 130px);
+}
+.scene-frame[data-scene="fete"]::before,
+.scene-frame[data-scene="gloire"]::before {
+  background:
+    radial-gradient(circle at 16% 22%,rgba(255,245,190,.72) 0 3px,transparent 4px),
+    radial-gradient(circle at 80% 35%,rgba(255,255,255,.7) 0 3px,transparent 4px),
+    radial-gradient(circle at 62% 18%,rgba(255,220,150,.7) 0 4px,transparent 5px),
+    linear-gradient(0deg,rgba(45,37,70,.18),transparent 65%);
+}
+.scene-frame[data-scene="hopital"]::before {
+  background:
+    linear-gradient(90deg,transparent 0 14%,rgba(255,255,255,.28) 14% 15%,transparent 15% 85%,rgba(255,255,255,.28) 85% 86%,transparent 86%),
+    linear-gradient(0deg,rgba(255,255,255,.25) 0 25%,transparent 25%);
+}
+.scene-frame[data-scene="prison"]::before,
+.scene-frame[data-scene="pegre"]::before {
+  background:repeating-linear-gradient(90deg,transparent 0 17%,rgba(24,34,46,.3) 17.5% 18.2%,transparent 18.7% 25%);
+}
+@keyframes characterBounce {
+  0%,100% { transform:translateY(0) scale(1); }
+  50% { transform:translateY(-5px) scale(1.025); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scene-frame::after { animation:none!important; }
+}
