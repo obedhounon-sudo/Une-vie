@@ -1,182 +1,302 @@
 {
   "Un sourire, une main frôlée : c'est réciproque ! Votre cœur bat à tout rompre.": {
-    "en": "A smile, a brush of hands: it's mutual! Your heart is pounding."
+    "en": "A smile, a brush of hands: it's mutual! Your heart is pounding.",
+    "es": "Una sonrisa, una mano que roza la suya: ¡es recíproco! El corazón le late con fuerza.",
+    "pt": "Um sorriso, uma mão que roça na sua: é recíproco! Seu coração dispara."
   },
   "Un souvenir tendre, un peu maladroit, qui vous fait sourire longtemps après.": {
-    "en": "A tender, slightly awkward memory that keeps you smiling long afterward."
+    "en": "A tender, slightly awkward memory that keeps you smiling long afterward.",
+    "es": "Un recuerdo tierno, un poco torpe, que le hace sonreír mucho tiempo después.",
+    "pt": "Uma lembrança carinhosa, um pouco desajeitada, que faz você sorrir por muito tempo."
   },
   "Un spécimen est toxique : bien vu !": {
-    "en": "One specimen is poisonous: good catch!"
+    "en": "One specimen is poisonous: good catch!",
+    "es": "¡Un ejemplar es tóxico: bien visto!",
+    "pt": "Um exemplar é tóxico: boa observação!"
   },
   "Un stage au rabais": {
-    "en": "A low-quality internship"
+    "en": "A low-quality internship",
+    "es": "Unas prácticas de mala calidad",
+    "pt": "Um estágio de baixa qualidade"
   },
   "Un stage de six mois à l'étranger": {
-    "en": "A six-month internship abroad"
+    "en": "A six-month internship abroad",
+    "es": "Unas prácticas de seis meses en el extranjero",
+    "pt": "Um estágio de seis meses no exterior"
   },
   "Un stand au salon professionnel": {
-    "en": "A booth at the trade show"
+    "en": "A booth at the trade show",
+    "es": "Un puesto en una feria profesional",
+    "pt": "Um estande em uma feira profissional"
   },
   "Un statut d'indépendant": {
-    "en": "Self-employed status"
+    "en": "Self-employed status",
+    "es": "La condición de trabajador autónomo",
+    "pt": "A condição de trabalhador autônomo"
   },
   "Un studio plus petit, mais bien à vous. L'indépendance vaut quelques mètres carrés en moins.": {
-    "en": "A smaller studio, but it's yours. Independence is worth a few fewer square meters."
+    "en": "A smaller studio, but it's yours. Independence is worth a few fewer square meters.",
+    "es": "Un estudio más pequeño, pero suyo. La independencia vale unos metros cuadrados menos.",
+    "pt": "Um estúdio menor, mas só seu. A independência vale alguns metros quadrados a menos."
   },
   "Un studio à louer": {
-    "en": "A studio to rent"
+    "en": "A studio to rent",
+    "es": "Un estudio para alquilar",
+    "pt": "Um estúdio para alugar"
   },
   "Un suivi adapté, des conseils concrets. Vous retrouvez peu à peu un meilleur équilibre.": {
-    "en": "Appropriate follow-up, practical advice. You gradually regain a better balance."
+    "en": "Appropriate follow-up, practical advice. You gradually regain a better balance.",
+    "es": "Un seguimiento adecuado y consejos concretos. Poco a poco recupera un mejor equilibrio.",
+    "pt": "Um acompanhamento adequado e conselhos concretos. Aos poucos, você recupera o equilíbrio."
   },
   "Un suivi, des conseils, des recettes. Quatre mois plus tard, vous avez changé vos habitudes pour de bon.": {
-    "en": "Follow-up, advice, recipes. Four months later, you've permanently changed your habits."
+    "en": "Follow-up, advice, recipes. Four months later, you've permanently changed your habits.",
+    "es": "Seguimiento, consejos y recetas. Cuatro meses después, ha cambiado sus hábitos definitivamente.",
+    "pt": "Acompanhamento, conselhos e receitas. Quatro meses depois, você mudou seus hábitos de vez."
   },
   "Un surnom moqueur, parti d'une chute en sport, s'est collé à vous. Même des gens sympathiques l'utilisent maintenant en riant.": {
-    "en": "A mocking nickname, born from a sports fall, has stuck to you. Even friendly people now use it while laughing."
+    "en": "A mocking nickname, born from a sports fall, has stuck to you. Even friendly people now use it while laughing.",
+    "es": "Un apodo burlón, nacido de una caída haciendo deporte, se le ha quedado. Incluso personas amables lo usan ahora entre risas.",
+    "pt": "Um apelido zombeteiro, que surgiu após uma queda durante o esporte, ficou grudado em você. Até pessoas simpáticas agora o usam rindo."
   },
   "Un surnom qui reste": {
-    "en": "A nickname that sticks"
+    "en": "A nickname that sticks",
+    "es": "Un apodo que perdura",
+    "pt": "Um apelido que fica"
   },
   "Un surveillant vous aide. Cours tranquille, mais les regards sont durs en sortant.": {
-    "en": "A supervisor helps you. A quiet class, but the looks are harsh as you leave."
+    "en": "A supervisor helps you. A quiet class, but the looks are harsh as you leave.",
+    "es": "Un supervisor le ayuda. La clase transcurre tranquila, pero al salir las miradas son duras.",
+    "pt": "Um supervisor ajuda você. A aula é tranquila, mas os olhares na saída são duros."
   },
   "Un séjour chez un proche, le temps que les choses se calment.": {
-    "en": "A stay with a loved one until things calm down."
+    "en": "A stay with a loved one until things calm down.",
+    "es": "Una estancia en casa de alguien cercano, hasta que las cosas se calmen.",
+    "pt": "Uma estadia na casa de alguém próximo, até as coisas se acalmarem."
   },
   "Un séjour court, plus raisonnable. Vous revenez avec des photos et des envies d'ailleurs.": {
-    "en": "A short, more sensible stay. You return with photos and a desire to see more of the world."
+    "en": "A short, more sensible stay. You return with photos and a desire to see more of the world.",
+    "es": "Una estancia corta y más razonable. Vuelve con fotos y ganas de descubrir otros lugares.",
+    "pt": "Uma estadia curta e mais razoável. Você volta com fotos e vontade de conhecer outros lugares."
   },
   "Un séjour désastreux, des voisins exaspérés et des réclamations.": {
-    "en": "A disastrous stay, exasperated neighbors, and complaints."
+    "en": "A disastrous stay, exasperated neighbors, and complaints.",
+    "es": "Una estancia desastrosa, vecinos exasperados y reclamaciones.",
+    "pt": "Uma estadia desastrosa, vizinhos irritados e reclamações."
   },
   "Un séjour que vous aviez prévu de faire à deux. Vous le faites avec le coeur lourd et la tête plus claire.": {
-    "en": "A stay you had planned to take as a couple. You go with a heavy heart and a clearer mind."
+    "en": "A stay you had planned to take as a couple. You go with a heavy heart and a clearer mind.",
+    "es": "Un viaje que había planeado hacer en pareja. Lo hace con el corazón apesadumbrado y la mente más clara.",
+    "pt": "Uma viagem que você planejava fazer a dois. Você a faz com o coração pesado e a mente mais clara."
   },
   "Un séminaire un peu trop agréable": {
-    "en": "A seminar that's a little too enjoyable"
+    "en": "A seminar that's a little too enjoyable",
+    "es": "Un seminario demasiado agradable",
+    "pt": "Um seminário agradável demais"
   },
   "Un tableau sur le frigo, des croix colorées. Ça tient trois semaines.": {
-    "en": "A chart on the fridge, colorful crosses. It lasts three weeks."
+    "en": "A chart on the fridge, colorful crosses. It lasts three weeks.",
+    "es": "Una tabla en la nevera y cruces de colores. Funciona durante tres semanas.",
+    "pt": "Um quadro na geladeira, cruzes coloridas. Funciona por três semanas."
   },
   "Un tableau, des enveloppes, des priorités. Vous contrôlez tout et dormez mieux.": {
-    "en": "A chart, envelopes, priorities. You control everything and sleep better."
+    "en": "A chart, envelopes, priorities. You control everything and sleep better.",
+    "es": "Una tabla, sobres y prioridades. Lo controla todo y duerme mejor.",
+    "pt": "Um quadro, envelopes e prioridades. Você controla tudo e dorme melhor."
   },
   "Un tableau, des horaires, un calme relatif. Vous inventez la diplomatie à la maison.": {
-    "en": "A chart, schedules, relative calm. You invent diplomacy at home."
+    "en": "A chart, schedules, relative calm. You invent diplomacy at home.",
+    "es": "Una tabla, horarios y una calma relativa. Inventa la diplomacia en casa.",
+    "pt": "Um quadro, horários e uma calma relativa. Você inventa a diplomacia em casa."
   },
   "Un taux de sucre trop élevé": {
-    "en": "A blood sugar level that's too high"
+    "en": "A blood sugar level that's too high",
+    "es": "Un nivel de azúcar demasiado alto",
+    "pt": "Uma taxa de açúcar alta demais"
   },
   "Un taux limite mais sous le seuil : simple avertissement.": {
-    "en": "A borderline level but below the threshold: just a warning."
+    "en": "A borderline level but below the threshold: just a warning.",
+    "es": "Un nivel límite, pero por debajo del umbral: solo una advertencia.",
+    "pt": "Uma taxa no limite, mas abaixo do valor de referência: apenas um aviso."
   },
   "Un technicien la remet en route pour un temps.": {
-    "en": "A technician gets it running again for a while."
+    "en": "A technician gets it running again for a while.",
+    "es": "Un técnico consigue ponerla en marcha por un tiempo.",
+    "pt": "Um técnico consegue fazê-la funcionar por algum tempo."
   },
   "Un thé, un carnet, l'aube qui se lève : un souvenir à part.": {
-    "en": "A cup of tea, a notebook, the dawn breaking: a special memory."
+    "en": "A cup of tea, a notebook, the dawn breaking: a special memory.",
+    "es": "Un té, un cuaderno y el amanecer: un recuerdo especial.",
+    "pt": "Um chá, um caderno e o amanhecer: uma lembrança especial."
   },
   "Un ticket gagnant fait plaisir.": {
-    "en": "A winning ticket feels good."
+    "en": "A winning ticket feels good.",
+    "es": "Un boleto ganador da alegría.",
+    "pt": "Um bilhete premiado traz alegria."
   },
   "Un ticket modeste pour participer sans risque : le résultat est correct.": {
-    "en": "A modest ticket to participate without risk: the result is decent."
+    "en": "A modest ticket to participate without risk: the result is decent.",
+    "es": "Un boleto modesto para participar sin riesgo: el resultado es correcto.",
+    "pt": "Um bilhete barato para participar sem risco: o resultado é razoável."
   },
   "Un ticket à gratter": {
-    "en": "A scratch-off ticket"
+    "en": "A scratch-off ticket",
+    "es": "Un boleto para rascar",
+    "pt": "Um bilhete de raspar"
   },
   "Un tiers aide à mettre des mots sur ce qui se répète. Vous en ressortez plus lucides, tous les deux.": {
-    "en": "A third party helps put words to recurring patterns. You both leave more clear-eyed."
+    "en": "A third party helps put words to recurring patterns. You both leave more clear-eyed.",
+    "es": "Una tercera persona ayuda a poner palabras a lo que se repite. Ambos salen con las ideas más claras.",
+    "pt": "Uma terceira pessoa ajuda a colocar em palavras o que se repete. Vocês dois saem com as ideias mais claras."
   },
   "Un tournoi en ligne": {
-    "en": "An online tournament"
+    "en": "An online tournament",
+    "es": "Un torneo en línea",
+    "pt": "Um torneio on-line"
   },
   "Un trail de nuit en forêt": {
-    "en": "A nighttime trail run in the forest"
+    "en": "A nighttime trail run in the forest",
+    "es": "Una carrera nocturna por el bosque",
+    "pt": "Uma corrida noturna na floresta"
   },
   "Un traitement de fond bien choisi change tout : les crises s'espacent et s'adoucissent.": {
-    "en": "A well-chosen long-term treatment changes everything: episodes become less frequent and milder."
+    "en": "A well-chosen long-term treatment changes everything: episodes become less frequent and milder.",
+    "es": "Un tratamiento de base bien elegido lo cambia todo: las crisis son menos frecuentes y más leves.",
+    "pt": "Um tratamento de base bem escolhido muda tudo: as crises ficam menos frequentes e mais leves."
   },
   "Un traitement simple vous remet d'aplomb en deux jours.": {
-    "en": "A simple treatment gets you back on your feet in two days."
+    "en": "A simple treatment gets you back on your feet in two days.",
+    "es": "Un tratamiento sencillo le devuelve las fuerzas en dos días.",
+    "pt": "Um tratamento simples coloca você de pé em dois dias."
   },
   "Un traitement sérieux, des conseils clairs. Au bout de quelques mois, la peau s'apaise.": {
-    "en": "A serious treatment, clear advice. After a few months, your skin calms down."
+    "en": "A serious treatment, clear advice. After a few months, your skin calms down.",
+    "es": "Un tratamiento serio y consejos claros. Después de unos meses, la piel se calma.",
+    "pt": "Um tratamento sério e orientações claras. Depois de alguns meses, a pele melhora."
   },
   "Un trajet partagé : conversations et économies.": {
-    "en": "A shared ride: conversation and savings."
+    "en": "A shared ride: conversation and savings.",
+    "es": "Un trayecto compartido: conversaciones y ahorro.",
+    "pt": "Uma viagem compartilhada: conversas e economia."
   },
   "Un trimestre sans éclat, sans reproche. Le bulletin est lisse comme du papier.": {
-    "en": "An unremarkable quarter, without criticism. The report card is as smooth as paper."
+    "en": "An unremarkable quarter, without criticism. The report card is as smooth as paper.",
+    "es": "Un trimestre sin brillo ni reproches. El boletín está liso como el papel.",
+    "pt": "Um trimestre sem brilho e sem reclamações. O boletim é liso como papel."
   },
   "Un trophée de l'année": {
-    "en": "An award of the year"
+    "en": "An award of the year",
+    "es": "Un trofeo del año",
+    "pt": "Um troféu do ano"
   },
   "Un trou de mémoire devant tout le monde : humiliation éphémère.": {
-    "en": "A memory lapse in front of everyone: fleeting humiliation."
+    "en": "A memory lapse in front of everyone: fleeting humiliation.",
+    "es": "Un lapsus delante de todos: una humillación pasajera.",
+    "pt": "Um branco diante de todos: uma humilhação passageira."
   },
   "Un trou de mémoire en pleine scène. Un silence interminable, puis des rires bienveillants.": {
-    "en": "A memory lapse in the middle of a performance. An endless silence, then kind laughter."
+    "en": "A memory lapse in the middle of a performance. An endless silence, then kind laughter.",
+    "es": "Un lapsus en plena escena. Un silencio interminable y luego risas amables.",
+    "pt": "Um branco no meio da apresentação. Um silêncio interminável, depois risadas gentis."
   },
   "Un trou de mémoire vous fige trente secondes. Vous reprenez, la voix cassée.": {
-    "en": "A memory lapse freezes you for thirty seconds. You continue, your voice cracked."
+    "en": "A memory lapse freezes you for thirty seconds. You continue, your voice cracked.",
+    "es": "Un lapsus le deja paralizado(a) durante treinta segundos. Retoma, con la voz quebrada.",
+    "pt": "Um branco paralisa você por trinta segundos. Você retoma, com a voz embargada."
   },
   "Un trou de mémoire, un silence interminable, puis un fou rire nerveux.": {
-    "en": "A memory lapse, an interminable silence, then nervous laughter."
+    "en": "A memory lapse, an interminable silence, then nervous laughter.",
+    "es": "Un lapsus, un silencio interminable y luego una risa nerviosa.",
+    "pt": "Um branco, um silêncio interminável e depois uma gargalhada nervosa."
   },
   "Un trou de trésorerie": {
-    "en": "A cash-flow shortfall"
+    "en": "A cash-flow shortfall",
+    "es": "Un problema de liquidez",
+    "pt": "Um problema de fluxo de caixa"
   },
   "Un tuteur de stage difficile": {
-    "en": "A difficult internship supervisor"
+    "en": "A difficult internship supervisor",
+    "es": "Un tutor de prácticas difícil",
+    "pt": "Um orientador de estágio difícil"
   },
   "Un téléphone basique, sans internet (30 €)": {
-    "en": "A basic phone, no internet (€30)"
+    "en": "A basic phone, no internet (€30)",
+    "es": "Un teléfono básico, sin internet (30 €)",
+    "pt": "Um telefone básico, sem internet (30 €)"
   },
   "Un téléphone sobre, qui sert à appeler et à écouter de la musique. Les parents sont rassurés.": {
-    "en": "A simple phone, used for calls and music. The parents are reassured."
+    "en": "A simple phone, used for calls and music. The parents are reassured.",
+    "es": "Un teléfono sencillo que sirve para llamar y escuchar música. Los padres están tranquilos.",
+    "pt": "Um telefone simples, para ligar e ouvir música. Os pais ficam tranquilos."
   },
   "Un témoin confirme les faits et la honte vous revient en pleine figure.": {
-    "en": "A witness confirms the facts, and the shame hits you all over again."
+    "en": "A witness confirms the facts, and the shame hits you all over again.",
+    "es": "Un testigo confirma los hechos y la vergüenza vuelve de golpe.",
+    "pt": "Uma testemunha confirma os fatos e a vergonha volta com força."
   },
   "Un vendeur propose une petite citadine à trois mille euros, quelques rayures, contrôle technique valide. Un ami mécano, lui, vous la déconseille.": {
-    "en": "A seller offers a small city car for three thousand euros, with a few scratches and a valid roadworthiness inspection. A mechanic friend, however, advises against it."
+    "en": "A seller offers a small city car for three thousand euros, with a few scratches and a valid roadworthiness inspection. A mechanic friend, however, advises against it.",
+    "es": "Un vendedor ofrece un pequeño coche urbano por tres mil euros, con algunos arañazos y la inspección técnica vigente. Un amigo mecánico se lo desaconseja.",
+    "pt": "Um vendedor oferece um pequeno carro urbano por três mil euros, com alguns arranhões e inspeção veicular válida. Um amigo mecânico desaconselha a compra."
   },
   "Un verre pour décompresser est devenu deux, puis la bouteille de la semaine disparaît plus vite que prévu. Personne n'a rien dit, mais vous avez compté.": {
-    "en": "A drink to unwind became two, then the week's bottle disappeared faster than expected. No one said anything, but you kept count."
+    "en": "A drink to unwind became two, then the week's bottle disappeared faster than expected. No one said anything, but you kept count.",
+    "es": "Una copa para relajarse se convirtió en dos, y luego la botella de la semana desapareció más rápido de lo previsto. Nadie dijo nada, pero usted llevó la cuenta.",
+    "pt": "Um drinque para relaxar virou dois, e depois a garrafa da semana acabou mais rápido do que o previsto. Ninguém comentou, mas você percebeu."
   },
   "Un verre à la main, vous profitez sans effort de la douceur du soir.": {
-    "en": "With a drink in hand, you effortlessly enjoy the pleasant evening air."
+    "en": "With a drink in hand, you effortlessly enjoy the pleasant evening air.",
+    "es": "Con una copa en la mano, disfruta sin esfuerzo de la suavidad de la tarde.",
+    "pt": "Com um copo na mão, você aproveita tranquilamente a suavidade da noite."
   },
   "Un visa vacances-travail vous permet de vivre un an dans un pays lointain. Il y a des fruits à cueillir, des bars à servir, et peut-être des rencontres. Vos économies suffiraient à peine.": {
-    "en": "A working holiday visa lets you live for a year in a distant country. There are fruits to pick, bars to serve in, and perhaps people to meet. Your savings would barely be enough."
+    "en": "A working holiday visa lets you live for a year in a distant country. There are fruits to pick, bars to serve in, and perhaps people to meet. Your savings would barely be enough.",
+    "es": "Un visado de vacaciones y trabajo le permite vivir un año en un país lejano. Hay fruta que recoger, bares donde trabajar y quizá encuentros interesantes. Sus ahorros apenas alcanzarían.",
+    "pt": "Um visto de trabalho e férias permite que você viva um ano em um país distante. Há frutas para colher, bares para trabalhar e talvez novos encontros. Suas economias mal seriam suficientes."
   },
   "Un voisin propose une randonnée à la journée en groupe : dix-huit kilomètres, de beaux points de vue, pique-nique au sommet. Vous n'avez pas fait un tel effort depuis des années.": {
-    "en": "A neighbor suggests a group day hike: eighteen kilometers, beautiful viewpoints, a picnic at the summit. You haven't made such an effort in years."
+    "en": "A neighbor suggests a group day hike: eighteen kilometers, beautiful viewpoints, a picnic at the summit. You haven't made such an effort in years.",
+    "es": "Un vecino propone una excursión de un día en grupo: dieciocho kilómetros, bonitas vistas y un picnic en la cima. Hace años que no realiza un esfuerzo así.",
+    "pt": "Um vizinho propõe uma caminhada em grupo de um dia: dezoito quilômetros, belas paisagens e piquenique no topo. Você não faz um esforço assim há anos."
   },
   "Un voisin âgé que l'on ne voit plus": {
-    "en": "An elderly neighbor you no longer see"
+    "en": "An elderly neighbor you no longer see",
+    "es": "Un vecino mayor al que ya no se ve",
+    "pt": "Um vizinho idoso que ninguém vê mais"
   },
   "Un voisin, un frère, une amie : on est plus nombreux à vouloir aider que vous ne le pensiez.": {
-    "en": "A neighbor, a brother, a friend: more people want to help than you thought."
+    "en": "A neighbor, a brother, a friend: more people want to help than you thought.",
+    "es": "Un vecino, un hermano y una amiga: hay más personas dispuestas a ayudar de las que imaginaba.",
+    "pt": "Um vizinho, um irmão e uma amiga: há mais pessoas dispostas a ajudar do que você imaginava."
   },
   "Un vol de portefeuille gâche la deuxième semaine. Vous finissez à l'économie.": {
-    "en": "A stolen wallet ruins the second week. You end up living frugally."
+    "en": "A stolen wallet ruins the second week. You end up living frugally.",
+    "es": "El robo de la cartera arruina la segunda semana. Termina gastando lo mínimo.",
+    "pt": "O roubo da carteira estraga a segunda semana. Você termina economizando em tudo."
   },
   "Un voyage intérieur autant qu'extérieur. Vous apprenez à vous connaître.": {
-    "en": "A journey inward as well as outward. You learn to know yourself."
+    "en": "A journey inward as well as outward. You learn to know yourself.",
+    "es": "Un viaje tanto interior como exterior. Aprende a conocerse.",
+    "pt": "Uma viagem interior e exterior. Você aprende a se conhecer."
   },
   "Un voyage organisé propose de repasser par un village de bord de mer que vous aviez connu jeune. Plus de cinquante ans ont passé.": {
-    "en": "An organized trip offers a return to a seaside village you knew when you were young. More than fifty years have passed."
+    "en": "An organized trip offers a return to a seaside village you knew when you were young. More than fifty years have passed.",
+    "es": "Un viaje organizado propone volver a un pueblo costero que conoció de joven. Han pasado más de cincuenta años.",
+    "pt": "Uma viagem organizada propõe voltar a uma vila à beira-mar que você conheceu quando era jovem. Mais de cinquenta anos se passaram."
   },
   "Un vélo flambant neuf : vous roulez dès le matin de Noël.": {
-    "en": "A brand-new bicycle: you ride it on Christmas morning."
+    "en": "A brand-new bicycle: you ride it on Christmas morning.",
+    "es": "Una bicicleta reluciente: sale a pedalear desde la mañana de Navidad.",
+    "pt": "Uma bicicleta novinha: você sai pedalando na manhã de Natal."
   },
   "Un week-end à crédit": {
-    "en": "A weekend on credit"
+    "en": "A weekend on credit",
+    "es": "Un fin de semana a crédito",
+    "pt": "Um fim de semana a crédito"
   },
   "Un week-end à deux, de longues conversations, et quelque chose se rallume.": {
-    "en": "A weekend for two, long conversations, and something rekindles."
+    "en": "A weekend for two, long conversations, and something rekindles.",
+    "es": "Un fin de semana en pareja, largas conversaciones y algo vuelve a encenderse.",
+    "pt": "Um fim de semana a dois, longas conversas e algo volta a se acender."
   }
 }
