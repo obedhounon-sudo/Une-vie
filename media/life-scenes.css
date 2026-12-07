@@ -151,3 +151,63 @@
     transition: none !important;
   }
 }
+
+
+/* V5 — ambiances cinématiques adaptées à chaque chapitre de vie */
+.scene-frame[data-scene="famille"] {
+  background: linear-gradient(135deg, #5d4935, #c28a58 55%, #e2bd83);
+}
+.scene-frame[data-scene="naissance"] {
+  background: linear-gradient(135deg, #59466f, #c18ca5 55%, #f0d5c0);
+}
+.scene-frame[data-scene="ecole"] {
+  background: linear-gradient(135deg, #263f59, #6386a0 55%, #d5b982);
+}
+.scene-frame[data-scene="travail"],
+.scene-frame[data-scene="entreprise"] {
+  background: linear-gradient(135deg, #1c343d, #52716b 55%, #b18a59);
+}
+.scene-frame[data-scene="voyage"] {
+  background: linear-gradient(135deg, #174d61, #3d9a9a 55%, #e0b875);
+}
+.scene-frame[data-scene="fete"],
+.scene-frame[data-scene="gloire"] {
+  background: linear-gradient(135deg, #492b60, #a65c75 55%, #e4ad69);
+}
+.scene-frame[data-scene="hopital"] {
+  background: linear-gradient(135deg, #31505c, #83a5a0 55%, #d8dfd2);
+}
+.scene-frame[data-scene="prison"],
+.scene-frame[data-scene="pegre"] {
+  background: linear-gradient(135deg, #202a35, #51535a 55%, #98765e);
+}
+.scene-frame[data-scene="mariage"] {
+  background: linear-gradient(135deg, #64465a, #c38b91 55%, #efd4ad);
+}
+.scene-frame[data-scene="mort"] {
+  background: linear-gradient(135deg, #27333c, #6a7780 55%, #b5aaa0);
+}
+.scene-frame[data-scene="famille"] .scene-vignette,
+.scene-frame[data-scene="naissance"] .scene-vignette,
+.scene-frame[data-scene="mariage"] .scene-vignette {
+  background: linear-gradient(180deg, rgba(35,18,12,.02) 24%, rgba(35,18,12,.38) 100%);
+}
+.scene-frame[data-scene="voyage"] .scene-vignette,
+.scene-frame[data-scene="gloire"] .scene-vignette {
+  background: linear-gradient(180deg, rgba(8,24,38,.02) 24%, rgba(8,24,38,.34) 100%);
+}
+.scene-frame[data-scene="prison"] .scene-vignette,
+.scene-frame[data-scene="pegre"] .scene-vignette {
+  background: linear-gradient(180deg, rgba(8,12,18,.10) 15%, rgba(8,12,18,.55) 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-frame[data-scene="naissance"],
+  .scene-frame[data-scene="mariage"],
+  .scene-frame[data-scene="voyage"] {
+    animation-duration: .9s;
+  }
+  .scene-frame[data-scene="fete"]::before,
+  .scene-frame[data-scene="gloire"]::before {
+    animation-duration: 7s;
+  }
+}
