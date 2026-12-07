@@ -1,182 +1,302 @@
 {
   "Vous passez votre chemin, avec un petit pincement. La vie adulte a ses raisons.": {
-    "en": "You walk past, with a slight pang. Adult life has its reasons."
+    "en": "You walk past, with a slight pang. Adult life has its reasons.",
+    "es": "Sigue su camino con una pequeña punzada. La vida adulta tiene sus razones.",
+    "pt": "Você segue seu caminho com uma pequena pontada. A vida adulta tem suas razões."
   },
   "Vous passez à autre chose. Le jury aussi.": {
-    "en": "You move on. So does the jury."
+    "en": "You move on. So does the jury.",
+    "es": "Pasa a otra cosa. El jurado también.",
+    "pt": "Você passa para outra coisa. O júri também."
   },
   "Vous payez plus, mais vous êtes tranquille. Pas de dossier, pas de surprise.": {
-    "en": "You pay more, but have peace of mind. No paperwork, no surprises."
+    "en": "You pay more, but have peace of mind. No paperwork, no surprises.",
+    "es": "Paga más, pero está tranquilo(a). Sin expediente ni sorpresas.",
+    "pt": "Você paga mais, mas fica tranquilo(a). Sem burocracia, sem surpresas."
   },
   "Vous peinez à tenir le rythme sans personne. La fatigue s'installe.": {
-    "en": "You struggle to keep up the pace without anyone. Fatigue sets in."
+    "en": "You struggle to keep up the pace without anyone. Fatigue sets in.",
+    "es": "Le cuesta mantener el ritmo sin nadie. El cansancio se instala.",
+    "pt": "Você tem dificuldade para manter o ritmo sem companhia. O cansaço se instala."
   },
   "Vous peinez à trouver votre place, et la solitude dure.": {
-    "en": "You struggle to find your place, and the loneliness lasts."
+    "en": "You struggle to find your place, and the loneliness lasts.",
+    "es": "Le cuesta encontrar su lugar y la soledad dura.",
+    "pt": "Você tem dificuldade para encontrar seu lugar, e a solidão continua."
   },
   "Vous perdez ": {
-    "en": "You lose "
+    "en": "You lose ",
+    "es": "Pierde ",
+    "pt": "Você perde "
   },
   "Vous perdez du poids et gagnez en énergie. Vous tenez bon.": {
-    "en": "You lose weight and gain energy. You keep going."
+    "en": "You lose weight and gain energy. You keep going.",
+    "es": "Pierde peso y gana energía. Se mantiene firme.",
+    "pt": "Você perde peso e ganha energia. Continua firme."
   },
   "Vous perdez en demi-finale, la bonne humeur en prime.": {
-    "en": "You lose in the semifinals, but good spirits are a bonus."
+    "en": "You lose in the semifinals, but good spirits are a bonus.",
+    "es": "Pierde en semifinales, pero conserva el buen humor.",
+    "pt": "Você perde na semifinal, mas mantém o bom humor."
   },
   "Vous perdez gros, au grand plaisir de vos amis.": {
-    "en": "You lose big, much to your friends' delight."
+    "en": "You lose big, much to your friends' delight.",
+    "es": "Pierde mucho, para gran alegría de sus amigos.",
+    "pt": "Você perde muito, para a grande alegria dos amigos."
   },
   "Vous perdez le vote et les voisins vous regardent de travers.": {
-    "en": "You lose the vote, and the neighbors give you disapproving looks."
+    "en": "You lose the vote, and the neighbors give you disapproving looks.",
+    "es": "Pierde la votación y los vecinos le miran mal.",
+    "pt": "Você perde a votação, e os vizinhos olham torto para você."
   },
   "Vous perdez sur les deux tableaux.": {
-    "en": "You lose on both fronts."
+    "en": "You lose on both fronts.",
+    "es": "Pierde por ambos lados.",
+    "pt": "Você perde dos dois lados."
   },
   "Vous perdez un gros client faute de disponibilité.": {
-    "en": "You lose a major client due to lack of availability."
+    "en": "You lose a major client due to lack of availability.",
+    "es": "Pierde un gran cliente por falta de disponibilidad.",
+    "pt": "Você perde um grande cliente por falta de disponibilidade."
   },
   "Vous perdez une année, et le doute vous suit. Mais vous apprenez à écouter vos envies.": {
-    "en": "You lose a year, and doubt follows you. But you learn to listen to your own desires."
+    "en": "You lose a year, and doubt follows you. But you learn to listen to your own desires.",
+    "es": "Pierde un año y las dudas le acompañan. Pero aprende a escuchar sus deseos.",
+    "pt": "Você perde um ano, e as dúvidas acompanham você. Mas aprende a ouvir seus desejos."
   },
   "Vous perdez une demi-journée pour rien.": {
-    "en": "You waste half a day for nothing."
+    "en": "You waste half a day for nothing.",
+    "es": "Pierde media jornada para nada.",
+    "pt": "Você perde meio dia à toa."
   },
   "Vous perdez à votre jeu de société favori contre un cousin. Il suffirait de déplacer discrètement un pion pour gagner : personne ne regarde.": {
-    "en": "You lose at your favorite board game against a cousin. You could discreetly move a piece to win: no one is watching."
+    "en": "You lose at your favorite board game against a cousin. You could discreetly move a piece to win: no one is watching.",
+    "es": "Pierde contra un primo en su juego de mesa favorito. Bastaría con mover discretamente una ficha para ganar: nadie mira.",
+    "pt": "Você perde para um primo no seu jogo de tabuleiro favorito. Bastaria mover discretamente uma peça para vencer: ninguém está olhando."
   },
   "Vous perdez, mais vous riez beaucoup, et c'est l'essentiel.": {
-    "en": "You lose, but you laugh a lot, and that's what matters."
+    "en": "You lose, but you laugh a lot, and that's what matters.",
+    "es": "Pierde, pero se ríe mucho, y eso es lo esencial.",
+    "pt": "Você perde, mas ri bastante, e isso é o mais importante."
   },
   "Vous photocopiez, classez, écoutez. Ennuyeux mais instructif, et vous découvrez un univers feutré.": {
-    "en": "You photocopy, file, and listen. Boring but educational, and you discover a discreet world."
+    "en": "You photocopy, file, and listen. Boring but educational, and you discover a discreet world.",
+    "es": "Fotocopia, clasifica y escucha. Es aburrido, pero instructivo, y descubre un mundo discreto.",
+    "pt": "Você tira cópias, organiza e escuta. É entediante, mas instrutivo, e você descobre um universo discreto."
   },
   "Vous plaisantez en disant que tout le monde marmonne. Les conversations vous échappent de plus en plus.": {
-    "en": "You joke that everyone is mumbling. Conversations are increasingly slipping away from you."
+    "en": "You joke that everyone is mumbling. Conversations are increasingly slipping away from you.",
+    "es": "Bromea diciendo que todos murmuran. Cada vez se le escapan más conversaciones.",
+    "pt": "Você brinca dizendo que todos resmungam. Cada vez mais, as conversas escapam de você."
   },
   "Vous plissez les yeux et lisez en retard. La fierté a un prix.": {
-    "en": "You squint and read slowly. Pride has a price."
+    "en": "You squint and read slowly. Pride has a price.",
+    "es": "Entrecierra los ojos y lee con retraso. El orgullo tiene un precio.",
+    "pt": "Você aperta os olhos e lê com atraso. O orgulho tem seu preço."
   },
   "Vous poursuivez vos études, sans salaire mais sans fatigue.": {
-    "en": "You continue your studies, without a salary but without fatigue."
+    "en": "You continue your studies, without a salary but without fatigue.",
+    "es": "Continúa sus estudios, sin sueldo pero sin cansancio.",
+    "pt": "Você continua os estudos, sem salário, mas também sem cansaço."
   },
   "Vous prenez des notes sans relâche. Les voisins sont vite des alliés pour les révisions.": {
-    "en": "You take notes nonstop. Your neighbors quickly become study allies."
+    "en": "You take notes nonstop. Your neighbors quickly become study allies.",
+    "es": "Toma apuntes sin descanso. Los vecinos pronto se convierten en aliados para estudiar.",
+    "pt": "Você faz anotações sem parar. Os vizinhos logo se tornam aliados nos estudos."
   },
   "Vous prenez des somnifères depuis des mois. Chaque fois que vous essayez d'arrêter, les nuits blanches reviennent. Le médecin hésite à renouveler l'ordonnance.": {
-    "en": "You've been taking sleeping pills for months. Every time you try to stop, sleepless nights return. The doctor hesitates to renew the prescription."
+    "en": "You've been taking sleeping pills for months. Every time you try to stop, sleepless nights return. The doctor hesitates to renew the prescription.",
+    "es": "Lleva meses tomando somníferos. Cada vez que intenta dejarlos, vuelven las noches en vela. El médico duda en renovar la receta.",
+    "pt": "Você toma remédios para dormir há meses. Sempre que tenta parar, as noites em claro voltam. O médico hesita em renovar a receita."
   },
   "Vous prenez goût à l'effet apaisant. Le risque de dépendance se profile.": {
-    "en": "You grow fond of the calming effect. The risk of dependence looms."
+    "en": "You grow fond of the calming effect. The risk of dependence looms.",
+    "es": "Empieza a gustarle el efecto calmante. Se perfila el riesgo de dependencia.",
+    "pt": "Você começa a gostar do efeito calmante. O risco de dependência aparece."
   },
   "Vous prenez maintenant sept comprimés par jour et la boîte à pilules ne désemplit pas. Vous oubliez des doses et vous en avez assez des rendez-vous.": {
-    "en": "You now take seven pills a day, and the pillbox never empties. You forget doses and are tired of appointments."
+    "en": "You now take seven pills a day, and the pillbox never empties. You forget doses and are tired of appointments.",
+    "es": "Ahora toma siete comprimidos al día y el pastillero nunca está vacío. Olvida dosis y está harto(a) de las citas.",
+    "pt": "Agora você toma sete comprimidos por dia, e o organizador de remédios nunca fica vazio. Você esquece doses e está cansado(a) das consultas."
   },
   "Vous prenez racine sous un autre ciel.": {
-    "en": "You put down roots under a different sky."
+    "en": "You put down roots under a different sky.",
+    "es": "Echa raíces bajo otro cielo.",
+    "pt": "Você cria raízes sob outro céu."
   },
   "Vous profitez de la grande chambre, mais le loyer pèse sur votre budget.": {
-    "en": "You enjoy the large room, but the rent weighs on your budget."
+    "en": "You enjoy the large room, but the rent weighs on your budget.",
+    "es": "Disfruta de la habitación grande, pero el alquiler pesa en su presupuesto.",
+    "pt": "Você aproveita o quarto grande, mas o aluguel pesa no orçamento."
   },
   "Vous profitez de la soirée sans enjeu.": {
-    "en": "You enjoy the evening without any stakes."
+    "en": "You enjoy the evening without any stakes.",
+    "es": "Disfruta de la noche sin presión.",
+    "pt": "Você aproveita a noite sem pressão."
   },
   "Vous profitez des concerts sans contrainte. Plus cher, mais plus libre.": {
-    "en": "You enjoy concerts without constraints. More expensive, but freer."
+    "en": "You enjoy concerts without constraints. More expensive, but freer.",
+    "es": "Disfruta de los conciertos sin restricciones. Es más caro, pero más libre.",
+    "pt": "Você aproveita os shows sem restrições. É mais caro, mas mais livre."
   },
   "Vous prolongez l'aventure, en appelant chaque dimanche.": {
-    "en": "You extend the adventure, calling every Sunday."
+    "en": "You extend the adventure, calling every Sunday.",
+    "es": "Prolonga la aventura y llama cada domingo.",
+    "pt": "Você prolonga a aventura, ligando todos os domingos."
   },
   "Vous proposez balades, thé, silence parfois. Votre présence discrète est ce qu'il y a de plus précieux.": {
-    "en": "You suggest walks, tea, sometimes silence. Your discreet presence is the most precious thing."
+    "en": "You suggest walks, tea, sometimes silence. Your discreet presence is the most precious thing.",
+    "es": "Propone paseos, té y a veces silencio. Su presencia discreta es lo más valioso.",
+    "pt": "Você propõe passeios, chá e, às vezes, silêncio. Sua presença discreta é o que há de mais precioso."
   },
   "Vous préférez chercher un job plus stable, quitte à attendre un peu.": {
-    "en": "You'd rather look for a more stable job, even if it means waiting a little."
+    "en": "You'd rather look for a more stable job, even if it means waiting a little.",
+    "es": "Prefiere buscar un trabajo más estable, aunque tenga que esperar un poco.",
+    "pt": "Você prefere procurar um emprego mais estável, mesmo que precise esperar um pouco."
   },
   "Vous préférez commenter les tableaux que les produire.": {
-    "en": "You'd rather comment on paintings than create them."
+    "en": "You'd rather comment on paintings than create them.",
+    "es": "Prefiere comentar los cuadros en lugar de pintarlos.",
+    "pt": "Você prefere comentar os quadros a produzi-los."
   },
   "Vous préférez garder le sport comme plaisir.": {
-    "en": "You prefer to keep sports as a pleasure."
+    "en": "You prefer to keep sports as a pleasure.",
+    "es": "Prefiere mantener el deporte como una afición.",
+    "pt": "Você prefere manter o esporte como diversão."
   },
   "Vous préférez la sécurité à la farine.": {
-    "en": "You prefer security over flour."
+    "en": "You prefer security over flour.",
+    "es": "Prefiere la seguridad a la harina.",
+    "pt": "Você prefere a segurança à farinha."
   },
   "Vous préférez la tranquillité d'esprit.": {
-    "en": "You prefer peace of mind."
+    "en": "You prefer peace of mind.",
+    "es": "Prefiere la tranquilidad.",
+    "pt": "Você prefere a tranquilidade."
   },
   "Vous préférez le silence. Un vieil ami reste à vos côtés sans parler.": {
-    "en": "You prefer silence. An old friend stays by your side without speaking."
+    "en": "You prefer silence. An old friend stays by your side without speaking.",
+    "es": "Prefiere el silencio. Un viejo amigo permanece a su lado sin hablar.",
+    "pt": "Você prefere o silêncio. Um velho amigo permanece ao seu lado sem falar."
   },
   "Vous préférez les rencontres de hasard. Quelques semaines plus tard, un regard dans le métro vous donne raison... ou pas.": {
-    "en": "You prefer chance encounters. A few weeks later, a glance on the metro proves you right... or not."
+    "en": "You prefer chance encounters. A few weeks later, a glance on the metro proves you right... or not.",
+    "es": "Prefiere los encuentros casuales. Unas semanas después, una mirada en el metro le da la razón... o no.",
+    "pt": "Você prefere encontros por acaso. Algumas semanas depois, um olhar no metrô confirma sua escolha... ou não."
   },
   "Vous préférez ne pas vous mêler de ça. Le doute vous reste.": {
-    "en": "You'd rather not get involved. The doubt remains."
+    "en": "You'd rather not get involved. The doubt remains.",
+    "es": "Prefiere no meterse en eso. La duda permanece.",
+    "pt": "Você prefere não se envolver nisso. A dúvida permanece."
   },
   "Vous préférez regarder le match les mains dans les poches.": {
-    "en": "You'd rather watch the match with your hands in your pockets."
+    "en": "You'd rather watch the match with your hands in your pockets.",
+    "es": "Prefiere ver el partido con las manos en los bolsillos.",
+    "pt": "Você prefere assistir ao jogo sem se envolver."
   },
   "Vous préférez tourner la page, quitte à perdre de l'argent.": {
-    "en": "You'd rather turn the page, even if it means losing money."
+    "en": "You'd rather turn the page, even if it means losing money.",
+    "es": "Prefiere pasar página, aunque pierda dinero.",
+    "pt": "Você prefere virar a página, mesmo que perca dinheiro."
   },
   "Vous préférez un emploi plus classique, moins lucratif mais moins précaire.": {
-    "en": "You prefer a more conventional job, less lucrative but less precarious."
+    "en": "You prefer a more conventional job, less lucrative but less precarious.",
+    "es": "Prefiere un empleo más convencional, menos lucrativo pero menos precario.",
+    "pt": "Você prefere um emprego mais tradicional, menos lucrativo, mas menos precário."
   },
   "Vous préférez vos mots fléchés. Chacun son rythme.": {
-    "en": "You prefer your crossword puzzles. Everyone has their own pace."
+    "en": "You prefer your crossword puzzles. Everyone has their own pace.",
+    "es": "Prefiere sus crucigramas. Cada uno a su ritmo.",
+    "pt": "Você prefere suas palavras cruzadas. Cada um no seu ritmo."
   },
   "Vous préférez votre calme. Vous donnerez quelques livres pour la bibliothèque de classe.": {
-    "en": "You prefer your peace. You'll donate a few books to the classroom library."
+    "en": "You prefer your peace. You'll donate a few books to the classroom library.",
+    "es": "Prefiere su tranquilidad. Donará algunos libros a la biblioteca de clase.",
+    "pt": "Você prefere sua tranquilidade. Doará alguns livros para a biblioteca da turma."
   },
   "Vous préférez votre routine.": {
-    "en": "You prefer your routine."
+    "en": "You prefer your routine.",
+    "es": "Prefiere su rutina.",
+    "pt": "Você prefere sua rotina."
   },
   "Vous quittez les lieux sans encombre.": {
-    "en": "You leave the premises without incident."
+    "en": "You leave the premises without incident.",
+    "es": "Se marcha sin problemas.",
+    "pt": "Você sai do local sem problemas."
   },
   "Vous raccrochez trois fois par erreur, mais on en rit au final.": {
-    "en": "You hang up by mistake three times, but in the end everyone laughs."
+    "en": "You hang up by mistake three times, but in the end everyone laughs.",
+    "es": "Cuelga por error tres veces, pero al final todos se ríen.",
+    "pt": "Você desliga por engano três vezes, mas no fim todos riem."
   },
   "Vous racontez tout. Les larmes coulent, la honte s'allège, et quelqu'un vous aide à reprendre le contrôle.": {
-    "en": "You tell everything. Tears flow, shame lifts, and someone helps you regain control."
+    "en": "You tell everything. Tears flow, shame lifts, and someone helps you regain control.",
+    "es": "Lo cuenta todo. Caen las lágrimas, la vergüenza disminuye y alguien le ayuda a recuperar el control.",
+    "pt": "Você conta tudo. As lágrimas caem, a vergonha diminui, e alguém ajuda você a retomar o controle."
   },
   "Vous rangez le projet dans un coin de la tête.": {
-    "en": "You put the project in the back of your mind."
+    "en": "You put the project in the back of your mind.",
+    "es": "Guarda el proyecto en un rincón de su mente.",
+    "pt": "Você guarda o projeto em um canto da cabeça."
   },
   "Vous rangez le téléphone et allez marcher dehors. La vie réelle est plus intéressante.": {
-    "en": "You put away your phone and go for a walk outside. Real life is more interesting."
+    "en": "You put away your phone and go for a walk outside. Real life is more interesting.",
+    "es": "Guarda el teléfono y sale a caminar. La vida real es más interesante.",
+    "pt": "Você guarda o telefone e sai para caminhar. A vida real é mais interessante."
   },
   "Vous rassemblez vos affaires sans un mot de travers. La porte se ferme, les larmes arrivent dans l'escalier.": {
-    "en": "You gather your things without a harsh word. The door closes, and tears come in the stairwell."
+    "en": "You gather your things without a harsh word. The door closes, and tears come in the stairwell.",
+    "es": "Recoge sus cosas sin decir una palabra fuera de lugar. La puerta se cierra y las lágrimas llegan en la escalera.",
+    "pt": "Você reúne suas coisas sem dizer nada desagradável. A porta se fecha, e as lágrimas aparecem na escada."
   },
   "Vous ratez l'occasion en or. Un silence, puis des soupirs.": {
-    "en": "You miss the golden opportunity. Silence, then sighs."
+    "en": "You miss the golden opportunity. Silence, then sighs.",
+    "es": "Pierde la oportunidad de oro. Silencio y luego suspiros.",
+    "pt": "Você perde a grande oportunidade. Um silêncio, depois suspiros."
   },
   "Vous rayonnez malgré la fatigue. Le soir, vous vous endormez avec la sensation d'une vie accomplie.": {
-    "en": "You shine despite the fatigue. In the evening, you fall asleep feeling you've lived a fulfilled life."
+    "en": "You shine despite the fatigue. In the evening, you fall asleep feeling you've lived a fulfilled life.",
+    "es": "Irradia alegría a pesar del cansancio. Por la noche se duerme con la sensación de haber vivido plenamente.",
+    "pt": "Você irradia alegria apesar do cansaço. À noite, adormece com a sensação de uma vida plena."
   },
   "Vous recevez des messages, et votre repos n'en est pas vraiment un.": {
-    "en": "You receive messages, and your rest isn't really restful."
+    "en": "You receive messages, and your rest isn't really restful.",
+    "es": "Recibe mensajes y su descanso deja de serlo realmente.",
+    "pt": "Você recebe mensagens, e seu descanso deixa de ser descanso."
   },
   "Vous recevez un reçu fiscal et un grand merci.": {
-    "en": "You receive a tax receipt and a big thank-you."
+    "en": "You receive a tax receipt and a big thank-you.",
+    "es": "Recibe un recibo fiscal y un gran agradecimiento.",
+    "pt": "Você recebe um comprovante fiscal e um grande agradecimento."
   },
   "Vous rechutez dès la deuxième semaine.": {
-    "en": "You relapse in the second week."
+    "en": "You relapse in the second week.",
+    "es": "Recae a partir de la segunda semana.",
+    "pt": "Você tem uma recaída já na segunda semana."
   },
   "Vous refaites l'année mais la lassitude vous gagne.": {
-    "en": "You repeat the year, but weariness sets in."
+    "en": "You repeat the year, but weariness sets in.",
+    "es": "Repite el curso, pero el cansancio le vence.",
+    "pt": "Você repete o ano, mas o desânimo toma conta."
   },
   "Vous refaites surface en riant : vous avez nagé jusqu'au bord !": {
-    "en": "You resurface laughing: you've swum to the edge!"
+    "en": "You resurface laughing: you've swum to the edge!",
+    "es": "Sale a flote riendo: ¡ha nadado hasta la orilla!",
+    "pt": "Você volta à superfície rindo: conseguiu nadar até a margem!"
   },
   "Vous refermez la porte sans regret, ou presque.": {
-    "en": "You close the door without regret, or almost."
+    "en": "You close the door without regret, or almost.",
+    "es": "Cierra la puerta sin arrepentirse, o casi.",
+    "pt": "Você fecha a porta sem arrependimento, ou quase."
   },
   "Vous refusez des commandes pour rester sous le plafond. Frustrant, mais serein.": {
-    "en": "You turn down orders to stay below the threshold. Frustrating, but peaceful."
+    "en": "You turn down orders to stay below the threshold. Frustrating, but peaceful.",
+    "es": "Rechaza pedidos para mantenerse por debajo del límite. Es frustrante, pero tranquilizador.",
+    "pt": "Você recusa pedidos para ficar abaixo do limite. É frustrante, mas traz tranquilidade."
   },
   "Vous refusez un dossier, déléguez un trajet. Le monde ne s'écroule pas.": {
-    "en": "You decline a case and delegate a trip. The world doesn't collapse."
+    "en": "You decline a case and delegate a trip. The world doesn't collapse.",
+    "es": "Rechaza un expediente y delega un trayecto. El mundo no se viene abajo.",
+    "pt": "Você recusa um processo e delega um deslocamento. O mundo não desaba."
   }
 }
