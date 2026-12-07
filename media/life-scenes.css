@@ -329,3 +329,22 @@
 .scene-frame[data-scene="ecole"]::before { background:linear-gradient(90deg,transparent 0 10%,rgba(40,65,69,.3) 10% 11%,transparent 11% 89%,rgba(40,65,69,.3) 89% 90%,transparent 90%),linear-gradient(0deg,rgba(35,65,58,.24) 0 24%,transparent 24%); }
 @keyframes cartoonParallax { from { background-position:0 0,0 0,0 0; } to { background-position:12px 0,0 0,20px 0; } }
 @media(prefers-reduced-motion:reduce) { .scene-frame::before { animation:none!important; } }
+
+/* Personnages et accessoires expressifs propres à chaque chapitre */
+.scene-frame::after { display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;font-size:clamp(58px,13vw,92px);line-height:1; }
+.scene-frame[data-scene="naissance"]::after { content:"👩‍🍼"; }
+.scene-frame[data-scene="famille"]::after { content:"👨‍👩‍👧‍👦"; }
+.scene-frame[data-scene="ecole"]::after { content:"🧑‍🎓"; }
+.scene-frame[data-scene="travail"]::after { content:"🧑‍💼"; }
+.scene-frame[data-scene="entreprise"]::after { content:"👔"; }
+.scene-frame[data-scene="voyage"]::after { content:"🧳"; }
+.scene-frame[data-scene="fete"]::after { content:"🕺"; }
+.scene-frame[data-scene="gloire"]::after { content:"🏆"; }
+.scene-frame[data-scene="hopital"]::after { content:"🧑‍⚕️"; }
+.scene-frame[data-scene="prison"]::after { content:"🧑‍⚖️"; }
+.scene-frame[data-scene="pegre"]::after { content:"🕵️"; }
+.scene-frame[data-scene="mariage"]::after { content:"👰🤵"; }
+.scene-frame[data-scene="mort"]::after { content:"🕊️"; }
+.scene-frame[data-scene="politique"]::after { content:"🧑‍⚖️"; }
+.scene-frame[data-scene="armee"]::after { content:"🪖"; }
+.scene-frame[data-scene="menu"]::after { content:"🧑‍🤝‍🧑"; }
