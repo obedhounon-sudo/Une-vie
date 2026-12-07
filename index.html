@@ -103,6 +103,7 @@
 (function () {
 "use strict";
 var EN = {}, ES = {}, PT = {};
+  window.__EN = EN; window.__ES = ES; window.__PT = PT;
   // ===== Langues : T() traduit un texte français, TF() remplit {0} {1}... =====
   var LANG = "fr";
   var MISS = {};
@@ -10169,7 +10170,13 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   else if (cloudOn() && AUTH) { cloudPull().then(function (cd) { if (cd && cd.t && cd.t > (G.savedAt || 0) + 5000 && JSON.stringify(cd.P && cd.P.age) !== JSON.stringify(P && P.age)) afterLogin(); }).catch(function () {}); }
   if (P && P.dead) showDeath();
   else if (P && P.evq && P.evq.length) nextEvent();
+  window.__retranslate = function () { setLang(pickLang(G.settings.lang)); render(); };
 })();
 </script>
+<script src="traduction/compilation_025_034.js"></script>
+<script src="traduction/compilation_035_044.js"></script>
+<script src="traduction/compilation_045_054.js"></script>
+<script src="traduction/compilation_055_062.js"></script>
+<script>if (window.__retranslate) window.__retranslate();</script>
 </body>
 </html>
