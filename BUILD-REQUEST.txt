@@ -1,0 +1,2 @@
+Rebuild the Android test APK after the English translation batches were committed on 2026-12-07.
+The Android build is handled by .github/workflows/build.yml.
