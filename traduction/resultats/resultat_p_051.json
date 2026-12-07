@@ -1,182 +1,302 @@
 {
   "Votre frère ou votre soeur vous appelle tard le soir : rupture, perte d'emploi, ou simple fatigue. Au bout du fil, une voix cassée que vous ne lui connaissiez pas.": {
-    "en": "Your brother or sister calls late at night: a breakup, job loss, or simple exhaustion. On the other end is a broken voice you never knew they had."
+    "en": "Your brother or sister calls late at night: a breakup, job loss, or simple exhaustion. On the other end is a broken voice you never knew they had.",
+    "es": "Su hermano o hermana le llama tarde por la noche: una ruptura, la pérdida del empleo o simplemente cansancio. Al otro lado del teléfono oye una voz quebrada que no conocía.",
+    "pt": "Seu irmão ou sua irmã liga tarde da noite: término de relacionamento, perda do emprego ou simplesmente cansaço. Do outro lado da linha, uma voz abatida que você não conhecia."
   },
   "Votre frère, endetté par ses charges, vous demande 5 000 euros « pour six mois ». Ce n'est pas la première fois qu'il traverse une crise.": {
-    "en": "Your brother, burdened by debts and expenses, asks you for €5,000 “for six months.” It's not the first time he's gone through a crisis."
+    "en": "Your brother, burdened by debts and expenses, asks you for €5,000 “for six months.” It's not the first time he's gone through a crisis.",
+    "es": "Su hermano, endeudado por sus gastos, le pide 5.000 euros «por seis meses». No es la primera vez que atraviesa una crisis.",
+    "pt": "Seu irmão, endividado por causa das despesas, pede 5.000 euros «por seis meses». Não é a primeira vez que passa por uma crise."
   },
   "Votre geste calme les esprits. On vous en sait gré.": {
-    "en": "Your gesture calms everyone down. They appreciate it."
+    "en": "Your gesture calms everyone down. They appreciate it.",
+    "es": "Su gesto calma los ánimos. Se lo agradecen.",
+    "pt": "Seu gesto acalma os ânimos. As pessoas agradecem."
   },
   "Votre geste est salué. Vos enfants respectent, même si certains sont déçus.": {
-    "en": "Your gesture is praised. Your children respect it, even if some are disappointed."
+    "en": "Your gesture is praised. Your children respect it, even if some are disappointed.",
+    "es": "Su gesto recibe elogios. Sus hijos lo respetan, aunque algunos estén decepcionados.",
+    "pt": "Seu gesto é elogiado. Seus filhos respeitam a decisão, mesmo que alguns fiquem decepcionados."
   },
   "Votre hanche vous fait souffrir depuis des années. Le chirurgien propose une prothèse. Quelques jours d'hôpital, une rééducation de plusieurs semaines.": {
-    "en": "Your hip has hurt for years. The surgeon proposes a replacement. A few days in hospital, followed by several weeks of rehabilitation."
+    "en": "Your hip has hurt for years. The surgeon proposes a replacement. A few days in hospital, followed by several weeks of rehabilitation.",
+    "es": "Le duele la cadera desde hace años. El cirujano propone una prótesis. Unos días en el hospital y varias semanas de rehabilitación.",
+    "pt": "Seu quadril dói há anos. O cirurgião propõe uma prótese. Alguns dias no hospital e várias semanas de reabilitação."
   },
   "Votre honnêteté touche. Vous décidez de laisser faire le hasard, sans rivalité.": {
-    "en": "Your honesty touches them. You decide to let fate take its course, without rivalry."
+    "en": "Your honesty touches them. You decide to let fate take its course, without rivalry.",
+    "es": "Su honestidad conmueve. Decide dejar que el azar actúe, sin rivalidad.",
+    "pt": "Sua honestidade comove. Você decide deixar o acaso agir, sem rivalidade."
   },
   "Votre humour désamorce la tension, et l'instant passe. Peut-être une autre fois.": {
-    "en": "Your humor eases the tension, and the moment passes. Maybe another time."
+    "en": "Your humor eases the tension, and the moment passes. Maybe another time.",
+    "es": "Su humor desactiva la tensión y el momento pasa. Quizá en otra ocasión.",
+    "pt": "Seu humor alivia a tensão, e o momento passa. Talvez em outra ocasião."
   },
   "Votre humour désamorce tout. Ce n'est pas fait pour tout le monde, mais vous gagnez du respect.": {
-    "en": "Your humor defuses everything. It's not for everyone, but you earn respect."
+    "en": "Your humor defuses everything. It's not for everyone, but you earn respect.",
+    "es": "Su humor lo desactiva todo. No es para todo el mundo, pero gana respeto.",
+    "pt": "Seu humor desarma tudo. Não agrada a todos, mas você conquista respeito."
   },
   "Votre kinésithérapeute recommande une canne, puis un déambulateur pour sortir en sécurité. Vous y voyez surtout un symbole de déclin.": {
-    "en": "Your physiotherapist recommends a cane, then a walker for safe outings. You see it mainly as a symbol of decline."
+    "en": "Your physiotherapist recommends a cane, then a walker for safe outings. You see it mainly as a symbol of decline.",
+    "es": "Su fisioterapeuta recomienda un bastón y luego un andador para salir con seguridad. Usted lo ve sobre todo como un símbolo de deterioro.",
+    "pt": "Seu fisioterapeuta recomenda uma bengala e depois um andador para sair com segurança. Você vê nisso principalmente um símbolo de declínio."
   },
   "Votre lettre est lue et relue. La réponse arrive, brève mais sincère.": {
-    "en": "Your letter is read and reread. The reply arrives, brief but sincere."
+    "en": "Your letter is read and reread. The reply arrives, brief but sincere.",
+    "es": "Su carta se lee y se relee. La respuesta llega, breve pero sincera.",
+    "pt": "Sua carta é lida e relida. A resposta chega, breve, mas sincera."
   },
   "Votre liste est stratégique et variée. Au bout du compte, vous avez le choix.": {
-    "en": "Your list is strategic and varied. In the end, you have a choice."
+    "en": "Your list is strategic and varied. In the end, you have a choice.",
+    "es": "Su lista es estratégica y variada. Al final, puede elegir.",
+    "pt": "Sua lista é estratégica e variada. No fim, você tem opções."
   },
   "Votre locataire n'a pas réglé les deux derniers loyers. Il promet de régulariser mais ne répond plus à vos appels, et vous avez votre propre mensualité.": {
-    "en": "Your tenant hasn't paid the last two months' rent. They promise to catch up but stop answering your calls, and you have your own monthly payment."
+    "en": "Your tenant hasn't paid the last two months' rent. They promise to catch up but stop answering your calls, and you have your own monthly payment.",
+    "es": "Su inquilino no ha pagado los dos últimos alquileres. Promete regularizar la situación, pero ya no responde a sus llamadas y usted también tiene una cuota que pagar.",
+    "pt": "Seu inquilino não pagou os dois últimos aluguéis. Promete regularizar, mas não atende mais às ligações, e você também tem uma prestação para pagar."
   },
   "Votre logement reste tel qu'il est : calme et prévisible.": {
-    "en": "Your home remains as it is: calm and predictable."
+    "en": "Your home remains as it is: calm and predictable.",
+    "es": "Su vivienda permanece tal como está: tranquila y previsible.",
+    "pt": "Sua moradia permanece como está: tranquila e previsível."
   },
   "Votre lycée vous propose de rejoindre une classe prépa. Cours intenses, colles hebdomadaires, rythme de dingue, mais un tremplin vers les grandes écoles.": {
-    "en": "Your high school offers you a place in a preparatory class. Intense lessons, weekly oral exams, a crazy pace, but a stepping stone to top schools."
+    "en": "Your high school offers you a place in a preparatory class. Intense lessons, weekly oral exams, a crazy pace, but a stepping stone to top schools.",
+    "es": "Su instituto le propone entrar en una clase preparatoria. Clases intensas, exámenes orales semanales y un ritmo frenético, pero un trampolín hacia las grandes escuelas.",
+    "pt": "Seu colégio propõe que você entre em uma turma preparatória. Aulas intensas, provas orais semanais e ritmo frenético, mas uma ponte para as grandes escolas."
   },
   "Votre manager accepte un bureau isolé deux jours par semaine.": {
-    "en": "Your manager agrees to a secluded office two days a week."
+    "en": "Your manager agrees to a secluded office two days a week.",
+    "es": "Su gerente acepta que tenga una oficina aislada dos días por semana.",
+    "pt": "Seu gerente aceita disponibilizar um escritório isolado dois dias por semana."
   },
   "Votre meilleur ami annonce qu'il arrête les études pour se lancer dans une aventure professionnelle. Il semble sûr de lui, mais ses parents sont furieux, et vous ne savez que penser.": {
-    "en": "Your best friend announces they're dropping out of school to launch a business venture. They seem confident, but their parents are furious, and you don't know what to think."
+    "en": "Your best friend announces they're dropping out of school to launch a business venture. They seem confident, but their parents are furious, and you don't know what to think.",
+    "es": "Su mejor amigo anuncia que deja los estudios para lanzarse a una aventura profesional. Parece seguro de sí mismo, pero sus padres están furiosos y usted no sabe qué pensar.",
+    "pt": "Seu melhor amigo anuncia que vai abandonar os estudos para começar uma aventura profissional. Parece seguro de si, mas os pais estão furiosos, e você não sabe o que pensar."
   },
   "Votre mutuelle augmente encore ses tarifs. Un courtier vous propose un contrat moins cher, mais avec des remboursements dentaires et optiques plus faibles.": {
-    "en": "Your health insurance raises its rates again. A broker offers a cheaper plan, but with lower dental and vision reimbursements."
+    "en": "Your health insurance raises its rates again. A broker offers a cheaper plan, but with lower dental and vision reimbursements.",
+    "es": "Su seguro médico vuelve a subir las tarifas. Un corredor le ofrece un contrato más barato, pero con menores reembolsos dentales y ópticos.",
+    "pt": "Seu plano de saúde aumenta novamente os preços. Um corretor oferece um contrato mais barato, mas com reembolsos menores para tratamentos dentários e ópticos."
   },
   "Votre médecin lit les résultats en fronçant les sourcils : cholestérol et sucre sont à la limite haute. Rien de grave, dit-il, mais c'est un signal.": {
-    "en": "Your doctor reads the results with a frown: cholesterol and blood sugar are at the upper limit. Nothing serious, they say, but it's a warning sign."
+    "en": "Your doctor reads the results with a frown: cholesterol and blood sugar are at the upper limit. Nothing serious, they say, but it's a warning sign.",
+    "es": "Su médico lee los resultados frunciendo el ceño: el colesterol y el azúcar están en el límite alto. No es grave, dice, pero es una señal.",
+    "pt": "Seu médico lê os resultados franzindo a testa: colesterol e açúcar estão no limite superior. Não é grave, diz ele, mas é um sinal."
   },
   "Votre médecin part à la retraite. Pour en retrouver un, vous téléphonez à une dizaine de cabinets : tous complets. Les urgences et les téléconsultations deviennent vos seuls recours.": {
-    "en": "Your doctor retires. To find another, you call about ten practices: all full. Emergency rooms and telehealth become your only options."
+    "en": "Your doctor retires. To find another, you call about ten practices: all full. Emergency rooms and telehealth become your only options.",
+    "es": "Su médico se jubila. Para encontrar otro, llama a una decena de consultas: todas están completas. Las urgencias y las consultas a distancia se convierten en sus únicos recursos.",
+    "pt": "Seu médico se aposenta. Para encontrar outro, você liga para cerca de dez consultórios: todos estão lotados. Emergências e consultas on-line se tornam seus únicos recursos."
   },
   "Votre médecin prescrit des examens d'imagerie « pour voir ». Le rendez-vous est dans trois semaines, le résultat dans quinze jours de plus. Le temps devient long.": {
-    "en": "Your doctor orders imaging tests “just to check.” The appointment is in three weeks, results another fifteen days later. Time drags on."
+    "en": "Your doctor orders imaging tests “just to check.” The appointment is in three weeks, results another fifteen days later. Time drags on.",
+    "es": "Su médico solicita pruebas de imagen «para comprobar». La cita es dentro de tres semanas y los resultados llegarán quince días después. La espera se hace larga.",
+    "pt": "Seu médico solicita exames de imagem «para verificar». A consulta é em três semanas, e o resultado sai quinze dias depois. A espera parece longa."
   },
   "Votre médecin vous prescrit un deuxième arrêt pour vous reposer. Vous culpabilisez : l'équipe est en sous-effectif, et votre responsable laisse entendre que cela tombe mal.": {
-    "en": "Your doctor prescribes a second leave to rest. You feel guilty: the team is understaffed, and your manager hints that the timing is bad."
+    "en": "Your doctor prescribes a second leave to rest. You feel guilty: the team is understaffed, and your manager hints that the timing is bad.",
+    "es": "Su médico le prescribe una segunda baja para descansar. Se siente culpable: el equipo tiene poco personal y su responsable insinúa que llega en mal momento.",
+    "pt": "Seu médico prescreve um segundo afastamento para você descansar. Você se sente culpado(a): a equipe está com falta de pessoal, e seu responsável insinua que o momento é ruim."
   },
   "Votre médecin vous prescrit une cure thermale pour vos articulations. Trois semaines loin de chez vous, des soins, du repos, mais aussi un budget d'appoint et une organisation à prévoir.": {
-    "en": "Your doctor prescribes a thermal spa treatment for your joints. Three weeks away from home, treatments and rest, but also extra expenses and arrangements to make."
+    "en": "Your doctor prescribes a thermal spa treatment for your joints. Three weeks away from home, treatments and rest, but also extra expenses and arrangements to make.",
+    "es": "Su médico le prescribe un tratamiento termal para las articulaciones. Tres semanas lejos de casa, tratamientos y descanso, pero también gastos adicionales y organización.",
+    "pt": "Seu médico prescreve um tratamento termal para as articulações. Três semanas longe de casa, cuidados e descanso, mas também despesas extras e organização."
   },
   "Votre médecin évoque les directives anticipées : écrire à l'avance vos souhaits pour la fin de vie. Le sujet est délicat, mais vous préférez en parler tant que vous le pouvez.": {
-    "en": "Your doctor brings up advance directives: writing down your end-of-life wishes in advance. It's a delicate topic, but you'd rather discuss it while you can."
+    "en": "Your doctor brings up advance directives: writing down your end-of-life wishes in advance. It's a delicate topic, but you'd rather discuss it while you can.",
+    "es": "Su médico menciona las voluntades anticipadas: escribir de antemano sus deseos para el final de la vida. El tema es delicado, pero prefiere hablarlo mientras pueda.",
+    "pt": "Seu médico menciona as diretivas antecipadas: registrar previamente seus desejos para o fim da vida. O assunto é delicado, mas você prefere conversar enquanto pode."
   },
   "Votre naturel est remarqué, parfois complimenté. Vous vous sentez en accord avec vous.": {
-    "en": "Your natural manner is noticed, sometimes complimented. You feel at peace with yourself."
+    "en": "Your natural manner is noticed, sometimes complimented. You feel at peace with yourself.",
+    "es": "Su naturalidad llama la atención y a veces recibe elogios. Se siente en armonía consigo mismo(a).",
+    "pt": "Sua naturalidade chama a atenção e às vezes recebe elogios. Você se sente em harmonia consigo mesmo(a)."
   },
   "Votre niveau progresse nettement. Les devoirs, un peu moins.": {
-    "en": "Your level improves significantly. Homework, a little less so."
+    "en": "Your level improves significantly. Homework, a little less so.",
+    "es": "Su nivel mejora claramente. Los deberes, un poco menos.",
+    "pt": "Seu nível melhora bastante. As tarefas de casa, nem tanto."
   },
   "Votre nom est sur la liste.": {
-    "en": "Your name is on the list."
+    "en": "Your name is on the list.",
+    "es": "Su nombre está en la lista.",
+    "pt": "Seu nome está na lista."
   },
   "Votre notaire évoque la possibilité de donner dès maintenant une partie de votre patrimoine à vos enfants, pour alléger la succession future.": {
-    "en": "Your notary mentions the possibility of giving part of your estate to your children now, to reduce the future inheritance burden."
+    "en": "Your notary mentions the possibility of giving part of your estate to your children now, to reduce the future inheritance burden.",
+    "es": "Su notario menciona la posibilidad de donar desde ahora parte de su patrimonio a sus hijos para reducir la futura sucesión.",
+    "pt": "Seu tabelião menciona a possibilidade de doar desde já parte do patrimônio aos filhos para reduzir a futura sucessão."
   },
   "Votre nouvel entraîneur exige des séances à six heures du matin, hurle sur les retardataires et promet des résultats. Les parents sont partagés.": {
-    "en": "Your new coach demands sessions at six in the morning, yells at latecomers, and promises results. The parents are divided."
+    "en": "Your new coach demands sessions at six in the morning, yells at latecomers, and promises results. The parents are divided.",
+    "es": "Su nuevo entrenador exige sesiones a las seis de la mañana, grita a quienes llegan tarde y promete resultados. Los padres están divididos.",
+    "pt": "Seu novo treinador exige treinos às seis da manhã, grita com quem se atrasa e promete resultados. Os pais estão divididos."
   },
   "Votre offre actuelle ne séduit plus. Un client vous suggère de vendre un service d'abonnement à la place, plus régulier mais très différent de votre métier.": {
-    "en": "Your current offering no longer appeals. A customer suggests selling a subscription service instead, more recurring but very different from your business."
+    "en": "Your current offering no longer appeals. A customer suggests selling a subscription service instead, more recurring but very different from your business.",
+    "es": "Su oferta actual ya no atrae. Un cliente le sugiere vender un servicio de suscripción en su lugar: más regular, pero muy distinto de su oficio.",
+    "pt": "Sua oferta atual já não atrai. Um cliente sugere vender um serviço por assinatura: mais regular, mas muito diferente da sua atividade."
   },
   "Votre ordinateur rend l'âme et vous réalisez que la phrase de récupération de votre portefeuille de cryptos est introuvable. Peut-être sur un carnet, quelque part.": {
-    "en": "Your computer dies, and you realize your crypto wallet recovery phrase is nowhere to be found. Maybe in a notebook, somewhere."
+    "en": "Your computer dies, and you realize your crypto wallet recovery phrase is nowhere to be found. Maybe in a notebook, somewhere.",
+    "es": "Su ordenador deja de funcionar y descubre que no encuentra la frase de recuperación de su cartera de criptomonedas. Quizá esté en algún cuaderno.",
+    "pt": "Seu computador para de funcionar, e você percebe que não encontra a frase de recuperação da carteira de criptomoedas. Talvez esteja em algum caderno."
   },
   "Votre paire ordinaire passe sans qu'on la remarque. Vous vous sentez plus libre que prévu.": {
-    "en": "Your ordinary pair goes unnoticed. You feel freer than expected."
+    "en": "Your ordinary pair goes unnoticed. You feel freer than expected.",
+    "es": "Su par habitual pasa desapercibido. Se siente más libre de lo esperado.",
+    "pt": "Seu par habitual passa despercebido. Você se sente mais livre do que esperava."
   },
   "Votre pantalon préféré ne ferme plus. Le médecin évoque un excès de poids qui pèse sur le coeur et les articulations, avec bienveillance mais fermeté.": {
-    "en": "Your favorite pants won't fasten anymore. The doctor gently but firmly mentions excess weight putting strain on your heart and joints."
+    "en": "Your favorite pants won't fasten anymore. The doctor gently but firmly mentions excess weight putting strain on your heart and joints.",
+    "es": "Sus pantalones favoritos ya no cierran. El médico habla de un exceso de peso que afecta al corazón y las articulaciones, con amabilidad pero firmeza.",
+    "pt": "Sua calça favorita não fecha mais. O médico fala sobre excesso de peso que afeta o coração e as articulações, com gentileza, mas firmeza."
   },
   "Votre parent comprend votre réserve et vous laisse du temps.": {
-    "en": "Your parent understands your hesitation and gives you time."
+    "en": "Your parent understands your hesitation and gives you time.",
+    "es": "Su padre o madre comprende sus reservas y le da tiempo.",
+    "pt": "Seu pai ou sua mãe entende sua reserva e dá tempo a você."
   },
   "Votre parent contacte le club. Le ton de l'entraîneur change un peu, et vous respirez mieux.": {
-    "en": "Your parent contacts the club. The coach's tone changes a little, and you breathe easier."
+    "en": "Your parent contacts the club. The coach's tone changes a little, and you breathe easier.",
+    "es": "Su padre o madre contacta con el club. El tono del entrenador cambia un poco y usted respira mejor.",
+    "pt": "Seu pai ou sua mãe entra em contato com o clube. O tom do treinador muda um pouco, e você respira aliviado(a)."
   },
   "Votre parent découvre vos questions et vous les reproche, avec raison.": {
-    "en": "Your parent discovers your questions and reproaches you for them, rightly so."
+    "en": "Your parent discovers your questions and reproaches you for them, rightly so.",
+    "es": "Su padre o madre descubre sus preguntas y se las reprocha, con razón.",
+    "pt": "Seu pai ou sua mãe descobre suas perguntas e o repreende por elas, com razão."
   },
   "Votre parent est bouleversé, puis solide. Il vous accompagne jusqu'à la direction. Le soutien vous porte.": {
-    "en": "Your parent is shaken, then steadfast. They accompany you to the school administration. Their support carries you."
+    "en": "Your parent is shaken, then steadfast. They accompany you to the school administration. Their support carries you.",
+    "es": "Su padre o madre está conmocionado(a), pero se mantiene firme. Le acompaña hasta la dirección. Su apoyo le sostiene.",
+    "pt": "Seu pai ou sua mãe fica abalado(a), mas se mantém firme. Acompanha você até a direção. O apoio sustenta você."
   },
   "Votre parent peine pour faire le ménage et les courses. Une aide à domicile coûterait cher, mais vous ne pouvez pas être là chaque jour.": {
-    "en": "Your parent struggles with cleaning and shopping. Home help would be expensive, but you can't be there every day."
+    "en": "Your parent struggles with cleaning and shopping. Home help would be expensive, but you can't be there every day.",
+    "es": "Su padre o madre tiene dificultades para limpiar y hacer las compras. La ayuda a domicilio sería cara, pero usted no puede estar allí todos los días.",
+    "pt": "Seu pai ou sua mãe tem dificuldade para limpar a casa e fazer compras. Uma ajuda domiciliar custaria caro, mas você não pode estar presente todos os dias."
   },
   "Votre parent se sent jugé et espace les appels.": {
-    "en": "Your parent feels judged and calls less often."
+    "en": "Your parent feels judged and calls less often.",
+    "es": "Su padre o madre se siente juzgado(a) y espacia las llamadas.",
+    "pt": "Seu pai ou sua mãe se sente julgado(a) e passa a ligar com menos frequência."
   },
   "Votre parent vous croit, sans minimiser. Un rendez-vous avec le collège est pris, et le soutien vous libère.": {
-    "en": "Your parent believes you without minimizing it. A meeting with the school is arranged, and the support frees you."
+    "en": "Your parent believes you without minimizing it. A meeting with the school is arranged, and the support frees you.",
+    "es": "Su padre o madre le cree sin restar importancia. Se concierta una cita con el instituto y el apoyo le libera.",
+    "pt": "Seu pai ou sua mãe acredita em você, sem minimizar a situação. Uma reunião com a escola é marcada, e o apoio traz alívio."
   },
   "Votre pari de dernière minute prend de la valeur.": {
-    "en": "Your last-minute bet increases in value."
+    "en": "Your last-minute bet increases in value.",
+    "es": "Su apuesta de última hora aumenta de valor.",
+    "pt": "Sua aposta de última hora valoriza."
   },
   "Votre partenaire comprend, ou pas. Vous gardez la maîtrise de votre rythme, et c'est précieux.": {
-    "en": "Your partner understands—or doesn't. You keep control of your pace, and that's precious."
+    "en": "Your partner understands—or doesn't. You keep control of your pace, and that's precious.",
+    "es": "Su pareja lo entiende, o no. Usted mantiene el control de su ritmo, y eso es valioso.",
+    "pt": "Seu parceiro entende, ou não. Você mantém o controle do seu ritmo, e isso é valioso."
   },
   "Votre partenaire de trajet est toujours en retard.": {
-    "en": "Your commuting partner is always late."
+    "en": "Your commuting partner is always late.",
+    "es": "Su compañero de viaje siempre llega tarde.",
+    "pt": "Seu companheiro de trajeto está sempre atrasado."
   },
   "Votre passe décisive impressionne le groupe et l'entraîneur.": {
-    "en": "Your assist impresses the team and the coach."
+    "en": "Your assist impresses the team and the coach.",
+    "es": "Su pase decisivo impresiona al grupo y al entrenador.",
+    "pt": "Seu passe decisivo impressiona o grupo e o treinador."
   },
   "Votre passion gagne de l'espace sans mettre le loyer en danger. Un équilibre raisonnable.": {
-    "en": "Your passion takes up more space without putting the rent at risk. A reasonable balance."
+    "en": "Your passion takes up more space without putting the rent at risk. A reasonable balance.",
+    "es": "Su pasión gana espacio sin poner en peligro el alquiler. Un equilibrio razonable.",
+    "pt": "Sua paixão ganha espaço sem colocar o aluguel em risco. Um equilíbrio razoável."
   },
   "Votre patrimoine reste intact et les loyers continuent d'arriver.": {
-    "en": "Your assets remain intact, and the rent keeps coming in."
+    "en": "Your assets remain intact, and the rent keeps coming in.",
+    "es": "Su patrimonio permanece intacto y los alquileres siguen llegando.",
+    "pt": "Seu patrimônio permanece intacto, e os aluguéis continuam chegando."
   },
   "Votre patron prend mal votre refus. Vous le payez plus tard.": {
-    "en": "Your boss takes your refusal badly. You pay for it later."
+    "en": "Your boss takes your refusal badly. You pay for it later.",
+    "es": "Su jefe se toma mal su negativa. Más tarde lo paga.",
+    "pt": "Seu chefe reage mal à sua recusa. Você paga por isso mais tarde."
   },
   "Votre patron, qui vous appréciait, quitte l'entreprise. Son remplaçant, plus jeune, arrive avec ses propres méthodes et ses protégés.": {
-    "en": "Your boss, who liked you, leaves the company. Their younger replacement arrives with their own methods and favorites."
+    "en": "Your boss, who liked you, leaves the company. Their younger replacement arrives with their own methods and favorites.",
+    "es": "Su jefe, que le apreciaba, deja la empresa. Su sustituto, más joven, llega con sus propios métodos y protegidos.",
+    "pt": "Seu chefe, que gostava de você, deixa a empresa. O substituto, mais jovem, chega com seus próprios métodos e pessoas de confiança."
   },
   "Votre pension est légèrement revalorisée.": {
-    "en": "Your pension is slightly increased."
+    "en": "Your pension is slightly increased.",
+    "es": "Su pensión aumenta ligeramente.",
+    "pt": "Sua aposentadoria recebe um pequeno reajuste."
   },
   "Votre petit groupe vous protège, mais vous n'élargissez pas votre horizon.": {
-    "en": "Your small group protects you, but you don't broaden your horizons."
+    "en": "Your small group protects you, but you don't broaden your horizons.",
+    "es": "Su pequeño grupo le protege, pero no amplía sus horizontes.",
+    "pt": "Seu pequeno grupo protege você, mas seus horizontes não se ampliam."
   },
   "Votre petit tribunal vous bat à plates coutures, mais vous partagez un grand moment.": {
-    "en": "Your little tribunal beats you soundly, but you share a great moment."
+    "en": "Your little tribunal beats you soundly, but you share a great moment.",
+    "es": "Su pequeño equipo le gana por goleada, pero comparten un gran momento.",
+    "pt": "Seu pequeno time vence você com facilidade, mas vocês compartilham um grande momento."
   },
   "Votre pique fait rire toute la tablée. L'ambiance se détend.": {
-    "en": "Your quip makes the whole table laugh. The atmosphere relaxes."
+    "en": "Your quip makes the whole table laugh. The atmosphere relaxes.",
+    "es": "Su pulla hace reír a toda la mesa. El ambiente se relaja.",
+    "pt": "Sua provocação faz todos à mesa rirem. O clima fica mais leve."
   },
   "Votre place au bureau semble moins sûre depuis ce choix.": {
-    "en": "Your position at the office seems less secure since this choice."
+    "en": "Your position at the office seems less secure since this choice.",
+    "es": "Su puesto en la oficina parece menos seguro desde esta decisión.",
+    "pt": "Seu lugar no escritório parece menos seguro depois dessa escolha."
   },
   "Votre plan dérive. Au final, le mémoire souffre de votre isolement.": {
-    "en": "Your plan goes off track. Ultimately, your thesis suffers from your isolation."
+    "en": "Your plan goes off track. Ultimately, your thesis suffers from your isolation.",
+    "es": "Su plan se desvía. Al final, la memoria se resiente por su aislamiento.",
+    "pt": "Seu plano sai dos trilhos. No fim, o trabalho final sofre com seu isolamento."
   },
   "Votre portefeuille gagne ": {
-    "en": "Your portfolio gains "
+    "en": "Your portfolio gains ",
+    "es": "Su cartera gana ",
+    "pt": "Sua carteira ganha "
   },
   "Votre portefeuille perd ": {
-    "en": "Your portfolio loses "
+    "en": "Your portfolio loses ",
+    "es": "Su cartera pierde ",
+    "pt": "Sua carteira perde "
   },
   "Votre portefeuille recule de ": {
-    "en": "Your portfolio drops by "
+    "en": "Your portfolio drops by ",
+    "es": "Su cartera retrocede un ",
+    "pt": "Sua carteira recua "
   },
   "Votre portefeuille s'effondre : ": {
-    "en": "Your portfolio crashes: "
+    "en": "Your portfolio crashes: ",
+    "es": "Su cartera se desploma: ",
+    "pt": "Sua carteira desaba: "
   },
   "Votre poste est préservé, mais la charge augmente.": {
-    "en": "Your position is preserved, but the workload increases."
+    "en": "Your position is preserved, but the workload increases.",
+    "es": "Su puesto se mantiene, pero la carga de trabajo aumenta.",
+    "pt": "Seu cargo é mantido, mas a carga de trabalho aumenta."
   },
   "Votre premier bol est de travers, mais vous l'aimez. Le jeudi soir devient sacré.": {
-    "en": "Your first bowl is crooked, but you love it. Thursday evenings become sacred."
+    "en": "Your first bowl is crooked, but you love it. Thursday evenings become sacred.",
+    "es": "Su primer cuenco está torcido, pero le encanta. Los jueves por la noche se vuelven sagrados.",
+    "pt": "Seu primeiro pote fica torto, mas você gosta dele. A noite de quinta-feira se torna sagrada."
   },
   "Votre premier bulletin de paie": {
-    "en": "Your first payslip"
+    "en": "Your first payslip",
+    "es": "Su primera nómina",
+    "pt": "Seu primeiro contracheque"
   }
 }
