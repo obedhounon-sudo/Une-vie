@@ -211,3 +211,40 @@
     animation-duration: 7s;
   }
 }
+
+
+/* V6 — identité visuelle des scènes rares et cohérence des transitions */
+.scene-frame[data-scene="politique"] {
+  background: linear-gradient(135deg, #26364c, #526d83 54%, #c3a16c);
+}
+.scene-frame[data-scene="armee"] {
+  background: linear-gradient(135deg, #283a2e, #687653 54%, #b18d58);
+}
+.scene-frame[data-scene="menu"] {
+  background: radial-gradient(ellipse at 72% 18%, rgba(244,205,137,.34), transparent 38%),
+              linear-gradient(135deg, #173b3b, #39766b 52%, #bd8150);
+}
+.scene-frame[data-scene="politique"] .scene-vignette,
+.scene-frame[data-scene="armee"] .scene-vignette {
+  background: linear-gradient(180deg, rgba(8,16,28,.04) 20%, rgba(8,16,28,.48) 100%);
+}
+.scene-frame[data-scene="menu"] .scene-vignette {
+  background: linear-gradient(180deg, rgba(8,24,22,.02) 18%, rgba(8,24,22,.28) 100%);
+}
+.scene-frame[data-scene="politique"]::before,
+.scene-frame[data-scene="armee"]::before,
+.scene-frame[data-scene="menu"]::before {
+  animation-duration: 14s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .scene-frame { cursor: default; }
+  .scene-frame:hover > .scene {
+    transform: scale(1.045);
+    object-position: 52% 48%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-frame:hover > .scene {
+    transform: none !important;
+  }
+}
