@@ -1,182 +1,302 @@
 {
   "Votre armoire déborde de vêtements trop petits et votre étagère de jeux oubliés. Une plateforme de vente entre particuliers fait de la publicité partout.": {
-    "en": "Your wardrobe is overflowing with clothes that are too small, and your shelf with forgotten games. A peer-to-peer selling platform is advertising everywhere."
+    "en": "Your wardrobe is overflowing with clothes that are too small, and your shelf with forgotten games. A peer-to-peer selling platform is advertising everywhere.",
+    "es": "Su armario está lleno de ropa demasiado pequeña y su estantería de juegos olvidados. Una plataforma de compraventa entre particulares se anuncia por todas partes.",
+    "pt": "Seu armário está cheio de roupas pequenas demais, e sua estante, de jogos esquecidos. Uma plataforma de venda entre particulares faz publicidade por toda parte."
   },
   "Votre associé annonce un matin qu'il quitte l'aventure : épuisé, il veut vendre ses parts. Le choix du rachat vous appartient.": {
-    "en": "Your business partner announces one morning that they're leaving the venture: exhausted, they want to sell their shares. The buyout decision is yours."
+    "en": "Your business partner announces one morning that they're leaving the venture: exhausted, they want to sell their shares. The buyout decision is yours.",
+    "es": "Su socio anuncia una mañana que abandona el proyecto: está agotado y quiere vender sus participaciones. La decisión de comprarlas le corresponde a usted.",
+    "pt": "Seu sócio anuncia certa manhã que está deixando o projeto: está esgotado e quer vender sua participação. A decisão de comprá-la cabe a você."
   },
   "Votre associé jette l'éponge": {
-    "en": "Your business partner throws in the towel"
+    "en": "Your business partner throws in the towel",
+    "es": "Su socio tira la toalla",
+    "pt": "Seu sócio desiste"
   },
   "Votre associé veut embaucher et investir, vous préférez attendre. Le ton monte lors des réunions, et chacun commence à compter les heures de l'autre.": {
-    "en": "Your partner wants to hire and invest, while you prefer to wait. Tensions rise in meetings, and each starts counting the other's hours."
+    "en": "Your partner wants to hire and invest, while you prefer to wait. Tensions rise in meetings, and each starts counting the other's hours.",
+    "es": "Su socio quiere contratar e invertir; usted prefiere esperar. El tono sube en las reuniones y cada uno empieza a contar las horas del otro.",
+    "pt": "Seu sócio quer contratar e investir; você prefere esperar. O tom sobe nas reuniões, e cada um começa a contar as horas do outro."
   },
   "Votre audience grandit. On vous propose même un petit partenariat de quelques dizaines d'euros.": {
-    "en": "Your audience grows. You're even offered a small partnership worth a few dozen euros."
+    "en": "Your audience grows. You're even offered a small partnership worth a few dozen euros.",
+    "es": "Su audiencia crece. Incluso le proponen una pequeña colaboración de unas decenas de euros.",
+    "pt": "Sua audiência cresce. Até oferecem a você uma pequena parceria de algumas dezenas de euros."
   },
   "Votre autodérision désamorce tout. Les gens finissent par rire avec vous, pas contre vous.": {
-    "en": "Your self-deprecating humor defuses everything. People end up laughing with you, not at you."
+    "en": "Your self-deprecating humor defuses everything. People end up laughing with you, not at you.",
+    "es": "Su capacidad para reírse de sí mismo lo desactiva todo. La gente acaba riéndose con usted, no de usted.",
+    "pt": "Seu bom humor e capacidade de rir de si mesmo desarmam tudo. As pessoas acabam rindo com você, não de você."
   },
   "Votre ballon vient de passer par-dessus la haie du voisin, un vieux monsieur qui a la réputation de ne jamais rien rendre. La fenêtre de sa cuisine est juste en face.": {
-    "en": "Your ball has just gone over the neighbor's hedge, an old man reputed never to return anything. His kitchen window is right across from you."
+    "en": "Your ball has just gone over the neighbor's hedge, an old man reputed never to return anything. His kitchen window is right across from you.",
+    "es": "Su pelota acaba de pasar por encima de la valla del vecino, un anciano conocido por no devolver nunca nada. La ventana de su cocina está justo enfrente.",
+    "pt": "Sua bola acabou de passar por cima da cerca do vizinho, um senhor conhecido por nunca devolver nada. A janela da cozinha dele fica bem em frente."
   },
   "Votre banquier compare les offres et vous épargne un contrat aux frais élevés.": {
-    "en": "Your banker compares the offers and saves you from a high-fee contract."
+    "en": "Your banker compares the offers and saves you from a high-fee contract.",
+    "es": "Su banquero compara las ofertas y le evita un contrato con comisiones elevadas.",
+    "pt": "Seu banqueiro compara as ofertas e evita que você assine um contrato com taxas elevadas."
   },
   "Votre bien reste vide depuis quatre mois. Les visiteurs défilent, trouvent le quartier bruyant ou le loyer élevé.": {
-    "en": "Your property has been vacant for four months. Visitors come and go, finding the neighborhood noisy or the rent high."
+    "en": "Your property has been vacant for four months. Visitors come and go, finding the neighborhood noisy or the rent high.",
+    "es": "Su propiedad lleva cuatro meses vacía. Los visitantes desfilan, pero encuentran el barrio ruidoso o el alquiler caro.",
+    "pt": "Seu imóvel está vazio há quatro meses. Os visitantes aparecem, mas acham o bairro barulhento ou o aluguel caro."
   },
   "Votre bitcoin dégringole : -": {
-    "en": "Your bitcoin plunges: -"
+    "en": "Your bitcoin plunges: -",
+    "es": "Su bitcoin se desploma: -",
+    "pt": "Seu bitcoin despenca: -"
   },
   "Votre bitcoin prend de la valeur : +": {
-    "en": "Your bitcoin gains value: +"
+    "en": "Your bitcoin gains value: +",
+    "es": "Su bitcoin sube de valor: +",
+    "pt": "Seu bitcoin valoriza: +"
   },
   "Votre bitcoin s'effondre : -": {
-    "en": "Your bitcoin crashes: -"
+    "en": "Your bitcoin crashes: -",
+    "es": "Su bitcoin se hunde: -",
+    "pt": "Seu bitcoin desaba: -"
   },
   "Votre bitcoin s'envole : +": {
-    "en": "Your bitcoin soars: +"
+    "en": "Your bitcoin soars: +",
+    "es": "Su bitcoin se dispara: +",
+    "pt": "Seu bitcoin dispara: +"
   },
   "Votre bulletin comporte une mauvaise note en maths et un commentaire sévère. La signature des parents est exigée pour demain. Le sac est déjà prêt.": {
-    "en": "Your report card has a poor math grade and a harsh comment. A parent's signature is required by tomorrow. Your bag is already packed."
+    "en": "Your report card has a poor math grade and a harsh comment. A parent's signature is required by tomorrow. Your bag is already packed.",
+    "es": "Su boletín incluye una mala nota de matemáticas y un comentario severo. Sus padres deben firmarlo para mañana. La mochila ya está preparada.",
+    "pt": "Seu boletim tem uma nota ruim em matemática e um comentário severo. É necessária a assinatura dos pais até amanhã. A mochila já está pronta."
   },
   "Votre caisse d'assurance maladie vous invite à un bilan de prévention gratuit. Vous avez mille raisons de ne pas y aller : travail, flemme, peur du verdict.": {
-    "en": "Your health insurance fund invites you to a free preventive health check. You have a thousand reasons not to go: work, laziness, fear of the verdict."
+    "en": "Your health insurance fund invites you to a free preventive health check. You have a thousand reasons not to go: work, laziness, fear of the verdict.",
+    "es": "Su seguro médico le invita a una evaluación preventiva gratuita. Tiene mil razones para no ir: trabajo, pereza y miedo al resultado.",
+    "pt": "Seu plano de saúde convida você para uma avaliação preventiva gratuita. Você tem mil motivos para não ir: trabalho, preguiça e medo do resultado."
   },
   "Votre carnet se remplit de crocs et de côtes. La maîtresse l'accroche en classe.": {
-    "en": "Your notebook fills with fangs and ribs. The teacher hangs it up in class."
+    "en": "Your notebook fills with fangs and ribs. The teacher hangs it up in class.",
+    "es": "Su cuaderno se llena de colmillos y costillas. La maestra lo cuelga en clase.",
+    "pt": "Seu caderno fica cheio de presas e costelas. A professora o pendura na sala."
   },
   "Votre chambre en résidence universitaire est minuscule : un lit, un bureau, un lavabo. Les murs sont fins, les voisins bruyants, mais c'est la première fois que vous êtes chez vous.": {
-    "en": "Your university residence room is tiny: a bed, a desk, a sink. The walls are thin, the neighbors noisy, but it's the first time you have a place of your own."
+    "en": "Your university residence room is tiny: a bed, a desk, a sink. The walls are thin, the neighbors noisy, but it's the first time you have a place of your own.",
+    "es": "Su habitación en la residencia universitaria es diminuta: una cama, un escritorio y un lavabo. Las paredes son finas y los vecinos ruidosos, pero es la primera vez que tiene un lugar propio.",
+    "pt": "Seu quarto na residência universitária é minúsculo: uma cama, uma mesa e uma pia. As paredes são finas, os vizinhos barulhentos, mas é a primeira vez que você tem um espaço seu."
   },
   "Votre chiffre d'affaires approche le plafond de votre statut simplifié. Le dépasser change tout : cotisations, TVA, comptabilité plus lourde.": {
-    "en": "Your revenue is approaching the ceiling for your simplified business status. Exceeding it changes everything: contributions, VAT, heavier bookkeeping."
+    "en": "Your revenue is approaching the ceiling for your simplified business status. Exceeding it changes everything: contributions, VAT, heavier bookkeeping.",
+    "es": "Su facturación se acerca al límite de su régimen simplificado. Superarlo lo cambia todo: cotizaciones, IVA y una contabilidad más pesada.",
+    "pt": "Seu faturamento se aproxima do limite do regime simplificado. Ultrapassá-lo muda tudo: contribuições, IVA e contabilidade mais complexa."
   },
   "Votre choix est enregistré. Vous en parlez à {enfant}, qui respecte.": {
-    "en": "Your choice is recorded. You tell {enfant}, who respects it."
+    "en": "Your choice is recorded. You tell {enfant}, who respects it.",
+    "es": "Su decisión queda registrada. Se lo cuenta a {enfant}, que lo respeta.",
+    "pt": "Sua escolha é registrada. Você conversa sobre isso com {enfant}, que respeita sua decisão."
   },
   "Votre colocataire annonce son départ pour un stage à l'étranger. Il laisse un trou dans le loyer, un frigo à moitié plein, et un vide dans l'appartement.": {
-    "en": "Your roommate announces they're leaving for an internship abroad. They leave a gap in the rent, a half-full fridge, and an emptiness in the apartment."
+    "en": "Your roommate announces they're leaving for an internship abroad. They leave a gap in the rent, a half-full fridge, and an emptiness in the apartment.",
+    "es": "Su compañero de piso anuncia que se marcha a hacer unas prácticas en el extranjero. Deja un hueco en el alquiler, una nevera medio llena y un vacío en el apartamento.",
+    "pt": "Seu colega de apartamento anuncia que vai embora para um estágio no exterior. Deixa um buraco no aluguel, uma geladeira pela metade e um vazio no apartamento."
   },
   "Votre colère impressionne un peu et amuse beaucoup. Le surnom survit encore un mois.": {
-    "en": "Your anger impresses a little and amuses a lot. The nickname survives another month."
+    "en": "Your anger impresses a little and amuses a lot. The nickname survives another month.",
+    "es": "Su enfado impresiona un poco y divierte mucho. El apodo sobrevive otro mes.",
+    "pt": "Sua raiva impressiona um pouco e diverte bastante. O apelido sobrevive por mais um mês."
   },
   "Votre communauté apprécie votre franchise.": {
-    "en": "Your community appreciates your honesty."
+    "en": "Your community appreciates your honesty.",
+    "es": "Su comunidad aprecia su sinceridad.",
+    "pt": "Sua comunidade aprecia sua franqueza."
   },
   "Votre compte est dans le rouge depuis quatre mois. Un rendez-vous avec le conseiller bancaire s'impose, dans un bureau avec une plante en plastique et une boîte de mouchoirs.": {
-    "en": "Your account has been in the red for four months. A meeting with your bank advisor is unavoidable, in an office with a plastic plant and a tissue box."
+    "en": "Your account has been in the red for four months. A meeting with your bank advisor is unavoidable, in an office with a plastic plant and a tissue box.",
+    "es": "Su cuenta lleva cuatro meses en números rojos. Es imprescindible reunirse con el asesor bancario, en una oficina con una planta de plástico y una caja de pañuelos.",
+    "pt": "Sua conta está no vermelho há quatro meses. É necessário marcar uma reunião com o consultor bancário, em um escritório com uma planta de plástico e uma caixa de lenços."
   },
   "Votre congé se termine. Reprendre le travail, c'est confier votre enfant : crèche en liste d'attente, assistante maternelle chère, ou les grands-parents.": {
-    "en": "Your leave ends. Returning to work means entrusting your child to someone: a daycare with a waiting list, an expensive childminder, or the grandparents."
+    "en": "Your leave ends. Returning to work means entrusting your child to someone: a daycare with a waiting list, an expensive childminder, or the grandparents.",
+    "es": "Su permiso termina. Volver al trabajo significa confiar el cuidado de su hijo: una guardería con lista de espera, una cuidadora cara o los abuelos.",
+    "pt": "Seu período de licença termina. Voltar ao trabalho significa confiar seu filho a alguém: creche com lista de espera, babá cara ou os avós."
   },
   "Votre conseiller accepte un taux plus bas pour vous garder.": {
-    "en": "Your advisor agrees to a lower rate to keep you."
+    "en": "Your advisor agrees to a lower rate to keep you.",
+    "es": "Su asesor acepta un tipo de interés más bajo para conservarle como cliente.",
+    "pt": "Seu consultor aceita uma taxa de juros menor para manter você como cliente."
   },
   "Votre copain vous traite de poule mouillée, mais l'incident est vite oublié.": {
-    "en": "Your friend calls you a chicken, but the incident is quickly forgotten."
+    "en": "Your friend calls you a chicken, but the incident is quickly forgotten.",
+    "es": "Su amigo le llama gallina, pero el incidente se olvida pronto.",
+    "pt": "Seu amigo chama você de medroso(a), mas o incidente logo é esquecido."
   },
   "Votre costume original attire des compliments inattendus. Vous remportez un prix du plus drôle.": {
-    "en": "Your original costume attracts unexpected compliments. You win the funniest costume award."
+    "en": "Your original costume attracts unexpected compliments. You win the funniest costume award.",
+    "es": "Su disfraz original atrae elogios inesperados. Gana un premio al más divertido.",
+    "pt": "Sua fantasia original recebe elogios inesperados. Você ganha um prêmio de mais engraçado(a)."
   },
   "Votre courage est récompensé quelques années plus tard.": {
-    "en": "Your courage is rewarded a few years later."
+    "en": "Your courage is rewarded a few years later.",
+    "es": "Su valentía recibe recompensa unos años después.",
+    "pt": "Sua coragem é recompensada alguns anos depois."
   },
   "Votre courtier vous prévient : des dividendes sont versés sur votre compte. Les dépenser, les réinvestir ou en faire profiter les proches, les options ne manquent pas.": {
-    "en": "Your broker warns you: dividends are being paid into your account. Spending them, reinvesting them, or sharing them with loved ones—there are plenty of options."
+    "en": "Your broker warns you: dividends are being paid into your account. Spending them, reinvesting them, or sharing them with loved ones—there are plenty of options.",
+    "es": "Su agente le avisa: se han ingresado dividendos en su cuenta. Puede gastarlos, reinvertirlos o compartirlos con sus seres queridos.",
+    "pt": "Seu corretor avisa: dividendos foram depositados em sua conta. Você pode gastá-los, reinvesti-los ou compartilhá-los com pessoas próximas."
   },
   "Votre cuisine date de l'ère des carreaux orange. Le devis du cuisiniste atteint 9 000 €. Vous pouvez aussi la refaire vous-même, ou attendre.": {
-    "en": "Your kitchen dates back to the orange-tile era. The kitchen designer's quote reaches €9,000. You could also renovate it yourself, or wait."
+    "en": "Your kitchen dates back to the orange-tile era. The kitchen designer's quote reaches €9,000. You could also renovate it yourself, or wait.",
+    "es": "Su cocina parece de la época de los azulejos naranjas. El presupuesto del diseñador alcanza los 9.000 €. También puede renovarla usted mismo o esperar.",
+    "pt": "Sua cozinha parece da época dos azulejos laranja. O orçamento do projetista chega a 9.000 €. Você também pode reformá-la por conta própria ou esperar."
   },
   "Votre curiosité est appréciée. Le manager vous confie un petit projet.": {
-    "en": "Your curiosity is appreciated. The manager assigns you a small project."
+    "en": "Your curiosity is appreciated. The manager assigns you a small project.",
+    "es": "Su curiosidad es bien recibida. El gerente le confía un pequeño proyecto.",
+    "pt": "Sua curiosidade é valorizada. O gerente confia a você um pequeno projeto."
   },
   "Votre demande est entendue : promesse écrite d'une évolution à court terme.": {
-    "en": "Your request is heard: a written promise of advancement in the short term."
+    "en": "Your request is heard: a written promise of advancement in the short term.",
+    "es": "Su solicitud es escuchada: promesa por escrito de una evolución a corto plazo.",
+    "pt": "Seu pedido é atendido: promessa por escrito de uma evolução profissional em curto prazo."
   },
   "Votre demande est entendue : un poste moins éprouvant se libère.": {
-    "en": "Your request is heard: a less demanding position becomes available."
+    "en": "Your request is heard: a less demanding position becomes available.",
+    "es": "Su solicitud es escuchada: queda libre un puesto menos agotador.",
+    "pt": "Seu pedido é atendido: surge uma vaga menos desgastante."
   },
   "Votre demande reste sans suite. Le malaise s'installe.": {
-    "en": "Your request receives no response. The discomfort settles in."
+    "en": "Your request receives no response. The discomfort settles in.",
+    "es": "Su solicitud queda sin respuesta. El malestar se instala.",
+    "pt": "Seu pedido fica sem resposta. O desconforto se instala."
   },
   "Votre diplôme est enfin obtenu, mais les offres vous semblent soit trop hautes, soit mal payées. Vos amis ont déjà trouvé, et votre famille s'impatiente.": {
-    "en": "Your degree is finally obtained, but the offers seem either too demanding or poorly paid. Your friends have already found jobs, and your family is getting impatient."
+    "en": "Your degree is finally obtained, but the offers seem either too demanding or poorly paid. Your friends have already found jobs, and your family is getting impatient.",
+    "es": "Por fin obtiene el título, pero las ofertas le parecen demasiado exigentes o mal pagadas. Sus amigos ya han encontrado trabajo y su familia pierde la paciencia.",
+    "pt": "Você finalmente consegue o diploma, mas as ofertas parecem exigir demais ou pagar mal. Seus amigos já encontraram trabalho, e sua família está ficando impaciente."
   },
   "Votre directeur de mémoire ne répond plus à vos messages depuis trois semaines. La date limite approche, vos chapitres sont en l'air, et vous ne savez pas si votre plan lui convient.": {
-    "en": "Your thesis supervisor hasn't replied to your messages for three weeks. The deadline is approaching, your chapters are up in the air, and you don't know whether your outline suits them."
+    "en": "Your thesis supervisor hasn't replied to your messages for three weeks. The deadline is approaching, your chapters are up in the air, and you don't know whether your outline suits them.",
+    "es": "Su director de memoria no responde a sus mensajes desde hace tres semanas. Se acerca la fecha límite, los capítulos están desordenados y no sabe si el plan le convence.",
+    "pt": "Seu orientador do trabalho final não responde às mensagens há três semanas. O prazo se aproxima, os capítulos estão desorganizados e você não sabe se o plano agrada a ele."
   },
   "Votre directeur de recherche pense que vous avez l'étoffe d'un chercheur. Trois ans de travail pour un salaire modeste et un titre de docteur.": {
-    "en": "Your research director thinks you have the makings of a researcher. Three years of work for a modest salary and a doctoral title."
+    "en": "Your research director thinks you have the makings of a researcher. Three years of work for a modest salary and a doctoral title.",
+    "es": "Su director de investigación cree que tiene madera de investigador. Tres años de trabajo por un sueldo modesto y el título de doctor.",
+    "pt": "Seu orientador de pesquisa acredita que você tem talento para ser pesquisador. Três anos de trabalho por um salário modesto e o título de doutor."
   },
   "Votre direction annonce la fermeture de votre site à la fin de l'année. On vous propose un poste dans une autre ville, à trois heures de route, ou un départ avec accompagnement.": {
-    "en": "Your management announces that your site will close at the end of the year. You're offered a position in another city, three hours away, or a supported departure."
+    "en": "Your management announces that your site will close at the end of the year. You're offered a position in another city, three hours away, or a supported departure.",
+    "es": "La dirección anuncia el cierre de su centro a finales de año. Le ofrecen un puesto en otra ciudad, a tres horas de carretera, o una salida con acompañamiento.",
+    "pt": "A direção anuncia o fechamento da sua unidade no fim do ano. Oferecem um cargo em outra cidade, a três horas de estrada, ou uma saída com acompanhamento."
   },
   "Votre discours fait rire puis pleurer la salle. On en parlera longtemps.": {
-    "en": "Your speech makes the room laugh, then cry. People will talk about it for a long time."
+    "en": "Your speech makes the room laugh, then cry. People will talk about it for a long time.",
+    "es": "Su discurso hace reír y luego llorar a la sala. Se hablará de él durante mucho tiempo.",
+    "pt": "Seu discurso faz a sala rir e depois chorar. As pessoas falarão dele por muito tempo."
   },
   "Votre dos, vos genoux et votre souffle vous le disent chacun à leur manière : ça fait des années que vous ne bougez plus assez. Une salle ouvre près du bureau.": {
-    "en": "Your back, knees, and breathing each tell you in their own way: you haven't been moving enough for years. A gym opens near the office."
+    "en": "Your back, knees, and breathing each tell you in their own way: you haven't been moving enough for years. A gym opens near the office.",
+    "es": "Su espalda, sus rodillas y su respiración se lo dicen a su manera: hace años que no se mueve lo suficiente. Abren un gimnasio cerca de la oficina.",
+    "pt": "Suas costas, seus joelhos e sua respiração dizem, cada um à sua maneira: faz anos que você não se movimenta o suficiente. Uma academia abre perto do escritório."
   },
   "Votre dossier est accepté partout. La formation est sérieuse, un peu terne, et rassurante.": {
-    "en": "Your application is accepted everywhere. The program is serious, a little dull, and reassuring."
+    "en": "Your application is accepted everywhere. The program is serious, a little dull, and reassuring.",
+    "es": "Su expediente es aceptado en todas partes. La formación es seria, algo aburrida y tranquilizadora.",
+    "pt": "Seu processo é aceito em todos os lugares. A formação é séria, um pouco monótona e tranquilizadora."
   },
   "Votre dossier tient la route : la console est sous le sapin, avec un quota d'heures.": {
-    "en": "Your application is solid: the console is under the tree, with an hourly limit."
+    "en": "Your application is solid: the console is under the tree, with an hourly limit.",
+    "es": "Su expediente convence: la consola estará bajo el árbol, con un límite de horas.",
+    "pt": "Seu pedido está aprovado: o console estará debaixo da árvore, com limite de horas de uso."
   },
   "Votre détermination convainc le conseil. Vous partez avec un défi à relever.": {
-    "en": "Your determination convinces the board. You leave with a challenge to tackle."
+    "en": "Your determination convinces the board. You leave with a challenge to tackle.",
+    "es": "Su determinación convence al consejo. Se marcha con un reto por cumplir.",
+    "pt": "Sua determinação convence o conselho. Você sai com um desafio para cumprir."
   },
   "Votre employeur laisse entendre qu'une rupture à l'amiable serait envisageable. Une indemnité, des droits au chômage, et un vide à remplir.": {
-    "en": "Your employer hints that a mutual separation might be possible. Compensation, unemployment benefits, and an empty space to fill."
+    "en": "Your employer hints that a mutual separation might be possible. Compensation, unemployment benefits, and an empty space to fill.",
+    "es": "Su empleador deja entrever que sería posible una rescisión amistosa. Una indemnización, derechos al desempleo y un vacío que llenar.",
+    "pt": "Seu empregador sugere que uma rescisão amigável pode ser possível. Uma indenização, direitos ao seguro-desemprego e um vazio para preencher."
   },
   "Votre employeur surenchérit et vous obtenez une revalorisation.": {
-    "en": "Your employer makes a counteroffer, and you get a pay raise."
+    "en": "Your employer makes a counteroffer, and you get a pay raise.",
+    "es": "Su empleador mejora la oferta y consigue una revisión salarial.",
+    "pt": "Seu empregador melhora a oferta e você consegue um reajuste salarial."
   },
   "Votre employeur vous envoie trois mois à l'étranger sur un chantier important, avec une indemnité confortable.": {
-    "en": "Your employer sends you abroad for three months on a major project, with a comfortable allowance."
+    "en": "Your employer sends you abroad for three months on a major project, with a comfortable allowance.",
+    "es": "Su empleador le envía tres meses al extranjero para una obra importante, con una indemnización cómoda.",
+    "pt": "Seu empregador envia você por três meses ao exterior para uma obra importante, com uma boa ajuda de custo."
   },
   "Votre entraîneur hurle sur tout le monde, humilie les moins bons et promet les plus hauts résultats. Certains parlent de partir, d'autres le défendent.": {
-    "en": "Your coach yells at everyone, humiliates the weaker players, and promises the highest results. Some talk of leaving, others defend him."
+    "en": "Your coach yells at everyone, humiliates the weaker players, and promises the highest results. Some talk of leaving, others defend him.",
+    "es": "Su entrenador grita a todos, humilla a los menos buenos y promete los mejores resultados. Algunos hablan de marcharse; otros lo defienden.",
+    "pt": "Seu treinador grita com todos, humilha os menos habilidosos e promete os melhores resultados. Alguns falam em sair, outros o defendem."
   },
   "Votre entreprise cherche quelqu'un pour une mission de trois ans à l'étranger. Le salaire est meilleur, l'inconnu aussi.": {
-    "en": "Your company is looking for someone for a three-year assignment abroad. The salary is better, and so is the uncertainty."
+    "en": "Your company is looking for someone for a three-year assignment abroad. The salary is better, and so is the uncertainty.",
+    "es": "Su empresa busca a alguien para una misión de tres años en el extranjero. El sueldo es mejor, y lo desconocido también.",
+    "pt": "Sua empresa procura alguém para uma missão de três anos no exterior. O salário é melhor, e o desconhecido também."
   },
   "Votre entreprise propose, à titre volontaire, de réduire le temps de travail à quatre jours, avec une baisse de salaire proportionnelle. Du temps libre contre moins d'argent.": {
-    "en": "Your company voluntarily proposes reducing the workweek to four days, with a proportional pay cut. Free time in exchange for less money."
+    "en": "Your company voluntarily proposes reducing the workweek to four days, with a proportional pay cut. Free time in exchange for less money.",
+    "es": "Su empresa propone voluntariamente reducir la jornada a cuatro días, con una bajada proporcional del sueldo. Tiempo libre a cambio de menos dinero.",
+    "pt": "Sua empresa propõe voluntariamente reduzir a jornada para quatro dias, com redução proporcional do salário. Tempo livre em troca de menos dinheiro."
   },
   "Votre expérience parle pour vous, pas votre CV.": {
-    "en": "Your experience speaks for you, not your résumé."
+    "en": "Your experience speaks for you, not your résumé.",
+    "es": "Su experiencia habla por usted, no su currículum.",
+    "pt": "Sua experiência fala por você, não seu currículo."
   },
   "Votre famille apprécie. Votre manager moins.": {
-    "en": "Your family appreciates it. Your manager less so."
+    "en": "Your family appreciates it. Your manager less so.",
+    "es": "Su familia lo aprecia. Su gerente, menos.",
+    "pt": "Sua família aprova. Seu gerente, nem tanto."
   },
   "Votre famille vous offre une tablette pour des appels en visio. Vous redoutez d'appuyer sur le mauvais bouton, mais les petits-enfants insistent : « C'est facile, mamie, papi ! »": {
-    "en": "Your family gives you a tablet for video calls. You're afraid of pressing the wrong button, but the grandchildren insist: “It's easy, Grandma, Grandpa!”"
+    "en": "Your family gives you a tablet for video calls. You're afraid of pressing the wrong button, but the grandchildren insist: “It's easy, Grandma, Grandpa!”",
+    "es": "Su familia le regala una tableta para hacer videollamadas. Teme pulsar el botón equivocado, pero los nietos insisten: «¡Es fácil, abuela, abuelo!»",
+    "pt": "Sua família oferece um tablet para chamadas de vídeo. Você teme apertar o botão errado, mas os netos insistem: «É fácil, vovó, vovô!»"
   },
   "Votre fiche de paie affiche 600 euros de plus que prévu. Personne n'a l'air de l'avoir remarqué, et le mois est serré.": {
-    "en": "Your payslip shows 600 euros more than expected. No one seems to have noticed, and the month is tight."
+    "en": "Your payslip shows 600 euros more than expected. No one seems to have noticed, and the month is tight.",
+    "es": "Su nómina muestra 600 euros más de lo previsto. Nadie parece haberlo notado y el mes está ajustado.",
+    "pt": "Seu contracheque mostra 600 euros a mais do que o esperado. Ninguém parece ter percebido, e o mês está apertado."
   },
   "Votre franchise désarme tout le monde. On vous laisse enfin tranquille, avec un peu de respect en plus.": {
-    "en": "Your honesty disarms everyone. They finally leave you alone, with a little more respect."
+    "en": "Your honesty disarms everyone. They finally leave you alone, with a little more respect.",
+    "es": "Su franqueza desarma a todos. Por fin le dejan tranquilo(a), con un poco más de respeto.",
+    "pt": "Sua franqueza desarma todos. Finalmente deixam você em paz, com um pouco mais de respeito."
   },
   "Votre franchise est bien accueillie et la charge de travail est revue.": {
-    "en": "Your honesty is well received, and the workload is reviewed."
+    "en": "Your honesty is well received, and the workload is reviewed.",
+    "es": "Su franqueza es bien recibida y se revisa la carga de trabajo.",
+    "pt": "Sua franqueza é bem recebida, e a carga de trabalho é revista."
   },
   "Votre franchise est mal reçue. Il vous en veut quelques mois, puis revient, plus mûr.": {
-    "en": "Your honesty is poorly received. They resent you for a few months, then return, more mature."
+    "en": "Your honesty is poorly received. They resent you for a few months, then return, more mature.",
+    "es": "Su franqueza es mal recibida. Se lo reprocha durante unos meses, pero luego vuelve más maduro.",
+    "pt": "Sua franqueza é mal recebida. A pessoa fica ressentida por alguns meses, mas depois volta mais madura."
   },
   "Votre frère ou votre soeur annonce l'arrivée d'un bébé. Toute la famille est en effervescence : on tricote, on achète, on rêve déjà de la première photo.": {
-    "en": "Your brother or sister announces a baby is on the way. The whole family is buzzing: knitting, shopping, already dreaming of the first photo."
+    "en": "Your brother or sister announces a baby is on the way. The whole family is buzzing: knitting, shopping, already dreaming of the first photo.",
+    "es": "Su hermano o hermana anuncia la llegada de un bebé. Toda la familia está alborotada: se teje, se compra y ya se sueña con la primera foto.",
+    "pt": "Seu irmão ou sua irmã anuncia a chegada de um bebê. A família inteira fica agitada: tricota, compra coisas e já sonha com a primeira foto."
   },
   "Votre frère ou votre soeur assume, sans reproche.": {
-    "en": "Your brother or sister takes responsibility without reproach."
+    "en": "Your brother or sister takes responsibility without reproach.",
+    "es": "Su hermano o hermana asume la situación sin reproches.",
+    "pt": "Seu irmão ou sua irmã assume a responsabilidade, sem reclamar."
   },
   "Votre frère ou votre soeur se sent mis de côté et ne rappelle pas.": {
-    "en": "Your brother or sister feels left out and doesn't call back."
+    "en": "Your brother or sister feels left out and doesn't call back.",
+    "es": "Su hermano o hermana se siente apartado(a) y no vuelve a llamar.",
+    "pt": "Seu irmão ou sua irmã se sente deixado(a) de lado e não liga de volta."
   },
   "Votre frère ou votre soeur va mal": {
-    "en": "Your brother or sister is struggling"
+    "en": "Your brother or sister is struggling",
+    "es": "Su hermano o hermana está pasando por un mal momento",
+    "pt": "Seu irmão ou sua irmã não está bem"
   }
 }
