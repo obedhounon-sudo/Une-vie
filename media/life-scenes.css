@@ -248,3 +248,35 @@
     transform: none !important;
   }
 }
+
+
+/* V7 — rendu vivant des portraits et des illustrations */
+.scene-frame > .scene { transform-origin: 50% 50%; backface-visibility: hidden; }
+.scene-frame[data-scene="naissance"] > .scene,
+.scene-frame[data-scene="famille"] > .scene,
+.scene-frame[data-scene="mariage"] > .scene {
+  filter: saturate(1.12) contrast(1.025) sepia(.035);
+}
+.scene-frame[data-scene="ecole"] > .scene,
+.scene-frame[data-scene="travail"] > .scene,
+.scene-frame[data-scene="entreprise"] > .scene {
+  filter: saturate(1.06) contrast(1.06);
+}
+.scene-frame[data-scene="voyage"] > .scene,
+.scene-frame[data-scene="gloire"] > .scene { filter: saturate(1.16) contrast(1.035); }
+.scene-frame[data-scene="hopital"] > .scene { filter: saturate(.88) contrast(1.025); }
+.scene-frame[data-scene="prison"] > .scene,
+.scene-frame[data-scene="pegre"] > .scene { filter: saturate(.82) contrast(1.10) brightness(.94); }
+.scene-frame[data-scene="mort"] > .scene { filter: saturate(.72) contrast(1.04); }
+@keyframes avatarBreath {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1.5px) scale(1.012); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .av-person { animation-name: avatarIdle, avatarBreath; animation-duration: 3.4s, 5.2s; }
+  .card { transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+  .card:focus-within { border-color: var(--accent, #4fb3aa); box-shadow: 0 8px 22px -16px rgba(0,0,0,.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-person { animation: none !important; }
+}
