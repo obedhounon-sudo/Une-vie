@@ -1,0 +1,93 @@
+/* Une Vie — scènes illustrées v3
+   Habillage léger des illustrations existantes, sans modifier les images originales. */
+.scene-frame {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 220px;
+  margin: 0 0 10px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1d3936, #b4774b);
+  box-shadow: 0 12px 28px -14px rgba(0,0,0,.48), 0 0 0 1px rgba(255,255,255,.22);
+  transform: translateZ(0);
+  animation: sceneFrameIn .72s cubic-bezier(.2,.75,.25,1) both;
+}
+.scene-frame:has(.scene-life) {
+  max-height: 250px;
+  box-shadow: 0 15px 32px -14px rgba(0,0,0,.52), 0 0 0 1px rgba(255,255,255,.26);
+}
+.scene-frame > .scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  object-fit: cover;
+  transform: scale(1.015);
+  animation: sceneImageIn .85s ease-out both, sceneImageDrift 26s ease-in-out 1s infinite alternate;
+  will-change: transform, object-position;
+}
+.scene-frame > .scene-life {
+  max-height: none;
+  animation-duration: .85s, 30s;
+}
+.scene-vignette {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(10,20,18,.02) 35%, rgba(10,20,18,.34) 100%),
+    linear-gradient(90deg, rgba(10,20,18,.12), transparent 24%, transparent 76%, rgba(10,20,18,.10));
+  box-shadow: inset 0 0 34px rgba(12,24,20,.16), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.scene-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -35%;
+  bottom: -35%;
+  left: -70%;
+  width: 42%;
+  pointer-events: none;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+  animation: sceneLightSweep 11s ease-in-out 2s infinite;
+}
+.scene-frame:active { transform: scale(.992); }
+@keyframes sceneFrameIn {
+  from { opacity: 0; transform: translateY(7px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sceneImageIn {
+  from { opacity: .35; transform: scale(1.07); filter: saturate(.78) brightness(.92); }
+  to { opacity: 1; transform: scale(1.015); filter: saturate(1.08) brightness(1); }
+}
+@keyframes sceneImageDrift {
+  from { object-position: 48% 50%; }
+  to { object-position: 54% 46%; }
+}
+@keyframes sceneLightSweep {
+  0%, 68% { left: -70%; opacity: 0; }
+  74% { opacity: 1; }
+  88%, 100% { left: 135%; opacity: 0; }
+}
+@media (max-width: 380px) {
+  .scene-frame { max-height: 190px; }
+  .scene-frame:has(.scene-life) { max-height: 215px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-frame, .scene-frame::before, .scene-frame > .scene {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}

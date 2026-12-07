@@ -100,6 +100,7 @@
   input[type=range] { accent-color: var(--accent); }
   textarea { width: 100%; height: 70px; font-size: 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); padding: 6px; }
 </style>
+<link rel="stylesheet" href="media/life-scenes.css?v=72">
 </head>
 <body>
 <div id="app">
@@ -9556,7 +9557,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
   // ----- Mise à jour -----
-  var APP_VER = 71, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
+  var APP_VER = 72, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
   function isNativeApp() { try { var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } }
   function updCheck(manual) {
     if (UPD.busy) return; UPD.busy = true;
@@ -9856,7 +9857,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     return "";
   }
   function lifeSceneFor() { if (P.jail) return "prison"; if (P.sante < 25) return "hopital"; if (P.age < 6) return "famille"; if (P.age < 18 || P.school) return "ecole"; if (P.job) return "travail"; if (P.biz) return "entreprise"; return "famille"; }
-  function sceneHtml(n) { return n ? '<img class="scene" alt="" loading="lazy" src="media/img/' + n + '.jpg" onerror="this.style.display=\'none\'">' : ""; }
+  function sceneHtml(n) { return n ? '<div class="scene-frame" data-scene="' + n + '"><img class="scene" alt="" loading="lazy" decoding="async" src="media/img/' + n + '.jpg" onerror="this.parentNode.hidden=true"><span class="scene-vignette" aria-hidden="true"></span></div>' : ""; }
   function soundCard() {
     function row(k, ico, t) { var on = sndOn(k); return '<div class="pr"><div class="ic">' + ico + '</div><div class="tx">' + T(t) + "</div><button class=\"btn " + (on ? "" : "sec") + "\" style=\"flex:0 0 auto;min-width:76px\" data-a=\"snd:" + k + "\">" + (on ? "ON" : "OFF") + "</button></div>"; }
     return '<div class="card"><h3>🔊 ' + T("Son") + "</h3>" + row("mus", "🎵", "Musique") + row("snd", "🔔", "Effets sonores") + "</div>";
