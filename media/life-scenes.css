@@ -280,3 +280,52 @@
 @media (prefers-reduced-motion: reduce) {
   .av-person { animation: none !important; }
 }
+
+/* V8 — remplacement visuel des anciennes images par des scènes cartoon CSS originales */
+.scene-frame {
+  position:relative; overflow:hidden; isolation:isolate;
+  background:
+    radial-gradient(circle at 78% 22%,rgba(255,239,190,.88) 0 5%,transparent 5.5%),
+    radial-gradient(ellipse at 18% 90%,rgba(35,67,64,.26) 0 22%,transparent 23%),
+    linear-gradient(160deg,#8ec7c2 0%,#e6c18d 56%,#587e71 100%);
+}
+.scene-frame > img.scene { display:none!important; }
+.scene-frame::before {
+  content:"";position:absolute;z-index:0;inset:0;left:0;top:0;bottom:0;width:auto;
+  transform:none;opacity:.7;
+  background:
+    linear-gradient(90deg,transparent 0 7%,rgba(40,65,69,.25) 7% 8%,transparent 8% 18%,rgba(40,65,69,.20) 18% 19%,transparent 19%),
+    linear-gradient(0deg,rgba(35,65,58,.24) 0 24%,transparent 24%),
+    repeating-linear-gradient(90deg,transparent 0 74px,rgba(255,255,255,.14) 75px 78px,transparent 79px 130px);
+  animation:cartoonParallax 18s ease-in-out infinite alternate;
+}
+.scene-frame::after {
+  content:"";position:absolute;z-index:1;inset:0;border:0;border-radius:inherit;
+  opacity:1;mix-blend-mode:normal;
+  background:
+    radial-gradient(ellipse at 48% 73%,rgba(28,43,42,.25) 0 14%,transparent 14.5%),
+    radial-gradient(ellipse at 48% 48%,#87563f 0 8%,transparent 8.4%),
+    radial-gradient(ellipse at 48% 46%,#2e292b 0 8.5%,transparent 9%),
+    linear-gradient(90deg,transparent 0 38%,#e8c17a 38% 59%,transparent 59%),
+    linear-gradient(180deg,transparent 0 62%,rgba(37,62,57,.25) 62% 100%);
+  filter:drop-shadow(0 5px 5px rgba(20,35,35,.16));
+}
+.scene-frame .scene-vignette { z-index:2; }
+.scene-frame[data-scene="naissance"] { background:radial-gradient(circle at 78% 22%,#fff0c8 0 6%,transparent 6.5%),linear-gradient(145deg,#f3c2c3,#b28fc0 58%,#6c7fa5); }
+.scene-frame[data-scene="famille"] { background:radial-gradient(circle at 78% 22%,#ffe5a6 0 6%,transparent 6.5%),linear-gradient(145deg,#f0c37d,#8eae88 62%,#486d61); }
+.scene-frame[data-scene="ecole"] { background:radial-gradient(circle at 78% 22%,#fff0b8 0 6%,transparent 6.5%),linear-gradient(145deg,#a9d4e9,#6d8eb5 60%,#536b70); }
+.scene-frame[data-scene="travail"],.scene-frame[data-scene="entreprise"] { background:radial-gradient(circle at 78% 22%,#ffe2a0 0 6%,transparent 6.5%),linear-gradient(145deg,#8db5b0,#496e78 60%,#354b53); }
+.scene-frame[data-scene="voyage"] { background:radial-gradient(circle at 78% 22%,#fff1bb 0 7%,transparent 7.5%),linear-gradient(145deg,#6cc8d1,#e4c47d 60%,#4c9a83); }
+.scene-frame[data-scene="fete"],.scene-frame[data-scene="gloire"] { background:radial-gradient(circle at 78% 22%,#ffe4a3 0 6%,transparent 6.5%),linear-gradient(145deg,#d98db4,#7762a0 62%,#3f526c); }
+.scene-frame[data-scene="hopital"] { background:radial-gradient(circle at 78% 22%,#fff 0 6%,transparent 6.5%),linear-gradient(145deg,#b9e0dc,#82aeb5 60%,#526f7c); }
+.scene-frame[data-scene="prison"],.scene-frame[data-scene="pegre"] { background:radial-gradient(circle at 78% 22%,#cbd1d7 0 5%,transparent 5.5%),linear-gradient(145deg,#858d9b,#4c5869 60%,#293846); }
+.scene-frame[data-scene="mariage"] { background:radial-gradient(circle at 78% 22%,#fff0d6 0 6%,transparent 6.5%),linear-gradient(145deg,#f0c5ce,#b77e9e 60%,#6e607d); }
+.scene-frame[data-scene="mort"] { background:radial-gradient(circle at 78% 22%,#e1e8ef 0 5%,transparent 5.5%),linear-gradient(145deg,#aab9c9,#687c91 60%,#3d4b5d); }
+.scene-frame[data-scene="politique"] { background:radial-gradient(circle at 78% 22%,#ffe4a3 0 6%,transparent 6.5%),linear-gradient(145deg,#a7bad0,#647e9e 60%,#3e526c); }
+.scene-frame[data-scene="armee"] { background:radial-gradient(circle at 78% 22%,#f2d59a 0 6%,transparent 6.5%),linear-gradient(145deg,#b3bf91,#72845f 60%,#435847); }
+.scene-frame[data-scene="menu"] { background:radial-gradient(circle at 78% 22%,#fff0c5 0 8%,transparent 8.5%),linear-gradient(145deg,#83c7b5,#3e8279 60%,#254e4b); }
+.scene-frame[data-scene="naissance"]::after { background:radial-gradient(ellipse at 48% 49%,#f7d4bf 0 9%,transparent 9.5%),radial-gradient(ellipse at 48% 46%,#725047 0 10%,transparent 10.5%),linear-gradient(90deg,transparent 0 38%,#f4d8df 38% 59%,transparent 59%),linear-gradient(180deg,transparent 0 62%,rgba(37,62,57,.25) 62%); }
+.scene-frame[data-scene="voyage"]::before { background:linear-gradient(0deg,rgba(30,88,78,.25) 0 20%,transparent 20%),radial-gradient(ellipse at 20% 74%,#3e987f 0 10%,transparent 10.5%),radial-gradient(ellipse at 83% 72%,#3e987f 0 12%,transparent 12.5%); }
+.scene-frame[data-scene="ecole"]::before { background:linear-gradient(90deg,transparent 0 10%,rgba(40,65,69,.3) 10% 11%,transparent 11% 89%,rgba(40,65,69,.3) 89% 90%,transparent 90%),linear-gradient(0deg,rgba(35,65,58,.24) 0 24%,transparent 24%); }
+@keyframes cartoonParallax { from { background-position:0 0,0 0,0 0; } to { background-position:12px 0,0 0,20px 0; } }
+@media(prefers-reduced-motion:reduce) { .scene-frame::before { animation:none!important; } }
