@@ -1,182 +1,302 @@
 {
   "Une humiliation sous vos yeux": {
-    "en": "Humiliation right before your eyes"
+    "en": "Humiliation right before your eyes",
+    "es": "Una humillación delante de sus ojos",
+    "pt": "Uma humilhação diante dos seus olhos"
   },
   "Une intoxication grave dont vous ne réchappez pas.": {
-    "en": "A severe poisoning that you do not survive."
+    "en": "A severe poisoning that you do not survive.",
+    "es": "Una intoxicación grave de la que no logra recuperarse.",
+    "pt": "Uma intoxicação grave da qual você não consegue se recuperar."
   },
   "Une journée entière à vendre, rire et se nourrir de sandwichs. Vous repartez léger(e).": {
-    "en": "An entire day selling, laughing, and living on sandwiches. You leave feeling lighthearted."
+    "en": "An entire day selling, laughing, and living on sandwiches. You leave feeling lighthearted.",
+    "es": "Un día entero vendiendo, riendo y alimentándose de sándwiches. Se marcha con el corazón ligero.",
+    "pt": "Um dia inteiro vendendo, rindo e comendo sanduíches. Você vai embora com o coração leve."
   },
   "Une ligne de votre portefeuille pèse désormais la moitié du total. Votre conseiller vous suggère d'alléger les gagnants et de renforcer les valeurs sûres.": {
-    "en": "One holding in your portfolio now accounts for half its total value. Your advisor suggests trimming the winners and adding to the safer investments."
+    "en": "One holding in your portfolio now accounts for half its total value. Your advisor suggests trimming the winners and adding to the safer investments.",
+    "es": "Una posición de su cartera ahora representa la mitad del total. Su asesor le sugiere reducir las ganancias y reforzar los valores seguros.",
+    "pt": "Uma posição da sua carteira agora representa metade do total. Seu consultor sugere reduzir os ativos que subiram e reforçar os investimentos mais seguros."
   },
   "Une location près de la mer": {
-    "en": "A rental near the sea"
+    "en": "A rental near the sea",
+    "es": "Un alquiler cerca del mar",
+    "pt": "Um aluguel perto do mar"
   },
   "Une mairie lance un appel d'offres qui correspondrait à votre activité. Le dossier est lourd, la concurrence nombreuse, mais le contrat dure trois ans.": {
-    "en": "The town hall issues a tender that fits your business. The application is extensive, competition is fierce, but the contract lasts three years."
+    "en": "The town hall issues a tender that fits your business. The application is extensive, competition is fierce, but the contract lasts three years.",
+    "es": "El ayuntamiento publica una licitación que encajaría con su actividad. El expediente es pesado y hay mucha competencia, pero el contrato dura tres años.",
+    "pt": "A prefeitura lança uma licitação que combina com sua atividade. A documentação é extensa, a concorrência é grande, mas o contrato dura três anos."
   },
   "Une maison vide": {
-    "en": "An empty house"
+    "en": "An empty house",
+    "es": "Una casa vacía",
+    "pt": "Uma casa vazia"
   },
   "Une maisonnette à rénover est à vendre dans un village joli et tranquille. 90 000 €. Vous y voyez des week-ends heureux, vos proches y voient des travaux sans fin.": {
-    "en": "A small house in need of renovation is for sale in a pretty, quiet village. €90,000. You imagine happy weekends there; your loved ones see endless renovations."
+    "en": "A small house in need of renovation is for sale in a pretty, quiet village. €90,000. You imagine happy weekends there; your loved ones see endless renovations.",
+    "es": "Se vende una casita para reformar en un pueblo bonito y tranquilo. 90.000 €. Usted imagina fines de semana felices; sus seres queridos, obras interminables.",
+    "pt": "Uma casinha para reformar está à venda em uma vila bonita e tranquila. 90.000 €. Você imagina fins de semana felizes; seus familiares veem obras sem fim."
   },
   "Une manipulation et vous voilà soulagé(e).": {
-    "en": "A manipulation, and you're relieved."
+    "en": "A manipulation, and you're relieved.",
+    "es": "Una manipulación y queda aliviado(a).",
+    "pt": "Uma manipulação e você fica aliviado(a)."
   },
   "Une mauvaise année plus tard, la caution pèse sur vos nuits.": {
-    "en": "After a bad year, the deposit weighs on your nights."
+    "en": "After a bad year, the deposit weighs on your nights.",
+    "es": "Un año después de un mal año, la fianza le quita el sueño.",
+    "pt": "Um ano depois de um ano ruim, a caução tira seu sono."
   },
   "Une mauvaise manœuvre vous tord le dos. Les pizzas ne consolent qu'à moitié.": {
-    "en": "A bad move twists your back. Pizza only partly helps."
+    "en": "A bad move twists your back. Pizza only partly helps.",
+    "es": "Una mala maniobra le tuerce la espalda. Las pizzas solo le consuelan a medias.",
+    "pt": "Uma manobra errada deixa suas costas torcidas. As pizzas só consolam pela metade."
   },
   "Une mise en scène spectaculaire": {
-    "en": "A spectacular staging"
+    "en": "A spectacular staging",
+    "es": "Una puesta en escena espectacular",
+    "pt": "Uma encenação espetacular"
   },
   "Une montre qui compte vos pas": {
-    "en": "A watch that counts your steps"
+    "en": "A watch that counts your steps",
+    "es": "Un reloj que cuenta sus pasos",
+    "pt": "Um relógio que conta seus passos"
   },
   "Une mutation pour {p}": {
-    "en": "A transfer for {p}"
+    "en": "A transfer for {p}",
+    "es": "Un traslado para {p}",
+    "pt": "Uma transferência para {p}"
   },
   "Une médiation est organisée, la situation s'apaise.": {
-    "en": "Mediation is arranged, and the situation calms down."
+    "en": "Mediation is arranged, and the situation calms down.",
+    "es": "Se organiza una mediación y la situación se calma.",
+    "pt": "Uma mediação é organizada, e a situação se acalma."
   },
   "Une nouvelle adresse": {
-    "en": "A new address"
+    "en": "A new address",
+    "es": "Una nueva dirección",
+    "pt": "Um novo endereço"
   },
   "Une nouvelle inattendue": {
-    "en": "Unexpected news"
+    "en": "Unexpected news",
+    "es": "Una noticia inesperada",
+    "pt": "Uma notícia inesperada"
   },
   "Une nuit aux urgences": {
-    "en": "A night in the emergency room"
+    "en": "A night in the emergency room",
+    "es": "Una noche en urgencias",
+    "pt": "Uma noite no pronto-socorro"
   },
   "Une odeur de brûlé et de la fumée sortent de l'appartement voisin. L'alarme de l'immeuble ne s'est pas déclenchée.": {
-    "en": "A smell of burning and smoke are coming from the neighboring apartment. The building alarm hasn't gone off."
+    "en": "A smell of burning and smoke are coming from the neighboring apartment. The building alarm hasn't gone off.",
+    "es": "Un olor a quemado y humo salen del apartamento vecino. La alarma del edificio no se ha activado.",
+    "pt": "Um cheiro de queimado e fumaça saem do apartamento vizinho. O alarme do prédio não disparou."
   },
   "Une odeur de fumée": {
-    "en": "A smell of smoke"
+    "en": "A smell of smoke",
+    "es": "Un olor a humo",
+    "pt": "Um cheiro de fumaça"
   },
   "Une offre concurrente est meilleure encore.": {
-    "en": "A competing offer is even better."
+    "en": "A competing offer is even better.",
+    "es": "Una oferta de la competencia es aún mejor.",
+    "pt": "Uma oferta concorrente é ainda melhor."
   },
   "Une offre de la concurrence": {
-    "en": "An offer from a competitor"
+    "en": "An offer from a competitor",
+    "es": "Una oferta de la competencia",
+    "pt": "Uma oferta da concorrência"
   },
   "Une offre sur votre bien locatif": {
-    "en": "An offer on your rental property"
+    "en": "An offer on your rental property",
+    "es": "Una oferta por su propiedad de alquiler",
+    "pt": "Uma oferta pelo seu imóvel alugado"
   },
   "Une organisation à plusieurs se met en place. Ce n'est pas tout à fait équitable, mais ça tient.": {
-    "en": "A shared arrangement is put in place. It's not entirely fair, but it works."
+    "en": "A shared arrangement is put in place. It's not entirely fair, but it works.",
+    "es": "Se organiza una solución entre varias personas. No es del todo justa, pero funciona.",
+    "pt": "Uma organização coletiva é montada. Não é totalmente justa, mas funciona."
   },
   "Une paire de chaussures introuvable ailleurs, à prix cassé, sur un site que vous ne connaissez pas. Le paiement semble sécurisé, mais l'adresse est bizarre.": {
-    "en": "A pair of shoes unavailable anywhere else, at a rock-bottom price, on a website you don't know. Payment seems secure, but the address looks strange."
+    "en": "A pair of shoes unavailable anywhere else, at a rock-bottom price, on a website you don't know. Payment seems secure, but the address looks strange.",
+    "es": "Un par de zapatos imposible de encontrar en otro sitio, a precio de ganga, en una web que no conoce. El pago parece seguro, pero la dirección es extraña.",
+    "pt": "Um par de sapatos impossível de encontrar em outro lugar, por um preço muito baixo, em um site desconhecido. O pagamento parece seguro, mas o endereço é estranho."
   },
   "Une panne coûteuse au bout de trois mois. Les économies fondent.": {
-    "en": "An expensive breakdown after three months. Your savings melt away."
+    "en": "An expensive breakdown after three months. Your savings melt away.",
+    "es": "Una avería costosa al cabo de tres meses. Los ahorros se evaporan.",
+    "pt": "Uma pane cara depois de três meses. As economias desaparecem."
   },
   "Une partie de poker entre amis": {
-    "en": "A poker game among friends"
+    "en": "A poker game among friends",
+    "es": "Una partida de póquer entre amigos",
+    "pt": "Uma partida de pôquer entre amigos"
   },
   "Une patrouille arrive : amende et rappel à la loi.": {
-    "en": "A patrol arrives: a fine and a reminder of the law."
+    "en": "A patrol arrives: a fine and a reminder of the law.",
+    "es": "Llega una patrulla: multa y advertencia legal.",
+    "pt": "Uma patrulha chega: multa e advertência legal."
   },
   "Une peau en révolte": {
-    "en": "Skin in revolt"
+    "en": "Skin in revolt",
+    "es": "Una piel en rebelión",
+    "pt": "Uma pele em revolta"
   },
   "Une pente de neige": {
-    "en": "A snowy slope"
+    "en": "A snowy slope",
+    "es": "Una pendiente nevada",
+    "pt": "Uma encosta de neve"
   },
   "Une personne douce et ponctuelle s'occupe de votre enfant. Vous respirez, le budget aussi un peu moins.": {
-    "en": "A gentle, punctual person takes care of your child. You can breathe, though the budget has a little less room."
+    "en": "A gentle, punctual person takes care of your child. You can breathe, though the budget has a little less room.",
+    "es": "Una persona amable y puntual cuida de su hijo. Usted respira aliviado(a), aunque el presupuesto lo nota.",
+    "pt": "Uma pessoa gentil e pontual cuida do seu filho. Você respira aliviado(a), mas o orçamento sente um pouco."
   },
   "Une petite boîte, un discours, une fleur : l'enterrement dans le jardin est solennel et doux.": {
-    "en": "A small box, a speech, a flower: the burial in the garden is solemn and gentle."
+    "en": "A small box, a speech, a flower: the burial in the garden is solemn and gentle.",
+    "es": "Una cajita, un discurso y una flor: el entierro en el jardín es solemne y tierno.",
+    "pt": "Uma caixinha, um discurso e uma flor: o enterro no jardim é solene e delicado."
   },
   "Une petite cérémonie en mairie, quelques proches, beaucoup d'émotion. Cette fois, vous avez moins peur.": {
-    "en": "A small ceremony at city hall, a few loved ones, lots of emotion. This time, you're less afraid."
+    "en": "A small ceremony at city hall, a few loved ones, lots of emotion. This time, you're less afraid.",
+    "es": "Una pequeña ceremonia en el ayuntamiento, algunos seres queridos y mucha emoción. Esta vez tiene menos miedo.",
+    "pt": "Uma pequena cerimônia na prefeitura, alguns familiares e muita emoção. Desta vez, você sente menos medo."
   },
   "Une petite entreprise vous propose un stage de six mois à peine défrayé. Le travail est intéressant, le tuteur sympa, mais le loyer n'attend pas et une gratification minimale n'est pas un salaire.": {
-    "en": "A small company offers you a barely compensated six-month internship. The work is interesting and the supervisor is nice, but rent is due, and a minimum stipend isn't a salary."
+    "en": "A small company offers you a barely compensated six-month internship. The work is interesting and the supervisor is nice, but rent is due, and a minimum stipend isn't a salary.",
+    "es": "Una pequeña empresa le ofrece unas prácticas de seis meses con una remuneración casi inexistente. El trabajo es interesante y el tutor simpático, pero el alquiler no espera y una gratificación mínima no es un sueldo.",
+    "pt": "Uma pequena empresa oferece um estágio de seis meses com remuneração quase inexistente. O trabalho é interessante e o orientador é simpático, mas o aluguel não espera e uma ajuda mínima não é salário."
   },
   "Une petite fracture : plâtre et six semaines à clopiner.": {
-    "en": "A small fracture: a cast and six weeks limping."
+    "en": "A small fracture: a cast and six weeks limping.",
+    "es": "Una pequeña fractura: escayola y seis semanas caminando con dificultad.",
+    "pt": "Uma pequena fratura: gesso e seis semanas andando com dificuldade."
   },
   "Une petite voiture d'occasion": {
-    "en": "A small used car"
+    "en": "A small used car",
+    "es": "Un coche pequeño de segunda mano",
+    "pt": "Um carrinho usado"
   },
   "Une pharmacie à trente kilomètres en a encore ! Quelle chance.": {
-    "en": "A pharmacy thirty kilometers away still has some! What luck."
+    "en": "A pharmacy thirty kilometers away still has some! What luck.",
+    "es": "¡Una farmacia a treinta kilómetros todavía tiene existencias! ¡Qué suerte!",
+    "pt": "Uma farmácia a trinta quilômetros ainda tem o produto! Que sorte."
   },
   "Une photo gênante de vous, prise pendant une soirée, circule dans toute l'école. Personne ne sait qui l'a postée, et les commentaires s'accumulent.": {
-    "en": "An embarrassing photo of you taken at a party circulates throughout the school. No one knows who posted it, and the comments keep piling up."
+    "en": "An embarrassing photo of you taken at a party circulates throughout the school. No one knows who posted it, and the comments keep piling up.",
+    "es": "Una foto suya embarazosa, tomada durante una fiesta, circula por toda la escuela. Nadie sabe quién la publicó y los comentarios se acumulan.",
+    "pt": "Uma foto constrangedora sua, tirada durante uma festa, circula por toda a escola. Ninguém sabe quem a publicou, e os comentários se acumulam."
   },
   "Une photo gênante, envoyée en confiance, circule dans tout le lycée. Des regards vous suivent dans les couloirs, des chuchotements aussi. Votre estomac se noue.": {
-    "en": "An embarrassing photo, sent in confidence, circulates throughout the high school. Eyes follow you in the hallways, along with whispers. Your stomach knots."
+    "en": "An embarrassing photo, sent in confidence, circulates throughout the high school. Eyes follow you in the hallways, along with whispers. Your stomach knots.",
+    "es": "Una foto embarazosa, enviada en confianza, circula por todo el instituto. Las miradas le siguen por los pasillos, también los susurros. Se le hace un nudo en el estómago.",
+    "pt": "Uma foto constrangedora, enviada em confiança, circula por todo o colégio. Olhares acompanham você pelos corredores, assim como os cochichos. Seu estômago se aperta."
   },
   "Une photo qui circule": {
-    "en": "A photo that gets shared around"
+    "en": "A photo that gets shared around",
+    "es": "Una foto que circula",
+    "pt": "Uma foto que circula"
   },
   "Une pique, un silence, un verre renversé. La journée est sauvée de justesse.": {
-    "en": "A jab, a silence, a spilled glass. The day is barely salvaged."
+    "en": "A jab, a silence, a spilled glass. The day is barely salvaged.",
+    "es": "Una pulla, un silencio y un vaso derramado. El día se salva por los pelos.",
+    "pt": "Uma provocação, um silêncio, um copo derramado. O dia é salvo por pouco."
   },
   "Une piqûre, un bras un peu lourd. L'hiver se passe sans heurts.": {
-    "en": "A shot, an arm slightly heavy. The winter passes without incident."
+    "en": "A shot, an arm slightly heavy. The winter passes without incident.",
+    "es": "Un pinchazo, el brazo algo pesado. El invierno transcurre sin problemas.",
+    "pt": "Uma picada, o braço um pouco pesado. O inverno passa sem problemas."
   },
   "Une pièce manque, il faut tout recommencer.": {
-    "en": "A part is missing; everything has to be started over."
+    "en": "A part is missing; everything has to be started over.",
+    "es": "Falta una pieza; hay que empezar de nuevo.",
+    "pt": "Falta uma peça, é preciso começar tudo de novo."
   },
   "Une plaque de neige part sous vos skis. Secours mobilisés, longue convalescence.": {
-    "en": "An avalanche breaks loose beneath your skis. Rescue teams are mobilized, followed by a long recovery."
+    "en": "An avalanche breaks loose beneath your skis. Rescue teams are mobilized, followed by a long recovery.",
+    "es": "Una placa de nieve se desprende bajo sus esquís. Los equipos de rescate intervienen y la recuperación es larga.",
+    "pt": "Uma placa de neve se solta sob seus esquis. As equipes de resgate são mobilizadas, e a recuperação é longa."
   },
   "Une plaque de verglas": {
-    "en": "A patch of black ice"
+    "en": "A patch of black ice",
+    "es": "Una placa de hielo",
+    "pt": "Uma placa de gelo"
   },
   "Une plateforme de livraison cherche des coursiers à vélo pour les soirs de semaine. Paiement à la course, aucun frais d'embauche, et beaucoup de trottoirs mouillés.": {
-    "en": "A delivery platform is looking for bicycle couriers on weekday evenings. Pay per delivery, no hiring fees, and lots of wet sidewalks."
+    "en": "A delivery platform is looking for bicycle couriers on weekday evenings. Pay per delivery, no hiring fees, and lots of wet sidewalks.",
+    "es": "Una plataforma de reparto busca repartidores en bicicleta para las tardes entre semana. Pago por entrega, sin gastos de contratación y muchas aceras mojadas.",
+    "pt": "Uma plataforma de entregas procura ciclistas para trabalhar nas noites durante a semana. Pagamento por entrega, nenhuma taxa de contratação e muitas calçadas molhadas."
   },
   "Une plateforme de location saisonnière vous séduit. Plus rentable que le bail classique, mais avec des draps à changer, des voisins à rassurer et des arrivées tardives.": {
-    "en": "A short-term rental platform appeals to you. More profitable than a traditional lease, but with sheets to change, neighbors to reassure, and late arrivals."
+    "en": "A short-term rental platform appeals to you. More profitable than a traditional lease, but with sheets to change, neighbors to reassure, and late arrivals.",
+    "es": "Una plataforma de alquiler vacacional le seduce. Es más rentable que un contrato tradicional, pero hay que cambiar las sábanas, tranquilizar a los vecinos y gestionar llegadas tardías.",
+    "pt": "Uma plataforma de aluguel por temporada atrai você. É mais rentável do que um contrato tradicional, mas exige trocar lençóis, tranquilizar vizinhos e lidar com chegadas tardias."
   },
   "Une plateforme propose 9 % par an sur vos stablecoins, dépôt libre. Ses publicités sont partout, son siège introuvable.": {
-    "en": "A platform offers 9% a year on your stablecoins, with flexible deposits. Its ads are everywhere, but its headquarters can't be found."
+    "en": "A platform offers 9% a year on your stablecoins, with flexible deposits. Its ads are everywhere, but its headquarters can't be found.",
+    "es": "Una plataforma ofrece un 9 % anual sobre sus stablecoins, con depósitos libres. Sus anuncios están por todas partes, pero su sede es imposible de encontrar.",
+    "pt": "Uma plataforma oferece 9% ao ano sobre suas stablecoins, com depósitos livres. Os anúncios estão por toda parte, mas não se encontra a sede."
   },
   "Une plateforme s'effondre : ": {
-    "en": "A platform collapses: "
+    "en": "A platform collapses: ",
+    "es": "Una plataforma se derrumba: ",
+    "pt": "Uma plataforma desmorona: "
   },
   "Une poule rebelle vous poursuit dans la cour, et tout le monde rit aux larmes.": {
-    "en": "A rebellious chicken chases you around the yard, and everyone laughs until they cry."
+    "en": "A rebellious chicken chases you around the yard, and everyone laughs until they cry.",
+    "es": "Una gallina rebelde le persigue por el patio y todos se ríen a carcajadas.",
+    "pt": "Uma galinha rebelde persegue você pelo quintal, e todos caem na gargalhada."
   },
   "Une première commande, puis une autre : le bouche-à-oreille fait son œuvre. Le revenu reste mince, mais le sourire est là.": {
-    "en": "One order, then another: word of mouth does its work. The income remains modest, but the smile is there."
+    "en": "One order, then another: word of mouth does its work. The income remains modest, but the smile is there.",
+    "es": "Un primer pedido y luego otro: el boca a boca hace su trabajo. Los ingresos siguen siendo modestos, pero la sonrisa permanece.",
+    "pt": "Um primeiro pedido, depois outro: o boca a boca faz seu trabalho. A renda continua pequena, mas o sorriso permanece."
   },
   "Une première fois": {
-    "en": "A first time"
+    "en": "A first time",
+    "es": "Una primera vez",
+    "pt": "Uma primeira vez"
   },
   "Une première voiture d'occasion": {
-    "en": "A first used car"
+    "en": "A first used car",
+    "es": "Un primer coche de segunda mano",
+    "pt": "Um primeiro carro usado"
   },
   "Une pression à la sortie du palais": {
-    "en": "Pressure outside the courthouse"
+    "en": "Pressure outside the courthouse",
+    "es": "Presión a la salida del juzgado",
+    "pt": "Pressão na saída do tribunal"
   },
   "Une prime tombe en fin d'année, modeste mais réelle.": {
-    "en": "A bonus arrives at year-end, modest but real."
+    "en": "A bonus arrives at year-end, modest but real.",
+    "es": "Una prima llega a fin de año, modesta pero real.",
+    "pt": "Um bônus chega no fim do ano, modesto, mas real."
   },
   "Une procédure plus lente, mais vous êtes protégé(e).": {
-    "en": "A slower procedure, but you're protected."
+    "en": "A slower procedure, but you're protected.",
+    "es": "Un procedimiento más lento, pero usted está protegido(a).",
+    "pt": "Um procedimento mais lento, mas você está protegido(a)."
   },
   "Une promesse de sortie ou de cadeau motive vos révisions pour un moment.": {
-    "en": "A promise of an outing or a gift motivates your studying for a while."
+    "en": "A promise of an outing or a gift motivates your studying for a while.",
+    "es": "La promesa de una salida o de un regalo motiva sus repasos durante un tiempo.",
+    "pt": "A promessa de um passeio ou de um presente motiva seus estudos por algum tempo."
   },
   "Une protection discrète est mise en place.": {
-    "en": "Discreet protection is put in place."
+    "en": "Discreet protection is put in place.",
+    "es": "Se establece una protección discreta.",
+    "pt": "Uma proteção discreta é colocada em prática."
   },
   "Une présence discrète, attentive. Vous finissez par attendre sa visite avec impatience.": {
-    "en": "A discreet, attentive presence. You eventually look forward to their visits."
+    "en": "A discreet, attentive presence. You eventually look forward to their visits.",
+    "es": "Una presencia discreta y atenta. Acaba esperando su visita con impaciencia.",
+    "pt": "Uma presença discreta e atenciosa. Você acaba esperando ansiosamente pela visita."
   },
   "Une présence, un café tiède : l'attente est presque supportable. Le lien en sort renforcé.": {
-    "en": "A presence, lukewarm coffee: the wait is almost bearable. The bond grows stronger."
+    "en": "A presence, lukewarm coffee: the wait is almost bearable. The bond grows stronger.",
+    "es": "Una presencia y un café tibio: la espera resulta casi soportable. El vínculo sale fortalecido.",
+    "pt": "Uma presença, um café morno: a espera fica quase suportável. O vínculo sai fortalecido."
   }
 }
