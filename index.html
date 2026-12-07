@@ -40,7 +40,18 @@
   #tabs button span { font-size: 19px; line-height: 1.1; }
   #tabs button.on { color: var(--accent); font-weight: 700; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; margin: 8px 0; }
-  .scene { display: block; width: 100%; border-radius: 14px; margin: 0 0 10px; aspect-ratio: 16/9; object-fit: cover; background: #00000010; }
+  .scene { display: block; width: 100%; border-radius: 14px; margin: 0 0 10px; aspect-ratio: 16/9; object-fit: cover; background: #00000010; animation: sceneEnter .65s cubic-bezier(.2,.75,.25,1) both; transform-origin: center; }
+  .scene-life { aspect-ratio: 16/9; max-height: 220px; box-shadow: 0 10px 24px -14px rgba(0,0,0,.55); animation: sceneEnter .8s ease-out both, sceneDrift 18s ease-in-out 1s infinite alternate; }
+  .av-person { display: inline-block; transform-origin: 50% 90%; animation: avatarIdle 3.4s ease-in-out infinite; filter: drop-shadow(0 2px 1px rgba(0,0,0,.12)); }
+  .av { animation: avatarHalo 4s ease-in-out infinite; }
+  .av i { animation: moodPop .35s cubic-bezier(.2,1.5,.4,1) both; }
+  .scene:active { transform: scale(.99); }
+  @keyframes sceneEnter { from { opacity: 0; transform: scale(1.035) translateY(8px); filter: saturate(.75); } to { opacity: 1; transform: scale(1) translateY(0); filter: saturate(1); } }
+  @keyframes sceneDrift { from { object-position: 48% 50%; } to { object-position: 54% 46%; } }
+  @keyframes avatarIdle { 0%,100% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-2px) rotate(-2deg); } 70% { transform: translateY(0) rotate(1deg); } }
+  @keyframes avatarHalo { 0%,100% { box-shadow: inset 0 0 0 2px var(--line), 0 0 0 0 rgba(31,111,106,0); } 50% { box-shadow: inset 0 0 0 2px var(--line), 0 0 0 5px rgba(31,111,106,.08); } }
+  @keyframes moodPop { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .scene, .scene-life, .av, .av-person, .av i, .card, #modal, .chip { animation: none !important; transition: none !important; } }
   .card h3 { margin: 0 0 6px; font-family: var(--display); font-size: 16px; }
   .card p { margin: 4px 0; font-size: 14px; line-height: 1.4; }
   .muted { color: var(--muted); font-size: 12px; }
@@ -9078,7 +9089,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
 
   // ---------- Rendu principal ----------
   function skinned(e) { if (!P.skin) return e; var cp = Array.from(e); return cp[0] + String.fromCodePoint(0x1F3FB + P.skin - 1) + cp.slice(1).join(""); }
-  function avatar() { return skinned(avatar0()); }
+  function avatar() { return '<span class="av-person">' + skinned(avatar0()) + '</span>'; }
   function avatar0() {
     var a = P.age, f = P.g === "f";
     if (P.jail) return "⛓️";
@@ -9107,6 +9118,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
 
   function tabVie() {
     var h = "";
+    h += sceneHtml(lifeSceneFor()).replace('class="scene"', 'class="scene scene-life"');
     var TU = [["Bienvenue !", "Vous vivez une vie année après année. Chaque année : utilisez vos 3 actions (onglet Actions), puis passez à l'année suivante. Des événements vous demanderont de faire des choix."], ["Vos jauges", "Santé, bonheur, esprit, charme, forme et stress évoluent avec vos choix. Si votre santé s'effondre, la mort vous guette. Le stress est le plus sournois : reposez-vous !"], ["Transmettre", "À votre mort, vous gagnez des points d'héritage et pouvez continuer avec un de vos enfants. Choisissez aussi une ambition de vie (dès 14 ans) : elle donne un but et des bonus."]];
     if (G.tuto < TU.length) h += '<div class="card" style="border-color:var(--accent)"><h3>👋 ' + T(TU[G.tuto][0]) + "</h3><p>" + T(TU[G.tuto][1]) + '</p><button class="btn sec" data-a="tuto">' + (G.tuto < TU.length - 1 ? T("Suivant") : T("Compris")) + "</button></div>";
     if (P.age >= 14 && !P.amb) {
@@ -9544,7 +9556,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
   // ----- Mise à jour -----
-  var APP_VER = 70, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
+  var APP_VER = 71, UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false };
   function isNativeApp() { try { var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } }
   function updCheck(manual) {
     if (UPD.busy) return; UPD.busy = true;
@@ -9843,6 +9855,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     if (cat === "travail") return "travail"; if (cat === "social") return "famille";
     return "";
   }
+  function lifeSceneFor() { if (P.jail) return "prison"; if (P.sante < 25) return "hopital"; if (P.age < 6) return "famille"; if (P.age < 18 || P.school) return "ecole"; if (P.job) return "travail"; if (P.biz) return "entreprise"; return "famille"; }
   function sceneHtml(n) { return n ? '<img class="scene" alt="" loading="lazy" src="media/img/' + n + '.jpg" onerror="this.style.display=\'none\'">' : ""; }
   function soundCard() {
     function row(k, ico, t) { var on = sndOn(k); return '<div class="pr"><div class="ic">' + ico + '</div><div class="tx">' + T(t) + "</div><button class=\"btn " + (on ? "" : "sec") + "\" style=\"flex:0 0 auto;min-width:76px\" data-a=\"snd:" + k + "\">" + (on ? "ON" : "OFF") + "</button></div>"; }
