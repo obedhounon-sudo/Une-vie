@@ -1,182 +1,302 @@
 {
   "Vous gagnez : un petit bonus, et l'envie de recommencer.": {
-    "en": "You win: a small bonus, and the urge to try again."
+    "en": "You win: a small bonus, and the urge to try again.",
+    "es": "Gana: un pequeño bono y ganas de volver a intentarlo.",
+    "pt": "Você ganha: um pequeno bônus e vontade de tentar novamente."
   },
   "Vous gagnez correctement, vous perdez un peu de repos mais vos jambes s'affûtent.": {
-    "en": "You earn decently, lose a little rest, but your legs get stronger."
+    "en": "You earn decently, lose a little rest, but your legs get stronger.",
+    "es": "Gana bien, pierde algo de descanso, pero sus piernas se fortalecen.",
+    "pt": "Você ganha bem, perde um pouco de descanso, mas suas pernas ficam mais fortes."
   },
   "Vous gagnez du temps avec votre enfant, vous perdez un peu de salaire.": {
-    "en": "You gain time with your child, but lose a little salary."
+    "en": "You gain time with your child, but lose a little salary.",
+    "es": "Gana tiempo con su hijo, pero pierde parte del sueldo.",
+    "pt": "Você ganha tempo com seu filho, mas perde um pouco do salário."
   },
   "Vous gagnez du temps sans tricher. Votre texte est personnel, imparfait, et il vous ressemble.": {
-    "en": "You save time without cheating. Your text is personal, imperfect, and sounds like you."
+    "en": "You save time without cheating. Your text is personal, imperfect, and sounds like you.",
+    "es": "Gana tiempo sin hacer trampas. Su texto es personal, imperfecto y se parece a usted.",
+    "pt": "Você ganha tempo sem trapacear. Seu texto é pessoal, imperfeito e tem a sua cara."
   },
   "Vous gagnez la confiance du nouveau chef. Un poste se profile.": {
-    "en": "You earn the new boss's trust. A position is on the horizon."
+    "en": "You earn the new boss's trust. A position is on the horizon.",
+    "es": "Se gana la confianza del nuevo jefe. Se perfila un puesto.",
+    "pt": "Você conquista a confiança do novo chefe. Uma vaga começa a surgir."
   },
   "Vous gagnez le respect des joueurs en restant calme.": {
-    "en": "You earn the players' respect by staying calm."
+    "en": "You earn the players' respect by staying calm.",
+    "es": "Se gana el respeto de los jugadores manteniendo la calma.",
+    "pt": "Você conquista o respeito dos jogadores mantendo a calma."
   },
   "Vous gagnez un porte-clés en forme de licorne, et le bonheur éclate dans votre cœur.": {
-    "en": "You win a unicorn-shaped keychain, and happiness bursts in your heart."
+    "en": "You win a unicorn-shaped keychain, and happiness bursts in your heart.",
+    "es": "Gana un llavero con forma de unicornio y la felicidad le invade el corazón.",
+    "pt": "Você ganha um chaveiro em forma de unicórnio, e a felicidade explode em seu coração."
   },
   "Vous gagnez un temps fou et passez à des tâches plus intéressantes.": {
-    "en": "You save an enormous amount of time and move on to more interesting tasks."
+    "en": "You save an enormous amount of time and move on to more interesting tasks.",
+    "es": "Gana muchísimo tiempo y pasa a tareas más interesantes.",
+    "pt": "Você economiza muito tempo e passa a tarefas mais interessantes."
   },
   "Vous gagnez, mais la joie a un goût de carton mouillé.": {
-    "en": "You win, but the joy tastes like wet cardboard."
+    "en": "You win, but the joy tastes like wet cardboard.",
+    "es": "Gana, pero la alegría sabe a cartón mojado.",
+    "pt": "Você ganha, mas a alegria tem gosto de papelão molhado."
   },
   "Vous gagnez, mais le doute vous ronge.": {
-    "en": "You win, but doubt gnaws at you."
+    "en": "You win, but doubt gnaws at you.",
+    "es": "Gana, pero la duda le corroe.",
+    "pt": "Você ganha, mas a dúvida corrói você."
   },
   "Vous gardez ce sourire en tête toute la journée, sans en faire davantage.": {
-    "en": "You keep that smile in mind all day, without doing anything more."
+    "en": "You keep that smile in mind all day, without doing anything more.",
+    "es": "Conserva esa sonrisa en la mente todo el día, sin hacer nada más.",
+    "pt": "Você guarda esse sorriso na cabeça o dia inteiro, sem fazer mais nada."
   },
   "Vous gardez cela pour vous. Les nuits sont longues, les journées tendues.": {
-    "en": "You keep it to yourself. The nights are long, the days tense."
+    "en": "You keep it to yourself. The nights are long, the days tense.",
+    "es": "Se lo guarda para sí. Las noches son largas y los días tensos.",
+    "pt": "Você guarda isso para si. As noites são longas, os dias tensos."
   },
   "Vous gardez chacun votre chez-soi un an de plus. C'est confortable et un peu frustrant.": {
-    "en": "You each keep your own home for another year. It's comfortable and a little frustrating."
+    "en": "You each keep your own home for another year. It's comfortable and a little frustrating.",
+    "es": "Cada uno conserva su casa un año más. Es cómodo y un poco frustrante.",
+    "pt": "Cada um mantém sua própria casa por mais um ano. É confortável e um pouco frustrante."
   },
   "Vous gardez des nuits de sommeil, mais le budget reste serré.": {
-    "en": "You keep your nights of sleep, but the budget remains tight."
+    "en": "You keep your nights of sleep, but the budget remains tight.",
+    "es": "Conserva las horas de sueño, pero el presupuesto sigue ajustado.",
+    "pt": "Você mantém as horas de sono, mas o orçamento continua apertado."
   },
   "Vous gardez des soirées libres et un sommeil correct.": {
-    "en": "You keep your free evenings and decent sleep."
+    "en": "You keep your free evenings and decent sleep.",
+    "es": "Conserva las noches libres y un sueño decente.",
+    "pt": "Você mantém as noites livres e um sono razoável."
   },
   "Vous gardez des souvenirs plutôt que des rites. Vous dessinez sa cuisine, son tablier, son rire.": {
-    "en": "You keep memories rather than rituals. You draw her kitchen, her apron, her laugh."
+    "en": "You keep memories rather than rituals. You draw her kitchen, her apron, her laugh.",
+    "es": "Conserva recuerdos en lugar de rituales. Dibuja su cocina, su delantal y su risa.",
+    "pt": "Você guarda lembranças em vez de rituais. Desenha a cozinha, o avental e o riso da pessoa."
   },
   "Vous gardez l'essentiel, la récupération est correcte.": {
-    "en": "You keep the essentials; recovery is adequate."
+    "en": "You keep the essentials; recovery is adequate.",
+    "es": "Conserva lo esencial y la recuperación es correcta.",
+    "pt": "Você preserva o essencial, e a recuperação é satisfatória."
   },
   "Vous gardez la barre. Vous ne regretterez peut-être rien.": {
-    "en": "You stay in control. Perhaps you won't regret anything."
+    "en": "You stay in control. Perhaps you won't regret anything.",
+    "es": "Mantiene el rumbo. Quizá no se arrepienta de nada.",
+    "pt": "Você mantém o controle. Talvez não se arrependa de nada."
   },
   "Vous gardez la clientèle, la marge fond.": {
-    "en": "You keep the customers, but the margin dwindles."
+    "en": "You keep the customers, but the margin dwindles.",
+    "es": "Conserva la clientela, pero el margen se reduce.",
+    "pt": "Você mantém os clientes, mas a margem diminui."
   },
   "Vous gardez la main. Votre sécurité financière reste intacte.": {
-    "en": "You keep control. Your financial security remains intact."
+    "en": "You keep control. Your financial security remains intact.",
+    "es": "Mantiene el control. Su seguridad financiera permanece intacta.",
+    "pt": "Você mantém o controle. Sua segurança financeira permanece intacta."
   },
   "Vous gardez la porte fermée avec élégance. Le soir, vous dormez plutôt bien.": {
-    "en": "You elegantly keep the door closed. That evening, you sleep fairly well."
+    "en": "You elegantly keep the door closed. That evening, you sleep fairly well.",
+    "es": "Cierra la puerta con elegancia. Por la noche duerme bastante bien.",
+    "pt": "Você fecha a porta com elegância. À noite, dorme relativamente bem."
   },
   "Vous gardez la structure en veille et cherchez un emploi.": {
-    "en": "You keep the business on standby and look for a job."
+    "en": "You keep the business on standby and look for a job.",
+    "es": "Mantiene la estructura en espera y busca empleo.",
+    "pt": "Você mantém a estrutura em espera e procura emprego."
   },
   "Vous gardez la sécurité de votre contrat.": {
-    "en": "You keep the security of your contract."
+    "en": "You keep the security of your contract.",
+    "es": "Conserva la seguridad de su contrato.",
+    "pt": "Você mantém a segurança do seu contrato."
   },
   "Vous gardez le mal de dos et un petit pécule. L'expérience vous aura servi de leçon.": {
-    "en": "You keep the back pain and a small nest egg. The experience will have taught you a lesson."
+    "en": "You keep the back pain and a small nest egg. The experience will have taught you a lesson.",
+    "es": "Conserva el dolor de espalda y unos pequeños ahorros. La experiencia le habrá servido de lección.",
+    "pt": "Você fica com a dor nas costas e algumas economias. A experiência serviu de lição."
   },
   "Vous gardez le téléphone fixe, et c'est très bien comme ça.": {
-    "en": "You keep the landline, and that's just fine."
+    "en": "You keep the landline, and that's just fine.",
+    "es": "Conserva el teléfono fijo, y así está muy bien.",
+    "pt": "Você mantém o telefone fixo, e está tudo bem assim."
   },
   "Vous gardez une belle amitié, sans pression. C'est déjà beaucoup.": {
-    "en": "You keep a beautiful friendship, without pressure. That's already a lot."
+    "en": "You keep a beautiful friendship, without pressure. That's already a lot.",
+    "es": "Conserva una bonita amistad, sin presión. Ya es mucho.",
+    "pt": "Você mantém uma bela amizade, sem pressão. Isso já é muito."
   },
   "Vous gardez vos dents telles quelles. Vous ne direz jamais si ce choix vous convient.": {
-    "en": "You keep your teeth as they are. You'll never say whether you're happy with this choice."
+    "en": "You keep your teeth as they are. You'll never say whether you're happy with this choice.",
+    "es": "Conserva sus dientes tal como están. Nunca dirá si esa decisión le conviene.",
+    "pt": "Você mantém seus dentes como estão. Nunca dirá se essa escolha foi boa para você."
   },
   "Vous gardez vos dimanches pour vous. Le permis attendra.": {
-    "en": "You keep your Sundays for yourself. The driving license can wait."
+    "en": "You keep your Sundays for yourself. The driving license can wait.",
+    "es": "Se reserva los domingos. El permiso de conducir puede esperar.",
+    "pt": "Você reserva os domingos para si. A carteira de motorista pode esperar."
   },
   "Vous gardez vos distances, et votre voisin respecte cela.": {
-    "en": "You keep your distance, and your neighbor respects that."
+    "en": "You keep your distance, and your neighbor respects that.",
+    "es": "Mantiene las distancias y su vecino lo respeta.",
+    "pt": "Você mantém distância, e seu vizinho respeita isso."
   },
   "Vous gardez vos forces pour vos clients actuels.": {
-    "en": "You save your energy for your current customers."
+    "en": "You save your energy for your current customers.",
+    "es": "Guarda sus fuerzas para sus clientes actuales.",
+    "pt": "Você guarda suas forças para os clientes atuais."
   },
   "Vous gardez vos performances honnêtes, et la tête haute.": {
-    "en": "You keep your performance honest and your head held high."
+    "en": "You keep your performance honest and your head held high.",
+    "es": "Mantiene un rendimiento honesto y la cabeza alta.",
+    "pt": "Você mantém um desempenho honesto e a cabeça erguida."
   },
   "Vous gardez vos repères, et un petit pincement de regret.": {
-    "en": "You keep your familiar surroundings, and a slight pang of regret."
+    "en": "You keep your familiar surroundings, and a slight pang of regret.",
+    "es": "Conserva sus referencias y una pequeña punzada de arrepentimiento.",
+    "pt": "Você mantém suas referências e uma pequena pontada de arrependimento."
   },
   "Vous gardez vos soirées pour travailler. Le groupe joue sans vous, et vous le regrettez un peu.": {
-    "en": "You keep your evenings for work. The group plays without you, and you regret it a little."
+    "en": "You keep your evenings for work. The group plays without you, and you regret it a little.",
+    "es": "Reserva las tardes para estudiar. El grupo juega sin usted y lo lamenta un poco.",
+    "pt": "Você reserva as noites para estudar. O grupo joga sem você, e você sente um pouco de falta."
   },
   "Vous gardez vos sous. Mais le soir du concert, vous consultez les vidéos des autres avec un pincement.": {
-    "en": "You save your money. But on concert night, you watch others' videos with a pang."
+    "en": "You save your money. But on concert night, you watch others' videos with a pang.",
+    "es": "Guarda su dinero. Pero la noche del concierto mira los vídeos de los demás con cierta nostalgia.",
+    "pt": "Você guarda seu dinheiro. Mas, na noite do show, assiste aos vídeos dos outros com uma pontada de tristeza."
   },
   "Vous gardez vos économies, et vos mains froides. L'hiver est long.": {
-    "en": "You keep your savings and your cold hands. Winter is long."
+    "en": "You keep your savings and your cold hands. Winter is long.",
+    "es": "Guarda sus ahorros y tiene las manos frías. El invierno es largo.",
+    "pt": "Você guarda suas economias, mas fica com as mãos frias. O inverno é longo."
   },
   "Vous gardez votre argent et vos petites économies de carburant. Les horaires du dernier bus vous contraignent.": {
-    "en": "You keep your money and small fuel savings. The last bus schedule constrains you."
+    "en": "You keep your money and small fuel savings. The last bus schedule constrains you.",
+    "es": "Conserva su dinero y pequeños ahorros de combustible. El horario del último autobús le limita.",
+    "pt": "Você guarda seu dinheiro e economiza um pouco de combustível. O horário do último ônibus limita você."
   },
   "Vous gardez votre autonomie avec un coup de main régulier. Chacun est soulagé.": {
-    "en": "You maintain your independence with regular help. Everyone feels relieved."
+    "en": "You maintain your independence with regular help. Everyone feels relieved.",
+    "es": "Conserva su autonomía con una ayuda regular. Todos se sienten aliviados.",
+    "pt": "Você mantém sua autonomia com uma ajuda regular. Todos ficam aliviados."
   },
   "Vous gardez votre curiosité pour les livres. Mais le regret reste.": {
-    "en": "You keep your curiosity for books. But the regret remains."
+    "en": "You keep your curiosity for books. But the regret remains.",
+    "es": "Conserva su curiosidad por los libros. Pero el arrepentimiento permanece.",
+    "pt": "Você mantém sua curiosidade pelos livros. Mas o arrependimento permanece."
   },
   "Vous gardez votre indépendance, au prix d'un trimestre plus calme.": {
-    "en": "You keep your independence, at the cost of a quieter quarter."
+    "en": "You keep your independence, at the cost of a quieter quarter.",
+    "es": "Conserva su independencia, a costa de un trimestre más tranquilo.",
+    "pt": "Você mantém sua independência, ao custo de um trimestre mais tranquilo."
   },
   "Vous gardez votre look habituel. L'envie revient régulièrement, comme un petit rappel.": {
-    "en": "You keep your usual look. The desire returns regularly, like a little reminder."
+    "en": "You keep your usual look. The desire returns regularly, like a little reminder.",
+    "es": "Conserva su aspecto habitual. Las ganas vuelven con regularidad, como un pequeño recordatorio.",
+    "pt": "Você mantém seu visual habitual. A vontade volta regularmente, como um pequeno lembrete."
   },
   "Vous gardez votre soirée pour vos amis, sans regret.": {
-    "en": "You keep your evening for your friends, without regret."
+    "en": "You keep your evening for your friends, without regret.",
+    "es": "Se reserva la noche para sus amigos, sin arrepentirse.",
+    "pt": "Você reserva a noite para os amigos, sem arrependimentos."
   },
   "Vous gardez votre voie actuelle, avec ses risques.": {
-    "en": "You keep your current path, with its risks."
+    "en": "You keep your current path, with its risks.",
+    "es": "Conserva su camino actual, con sus riesgos.",
+    "pt": "Você mantém seu caminho atual, com seus riscos."
   },
   "Vous glanez quelques notions au dernier moment. Le résultat est correct, sans plus.": {
-    "en": "You pick up a few concepts at the last minute. The result is decent, nothing more."
+    "en": "You pick up a few concepts at the last minute. The result is decent, nothing more.",
+    "es": "Aprende algunas nociones en el último momento. El resultado es correcto, nada más.",
+    "pt": "Você aprende algumas noções no último instante. O resultado é razoável, nada além disso."
   },
   "Vous glissez le paquet sur une étagère au hasard. Personne n'a rien vu.": {
-    "en": "You slip the package onto a random shelf. No one saw anything."
+    "en": "You slip the package onto a random shelf. No one saw anything.",
+    "es": "Deja el paquete en cualquier estante. Nadie ha visto nada.",
+    "pt": "Você coloca o pacote em uma prateleira qualquer. Ninguém viu nada."
   },
   "Vous glissez quand même un matin, sans gravité mais avec une belle frayeur.": {
-    "en": "You still slip one morning, harmlessly but with a big fright."
+    "en": "You still slip one morning, harmlessly but with a big fright.",
+    "es": "Se resbala una mañana, sin gravedad pero con un buen susto.",
+    "pt": "Você escorrega certa manhã, sem gravidade, mas com um grande susto."
   },
   "Vous glissez un gâteau discrètement. Votre camarade ne dit rien, mais il vous suit partout.": {
-    "en": "You discreetly slip in a cake. Your classmate says nothing, but follows you everywhere."
+    "en": "You discreetly slip in a cake. Your classmate says nothing, but follows you everywhere.",
+    "es": "Deja discretamente un pastel. Su compañero no dice nada, pero le sigue a todas partes.",
+    "pt": "Você deixa um bolo discretamente. Seu colega não diz nada, mas passa a seguir você por toda parte."
   },
   "Vous grandissez plus lentement, mais à votre rythme.": {
-    "en": "You grow more slowly, but at your own pace."
+    "en": "You grow more slowly, but at your own pace.",
+    "es": "Crece más despacio, pero a su propio ritmo.",
+    "pt": "Você cresce mais devagar, mas no seu próprio ritmo."
   },
   "Vous haussez les épaules, mais votre cœur est lourd tout le week-end.": {
-    "en": "You shrug, but your heart is heavy all weekend."
+    "en": "You shrug, but your heart is heavy all weekend.",
+    "es": "Se encoge de hombros, pero tiene el corazón apesadumbrado todo el fin de semana.",
+    "pt": "Você dá de ombros, mas fica com o coração pesado durante todo o fim de semana."
   },
   "Vous hurlez de joie avec la bande, et la foule vous porte jusqu'au soir.": {
-    "en": "You scream with joy with the gang, and the crowd carries you until evening."
+    "en": "You scream with joy with the gang, and the crowd carries you until evening.",
+    "es": "Grita de alegría con el grupo y la multitud le lleva en volandas hasta la noche.",
+    "pt": "Você grita de alegria com o grupo, e a multidão leva você até o fim da noite."
   },
   "Vous inhalez un peu de fumée, rien de grave.": {
-    "en": "You inhale a little smoke, nothing serious."
+    "en": "You inhale a little smoke, nothing serious.",
+    "es": "Inhala un poco de humo, nada grave.",
+    "pt": "Você inala um pouco de fumaça, nada grave."
   },
   "Vous inscrivez noir sur blanc vos choix. Vous dormez plus tranquille.": {
-    "en": "You write your choices down clearly. You sleep more peacefully."
+    "en": "You write your choices down clearly. You sleep more peacefully.",
+    "es": "Deja sus decisiones por escrito. Duerme con más tranquilidad.",
+    "pt": "Você registra suas escolhas por escrito. Dorme mais tranquilo(a)."
   },
   "Vous inventez une histoire amusante qui fait diversion. Pas mal du tout.": {
-    "en": "You invent a funny story that distracts everyone. Not bad at all."
+    "en": "You invent a funny story that distracts everyone. Not bad at all.",
+    "es": "Inventa una historia divertida para desviar la atención. No está nada mal.",
+    "pt": "Você inventa uma história engraçada para desviar a atenção. Nada mal."
   },
   "Vous invitez le couple à dîner. Votre parent respire de joie, et la soirée est douce.": {
-    "en": "You invite the couple to dinner. Your parent breathes with joy, and the evening is gentle."
+    "en": "You invite the couple to dinner. Your parent breathes with joy, and the evening is gentle.",
+    "es": "Invita a la pareja a cenar. Su padre o madre respira de alegría y la velada es agradable.",
+    "pt": "Você convida o casal para jantar. Seu pai ou sua mãe fica radiante, e a noite é agradável."
   },
   "Vous invitez six amis pour la première fois chez vous. Le frigo est plein, la cuisine minuscule, et votre plat « spécial » n'a jamais été testé en grande quantité.": {
-    "en": "You invite six friends over for the first time. The fridge is full, the kitchen tiny, and your “special” dish has never been tested in large quantities."
+    "en": "You invite six friends over for the first time. The fridge is full, the kitchen tiny, and your “special” dish has never been tested in large quantities.",
+    "es": "Invita a seis amigos a su casa por primera vez. La nevera está llena, la cocina es diminuta y nunca ha preparado su plato «especial» para tanta gente.",
+    "pt": "Você convida seis amigos para sua casa pela primeira vez. A geladeira está cheia, a cozinha é minúscula e seu prato «especial» nunca foi preparado em tanta quantidade."
   },
   "Vous invoquez un rendez-vous urgent. Votre ami comprend, mais vous voit moins pendant quelque temps.": {
-    "en": "You make up an urgent appointment. Your friend understands, but sees less of you for a while."
+    "en": "You make up an urgent appointment. Your friend understands, but sees less of you for a while.",
+    "es": "Inventa una cita urgente. Su amigo lo entiende, pero durante un tiempo le ve menos.",
+    "pt": "Você inventa um compromisso urgente. Seu amigo entende, mas passa a ver você menos por algum tempo."
   },
   "Vous jouez à autre chose, moins glorieux mais plus calme.": {
-    "en": "You play something else, less glorious but calmer."
+    "en": "You play something else, less glorious but calmer.",
+    "es": "Juega a otra cosa, menos gloriosa pero más tranquila.",
+    "pt": "Você joga outra coisa, menos gloriosa, mas mais tranquila."
   },
   "Vous l'envoyez, et vous le regrettez immédiatement.": {
-    "en": "You send it, and immediately regret it."
+    "en": "You send it, and immediately regret it.",
+    "es": "Lo envía y se arrepiente inmediatamente.",
+    "pt": "Você envia e se arrepende imediatamente."
   },
   "Vous la décrochez d'un geste en croquant une pomme. Vous êtes très fier(e).": {
-    "en": "You pull it out with one bite of an apple. You're very proud."
+    "en": "You pull it out with one bite of an apple. You're very proud.",
+    "es": "La descuelga de un gesto mientras muerde una manzana. Está muy orgulloso(a).",
+    "pt": "Você a tira com um movimento, enquanto morde uma maçã. Está muito orgulhoso(a)."
   },
   "Vous la forcez sans succès et faites appel au serrurier.": {
-    "en": "You force it unsuccessfully and call a locksmith."
+    "en": "You force it unsuccessfully and call a locksmith.",
+    "es": "La fuerza sin éxito y llama al cerrajero.",
+    "pt": "Você força sem sucesso e chama o chaveiro."
   },
   "Vous laissez le véhicule sur place et rentrez sans histoire.": {
-    "en": "You leave the vehicle there and return home without incident."
+    "en": "You leave the vehicle there and return home without incident.",
+    "es": "Deja el vehículo allí y vuelve a casa sin problemas.",
+    "pt": "Você deixa o veículo no local e volta para casa sem problemas."
   }
 }
