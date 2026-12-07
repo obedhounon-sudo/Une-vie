@@ -1,182 +1,302 @@
 {
   "Un client fidèle vous offre une montre de prix « pour vous remercier ». Le règlement interne est flou, et votre conscience l'est un peu moins.": {
-    "en": "A loyal customer gives you an expensive watch “to thank you.” The internal rules are vague, and your conscience is a little less so."
+    "en": "A loyal customer gives you an expensive watch “to thank you.” The internal rules are vague, and your conscience is a little less so.",
+    "es": "Un cliente fiel le regala un reloj caro «para darle las gracias». Las normas internas no están claras, pero su conciencia sí lo está un poco más.",
+    "pt": "Um cliente fiel lhe oferece um relógio caro «para agradecer». As regras internas não são claras, mas sua consciência está um pouco mais tranquila."
   },
   "Un client vous dénonce : redressement et amende.": {
-    "en": "A customer reports you: tax reassessment and a fine."
+    "en": "A customer reports you: tax reassessment and a fine.",
+    "es": "Un cliente le denuncia: regularización fiscal y multa.",
+    "pt": "Um cliente denuncia você: cobrança adicional e multa."
   },
   "Un clou, un doigt, des cris. La cabane reste inachevée.": {
-    "en": "A nail, a finger, screams. The treehouse remains unfinished."
+    "en": "A nail, a finger, screams. The treehouse remains unfinished.",
+    "es": "Un clavo, un dedo, gritos. La casa del árbol queda sin terminar.",
+    "pt": "Um prego, um dedo, gritos. A casa na árvore fica inacabada."
   },
   "Un club de cyclotourisme organise une journée de 200 km, départ avant le lever du soleil. L'objectif est de finir, pas de gagner.": {
-    "en": "A touring cycling club organizes a 200 km day ride, starting before sunrise. The goal is to finish, not to win."
+    "en": "A touring cycling club organizes a 200 km day ride, starting before sunrise. The goal is to finish, not to win.",
+    "es": "Un club de cicloturismo organiza una jornada de 200 km, con salida antes del amanecer. El objetivo es llegar al final, no ganar.",
+    "pt": "Um clube de cicloturismo organiza um passeio de 200 km, com saída antes do nascer do sol. O objetivo é completar o percurso, não vencer."
   },
   "Un club, des amis, des habitudes : peu à peu, le nouveau lieu devient chez vous.": {
-    "en": "A club, friends, familiar routines: little by little, the new place feels like home."
+    "en": "A club, friends, familiar routines: little by little, the new place feels like home.",
+    "es": "Un club, amigos y costumbres: poco a poco, el nuevo lugar se convierte en su hogar.",
+    "pt": "Um clube, amigos e hábitos: pouco a pouco, o novo lugar se torna sua casa."
   },
   "Un coeur qui bat encore": {
-    "en": "A heart still beating"
+    "en": "A heart still beating",
+    "es": "Un corazón que todavía late",
+    "pt": "Um coração que ainda bate"
   },
   "Un coffre de vêtements, un doudou, un petit mot : le geste touche tout le monde.": {
-    "en": "A box of clothes, a comfort toy, a little note: the gesture touches everyone."
+    "en": "A box of clothes, a comfort toy, a little note: the gesture touches everyone.",
+    "es": "Una caja de ropa, un peluche y una nota: el gesto conmueve a todos.",
+    "pt": "Uma caixa de roupas, um bichinho de pelúcia e um bilhete: o gesto emociona todo mundo."
   },
   "Un collègue au bord du gouffre": {
-    "en": "A colleague on the brink"
+    "en": "A colleague on the brink",
+    "es": "Un compañero al borde del abismo",
+    "pt": "Um colega à beira do abismo"
   },
   "Un collègue emprunte": {
-    "en": "A colleague borrows money"
+    "en": "A colleague borrows money",
+    "es": "Un compañero pide dinero prestado",
+    "pt": "Um colega pede dinheiro emprestado"
   },
   "Un collègue lance le défi : trente jours sans une goutte. Vous réalisez que l'apéro est devenu un réflexe plus qu'un plaisir. Alors, relevez-vous le défi ?": {
-    "en": "A colleague issues the challenge: thirty days without a drop. You realize that drinks after work have become more of a habit than a pleasure. So, will you take the challenge?"
+    "en": "A colleague issues the challenge: thirty days without a drop. You realize that drinks after work have become more of a habit than a pleasure. So, will you take the challenge?",
+    "es": "Un compañero lanza el reto: treinta días sin beber una gota. Se da cuenta de que tomar algo después del trabajo se ha vuelto más un hábito que un placer. ¿Acepta el reto?",
+    "pt": "Um colega lança o desafio: trinta dias sem beber nada. Você percebe que o happy hour virou mais um hábito do que um prazer. Vai aceitar o desafio?"
   },
   "Un collègue plus jeune obtient le poste que vous visiez depuis des années. La direction vante son énergie et sa maîtrise du numérique.": {
-    "en": "A younger colleague gets the job you've been aiming for for years. Management praises their energy and digital skills."
+    "en": "A younger colleague gets the job you've been aiming for for years. Management praises their energy and digital skills.",
+    "es": "Un compañero más joven consigue el puesto al que usted aspiraba desde hace años. La dirección elogia su energía y dominio de la tecnología.",
+    "pt": "Um colega mais jovem consegue o cargo que você desejava havia anos. A direção elogia sua energia e seu domínio da tecnologia."
   },
   "Un collègue vous demande 800 euros jusqu'à la fin du mois, la voix un peu tremblante. Ce n'est pas la première fois qu'il tend la main dans l'équipe.": {
-    "en": "A colleague asks you for 800 euros until the end of the month, their voice trembling a little. It's not the first time they've asked the team for help."
+    "en": "A colleague asks you for 800 euros until the end of the month, their voice trembling a little. It's not the first time they've asked the team for help.",
+    "es": "Un compañero le pide 800 euros hasta fin de mes, con la voz algo temblorosa. No es la primera vez que pide ayuda al equipo.",
+    "pt": "Um colega pede 800 euros até o fim do mês, com a voz um pouco trêmula. Não é a primeira vez que pede ajuda à equipe."
   },
   "Un collègue vous embarque dans une sortie à vélo de 40 km. Vous n'avez rien fait depuis quinze ans, mais votre amour-propre est en jeu.": {
-    "en": "A colleague ropes you into a 40 km bike ride. You haven't done anything for fifteen years, but your pride is at stake."
+    "en": "A colleague ropes you into a 40 km bike ride. You haven't done anything for fifteen years, but your pride is at stake.",
+    "es": "Un compañero le convence para hacer una ruta en bicicleta de 40 km. No hace nada parecido desde hace quince años, pero está en juego su orgullo.",
+    "pt": "Um colega convence você a fazer um passeio de bicicleta de 40 km. Você não faz isso há quinze anos, mas seu orgulho está em jogo."
   },
   "Un collègue vous isole": {
-    "en": "A colleague isolates you"
+    "en": "A colleague isolates you",
+    "es": "Un compañero le aísla",
+    "pt": "Um colega isola você"
   },
   "Un collègue vous vante son plan d'épargne en actions. Vos économies dorment sur un livret à peine rémunéré, mais la bourse fait un peu peur.": {
-    "en": "A colleague praises their stock savings plan. Your savings sit in a barely remunerated account, but the stock market is a little intimidating."
+    "en": "A colleague praises their stock savings plan. Your savings sit in a barely remunerated account, but the stock market is a little intimidating.",
+    "es": "Un compañero le recomienda su plan de ahorro en acciones. Sus ahorros están en una cuenta que apenas ofrece intereses, pero la bolsa le intimida un poco.",
+    "pt": "Um colega elogia seu plano de investimento em ações. Suas economias estão paradas em uma conta que rende quase nada, mas a bolsa dá um pouco de medo."
   },
   "Un colocataire s'en va": {
-    "en": "A roommate moves out"
+    "en": "A roommate moves out",
+    "es": "Un compañero de piso se marcha",
+    "pt": "Um colega de apartamento vai embora"
   },
   "Un commercial en costume vante un logement neuf à acheter sur plan avec un avantage fiscal. Le rendement annoncé paraît trop beau, la signature est urgente.": {
-    "en": "A suited salesperson promotes a new-build property to buy off-plan with a tax benefit. The advertised return seems too good to be true, and signing is urgent."
+    "en": "A suited salesperson promotes a new-build property to buy off-plan with a tax benefit. The advertised return seems too good to be true, and signing is urgent.",
+    "es": "Un vendedor trajeado promociona una vivienda nueva sobre plano con ventajas fiscales. La rentabilidad anunciada parece demasiado buena y urge firmar.",
+    "pt": "Um vendedor de terno anuncia um imóvel novo na planta com benefício fiscal. O rendimento prometido parece bom demais, e a assinatura é urgente."
   },
   "Un complexe qui ronge": {
-    "en": "An insecurity that eats away at you"
+    "en": "An insecurity that eats away at you",
+    "es": "Un complejo que le consume",
+    "pt": "Um complexo que corrói você"
   },
   "Un comprimé chaque matin et une prise de tension régulière. La situation se stabilise.": {
-    "en": "One tablet every morning and regular blood pressure checks. The situation stabilizes."
+    "en": "One tablet every morning and regular blood pressure checks. The situation stabilizes.",
+    "es": "Una pastilla cada mañana y controles regulares de la presión arterial. La situación se estabiliza.",
+    "pt": "Um comprimido todas as manhãs e medições regulares da pressão arterial. A situação se estabiliza."
   },
   "Un comprimé chaque soir. Les chiffres s'améliorent un peu, vos habitudes pas du tout.": {
-    "en": "One tablet every evening. The numbers improve a little, but your habits don't."
+    "en": "One tablet every evening. The numbers improve a little, but your habits don't.",
+    "es": "Una pastilla cada noche. Los valores mejoran un poco, pero sus hábitos no cambian en absoluto.",
+    "pt": "Um comprimido todas as noites. Os números melhoram um pouco, mas seus hábitos não mudam nada."
   },
   "Un comprimé par semaine. Pratique, mais vos muscles ne gagnent rien.": {
-    "en": "One tablet a week. Convenient, but your muscles gain nothing."
+    "en": "One tablet a week. Convenient, but your muscles gain nothing.",
+    "es": "Una pastilla por semana. Es práctico, pero sus músculos no ganan nada.",
+    "pt": "Um comprimido por semana. Prático, mas seus músculos não ganham nada."
   },
   "Un compromis : deux portes sur le même palier. Un peu d'indépendance, beaucoup de tendresse.": {
-    "en": "A compromise: two doors on the same landing. A little independence, lots of tenderness."
+    "en": "A compromise: two doors on the same landing. A little independence, lots of tenderness.",
+    "es": "Un acuerdo: dos puertas en el mismo rellano. Un poco de independencia y mucha ternura.",
+    "pt": "Um acordo: duas portas no mesmo andar. Um pouco de independência e muito carinho."
   },
   "Un compromis agréable : de longues marches, des conversations, une amitié renforcée.": {
-    "en": "A pleasant compromise: long walks, conversations, a stronger friendship."
+    "en": "A pleasant compromise: long walks, conversations, a stronger friendship.",
+    "es": "Un compromiso agradable: largas caminatas, conversaciones y una amistad más fuerte.",
+    "pt": "Um meio-termo agradável: longas caminhadas, conversas e uma amizade fortalecida."
   },
   "Un compromis généreux. Vous restez disponible sans être épuisé(e).": {
-    "en": "A generous compromise. You remain available without getting exhausted."
+    "en": "A generous compromise. You remain available without getting exhausted.",
+    "es": "Un compromiso generoso. Sigue estando disponible sin agotarse.",
+    "pt": "Um acordo generoso. Você continua disponível sem ficar exausto(a)."
   },
   "Un compromis qui ménage vos finances et votre conscience, sans satisfaire personne tout à fait.": {
-    "en": "A compromise that protects your finances and conscience, without fully satisfying anyone."
+    "en": "A compromise that protects your finances and conscience, without fully satisfying anyone.",
+    "es": "Un compromiso que protege sus finanzas y su conciencia, sin satisfacer del todo a nadie.",
+    "pt": "Um acordo que preserva suas finanças e sua consciência, sem satisfazer ninguém por completo."
   },
   "Un compromis qui vous laisse du souffle.": {
-    "en": "A compromise that lets you catch your breath."
+    "en": "A compromise that lets you catch your breath.",
+    "es": "Un compromiso que le deja respirar.",
+    "pt": "Um acordo que permite respirar."
   },
   "Un compromis raisonnable. Vous dansez, vous rigolez, vous rentrez avant minuit.": {
-    "en": "A reasonable compromise. You dance, laugh, and get home before midnight."
+    "en": "A reasonable compromise. You dance, laugh, and get home before midnight.",
+    "es": "Un compromiso razonable. Baila, se ríe y vuelve a casa antes de medianoche.",
+    "pt": "Um compromisso razoável. Você dança, ri e volta para casa antes da meia-noite."
   },
   "Un compromis à 10 % : vous gardez la main.": {
-    "en": "A 10% compromise: you stay in control."
+    "en": "A 10% compromise: you stay in control.",
+    "es": "Un compromiso del 10 %: usted mantiene el control.",
+    "pt": "Um acordo de 10%: você continua no controle."
   },
   "Un compte commun et un compte perso": {
-    "en": "A joint account and a personal account"
+    "en": "A joint account and a personal account",
+    "es": "Una cuenta conjunta y una cuenta personal",
+    "pt": "Uma conta conjunta e uma conta pessoal"
   },
   "Un compte ouvert à votre nom": {
-    "en": "An account opened in your name"
+    "en": "An account opened in your name",
+    "es": "Una cuenta abierta a su nombre",
+    "pt": "Uma conta aberta em seu nome"
   },
   "Un compte pour deux ?": {
-    "en": "An account for two?"
+    "en": "An account for two?",
+    "es": "¿Una cuenta para dos?",
+    "pt": "Uma conta para duas pessoas?"
   },
   "Un compte pour {enfant}": {
-    "en": "An account for {enfant}"
+    "en": "An account for {enfant}",
+    "es": "Una cuenta para {enfant}",
+    "pt": "Uma conta para {enfant}"
   },
   "Un compte qui prend de l'ampleur": {
-    "en": "An account that's growing"
+    "en": "An account that's growing",
+    "es": "Una cuenta que va creciendo",
+    "pt": "Uma conta que está crescendo"
   },
   "Un concurrent moins cher l'emporte.": {
-    "en": "A cheaper competitor wins."
+    "en": "A cheaper competitor wins.",
+    "es": "Un competidor más barato gana.",
+    "pt": "Um concorrente mais barato vence."
   },
   "Un concurrent sort un produit voisin avant vous.": {
-    "en": "A competitor launches a similar product before you."
+    "en": "A competitor launches a similar product before you.",
+    "es": "Un competidor lanza un producto similar antes que usted.",
+    "pt": "Um concorrente lança um produto semelhante antes de você."
   },
   "Un concurrent veut votre entreprise": {
-    "en": "A competitor wants your company"
+    "en": "A competitor wants your company",
+    "es": "Un competidor quiere comprar su empresa",
+    "pt": "Um concorrente quer comprar sua empresa"
   },
   "Un conducteur bavard vous dépose en route. Cela change des wagons.": {
-    "en": "A talkative driver drops you off along the way. A change from train carriages."
+    "en": "A talkative driver drops you off along the way. A change from train carriages.",
+    "es": "Un conductor hablador le deja en el camino. Es un cambio respecto a los vagones del tren.",
+    "pt": "Um motorista falante deixa você no caminho. É uma mudança em relação aos vagões do trem."
   },
   "Un conseiller retrouve des documents oubliés et fait le dossier. Rapide et efficace.": {
-    "en": "An advisor finds forgotten documents and prepares the file. Fast and efficient."
+    "en": "An advisor finds forgotten documents and prepares the file. Fast and efficient.",
+    "es": "Un asesor encuentra documentos olvidados y prepara el expediente. Rápido y eficaz.",
+    "pt": "Um consultor encontra documentos esquecidos e prepara o processo. Rápido e eficiente."
   },
   "Un conseiller très aimable": {
-    "en": "A very friendly advisor"
+    "en": "A very friendly advisor",
+    "es": "Un asesor muy amable",
+    "pt": "Um consultor muito simpático"
   },
   "Un conseiller vous appelle : avec des aides publiques, vous pourriez faire isoler votre toit et changer vos fenêtres. Mais la paperasse est lourde et les démarcheurs rôdent.": {
-    "en": "An advisor calls you: with public subsidies, you could insulate your roof and replace your windows. But the paperwork is heavy and salespeople are lurking."
+    "en": "An advisor calls you: with public subsidies, you could insulate your roof and replace your windows. But the paperwork is heavy and salespeople are lurking.",
+    "es": "Un asesor le llama: con ayudas públicas, podría aislar el techo y cambiar las ventanas. Pero el papeleo es pesado y abundan los vendedores insistentes.",
+    "pt": "Um consultor liga: com subsídios públicos, você poderia isolar o telhado e trocar as janelas. Mas a burocracia é grande e há vendedores insistentes por toda parte."
   },
   "Un conseiller vous contacte régulièrement pour vous proposer un « contrat obsèques » et un « placement sécurisé ». Il vous appelle par votre prénom et semble connaître votre situation.": {
-    "en": "An advisor regularly contacts you to offer a “funeral plan” and a “secure investment.” They call you by your first name and seem to know your situation."
+    "en": "An advisor regularly contacts you to offer a “funeral plan” and a “secure investment.” They call you by your first name and seem to know your situation.",
+    "es": "Un asesor le contacta regularmente para ofrecerle un «seguro funerario» y una «inversión segura». Le llama por su nombre y parece conocer su situación.",
+    "pt": "Um consultor entra em contato regularmente para oferecer um «plano funerário» e um «investimento seguro». Chama você pelo primeiro nome e parece conhecer sua situação."
   },
   "Un contrat acceptable, sans plus. Vous avez payé plus cher que nécessaire.": {
-    "en": "An acceptable contract, nothing more. You paid more than necessary."
+    "en": "An acceptable contract, nothing more. You paid more than necessary.",
+    "es": "Un contrato aceptable, sin más. Pagó más de lo necesario.",
+    "pt": "Um contrato aceitável, nada além disso. Você pagou mais do que precisava."
   },
   "Un contrat est conclu : vaisselle, courses, jardin. Vous gagnez votre argent, et le respect de {pe}.": {
-    "en": "An agreement is reached: dishes, shopping, gardening. You earn your money and {pe}'s respect."
+    "en": "An agreement is reached: dishes, shopping, gardening. You earn your money and {pe}'s respect.",
+    "es": "Se llega a un acuerdo: lavar los platos, hacer las compras y cuidar el jardín. Usted gana dinero y el respeto de {pe}.",
+    "pt": "Um acordo é fechado: louça, compras e jardim. Você ganha seu dinheiro e o respeito de {pe}."
   },
   "Un contrôle de cotisations": {
-    "en": "A social contributions audit"
+    "en": "A social contributions audit",
+    "es": "Una inspección de cotizaciones sociales",
+    "pt": "Uma fiscalização das contribuições sociais"
   },
   "Un contrôle fiscal": {
-    "en": "A tax audit"
+    "en": "A tax audit",
+    "es": "Una inspección fiscal",
+    "pt": "Uma fiscalização tributária"
   },
   "Un contrôle important a lieu aujourd'hui, et vous n'avez presque rien appris. Au réveil, vous trouvez que votre front est un peu chaud, ou du moins que vous pourriez le croire.": {
-    "en": "An important test takes place today, and you've barely studied. When you wake up, your forehead feels a little warm—or at least you think it might."
+    "en": "An important test takes place today, and you've barely studied. When you wake up, your forehead feels a little warm—or at least you think it might.",
+    "es": "Hoy tiene una prueba importante y casi no ha estudiado. Al despertarse, nota la frente algo caliente, o al menos podría imaginarlo.",
+    "pt": "Hoje acontece uma prova importante, e você quase não estudou. Ao acordar, acha que sua testa está um pouco quente — ou pelo menos poderia estar."
   },
   "Un contrôle relève l'anomalie et on vous le reproche.": {
-    "en": "An inspection detects the irregularity, and you are blamed for it."
+    "en": "An inspection detects the irregularity, and you are blamed for it.",
+    "es": "Una inspección detecta la irregularidad y se lo reprochan.",
+    "pt": "Uma fiscalização detecta a irregularidade e você é repreendido(a)."
   },
   "Un contrôle sanctionne le patron, et vous perdez tout.": {
-    "en": "An inspection penalizes the boss, and you lose everything."
+    "en": "An inspection penalizes the boss, and you lose everything.",
+    "es": "Una inspección sanciona al jefe y usted lo pierde todo.",
+    "pt": "Uma fiscalização pune o chefe, e você perde tudo."
   },
   "Un contrôle à la douane": {
-    "en": "A customs inspection"
+    "en": "A customs inspection",
+    "es": "Un control aduanero",
+    "pt": "Uma inspeção na alfândega"
   },
   "Un copain cherche un batteur, une chanteuse, quelqu'un pour la basse. Il a un garage, un ampli bruyant et aucune expérience. Vous seriez tenté(e).": {
-    "en": "A friend is looking for a drummer, a singer, someone on bass. He has a garage, a noisy amp, and no experience. You might be tempted."
+    "en": "A friend is looking for a drummer, a singer, someone on bass. He has a garage, a noisy amp, and no experience. You might be tempted.",
+    "es": "Un amigo busca un baterista, una cantante o alguien para tocar el bajo. Tiene un garaje, un amplificador ruidoso y ninguna experiencia. A usted le tienta la idea.",
+    "pt": "Um amigo procura um baterista, uma cantora ou alguém para tocar baixo. Ele tem uma garagem, um amplificador barulhento e nenhuma experiência. Você fica tentado(a)."
   },
   "Un copain vous met au défi d'appeler un numéro au hasard et de raconter une bêtise. Il a déjà composé le premier chiffre sur le téléphone fixe.": {
-    "en": "A friend dares you to call a random number and say something silly. He's already dialed the first digit on the landline."
+    "en": "A friend dares you to call a random number and say something silly. He's already dialed the first digit on the landline.",
+    "es": "Un amigo le reta a llamar a un número al azar y decir alguna tontería. Ya ha marcado el primer dígito en el teléfono fijo.",
+    "pt": "Um amigo desafia você a ligar para um número aleatório e dizer alguma bobagem. Ele já digitou o primeiro número no telefone fixo."
   },
   "Un copain à la dérive": {
-    "en": "A friend adrift"
+    "en": "A friend adrift",
+    "es": "Un amigo a la deriva",
+    "pt": "Um amigo à deriva"
   },
   "Un coup de blues qui dure": {
-    "en": "A bout of gloom that lasts"
+    "en": "A bout of gloom that lasts",
+    "es": "Un bajón anímico que dura",
+    "pt": "Uma tristeza que não passa"
   },
   "Un coup de chance vous rend la mise. Mais l'envie reste.": {
-    "en": "A stroke of luck returns your stake. But the urge remains."
+    "en": "A stroke of luck returns your stake. But the urge remains.",
+    "es": "Un golpe de suerte le devuelve lo apostado. Pero las ganas siguen ahí.",
+    "pt": "Um golpe de sorte devolve o valor apostado. Mas a vontade continua."
   },
   "Un coup de chaud vous met à plat deux jours.": {
-    "en": "A bout of heat exhaustion leaves you wiped out for two days."
+    "en": "A bout of heat exhaustion leaves you wiped out for two days.",
+    "es": "Un golpe de calor le deja agotado(a) durante dos días.",
+    "pt": "Uma insolação deixa você sem energia por dois dias."
   },
   "Un coup de ciseaux, une coupe plus moderne et une nouvelle assurance.": {
-    "en": "A snip of the scissors, a more modern haircut, and renewed confidence."
+    "en": "A snip of the scissors, a more modern haircut, and renewed confidence.",
+    "es": "Un tijeretazo, un corte más moderno y una nueva confianza en sí mismo(a).",
+    "pt": "Uma tesourada, um corte mais moderno e uma nova confiança."
   },
   "Un coup de jeune immédiat. Il faudra recommencer régulièrement, mais vous vous sentez mieux.": {
-    "en": "An instant refresh. You'll have to do it regularly, but you feel better."
+    "en": "An instant refresh. You'll have to do it regularly, but you feel better.",
+    "es": "Un rejuvenecimiento inmediato. Habrá que repetirlo con regularidad, pero se siente mejor.",
+    "pt": "Um rejuvenescimento imediato. Será preciso repetir regularmente, mas você se sente melhor."
   },
   "Un coup de neuf sans casse. Ce n'est pas la cuisine de vos rêves mais elle fait l'affaire.": {
-    "en": "A refresh without breaking anything. It's not your dream kitchen, but it does the job."
+    "en": "A refresh without breaking anything. It's not your dream kitchen, but it does the job.",
+    "es": "Un cambio sin romper nada. No es la cocina de sus sueños, pero cumple su función.",
+    "pt": "Uma renovação sem quebradeira. Não é a cozinha dos seus sonhos, mas serve bem."
   },
   "Un coup de pouce bienvenu sur le compte en banque.": {
-    "en": "A welcome boost to your bank account."
+    "en": "A welcome boost to your bank account.",
+    "es": "Un empujón bienvenido para su cuenta bancaria.",
+    "pt": "Uma ajuda bem-vinda na conta bancária."
   },
   "Un coup de pouce des parents": {
-    "en": "A helping hand from your parents"
+    "en": "A helping hand from your parents",
+    "es": "Una ayuda económica de sus padres",
+    "pt": "Uma ajuda financeira dos pais"
   }
 }
