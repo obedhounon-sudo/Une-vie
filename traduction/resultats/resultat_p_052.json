@@ -1,182 +1,302 @@
 {
   "Votre premier investissement s'apprécie doucement. Vous prenez goût au suivi des cours.": {
-    "en": "Your first investment slowly appreciates. You start enjoying tracking the markets."
+    "en": "Your first investment slowly appreciates. You start enjoying tracking the markets.",
+    "es": "Su primera inversión aumenta lentamente de valor. Empieza a disfrutar siguiendo las cotizaciones.",
+    "pt": "Seu primeiro investimento se valoriza lentamente. Você começa a gostar de acompanhar as cotações."
   },
   "Votre premier téléphone": {
-    "en": "Your first phone"
+    "en": "Your first phone",
+    "es": "Su primer teléfono",
+    "pt": "Seu primeiro telefone"
   },
   "Votre proche vous écoute sans juger. Cela ne règle pas tout, mais change beaucoup.": {
-    "en": "Your loved one listens without judging. It doesn't solve everything, but it changes a lot."
+    "en": "Your loved one listens without judging. It doesn't solve everything, but it changes a lot.",
+    "es": "Una persona cercana le escucha sin juzgar. No lo resuelve todo, pero cambia mucho.",
+    "pt": "Uma pessoa próxima escuta você sem julgar. Não resolve tudo, mas muda muita coisa."
   },
   "Votre proche y passe des journées conviviales. Vous respirez enfin, un peu coupable, mais soulagé(e).": {
-    "en": "Your loved one spends convivial days there. You finally breathe, a little guilty but relieved."
+    "en": "Your loved one spends convivial days there. You finally breathe, a little guilty but relieved.",
+    "es": "Su ser querido pasa allí días agradables. Por fin puede respirar, un poco culpable, pero aliviado(a).",
+    "pt": "Seu familiar passa dias agradáveis por lá. Você finalmente respira aliviado(a), um pouco culpado(a), mas tranquilo(a)."
   },
   "Votre projet de jeu de société tient dans un prototype. Une campagne de financement participatif pourrait payer la fabrication, à condition de convaincre des inconnus.": {
-    "en": "Your board game project fits into a prototype. A crowdfunding campaign could fund production, provided you can convince strangers."
+    "en": "Your board game project fits into a prototype. A crowdfunding campaign could fund production, provided you can convince strangers.",
+    "es": "Su proyecto de juego de mesa cabe en un prototipo. Una campaña de financiación colectiva podría pagar la fabricación, siempre que convenza a desconocidos.",
+    "pt": "Seu projeto de jogo de tabuleiro cabe em um protótipo. Uma campanha de financiamento coletivo poderia pagar a fabricação, desde que você convença desconhecidos."
   },
   "Votre promenade matinale reste un bon moment de calme.": {
-    "en": "Your morning walk remains a peaceful moment."
+    "en": "Your morning walk remains a peaceful moment.",
+    "es": "Su paseo matutino sigue siendo un momento de calma.",
+    "pt": "Sua caminhada matinal continua sendo um momento de tranquilidade."
   },
   "Votre proposition améliore le processus. La période d'essai est validée avec éloges.": {
-    "en": "Your proposal improves the process. Your trial period is approved with praise."
+    "en": "Your proposal improves the process. Your trial period is approved with praise.",
+    "es": "Su propuesta mejora el proceso. El periodo de prueba se valida con elogios.",
+    "pt": "Sua proposta melhora o processo. O período de experiência é aprovado com elogios."
   },
   "Votre présence redonne du courage à votre parent. Ces jours resteront précieux.": {
-    "en": "Your presence gives your parent renewed courage. These days will remain precious."
+    "en": "Your presence gives your parent renewed courage. These days will remain precious.",
+    "es": "Su presencia devuelve el ánimo a su padre o madre. Esos días serán valiosos.",
+    "pt": "Sua presença dá coragem ao seu pai ou à sua mãe. Esses dias serão preciosos."
   },
   "Votre qualité est remarquée.": {
-    "en": "Your quality is noticed."
+    "en": "Your quality is noticed.",
+    "es": "Su calidad llama la atención.",
+    "pt": "Sua qualidade é reconhecida."
   },
   "Votre refus déclenche des reproches des deux côtés. Vous vous sentez très seul(e).": {
-    "en": "Your refusal triggers reproaches from both sides. You feel very alone."
+    "en": "Your refusal triggers reproaches from both sides. You feel very alone.",
+    "es": "Su negativa provoca reproches de ambos lados. Se siente muy solo(a).",
+    "pt": "Sua recusa provoca críticas dos dois lados. Você se sente muito sozinho(a)."
   },
   "Votre regard sur le monde change : vous voyez désormais la lumière partout.": {
-    "en": "Your view of the world changes: you now see light everywhere."
+    "en": "Your view of the world changes: you now see light everywhere.",
+    "es": "Su visión del mundo cambia: ahora ve la luz en todas partes.",
+    "pt": "Seu olhar sobre o mundo muda: agora você vê luz em toda parte."
   },
   "Votre responsable a pris l'habitude de s'emporter devant l'équipe dès qu'un délai glisse. Personne n'ose rien dire, mais les épaules se voûtent.": {
-    "en": "Your manager has gotten into the habit of losing their temper in front of the team whenever a deadline slips. No one dares say anything, but shoulders are slumping."
+    "en": "Your manager has gotten into the habit of losing their temper in front of the team whenever a deadline slips. No one dares say anything, but shoulders are slumping.",
+    "es": "Su responsable se ha acostumbrado a estallar delante del equipo cada vez que se retrasa un plazo. Nadie se atreve a decir nada, pero todos agachan los hombros.",
+    "pt": "Seu responsável se acostumou a perder a calma diante da equipe sempre que um prazo atrasa. Ninguém ousa dizer nada, mas todos ficam cabisbaixos."
   },
   "Votre responsable consulte les chiffres, et la hausse est accordée en partie.": {
-    "en": "Your manager reviews the figures, and part of the raise is granted."
+    "en": "Your manager reviews the figures, and part of the raise is granted.",
+    "es": "Su responsable consulta las cifras y se concede parte del aumento.",
+    "pt": "Seu responsável consulta os números, e o aumento é concedido em parte."
   },
   "Votre responsable respecte votre limite et trouve une autre solution.": {
-    "en": "Your manager respects your boundary and finds another solution."
+    "en": "Your manager respects your boundary and finds another solution.",
+    "es": "Su responsable respeta su límite y encuentra otra solución.",
+    "pt": "Seu responsável respeita seu limite e encontra outra solução."
   },
   "Votre responsable vous convoque pour le bilan de l'année. Dans le formulaire, une case demande vos « souhaits d'évolution ». Vous avez une page de notes et un nœud dans l'estomac.": {
-    "en": "Your manager calls you in for the annual review. The form has a box asking about your “career aspirations.” You have a page of notes and a knot in your stomach."
+    "en": "Your manager calls you in for the annual review. The form has a box asking about your “career aspirations.” You have a page of notes and a knot in your stomach.",
+    "es": "Su responsable le convoca para la evaluación anual. En el formulario hay una casilla que pregunta por sus «aspiraciones profesionales». Tiene una página de notas y un nudo en el estómago.",
+    "pt": "Seu responsável convoca você para a avaliação anual. No formulário, um campo pergunta sobre seus «objetivos de carreira». Você tem uma página de anotações e um nó no estômago."
   },
   "Votre responsable vous demande de rester tard « juste cette semaine ». C'est la troisième fois ce mois-ci, et les remerciements restent verbaux.": {
-    "en": "Your manager asks you to stay late “just this week.” It's the third time this month, and the thanks remain verbal."
+    "en": "Your manager asks you to stay late “just this week.” It's the third time this month, and the thanks remain verbal.",
+    "es": "Su responsable le pide quedarse hasta tarde «solo esta semana». Es la tercera vez este mes y los agradecimientos siguen siendo verbales.",
+    "pt": "Seu responsável pede que você fique até mais tarde «só esta semana». É a terceira vez neste mês, e os agradecimentos continuam apenas verbais."
   },
   "Votre réaction blesse {p}, qui prend ses distances un moment.": {
-    "en": "Your reaction hurts {p}, who keeps their distance for a while."
+    "en": "Your reaction hurts {p}, who keeps their distance for a while.",
+    "es": "Su reacción hiere a {p}, que se distancia durante un tiempo.",
+    "pt": "Sua reação magoa {p}, que se afasta por um tempo."
   },
   "Votre récit précis aide à rendre justice.": {
-    "en": "Your precise account helps ensure justice."
+    "en": "Your precise account helps ensure justice.",
+    "es": "Su relato detallado ayuda a que se haga justicia.",
+    "pt": "Seu relato detalhado ajuda a fazer justiça."
   },
   "Votre sac disparaît pendant la nuit.": {
-    "en": "Your bag disappears during the night."
+    "en": "Your bag disappears during the night.",
+    "es": "Su bolso desaparece durante la noche.",
+    "pt": "Sua bolsa desaparece durante a noite."
   },
   "Votre sang-froid désamorce le pari. Le groupe vous respecte.": {
-    "en": "Your composure defuses the bet. The group respects you."
+    "en": "Your composure defuses the bet. The group respects you.",
+    "es": "Su sangre fría desactiva la apuesta. El grupo le respeta.",
+    "pt": "Sua calma desarma a aposta. O grupo respeita você."
   },
   "Votre secret est maintenant au fond du placard, glissé sous les chaussettes. La méfiance s'installe.": {
-    "en": "Your secret is now at the back of the closet, tucked under the socks. Distrust sets in."
+    "en": "Your secret is now at the back of the closet, tucked under the socks. Distrust sets in.",
+    "es": "Su secreto está ahora al fondo del armario, escondido bajo los calcetines. La desconfianza se instala.",
+    "pt": "Seu segredo está agora no fundo do armário, escondido sob as meias. A desconfiança se instala."
   },
   "Votre signalement permet de bloquer le site.": {
-    "en": "Your report allows the site to be blocked."
+    "en": "Your report allows the site to be blocked.",
+    "es": "Su denuncia permite bloquear el sitio.",
+    "pt": "Sua denúncia permite bloquear o site."
   },
   "Votre silence est mal interprété. Il faut une longue explication pour réparer.": {
-    "en": "Your silence is misinterpreted. A long explanation is needed to make things right."
+    "en": "Your silence is misinterpreted. A long explanation is needed to make things right.",
+    "es": "Su silencio se interpreta mal. Hace falta una larga explicación para reparar la situación.",
+    "pt": "Seu silêncio é mal interpretado. É necessária uma longa explicação para consertar a situação."
   },
   "Votre sincérité fait mouche. Vous réparez ça avec un dîner improvisé et des rires.": {
-    "en": "Your sincerity hits home. You make up for it with an improvised dinner and laughter."
+    "en": "Your sincerity hits home. You make up for it with an improvised dinner and laughter.",
+    "es": "Su sinceridad da en el clavo. Lo arregla con una cena improvisada y risas.",
+    "pt": "Sua sinceridade funciona. Você conserta as coisas com um jantar improvisado e risadas."
   },
   "Votre société attribue des actions gratuites à ses cadres, acquises dans quatre ans si vous restez. Un concurrent vous fait aussi les yeux doux.": {
-    "en": "Your company grants free shares to its executives, vesting in four years if you stay. A competitor is also courting you."
+    "en": "Your company grants free shares to its executives, vesting in four years if you stay. A competitor is also courting you.",
+    "es": "Su empresa concede acciones gratuitas a sus directivos, que se consolidarán dentro de cuatro años si permanecen. Un competidor también le muestra interés.",
+    "pt": "Sua empresa concede ações gratuitas aos executivos, que serão adquiridas em quatro anos se você permanecer. Um concorrente também demonstra interesse."
   },
   "Votre soutenance est très bonne, mais un point du mémoire a fâché un membre du jury. La note finale se joue à peu de chose.": {
-    "en": "Your thesis defense is very good, but one point in the dissertation upset a jury member. The final grade comes down to a narrow margin."
+    "en": "Your thesis defense is very good, but one point in the dissertation upset a jury member. The final grade comes down to a narrow margin.",
+    "es": "Su defensa es muy buena, pero un punto de la memoria ha molestado a un miembro del tribunal. La nota final se decide por muy poco.",
+    "pt": "Sua defesa é muito boa, mas um ponto do trabalho desagradou a um membro da banca. A nota final é decidida por pouco."
   },
   "Votre soutien pèse : il est embauché et devient un allié fidèle.": {
-    "en": "Your support makes a difference: they're hired and become a loyal ally."
+    "en": "Your support makes a difference: they're hired and become a loyal ally.",
+    "es": "Su apoyo cuenta: contratan a esa persona y se convierte en un aliado fiel.",
+    "pt": "Seu apoio faz diferença: a pessoa é contratada e se torna uma aliada fiel."
   },
   "Votre tarte disparaît en dix minutes, et on vous réclame la recette.": {
-    "en": "Your tart disappears in ten minutes, and people ask you for the recipe."
+    "en": "Your tart disappears in ten minutes, and people ask you for the recipe.",
+    "es": "Su tarta desaparece en diez minutos y le piden la receta.",
+    "pt": "Sua torta desaparece em dez minutos, e pedem a receita."
   },
   "Votre ton posé désarme une bonne partie du mur de critiques.": {
-    "en": "Your calm tone disarms much of the wall of criticism."
+    "en": "Your calm tone disarms much of the wall of criticism.",
+    "es": "Su tono sereno desarma buena parte del muro de críticas.",
+    "pt": "Seu tom calmo desarma boa parte da onda de críticas."
   },
   "Votre traitement habituel est en rupture dans toutes les pharmacies. Le pharmacien propose un équivalent, mais vous hésitez : et si ça ne convenait pas ?": {
-    "en": "Your usual medication is out of stock at every pharmacy. The pharmacist suggests an equivalent, but you hesitate: what if it doesn't suit you?"
+    "en": "Your usual medication is out of stock at every pharmacy. The pharmacist suggests an equivalent, but you hesitate: what if it doesn't suit you?",
+    "es": "Su tratamiento habitual está agotado en todas las farmacias. El farmacéutico propone un equivalente, pero duda: ¿y si no le sienta bien?",
+    "pt": "Seu tratamento habitual está em falta em todas as farmácias. O farmacêutico propõe um equivalente, mas você hesita: e se não funcionar para você?"
   },
   "Votre tuteur de stage vous confie les tâches ingrates, vous ignore en réunion et s'attribue ce que vous avez fait. Il reste deux mois, et c'est lui qui rédigera l'évaluation.": {
-    "en": "Your internship supervisor assigns you the unpleasant tasks, ignores you in meetings, and takes credit for your work. Two months remain, and they will write your evaluation."
+    "en": "Your internship supervisor assigns you the unpleasant tasks, ignores you in meetings, and takes credit for your work. Two months remain, and they will write your evaluation.",
+    "es": "Su tutor de prácticas le asigna las tareas ingratas, le ignora en las reuniones y se atribuye su trabajo. Quedan dos meses y él redactará la evaluación.",
+    "pt": "Seu orientador de estágio passa as tarefas desagradáveis para você, ignora você nas reuniões e leva o crédito pelo seu trabalho. Restam dois meses, e ele fará a avaliação."
   },
   "Votre tuteur est surpris, il se met à vous respecter. Quel soulagement.": {
-    "en": "Your supervisor is surprised and starts respecting you. What a relief."
+    "en": "Your supervisor is surprised and starts respecting you. What a relief.",
+    "es": "Su tutor se sorprende y empieza a respetarle. ¡Qué alivio!",
+    "pt": "Seu orientador fica surpreso e começa a respeitar você. Que alívio!"
   },
   "Votre version est démentie. Vous risquez des ennuis.": {
-    "en": "Your version is contradicted. You could get into trouble."
+    "en": "Your version is contradicted. You could get into trouble.",
+    "es": "Su versión queda desmentida. Se arriesga a tener problemas.",
+    "pt": "Sua versão é desmentida. Você corre o risco de ter problemas."
   },
   "Votre virement du loyer est retardé de dix jours, et l'agence envoie un rappel sévère. Votre salaire ou votre aide n'arrive que dans une semaine.": {
-    "en": "Your rent transfer is delayed by ten days, and the agency sends a stern reminder. Your salary or aid won't arrive for another week."
+    "en": "Your rent transfer is delayed by ten days, and the agency sends a stern reminder. Your salary or aid won't arrive for another week.",
+    "es": "Su transferencia del alquiler se retrasa diez días y la agencia envía un recordatorio severo. Su sueldo o ayuda no llegará hasta dentro de una semana.",
+    "pt": "Sua transferência do aluguel atrasa dez dias, e a imobiliária envia uma cobrança severa. Seu salário ou auxílio só chega daqui a uma semana."
   },
   "Votre visage se couvre de boutons juste avant une fête importante. Au miroir, vous ne voyez plus que ça. Une camarade vous glisse des conseils contradictoires.": {
-    "en": "Your face breaks out just before an important party. In the mirror, that's all you see. A classmate gives you contradictory advice."
+    "en": "Your face breaks out just before an important party. In the mirror, that's all you see. A classmate gives you contradictory advice.",
+    "es": "Su rostro se llena de granos justo antes de una fiesta importante. Frente al espejo, no ve otra cosa. Una compañera le da consejos contradictorios.",
+    "pt": "Seu rosto fica cheio de espinhas pouco antes de uma festa importante. Diante do espelho, você só consegue vê-las. Uma colega dá conselhos contraditórios."
   },
   "Votre voisin refuse et campe sur ses positions.": {
-    "en": "Your neighbor refuses and stands their ground."
+    "en": "Your neighbor refuses and stands their ground.",
+    "es": "Su vecino se niega y mantiene su postura.",
+    "pt": "Seu vizinho recusa e mantém sua posição."
   },
   "Votre voisin vous assigne devant le tribunal à cause d'une haie qui déborde de dix centimètres. Les avocats coûtent plus cher que la haie.": {
-    "en": "Your neighbor takes you to court over a hedge that protrudes ten centimeters. The lawyers cost more than the hedge."
+    "en": "Your neighbor takes you to court over a hedge that protrudes ten centimeters. The lawyers cost more than the hedge.",
+    "es": "Su vecino le lleva ante los tribunales por un seto que sobresale diez centímetros. Los abogados cuestan más que el seto.",
+    "pt": "Seu vizinho processa você por causa de uma cerca viva que ultrapassa dez centímetros. Os advogados custam mais caro do que a cerca."
   },
   "Votre voix tranche. Les plus grands reculent, et la victime vous regarde comme un sauveur.": {
-    "en": "Your voice cuts through. The older kids back off, and the victim looks at you like a savior."
+    "en": "Your voice cuts through. The older kids back off, and the victim looks at you like a savior.",
+    "es": "Su voz es firme. Los mayores retroceden y la víctima le mira como a un salvador.",
+    "pt": "Sua voz é firme. Os mais velhos recuam, e a vítima olha para você como se fosse um salvador."
   },
   "Votre voix tremble mais les anecdotes font sourire l'assemblée. Vous vous sentez un peu soulagé(e).": {
-    "en": "Your voice trembles, but the anecdotes make the audience smile. You feel a little relieved."
+    "en": "Your voice trembles, but the anecdotes make the audience smile. You feel a little relieved.",
+    "es": "Su voz tiembla, pero las anécdotas hacen sonreír al público. Se siente un poco aliviado(a).",
+    "pt": "Sua voz treme, mas as histórias fazem o público sorrir. Você se sente um pouco aliviado(a)."
   },
   "Votre élégance est remarquée, et un autre poste s'ouvre.": {
-    "en": "Your elegance is noticed, and another position opens up."
+    "en": "Your elegance is noticed, and another position opens up.",
+    "es": "Su elegancia llama la atención y se abre otro puesto.",
+    "pt": "Sua elegância chama a atenção, e surge outra vaga."
   },
   "Votre équipe arrive la première à la dernière balise. La maîtresse vous félicite.": {
-    "en": "Your team reaches the final checkpoint first. The teacher congratulates you."
+    "en": "Your team reaches the final checkpoint first. The teacher congratulates you.",
+    "es": "Su equipo llega primero a la última baliza. La maestra les felicita.",
+    "pt": "Sua equipe chega primeiro à última baliza. A professora parabeniza vocês."
   },
   "Votre équipe comprend, un peu déçue.": {
-    "en": "Your team understands, a little disappointed."
+    "en": "Your team understands, a little disappointed.",
+    "es": "Su equipo lo entiende, aunque está un poco decepcionado.",
+    "pt": "Sua equipe entende, embora esteja um pouco decepcionada."
   },
   "Votre équipe de jeu en ligne s'inscrit à un tournoi avec cagnotte. Les entraînements prennent trois soirs par semaine, et l'équipe compte sur vous.": {
-    "en": "Your online gaming team enters a tournament with a prize pool. Training takes three evenings a week, and the team is counting on you."
+    "en": "Your online gaming team enters a tournament with a prize pool. Training takes three evenings a week, and the team is counting on you.",
+    "es": "Su equipo de juego en línea se inscribe en un torneo con premio. Los entrenamientos ocupan tres noches por semana y el equipo cuenta con usted.",
+    "pt": "Sua equipe de jogo on-line se inscreve em um torneio com prêmio em dinheiro. Os treinos ocupam três noites por semana, e a equipe conta com você."
   },
   "Votre équipe est félicitée pour de très bons résultats. La direction vous remet une enveloppe et propose un choix de récompense.": {
-    "en": "Your team is praised for excellent results. Management gives you an envelope and offers a choice of reward."
+    "en": "Your team is praised for excellent results. Management gives you an envelope and offers a choice of reward.",
+    "es": "Su equipo recibe felicitaciones por sus excelentes resultados. La dirección le entrega un sobre y le propone elegir una recompensa.",
+    "pt": "Sua equipe recebe elogios pelos ótimos resultados. A direção entrega um envelope e oferece a escolha de uma recompensa."
   },
   "Vous accélérez le pas, le cœur serré. Cette image vous suit toute la soirée.": {
-    "en": "You quicken your pace, your heart tight. This image stays with you all evening."
+    "en": "You quicken your pace, your heart tight. This image stays with you all evening.",
+    "es": "Acelera el paso con el corazón encogido. Esa imagen le acompaña toda la noche.",
+    "pt": "Você acelera o passo, com o coração apertado. Essa imagem acompanha você a noite inteira."
   },
   "Vous achetez au sommet. L'addition tombe vite.": {
-    "en": "You buy at the peak. The bill comes quickly."
+    "en": "You buy at the peak. The bill comes quickly.",
+    "es": "Compra en el punto más alto. La pérdida llega rápidamente.",
+    "pt": "Você compra no topo. A perda aparece rapidamente."
   },
   "Vous achetez la console pour 50 euros, un peu rafistolée mais fonctionnelle.": {
-    "en": "You buy the console for 50 euros, a little patched up but functional."
+    "en": "You buy the console for 50 euros, a little patched up but functional.",
+    "es": "Compra la consola por 50 euros: está algo reparada, pero funciona.",
+    "pt": "Você compra o console por 50 euros, um pouco remendado, mas funcionando."
   },
   "Vous achetez trop tôt : la baisse continue.": {
-    "en": "You buy too early: the decline continues."
+    "en": "You buy too early: the decline continues.",
+    "es": "Compra demasiado pronto: la caída continúa.",
+    "pt": "Você compra cedo demais: a queda continua."
   },
   "Vous achetez un seul jeton et gardez le reste. Une sagesse peu commune à cet âge.": {
-    "en": "You buy just one token and keep the rest. Uncommon wisdom at your age."
+    "en": "You buy just one token and keep the rest. Uncommon wisdom at your age.",
+    "es": "Compra una sola ficha y guarda el resto. Una sensatez poco común a esa edad.",
+    "pt": "Você compra apenas uma ficha e guarda o restante. Uma sabedoria incomum nessa idade."
   },
   "Vous achetez une pochette surprise de fossiles avec vos économies.": {
-    "en": "You buy a surprise fossil pouch with your savings."
+    "en": "You buy a surprise fossil pouch with your savings.",
+    "es": "Compra un sobre sorpresa de fósiles con sus ahorros.",
+    "pt": "Você compra um pacote surpresa de fósseis com suas economias."
   },
   "Vous aggravez la blessure : l'arrêt s'allonge.": {
-    "en": "You worsen the injury: your leave is extended."
+    "en": "You worsen the injury: your leave is extended.",
+    "es": "Empeora la lesión: la baja se prolonga.",
+    "pt": "Você agrava a lesão: o afastamento é prolongado."
   },
   "Vous aidez à désamorcer, mais vous perdez la neutralité de l'équipe.": {
-    "en": "You help defuse the situation, but you lose the team's neutrality."
+    "en": "You help defuse the situation, but you lose the team's neutrality.",
+    "es": "Ayuda a calmar la situación, pero pierde la neutralidad del equipo.",
+    "pt": "Você ajuda a acalmar a situação, mas perde a neutralidade da equipe."
   },
   "Vous aidez à ranger, à accueillir, à tenir. Vos amis vous en sont reconnaissants.": {
-    "en": "You help tidy up, welcome people, and keep things going. Your friends are grateful."
+    "en": "You help tidy up, welcome people, and keep things going. Your friends are grateful.",
+    "es": "Ayuda a ordenar, recibir a la gente y mantener todo en marcha. Sus amigos se lo agradecen.",
+    "pt": "Você ajuda a arrumar, receber as pessoas e manter tudo funcionando. Seus amigos agradecem."
   },
   "Vous aidez à régler une urgence et à trouver une solution. On vous en sera longtemps reconnaissant.": {
-    "en": "You help handle an emergency and find a solution. You'll be thanked for a long time."
+    "en": "You help handle an emergency and find a solution. You'll be thanked for a long time.",
+    "es": "Ayuda a resolver una urgencia y a encontrar una solución. Se lo agradecerán durante mucho tiempo.",
+    "pt": "Você ajuda a resolver uma emergência e encontrar uma solução. As pessoas serão gratas por muito tempo."
   },
   "Vous aimez quelqu'un qui étudie dans une autre ville. Les trains sont chers, les appels vidéo se ressemblent, et les week-ends partagés sont tout ce qui vous tient.": {
-    "en": "You love someone studying in another city. Trains are expensive, video calls feel repetitive, and shared weekends are all that keeps you going."
+    "en": "You love someone studying in another city. Trains are expensive, video calls feel repetitive, and shared weekends are all that keeps you going.",
+    "es": "Quiere a alguien que estudia en otra ciudad. Los trenes son caros, las videollamadas se parecen todas y los fines de semana juntos son lo único que les sostiene.",
+    "pt": "Você ama alguém que estuda em outra cidade. Os trens são caros, as chamadas de vídeo são sempre iguais, e os fins de semana juntos são tudo o que mantém vocês unidos."
   },
   "Vous apprenez beaucoup, et gagnez enfin votre argent. Les journées sont longues mais fructueuses.": {
-    "en": "You learn a lot and finally earn your own money. The days are long but rewarding."
+    "en": "You learn a lot and finally earn your own money. The days are long but rewarding.",
+    "es": "Aprende mucho y por fin gana su propio dinero. Los días son largos, pero productivos.",
+    "pt": "Você aprende muito e finalmente ganha seu próprio dinheiro. Os dias são longos, mas produtivos."
   },
   "Vous apprenez beaucoup, on vous traite comme un grand.": {
-    "en": "You learn a lot; they treat you like a grown-up."
+    "en": "You learn a lot; they treat you like a grown-up.",
+    "es": "Aprende mucho y le tratan como a una persona adulta.",
+    "pt": "Você aprende muito, e tratam você como adulto(a)."
   },
   "Vous apprenez mais la dictée suivante reste difficile. Le chemin est long.": {
-    "en": "You learn, but the next dictation is still difficult. It's a long road."
+    "en": "You learn, but the next dictation is still difficult. It's a long road.",
+    "es": "Aprende, pero el siguiente dictado sigue siendo difícil. El camino es largo.",
+    "pt": "Você aprende, mas o próximo ditado continua difícil. O caminho é longo."
   },
   "Vous apprenez qu'il a été hospitalisé, et vous regrettez.": {
-    "en": "You learn that he was hospitalized, and you regret it."
+    "en": "You learn that he was hospitalized, and you regret it.",
+    "es": "Se entera de que ha sido hospitalizado y se arrepiente.",
+    "pt": "Você fica sabendo que a pessoa foi hospitalizada e se arrepende."
   },
   "Vous apprenez à connaître vos collègues autrement, et votre énergie est remarquée.": {
-    "en": "You get to know your colleagues differently, and your energy is noticed."
+    "en": "You get to know your colleagues differently, and your energy is noticed.",
+    "es": "Aprende a conocer a sus compañeros de otra manera y su energía llama la atención.",
+    "pt": "Você passa a conhecer melhor seus colegas, e sua energia é reconhecida."
   }
 }
