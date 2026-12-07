@@ -1,182 +1,302 @@
 {
   "Vous regardez le vote d'un air détaché. Le résultat est le même sans vous.": {
-    "en": "You watch the vote with a detached look. The result is the same without you."
+    "en": "You watch the vote with a detached look. The result is the same without you.",
+    "es": "Observa la votación con indiferencia. El resultado es el mismo sin usted.",
+    "pt": "Você acompanha a votação com ar indiferente. O resultado é o mesmo sem você."
   },
   "Vous regrettez d'avoir précipité les choses, et cela vous pèse un temps.": {
-    "en": "You regret rushing things, and it weighs on you for a while."
+    "en": "You regret rushing things, and it weighs on you for a while.",
+    "es": "Se arrepiente de haber precipitado las cosas y eso le pesa durante un tiempo.",
+    "pt": "Você se arrepende de ter apressado as coisas, e isso pesa por algum tempo."
   },
   "Vous regrettez votre maison, vos meubles, vos habitudes. L'adaptation est difficile.": {
-    "en": "You miss your house, furniture, and habits. Adjusting is difficult."
+    "en": "You miss your house, furniture, and habits. Adjusting is difficult.",
+    "es": "Echa de menos su casa, sus muebles y sus costumbres. La adaptación es difícil.",
+    "pt": "Você sente falta da sua casa, dos móveis e dos hábitos. A adaptação é difícil."
   },
   "Vous rejouez toute l'après-midi, la partie finit par tourner en votre faveur.": {
-    "en": "You play again all afternoon, and the game eventually turns in your favor."
+    "en": "You play again all afternoon, and the game eventually turns in your favor.",
+    "es": "Vuelve a jugar toda la tarde y al final la partida se inclina a su favor.",
+    "pt": "Você joga novamente a tarde inteira, e a partida acaba ficando a seu favor."
   },
   "Vous relevez des défis, formez les jeunes et gardez votre poste. Vous êtes respecté(e).": {
-    "en": "You take on challenges, train younger people, and keep your position. You're respected."
+    "en": "You take on challenges, train younger people, and keep your position. You're respected.",
+    "es": "Supera retos, forma a los jóvenes y conserva su puesto. Le respetan.",
+    "pt": "Você supera desafios, treina os jovens e mantém seu cargo. É respeitado(a)."
   },
   "Vous remerciez, vous plaisantez, vous émouvez. La tablée se lève et vous applaudit.": {
-    "en": "You thank them, joke, and get emotional. The table stands up and applauds you."
+    "en": "You thank them, joke, and get emotional. The table stands up and applauds you.",
+    "es": "Da las gracias, bromea y emociona. Todos se levantan de la mesa y le aplauden.",
+    "pt": "Você agradece, brinca e emociona. Todos se levantam da mesa e aplaudem você."
   },
   "Vous remontez vos notes et gagnez les félicitations. Un vrai sentiment de contrôle.": {
-    "en": "You improve your grades and earn congratulations. A real sense of control."
+    "en": "You improve your grades and earn congratulations. A real sense of control.",
+    "es": "Mejora sus notas y recibe felicitaciones. Una verdadera sensación de control.",
+    "pt": "Você melhora suas notas e recebe elogios. Uma verdadeira sensação de controle."
   },
   "Vous remportez le marché : trois ans de visibilité.": {
-    "en": "You win the contract: three years of visibility."
+    "en": "You win the contract: three years of visibility.",
+    "es": "Gana el contrato: tres años de visibilidad.",
+    "pt": "Você conquista o contrato: três anos de visibilidade."
   },
   "Vous remportez le trophée au tir à la dernière boule.": {
-    "en": "You win the trophy with a shot on the last ball."
+    "en": "You win the trophy with a shot on the last ball.",
+    "es": "Gana el trofeo con el último lanzamiento.",
+    "pt": "Você conquista o troféu com o último arremesso."
   },
   "Vous rencontrez des dizaines de personnes, vous voyez trois concerts, vous dormez peu. Un excellent souvenir.": {
-    "en": "You meet dozens of people, see three concerts, and sleep little. A great memory."
+    "en": "You meet dozens of people, see three concerts, and sleep little. A great memory.",
+    "es": "Conoce a decenas de personas, ve tres conciertos y duerme poco. Un recuerdo excelente.",
+    "pt": "Você conhece dezenas de pessoas, assiste a três shows e dorme pouco. Uma lembrança excelente."
   },
   "Vous rencontrez des gens du monde entier, rapportez des numéros et un enthousiasme neuf.": {
-    "en": "You meet people from all over the world, bring back phone numbers and fresh enthusiasm."
+    "en": "You meet people from all over the world, bring back phone numbers and fresh enthusiasm.",
+    "es": "Conoce a personas de todo el mundo, intercambia números y vuelve con un entusiasmo renovado.",
+    "pt": "Você conhece pessoas do mundo inteiro, troca contatos e volta com um entusiasmo renovado."
   },
   "Vous rendez un travail solide, les yeux rouges. Le sentiment d'accomplissement est total.": {
-    "en": "You submit solid work, eyes red. The sense of accomplishment is complete."
+    "en": "You submit solid work, eyes red. The sense of accomplishment is complete.",
+    "es": "Entrega un trabajo sólido, con los ojos rojos. La sensación de haberlo conseguido es total.",
+    "pt": "Você entrega um trabalho sólido, com os olhos vermelhos. A sensação de realização é total."
   },
   "Vous rendez une copie incomplète mais honnête. La note est moyenne, et vous êtes en paix.": {
-    "en": "You submit an incomplete but honest paper. The grade is average, and you're at peace."
+    "en": "You submit an incomplete but honest paper. The grade is average, and you're at peace.",
+    "es": "Entrega un examen incompleto pero honesto. La nota es media y usted está en paz.",
+    "pt": "Você entrega uma prova incompleta, mas honesta. A nota é mediana, e você fica em paz."
   },
   "Vous rentrez les doigts pleins de couleurs et la tête pleine d'images.": {
-    "en": "You return with colorful fingers and a head full of images."
+    "en": "You return with colorful fingers and a head full of images.",
+    "es": "Vuelve con los dedos llenos de colores y la cabeza llena de imágenes.",
+    "pt": "Você volta com os dedos cheios de cores e a cabeça cheia de imagens."
   },
   "Vous rentrez seul(e), un peu songeur(se). La porte était pourtant entrouverte.": {
-    "en": "You return alone, a little thoughtful. The door had been left ajar, after all."
+    "en": "You return alone, a little thoughtful. The door had been left ajar, after all.",
+    "es": "Vuelve solo(a), algo pensativo(a). La puerta estaba entreabierta.",
+    "pt": "Você volta sozinho(a), um pouco pensativo(a). A porta estava entreaberta."
   },
   "Vous rentrez, le ventre noué. Au matin, vous apprenez qu'il a passé la nuit à l'hôpital.": {
-    "en": "You return with a knot in your stomach. In the morning, you learn he spent the night in the hospital."
+    "en": "You return with a knot in your stomach. In the morning, you learn he spent the night in the hospital.",
+    "es": "Vuelve a casa con el estómago encogido. Por la mañana se entera de que pasó la noche en el hospital.",
+    "pt": "Você volta para casa com o estômago apertado. Pela manhã, descobre que a pessoa passou a noite no hospital."
   },
   "Vous renversez le sucre, mais elle en rit pour deux.": {
-    "en": "You spill the sugar, but she laughs for both of you."
+    "en": "You spill the sugar, but she laughs for both of you.",
+    "es": "Derrama el azúcar, pero ella se ríe por los dos.",
+    "pt": "Você derrama o açúcar, mas ela ri pelos dois."
   },
   "Vous repartez avec des vêtements neufs et une anecdote.": {
-    "en": "You leave with new clothes and an anecdote."
+    "en": "You leave with new clothes and an anecdote.",
+    "es": "Se marcha con ropa nueva y una anécdota.",
+    "pt": "Você sai com roupas novas e uma história para contar."
   },
   "Vous repartez avec la cagnotte !": {
-    "en": "You leave with the prize pool!"
+    "en": "You leave with the prize pool!",
+    "es": "¡Se marcha con el bote!",
+    "pt": "Você sai com o prêmio!"
   },
   "Vous repartez vite, la gorge nouée. Vous n'avez pas su dire adieu.": {
-    "en": "You leave quickly, your throat tight. You couldn't say goodbye."
+    "en": "You leave quickly, your throat tight. You couldn't say goodbye.",
+    "es": "Se marcha rápidamente, con un nudo en la garganta. No supo despedirse.",
+    "pt": "Você vai embora rapidamente, com um nó na garganta. Não conseguiu dizer adeus."
   },
   "Vous repoussez l'échéance. Votre notaire hausse un sourcil mais n'insiste pas.": {
-    "en": "You postpone the deadline. Your notary raises an eyebrow but doesn't insist."
+    "en": "You postpone the deadline. Your notary raises an eyebrow but doesn't insist.",
+    "es": "Pospone el plazo. Su notario arquea una ceja, pero no insiste.",
+    "pt": "Você adia o prazo. Seu tabelião ergue uma sobrancelha, mas não insiste."
   },
   "Vous reprenez la main sur vos journées, et quelques collègues vous imitent.": {
-    "en": "You take control of your days again, and a few colleagues follow your example."
+    "en": "You take control of your days again, and a few colleagues follow your example.",
+    "es": "Recupera el control de sus días y algunos compañeros le imitan.",
+    "pt": "Você retoma o controle dos seus dias, e alguns colegas seguem seu exemplo."
   },
   "Vous reprenez la main, tout est verrouillé et renouvelé.": {
-    "en": "You take control again; everything is locked down and renewed."
+    "en": "You take control again; everything is locked down and renewed.",
+    "es": "Recupera el control; todo queda bloqueado y renovado.",
+    "pt": "Você retoma o controle; tudo fica bloqueado e renovado."
   },
   "Vous reprenez les cours en mieux préparé(e). Cette fois, vous validez.": {
-    "en": "You resume classes better prepared. This time, you pass."
+    "en": "You resume classes better prepared. This time, you pass.",
+    "es": "Retoma las clases mejor preparado(a). Esta vez aprueba.",
+    "pt": "Você retoma as aulas mais bem preparado(a). Desta vez, consegue aprovação."
   },
   "Vous reprenez vos soirées. Le sport vous manque, mais pas les cris.": {
-    "en": "You reclaim your evenings. You miss the sport, but not the shouting."
+    "en": "You reclaim your evenings. You miss the sport, but not the shouting.",
+    "es": "Recupera sus tardes. Echa de menos el deporte, pero no los gritos.",
+    "pt": "Você recupera suas noites. Sente falta do esporte, mas não dos gritos."
   },
   "Vous reprenez, un peu mal à l'aise face aux collègues restés mobilisés.": {
-    "en": "You return, a little uneasy around colleagues who stayed involved."
+    "en": "You return, a little uneasy around colleagues who stayed involved.",
+    "es": "Retoma la actividad, algo incómodo(a) frente a los compañeros que siguieron movilizados.",
+    "pt": "Você retoma, um pouco desconfortável diante dos colegas que continuaram mobilizados."
   },
   "Vous respirez : votre corps n'a pas besoin de comptable.": {
-    "en": "You breathe: your body doesn't need an accountant."
+    "en": "You breathe: your body doesn't need an accountant.",
+    "es": "Respira: su cuerpo no necesita un contable.",
+    "pt": "Você respira aliviado(a): seu corpo não precisa de contador."
   },
   "Vous respirez, vous laissez couler. La confiance se choisit aussi.": {
-    "en": "You breathe, let things flow. Trust is also a choice."
+    "en": "You breathe, let things flow. Trust is also a choice.",
+    "es": "Respira y deja que las cosas sigan su curso. La confianza también es una elección.",
+    "pt": "Você respira e deixa as coisas acontecerem. A confiança também é uma escolha."
   },
   "Vous ressortez ému(e), avec le sentiment d'avoir touché quelque chose d'essentiel.": {
-    "en": "You leave moved, feeling you've touched something essential."
+    "en": "You leave moved, feeling you've touched something essential.",
+    "es": "Sale emocionado(a), con la sensación de haber tocado algo esencial.",
+    "pt": "Você sai emocionado(a), com a sensação de ter tocado em algo essencial."
   },
   "Vous restez chez vos parents quelque temps de plus, et sans regret immédiat.": {
-    "en": "You stay with your parents a little longer, without immediate regret."
+    "en": "You stay with your parents a little longer, without immediate regret.",
+    "es": "Se queda un tiempo más en casa de sus padres, sin arrepentirse de inmediato.",
+    "pt": "Você fica mais algum tempo na casa dos seus pais, sem arrependimento imediato."
   },
   "Vous restez chez vous, avec un doute : aurait-ce été bien ?": {
-    "en": "You stay home, wondering: would it have been nice?"
+    "en": "You stay home, wondering: would it have been nice?",
+    "es": "Se queda en casa con una duda: ¿habría sido buena idea?",
+    "pt": "Você fica em casa, com uma dúvida: teria sido bom?"
   },
   "Vous restez dans votre routine, sans malveillance ni élan. La distance s'installe.": {
-    "en": "You stay in your routine, without malice or enthusiasm. Distance sets in."
+    "en": "You stay in your routine, without malice or enthusiasm. Distance sets in.",
+    "es": "Sigue con su rutina, sin mala intención ni entusiasmo. La distancia se instala.",
+    "pt": "Você continua na rotina, sem maldade nem entusiasmo. A distância se instala."
   },
   "Vous restez fidèle à vos pots de basilic sur le balcon.": {
-    "en": "You stay loyal to your basil pots on the balcony."
+    "en": "You stay loyal to your basil pots on the balcony.",
+    "es": "Sigue fiel a sus macetas de albahaca en el balcón.",
+    "pt": "Você continua fiel aos seus vasos de manjericão na varanda."
   },
   "Vous restez indispensable, mais l'ambiance en pâtit, et vous en êtes un peu honteux.": {
-    "en": "You remain indispensable, but the atmosphere suffers, and you're a little ashamed."
+    "en": "You remain indispensable, but the atmosphere suffers, and you're a little ashamed.",
+    "es": "Sigue siendo indispensable, pero el ambiente se resiente y le da un poco de vergüenza.",
+    "pt": "Você continua indispensável, mas o clima sofre, e você sente um pouco de vergonha."
   },
   "Vous restez sur le bord avec une serviette. Le sujet reviendra, c'est certain.": {
-    "en": "You stay on the sidelines with a towel. The topic will come up again, that's certain."
+    "en": "You stay on the sidelines with a towel. The topic will come up again, that's certain.",
+    "es": "Se queda al borde con una toalla. El tema volverá, seguro.",
+    "pt": "Você fica de lado com uma toalha. O assunto voltará, com certeza."
   },
   "Vous restez à l'écart, un peu timide.": {
-    "en": "You keep your distance, a little shy."
+    "en": "You keep your distance, a little shy.",
+    "es": "Se mantiene al margen, algo tímido(a).",
+    "pt": "Você fica afastado(a), um pouco tímido(a)."
   },
   "Vous restez à ses côtés, il récupère peu à peu. Vous avez eu très peur.": {
-    "en": "You stay by their side; they gradually recover. You were very frightened."
+    "en": "You stay by their side; they gradually recover. You were very frightened.",
+    "es": "Se queda a su lado y poco a poco se recupera. Ha pasado mucho miedo.",
+    "pt": "Você permanece ao lado da pessoa, que se recupera aos poucos. Você ficou com muito medo."
   },
   "Vous restez, rassuré(e), et un petit regret vous accompagnera longtemps.": {
-    "en": "You stay, reassured, and a small regret will accompany you for a long time."
+    "en": "You stay, reassured, and a small regret will accompany you for a long time.",
+    "es": "Se queda, tranquilizado(a), y un pequeño arrepentimiento le acompañará mucho tiempo.",
+    "pt": "Você fica, tranquilizado(a), e um pequeno arrependimento vai acompanhar você por muito tempo."
   },
   "Vous retirez vos 300 € et un peu d'intérêts. Prudence payante.": {
-    "en": "You withdraw your €300 and a little interest. Caution pays off."
+    "en": "You withdraw your €300 and a little interest. Caution pays off.",
+    "es": "Retira sus 300 € y algunos intereses. La prudencia da sus frutos.",
+    "pt": "Você retira seus 300 € e alguns juros. A prudência valeu a pena."
   },
   "Vous retrouvez de la souplesse et des habitués sympathiques.": {
-    "en": "You regain flexibility and friendly regulars."
+    "en": "You regain flexibility and friendly regulars.",
+    "es": "Recupera flexibilidad y clientes habituales agradables.",
+    "pt": "Você recupera a flexibilidade e clientes habituais simpáticos."
   },
   "Vous retrouvez de la souplesse et un groupe d'amis.": {
-    "en": "You regain flexibility and a group of friends."
+    "en": "You regain flexibility and a group of friends.",
+    "es": "Recupera flexibilidad y un grupo de amigos.",
+    "pt": "Você recupera a flexibilidade e um grupo de amigos."
   },
   "Vous retrouvez la phrase dans une vieille boîte à chaussures. Quel soulagement !": {
-    "en": "You find the phrase in an old shoebox. What a relief!"
+    "en": "You find the phrase in an old shoebox. What a relief!",
+    "es": "Encuentra la frase en una vieja caja de zapatos. ¡Qué alivio!",
+    "pt": "Você encontra a frase em uma velha caixa de sapatos. Que alívio!"
   },
   "Vous retrouvez un poste en quelques mois.": {
-    "en": "You find a position within a few months."
+    "en": "You find a position within a few months.",
+    "es": "Encuentra un puesto en unos meses.",
+    "pt": "Você encontra um cargo em alguns meses."
   },
   "Vous retrouvez votre rythme et votre fierté.": {
-    "en": "You regain your rhythm and pride."
+    "en": "You regain your rhythm and pride.",
+    "es": "Recupera su ritmo y su orgullo.",
+    "pt": "Você recupera seu ritmo e seu orgulho."
   },
   "Vous revenez avec une langue de plus et une assurance neuve.": {
-    "en": "You return with another language and newfound confidence."
+    "en": "You return with another language and newfound confidence.",
+    "es": "Vuelve con un idioma más y una confianza renovada.",
+    "pt": "Você volta com mais um idioma e uma nova confiança."
   },
   "Vous revenez en cow-boy, pas très inspiré(e), mais plus à l'aise.": {
-    "en": "You come back as a cowboy, not very inspired, but more comfortable."
+    "en": "You come back as a cowboy, not very inspired, but more comfortable.",
+    "es": "Vuelve vestido(a) de vaquero, no muy inspirado(a), pero más cómodo(a).",
+    "pt": "Você volta vestido(a) de caubói, sem muita inspiração, mas mais à vontade."
   },
   "Vous riez beaucoup, vous vous faites des amis pour la vie. Le lendemain, la tête est lourde.": {
-    "en": "You laugh a lot and make lifelong friends. The next day, your head feels heavy."
+    "en": "You laugh a lot and make lifelong friends. The next day, your head feels heavy.",
+    "es": "Se ríe mucho y hace amigos para toda la vida. Al día siguiente, tiene la cabeza pesada.",
+    "pt": "Você ri muito e faz amigos para a vida toda. No dia seguinte, a cabeça pesa."
   },
   "Vous rigolez en queue de peloton, profitant des champignons et des feuilles.": {
-    "en": "You laugh at the back of the pack, enjoying the mushrooms and leaves."
+    "en": "You laugh at the back of the pack, enjoying the mushrooms and leaves.",
+    "es": "Se ríe en la cola del pelotón, disfrutando de las setas y las hojas.",
+    "pt": "Você ri no fim do pelotão, aproveitando os cogumelos e as folhas."
   },
   "Vous ronflez à réveiller le quartier et vous vous endormez devant la télé. Votre conjoint ou votre ami raconte que vous cessez parfois de respirer quelques secondes.": {
-    "en": "You snore loudly enough to wake the neighborhood and fall asleep in front of the TV. Your partner or friend says you sometimes stop breathing for a few seconds."
+    "en": "You snore loudly enough to wake the neighborhood and fall asleep in front of the TV. Your partner or friend says you sometimes stop breathing for a few seconds.",
+    "es": "Ronca tanto que despierta al vecindario y se duerme frente al televisor. Su pareja o amigo cuenta que a veces deja de respirar durante unos segundos.",
+    "pt": "Você ronca tão alto que acorda o bairro e adormece diante da televisão. Seu parceiro ou amigo conta que às vezes você para de respirar por alguns segundos."
   },
   "Vous roulez trois mètres, puis dix. Vous ne vous arrêtez plus de la journée.": {
-    "en": "You ride three meters, then ten. You don't stop for the rest of the day."
+    "en": "You ride three meters, then ten. You don't stop for the rest of the day.",
+    "es": "Avanza tres metros y luego diez. Ya no para en todo el día.",
+    "pt": "Você percorre três metros, depois dez. Não para mais durante o dia."
   },
   "Vous ruminez longtemps cette injustice.": {
-    "en": "You brood over this injustice for a long time."
+    "en": "You brood over this injustice for a long time.",
+    "es": "Le da muchas vueltas a esa injusticia.",
+    "pt": "Você fica remoendo essa injustiça por muito tempo."
   },
   "Vous récitez sans faute, en regardant le plafond. La maîtresse vous félicite pour le sérieux.": {
-    "en": "You recite flawlessly while looking at the ceiling. The teacher praises your seriousness."
+    "en": "You recite flawlessly while looking at the ceiling. The teacher praises your seriousness.",
+    "es": "Recita sin errores mirando al techo. La maestra le felicita por su seriedad.",
+    "pt": "Você recita sem erros, olhando para o teto. A professora elogia sua seriedade."
   },
   "Vous récupérez le ballon en un éclair, sans incident.": {
-    "en": "You retrieve the ball in a flash, without incident."
+    "en": "You retrieve the ball in a flash, without incident.",
+    "es": "Recupera el balón en un instante, sin incidentes.",
+    "pt": "Você recupera a bola num instante, sem incidentes."
   },
   "Vous récupérez une belle partie des frais, et la maison s'en trouve plus confortable.": {
-    "en": "You recover a good portion of the costs, and the house becomes more comfortable."
+    "en": "You recover a good portion of the costs, and the house becomes more comfortable.",
+    "es": "Recupera buena parte de los gastos y la casa resulta más cómoda.",
+    "pt": "Você recupera boa parte das despesas, e a casa fica mais confortável."
   },
   "Vous réfugier au CDI": {
-    "en": "Take refuge in the school library"
+    "en": "Take refuge in the school library",
+    "es": "Refugiarse en la biblioteca del instituto",
+    "pt": "Refugiar-se na biblioteca da escola"
   },
   "Vous rêvez d'un jouet qui coûte soixante euros. Votre tirelire en contient quarante, et l'anniversaire est loin. Une patience énorme serait requise.": {
-    "en": "You dream of a toy that costs sixty euros. Your piggy bank contains forty, and your birthday is far away. It would take enormous patience."
+    "en": "You dream of a toy that costs sixty euros. Your piggy bank contains forty, and your birthday is far away. It would take enormous patience.",
+    "es": "Sueña con un juguete que cuesta sesenta euros. Su hucha contiene cuarenta y el cumpleaños queda lejos. Haría falta mucha paciencia.",
+    "pt": "Você sonha com um brinquedo que custa sessenta euros. Seu cofrinho tem quarenta, e o aniversário ainda está longe. Seria necessária muita paciência."
   },
   "Vous scrutez chaque photo, chaque détail. Les nuits se font longues.": {
-    "en": "You scrutinize every photo, every detail. The nights grow long."
+    "en": "You scrutinize every photo, every detail. The nights grow long.",
+    "es": "Examina cada foto y cada detalle. Las noches se hacen largas.",
+    "pt": "Você examina cada foto, cada detalhe. As noites ficam longas."
   },
   "Vous serrez les dents et restez à flot.": {
-    "en": "You grit your teeth and stay afloat."
+    "en": "You grit your teeth and stay afloat.",
+    "es": "Aprieta los dientes y se mantiene a flote.",
+    "pt": "Você cerra os dentes e se mantém firme."
   },
   "Vous sillonnez la ville, gagnez un complément et muscles de cycliste.": {
-    "en": "You crisscross the city, earn extra money, and build cyclist's muscles."
+    "en": "You crisscross the city, earn extra money, and build cyclist's muscles.",
+    "es": "Recorre la ciudad, gana un dinero extra y fortalece las piernas de ciclista.",
+    "pt": "Você percorre a cidade, ganha uma renda extra e fortalece as pernas de ciclista."
   },
   "Vous soldez les comptes et retrouvez un peu de légèreté.": {
-    "en": "You settle the accounts and regain a little lightness."
+    "en": "You settle the accounts and regain a little lightness.",
+    "es": "Saldan las cuentas y recupera algo de ligereza.",
+    "pt": "Você acerta as contas e recupera um pouco de leveza."
   }
 }
