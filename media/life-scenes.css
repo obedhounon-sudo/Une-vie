@@ -488,3 +488,37 @@
 @media(prefers-reduced-motion:reduce) {
   .scene-frame::after { animation:none!important; }
 }
+
+
+/* V13 — évolution visuelle du personnage selon son âge */
+.scene-frame[data-age="baby"]::after {
+  background-size:auto 67%!important;
+  background-position:center 100%!important;
+  filter:saturate(1.08) drop-shadow(0 5px 7px rgba(20,34,42,.18));
+  animation-duration:3.2s;
+}
+.scene-frame[data-age="child"]::after {
+  background-size:auto 77%!important;
+  background-position:center 100%!important;
+}
+.scene-frame[data-age="teen"]::after {
+  background-size:auto 88%!important;
+  background-position:center 100%!important;
+}
+.scene-frame[data-age="adult"]::after {
+  background-size:auto 96%!important;
+  background-position:center 100%!important;
+}
+.scene-frame[data-age="senior"]::after {
+  background-size:auto 91%!important;
+  background-position:center 100%!important;
+  filter:saturate(.78) contrast(1.02) drop-shadow(0 7px 7px rgba(20,34,42,.22));
+}
+.scene-frame[data-age="senior"] {
+  box-shadow:inset 0 0 0 1px rgba(245,230,205,.32),0 16px 34px -17px rgba(0,0,0,.58);
+}
+.scene-frame[data-age="baby"]::before,
+.scene-frame[data-age="child"]::before { animation-duration:24s; }
+@media(prefers-reduced-motion:reduce) {
+  .scene-frame[data-age]::after { animation:none!important; }
+}
