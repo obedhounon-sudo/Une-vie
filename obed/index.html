@@ -68,7 +68,7 @@ h2{font-size:1.5rem;margin:44px 0 6px}
 .card .row{margin-top:4px}
 .card .btn{padding:9px 14px;min-height:44px;font-size:.92rem}
 .about{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
-.about p{margin:0 0 10px;color:var(--muted)}
+.about p{margin:0 0 10px;color:var(--muted)}.about .big{color:var(--fg);font-size:1.12rem}.ab-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px}.ab-grid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.ab-grid h3{margin:0 0 6px;font-size:1rem;color:var(--accent)}.ab-grid p{margin:0;font-size:.94rem}
 footer{margin:44px 0 36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 </style>
 </head>
@@ -159,9 +159,16 @@ footer{margin:44px 0 36px;padding-top:20px;border-top:1px solid var(--line);colo
 
 <h2 data-t="h3">À propos</h2>
 <section class="about">
-  <p data-t="ab1">Je suis développeur indépendant au Togo. Mes outils sont pensés pour des téléphones modestes et des connexions fragiles : légers, gratuits, utilisables sans internet.</p>
-  <p data-t="ab2">Les données restent sur votre appareil. Chaque projet a sa page de confidentialité.</p>
-  <div class="row" style="margin-top:14px">
+  <p class="big" data-t="ab1">Je suis Obed Hounon, développeur indépendant au Togo. Je construis seul, de l'idée à l'APK : le code, les illustrations, la musique, les vidéos de présentation et la publication.</p>
+  <div class="ab-grid">
+    <div><h3 data-t="w1t">Pourquoi je crée</h3><p data-t="w1">Trop de bons outils supposent un téléphone récent et une connexion stable. Je pars de l'inverse : une application doit servir à Lomé, dans un quartier où le réseau coupe, sur un appareil modeste.</p></div>
+    <div><h3 data-t="w2t">Des outils pour le quotidien</h3><p data-t="w2">CV, factures, stock, dettes clients, reçus de scolarité, boutique : des besoins réels de petits commerces, d'écoles et de jeunes qui cherchent du travail. Tout est pensé pour marcher sans internet.</p></div>
+    <div><h3 data-t="w3t">Des jeux avec une identité</h3><p data-t="w3">Zangbéto s'inspire des gardiens de la nuit du Togo et du Bénin ; Une Vie s'est enrichi d'événements, de traditions et de pays variés. Je veux que les joueurs d'ici s'y reconnaissent, et que d'autres découvrent notre culture.</p></div>
+    <div><h3 data-t="w4t">Ma façon de travailler</h3><p data-t="w4">Je publie vite, j'écoute les retours des joueurs et je corrige. Récemment, un joueur a signalé que le jeu repassait en français en pleine partie : j'ai fait traduire des milliers de textes en réponse.</p></div>
+    <div><h3 data-t="w5t">Vos données vous appartiennent</h3><p data-t="w5">Pas de compte obligatoire, pas de publicité intrusive. Les données restent sur votre appareil et chaque projet a sa page de confidentialité.</p></div>
+    <div><h3 data-t="w6t">Ce qui vient</h3><p data-t="w6">Stock Express et Carnet de Dettes arrivent sur Uptodown, Zangbéto et Les Trois Braises continuent de grandir, et Une Vie reçoit de nouveaux contenus régulièrement.</p></div>
+  </div>
+  <div class="row" style="margin-top:16px">
     <a class="btn" href="https://www.instagram.com/obedklein/" rel="me">Instagram</a>
     <a class="btn" href="https://github.com/obedhounon-sudo" rel="me">GitHub</a>
     <a class="btn" href="https://obedklein.itch.io/" rel="me">itch.io</a>
@@ -175,7 +182,7 @@ footer{margin:44px 0 36px;padding-top:20px;border-top:1px solid var(--line);colo
 (function(){
 var D={fr:{},en:{tag:"Independent developer · Togo",h1a:"Games and apps",h1b:"made here, for everyone.",lead:"I'm Obed Hounon. I build free, lightweight games and apps that run on any phone, even offline.",play:"Play Une Vie",see:"See my projects",s1:"projects",s2:"languages (Une Vie)",s3:"free",h2:"My projects",h2s:"Games to play, apps for everyday life.",fall:"All",fjeu:"Games",fapp:"Apps",kj:"Game",ka:"App",
 d1:"Life simulator: school, career, love, family, money, health. 1000+ events, underworld, politics, business, stock market. FR, EN, ES, PT.",d2:"3D open-world action adventure inspired by the Zangbéto guardians of Togo and Benin. Android and Windows.",d3:"2D RPG in 4 chapters: three heroes, turn-based battles, an ash king to defeat.",d4:"A clean CV in minutes: templates, AI suggestions, PDF export.",d5:"Invoices and quotes as PDF with your logo, your clients and automatic totals.",d6:"School fee payments: students, instalments, receipts with QR code and amount in words, cash report.",d7:"Track who owes you money and chase clients on WhatsApp in one tap. Works offline.",d8:"Products, stock in and out, low-stock alerts, even offline.",d9:"Shop management for Lomé: sales, stock, customers. French and English.",
-b_play:"Play",b_test:"Test version",b_dl:"Download",b_web:"In the browser",b_open:"Open",h3:"About",ab1:"I'm an independent developer in Togo. My tools are made for modest phones and fragile connections: light, free and usable without internet.",ab2:"Your data stays on your device. Each project has its own privacy page.",coffee:"Buy me a coffee",priv:"Privacy"}};
+b_play:"Play",b_test:"Test version",b_dl:"Download",b_web:"In the browser",b_open:"Open",h3:"About",ab1:"I'm Obed Hounon, an independent developer in Togo. I build alone, from idea to APK: the code, the artwork, the music, the promo videos and the publishing.",w1t:"Why I build",w1:"Too many good tools assume a recent phone and a stable connection. I start from the opposite: an app must work in Lomé, in a neighbourhood where the network drops, on a modest device.",w2t:"Tools for everyday life",w2:"CVs, invoices, stock, customer debts, school receipts, a shop: real needs of small businesses, schools and young people looking for work. Everything is designed to work without internet.",w3t:"Games with an identity",w3:"Zangbéto draws on the night guardians of Togo and Benin; Une Vie has grown with events, traditions and countries from around the world. I want players here to recognise themselves in it, and others to discover our culture.",w4t:"How I work",w4:"I ship fast, listen to player feedback and fix things. Recently a player reported the game switching back to French mid-play: in response I had thousands of texts translated.",w5t:"Your data is yours",w5:"No mandatory account, no intrusive ads. Data stays on your device and every project has its own privacy page.",w6t:"What's next",w6:"Stock Express and Carnet de Dettes are coming to Uptodown, Zangbéto and Les Trois Braises keep growing, and Une Vie gets new content regularly.",coffee:"Buy me a coffee",priv:"Privacy"}};
 var els=document.querySelectorAll("[data-t]");els.forEach(function(e){D.fr[e.dataset.t]=e.textContent});
 function setL(l){document.documentElement.lang=l;els.forEach(function(e){var v=D[l][e.dataset.t];if(v)e.textContent=v});
 document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});try{localStorage.setItem("obl",l)}catch(x){}}
