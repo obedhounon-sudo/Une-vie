@@ -1203,3 +1203,15 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.scene-frame:hover>.scene{transform:scale(1.045);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s ease;filter:saturate(1.16) contrast(1.06)}}
 @media(max-width:380px){.scene-frame{border-radius:15px}}
 @media(prefers-reduced-motion:reduce){.scene-frame>.scene{transform:none!important;filter:none!important}}
+
+/* V8 — interface de simulation : choix lisibles, retour tactile et profondeur */
+#main .card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#main .card:focus-within{border-color:color-mix(in srgb,var(--accent,#4fb3aa) 55%,var(--line,#ddd))}
+#main button[data-a],#main button[data-act]{transition:transform .14s ease,filter .18s ease,box-shadow .18s ease;touch-action:manipulation}
+#main button[data-a]:active,#main button[data-act]:active{transform:scale(.975);filter:brightness(.97)}
+#main .scene-frame{isolation:isolate;overflow:hidden}
+#main .scene-frame .scene{will-change:transform}
+#main .scene-frame img{object-fit:cover}
+#main .card .btn.sec{border:1px solid color-mix(in srgb,var(--line,#ddd) 75%,transparent);background:color-mix(in srgb,var(--card,#fff) 88%,var(--accent,#4fb3aa) 12%)}
+@media(max-width:520px){#main .card{padding:clamp(12px,3.4vw,17px)}#main .card .btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#main .card,#main button[data-a],#main button[data-act]{transition:none!important}#main .scene-frame .scene{will-change:auto}}
