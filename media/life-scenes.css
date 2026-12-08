@@ -662,3 +662,66 @@
 @media(prefers-reduced-motion:reduce) {
   .scene-frame::after {animation:none!important}
 }
+
+
+/* V14 — portraits de scène différenciés : silhouettes, âges et accessoires */
+.scene-frame[data-scene="naissance"]::after {
+  width:104px!important;height:112px!important;bottom:0!important;
+  background:
+    radial-gradient(ellipse at 50% 26%,#392a26 0 15%,transparent 16%),
+    radial-gradient(ellipse at 50% 34%,#bd896d 0 20%,transparent 21%),
+    radial-gradient(ellipse at 50% 93%,#f4dce2 0 43%,transparent 44%);
+  animation:uvBabyRock 3.2s ease-in-out infinite;
+}
+.scene-frame[data-scene="ecole"]::after {
+  background:
+    linear-gradient(90deg,transparent 43%,#fff0c6 44% 56%,transparent 57%) 50% 67%/100% 35% no-repeat,
+    radial-gradient(ellipse at 50% 15%,var(--uv-hair,#30231f) 0 17%,transparent 18%),
+    radial-gradient(ellipse at 50% 23%,var(--uv-skin,#a56b4d) 0 14%,transparent 15%),
+    radial-gradient(ellipse at 50% 100%,#e3b64f 0 47%,transparent 48%) 50% 100%/100% 65% no-repeat,
+    linear-gradient(90deg,transparent 38%,#35404a 39% 47%,transparent 48% 52%,#35404a 53% 61%,transparent 62%) 50% 100%/100% 24% no-repeat;
+}
+.scene-frame[data-scene="travail"]::after,
+.scene-frame[data-scene="entreprise"]::after {
+  background:
+    linear-gradient(90deg,transparent 42%,#e7e5dd 43% 47%,transparent 48% 52%,#e7e5dd 53% 57%,transparent 58%) 50% 67%/100% 38% no-repeat,
+    radial-gradient(ellipse at 50% 17%,#241b19 0 17%,transparent 18%),
+    radial-gradient(ellipse at 50% 25%,#8d573f 0 14%,transparent 15%),
+    radial-gradient(ellipse at 50% 100%,#29475b 0 47%,transparent 48%) 50% 100%/100% 65% no-repeat;
+}
+.scene-frame[data-scene="armee"]::after {
+  background:
+    linear-gradient(160deg,transparent 34%,#c6b77d 35% 39%,transparent 40%) 50% 58%/100% 35% no-repeat,
+    radial-gradient(ellipse at 50% 12%,#536544 0 20%,transparent 21%),
+    radial-gradient(ellipse at 50% 23%,#986044 0 14%,transparent 15%),
+    radial-gradient(ellipse at 50% 100%,#536544 0 47%,transparent 48%) 50% 100%/100% 65% no-repeat;
+}
+.scene-frame[data-scene="mariage"]::after {
+  background:
+    radial-gradient(ellipse at 50% 10%,#30231e 0 17%,transparent 18%),
+    radial-gradient(ellipse at 50% 23%,#a66b50 0 14%,transparent 15%),
+    linear-gradient(90deg,transparent 42%,#d7b26f 43% 46%,transparent 47% 53%,#d7b26f 54% 57%,transparent 58%) 50% 72%/100% 40% no-repeat,
+    radial-gradient(ellipse at 50% 100%,#f1e5d4 0 47%,transparent 48%) 50% 100%/100% 65% no-repeat;
+}
+.scene-frame[data-scene="mort"]::after {
+  filter:grayscale(.22) saturate(.72) drop-shadow(0 7px 7px rgba(20,34,42,.22));
+  background:
+    radial-gradient(ellipse at 50% 19%,#aaa8a0 0 17%,transparent 18%),
+    radial-gradient(ellipse at 50% 26%,#98705d 0 14%,transparent 15%),
+    radial-gradient(ellipse at 50% 100%,#8796a3 0 47%,transparent 48%) 50% 100%/100% 65% no-repeat;
+}
+.scene-frame[data-scene="famille"]::after { width:clamp(128px,34vw,178px)!important; }
+.scene-frame[data-scene="voyage"]::before {
+  background:
+    radial-gradient(ellipse at 18% 74%,#3b917f 0 12%,transparent 12.5%),
+    radial-gradient(ellipse at 84% 76%,#3b917f 0 14%,transparent 14.5%),
+    linear-gradient(0deg,rgba(30,88,78,.3) 0 20%,transparent 20%),
+    radial-gradient(circle at 78% 30%,rgba(255,255,255,.65) 0 2px,transparent 3px);
+}
+@keyframes uvBabyRock {
+  0%,100% { transform:translateX(-50%) rotate(-1deg); }
+  50% { transform:translateX(-50%) rotate(1deg); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scene-frame[data-scene="naissance"]::after { animation:none!important; }
+}
