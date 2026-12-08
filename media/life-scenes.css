@@ -522,3 +522,91 @@
 @media(prefers-reduced-motion:reduce) {
   .scene-frame[data-age]::after { animation:none!important; }
 }
+
+
+/* V11 — personnages vectoriels en couches : visage, coiffure, tenue et posture */
+.scene-frame::after { content:none!important; display:none!important; }
+.scene-frame .uv-person {
+  --skin:#986044; --hair:#30231f; --cloth:#34766c; --trim:#e8bd70;
+  position:absolute; z-index:1; left:50%; bottom:-2px; width:116px; height:176px;
+  transform:translateX(-50%); transform-origin:50% 100%;
+  filter:drop-shadow(0 9px 7px rgba(20,35,35,.25));
+  animation:uvPersonIdle 4.8s ease-in-out infinite;
+  pointer-events:none;
+}
+.scene-frame .uv-person .uv-head {
+  position:absolute; z-index:4; left:35px; top:17px; width:46px; height:53px;
+  border-radius:46% 46% 43% 43%; background:var(--skin);
+  box-shadow:inset -5px -3px 0 rgba(70,35,25,.10), inset 3px 2px 0 rgba(255,220,185,.16);
+}
+.scene-frame .uv-person .uv-hair {
+  position:absolute; z-index:5; left:32px; top:12px; width:52px; height:29px;
+  border-radius:55% 55% 35% 25%; background:var(--hair);
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.13);
+}
+.scene-frame .uv-person .uv-hair:after {
+  content:"";position:absolute;left:0;top:13px;width:10px;height:26px;
+  border-radius:80% 20% 55% 60%;background:var(--hair);
+  box-shadow:42px 0 0 var(--hair);
+}
+.scene-frame .uv-person .uv-eye {
+  position:absolute;z-index:6;left:47px;top:39px;width:4px;height:5px;
+  border-radius:50%;background:#28211e;box-shadow:18px 0 0 #28211e;
+}
+.scene-frame .uv-person .uv-mouth {
+  position:absolute;z-index:6;left:53px;top:55px;width:10px;height:4px;
+  border-bottom:2px solid rgba(92,39,39,.72);border-radius:0 0 9px 9px;
+}
+.scene-frame .uv-person .uv-neck {
+  position:absolute;z-index:3;left:51px;top:64px;width:15px;height:16px;
+  background:var(--skin);border-radius:0 0 6px 6px;
+}
+.scene-frame .uv-person .uv-body {
+  position:absolute;z-index:3;left:22px;top:74px;width:72px;height:75px;
+  border-radius:23px 23px 9px 9px;background:var(--cloth);
+  clip-path:polygon(20% 0,80% 0,100% 22%,88% 100%,12% 100%,0 22%);
+  box-shadow:inset 0 5px 0 rgba(255,255,255,.13);
+}
+.scene-frame .uv-person .uv-arm {
+  position:absolute;z-index:2;top:80px;width:19px;height:67px;
+  border-radius:13px;background:var(--cloth);transform-origin:top center;
+}
+.scene-frame .uv-person .uv-arm.left {left:17px;transform:rotate(12deg)}
+.scene-frame .uv-person .uv-arm.right {right:17px;transform:rotate(-12deg)}
+.scene-frame .uv-person .uv-hand {
+  position:absolute;z-index:3;top:136px;width:15px;height:15px;border-radius:50%;background:var(--skin)
+}
+.scene-frame .uv-person .uv-hand.left {left:17px}
+.scene-frame .uv-person .uv-hand.right {right:17px}
+.scene-frame .uv-person .uv-leg {
+  position:absolute;z-index:2;top:137px;width:23px;height:39px;border-radius:5px 5px 8px 8px;background:#35404a
+}
+.scene-frame .uv-person .uv-leg.left {left:34px}
+.scene-frame .uv-person .uv-leg.right {right:34px}
+.scene-frame .uv-person .uv-shoe {
+  position:absolute;z-index:3;top:166px;width:30px;height:10px;border-radius:12px 12px 5px 5px;background:#292b30
+}
+.scene-frame .uv-person .uv-shoe.left {left:27px}
+.scene-frame .uv-person .uv-shoe.right {right:27px}
+.scene-frame .uv-person.age-child {transform:translateX(-50%) scale(.72);transform-origin:50% 100%}
+.scene-frame .uv-person.age-teen {transform:translateX(-50%) scale(.88);transform-origin:50% 100%}
+.scene-frame .uv-person.age-senior .uv-hair {background:#aaa8a0;box-shadow:inset 0 -5px 0 rgba(0,0,0,.08)}
+.scene-frame .uv-person.age-senior .uv-hair:after {background:#aaa8a0;box-shadow:42px 0 0 #aaa8a0}
+.scene-frame[data-scene="ecole"] .uv-person {--cloth:#e5b84e}
+.scene-frame[data-scene="travail"] .uv-person,
+.scene-frame[data-scene="entreprise"] .uv-person {--cloth:#29475b}
+.scene-frame[data-scene="voyage"] .uv-person {--cloth:#d16d43}
+.scene-frame[data-scene="hopital"] .uv-person {--cloth:#e8eee9}
+.scene-frame[data-scene="prison"] .uv-person,
+.scene-frame[data-scene="pegre"] .uv-person {--cloth:#596474}
+.scene-frame[data-scene="mariage"] .uv-person {--cloth:#f1e5d4}
+.scene-frame[data-scene="armee"] .uv-person {--cloth:#536544}
+.scene-frame[data-scene="fete"] .uv-person,
+.scene-frame[data-scene="gloire"] .uv-person {--cloth:#8e426e}
+.scene-frame[data-scene="naissance"] .uv-person {--cloth:#efd5d9}
+@keyframes uvPersonIdle {
+  0%,100% {translate:0 0;rotate:-.35deg}
+  50% {translate:0 -3px;rotate:.35deg}
+}
+@media(max-width:380px){.scene-frame .uv-person{scale:.86}}
+@media(prefers-reduced-motion:reduce){.scene-frame .uv-person{animation:none!important}}
