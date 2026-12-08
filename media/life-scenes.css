@@ -1048,3 +1048,22 @@
  .scene-frame[data-scene="voyage"]{animation:uvSceneAtmosphere 12s ease-in-out infinite;}
 }
 @media(prefers-reduced-motion:reduce){.scene-frame{animation:none!important;}.scene-frame::before,.scene-frame::after{animation:none!important;}}
+
+
+/* UNE VIE — V82: ambiances cinématographiques différenciées */
+.scene-frame[data-scene="famille"]{background:radial-gradient(ellipse at 50% 12%,#f6dfad 0 10%,transparent 42%),linear-gradient(145deg,#8fc2a1,#477d70 58%,#2d4f4b);}
+.scene-frame[data-scene="travail"]{background:radial-gradient(ellipse at 76% 18%,#e7d2a4 0 5%,transparent 34%),linear-gradient(145deg,#8d9ba4,#4d6574 58%,#283e4c);}
+.scene-frame[data-scene="entreprise"]{background:radial-gradient(ellipse at 76% 18%,#f2d89a 0 5%,transparent 34%),linear-gradient(145deg,#b7b2a1,#6c7d80 58%,#344b55);}
+.scene-frame[data-scene="politique"]{background:radial-gradient(ellipse at 76% 18%,#f6dfad 0 5%,transparent 34%),linear-gradient(145deg,#8c9fb8,#465c79 58%,#28364d);}
+.scene-frame[data-scene="armee"]{background:radial-gradient(ellipse at 76% 18%,#e7d49b 0 5%,transparent 34%),linear-gradient(145deg,#aebc8b,#657b5a 58%,#344a3c);}
+.scene-frame[data-scene="prison"]{background:repeating-linear-gradient(90deg,transparent 0 18%,rgba(22,31,42,.14) 18.5% 19.5%),linear-gradient(145deg,#929ba8,#586575 58%,#303b49);}
+.scene-frame[data-scene="pegre"]{background:radial-gradient(ellipse at 50% 15%,rgba(202,160,103,.22),transparent 40%),linear-gradient(145deg,#6e777c,#3d4b58 58%,#202c36);}
+.scene-frame[data-scene="hopital"]{background:radial-gradient(ellipse at 76% 18%,#fff 0 5%,transparent 34%),linear-gradient(145deg,#c8e7e1,#8cb8bf 58%,#557987);}
+.scene-frame[data-scene="mariage"]{background:radial-gradient(circle at 18% 22%,rgba(255,244,215,.6) 0 2%,transparent 2.8%),radial-gradient(circle at 82% 30%,rgba(255,244,215,.6) 0 2%,transparent 2.8%),linear-gradient(145deg,#f0c5ce,#b77e9e 60%,#6e607d);}
+.scene-frame[data-scene="menu"]{background:radial-gradient(ellipse at 76% 18%,#f8e1a8 0 5%,transparent 34%),linear-gradient(145deg,#8ec3aa,#477d70 58%,#2d4f4b);}
+.scene-frame[data-scene="mort"] .scene-vignette{background:linear-gradient(180deg,rgba(30,40,58,.04),rgba(22,30,44,.48)),radial-gradient(ellipse at 50% 100%,transparent 35%,rgba(20,30,44,.28) 100%);}
+@media(prefers-reduced-motion:no-preference){
+ .scene-frame[data-scene="hopital"],.scene-frame[data-scene="politique"]{animation:uvSceneAtmosphere 13s ease-in-out infinite;}
+ .scene-frame[data-scene="fete"]::before,.scene-frame[data-scene="gloire"]::before{animation-duration:7s;}
+}
+@media(prefers-reduced-motion:reduce){.scene-frame[data-scene]{animation:none!important;}}
