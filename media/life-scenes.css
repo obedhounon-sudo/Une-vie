@@ -1218,7 +1218,7 @@
 
 
 /* UNE VIE — V88: finition visuelle des scènes, contrastes et profondeur des personnages */
-.scene-frame{border-radius:20px;overflow:hidden;background-color:#315b55;box-shadow:0 18px 36px -18px rgba(8,20,24,.72),0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.25;)}
+.scene-frame{border-radius:20px;overflow:hidden;background-color:#315b55;box-shadow:0 18px 36px -18px rgba(8,20,24,.72),0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.25)}
 .scene-frame:before{opacity:.82;filter:saturate(1.18);}
 .scene-frame:after{filter:drop-shadow(0 12px 8px rgba(12,24,30,.28));}
 .scene-frame .scene-vignette{background:linear-gradient(180deg,rgba(8,16,20,.01) 15%,rgba(8,16,20,.12) 48%,rgba(8,16,20,.48) 100%),linear-gradient(90deg,rgba(8,16,20,.12),transparent 20%,transparent 80%,rgba(8,16,20,.12));}
