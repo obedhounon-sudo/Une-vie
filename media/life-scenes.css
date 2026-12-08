@@ -1235,3 +1235,26 @@
 @media(prefers-reduced-motion:no-preference){.scene-frame:after{animation:uvV88CharacterFloat 5.2s ease-in-out infinite;}.scene-frame[data-scene="fete"]:after,.scene-frame[data-scene="gloire"]:after{animation-duration:3.6s;}}
 @keyframes uvV88CharacterFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
 @media(prefers-reduced-motion:reduce){.scene-frame:after{animation:none!important;}}
+
+
+/* UNE VIE — V89: atmosphères vivantes et profondeur lumineuse */
+.scene-frame{--scene-glow:rgba(255,224,170,.2);--scene-shade:rgba(12,22,25,.22);isolation:isolate}
+.scene-frame[data-scene="famille"],.scene-frame[data-scene="naissance"],.scene-frame[data-scene="mariage"]{--scene-glow:rgba(255,205,165,.28);--scene-shade:rgba(72,35,35,.16)}
+.scene-frame[data-scene="ecole"]{--scene-glow:rgba(188,222,255,.26);--scene-shade:rgba(24,48,72,.16)}
+.scene-frame[data-scene="travail"],.scene-frame[data-scene="entreprise"]{--scene-glow:rgba(255,210,140,.22);--scene-shade:rgba(18,43,48,.2)}
+.scene-frame[data-scene="voyage"]{--scene-glow:rgba(135,235,225,.3);--scene-shade:rgba(8,48,58,.15)}
+.scene-frame[data-scene="fete"],.scene-frame[data-scene="gloire"]{--scene-glow:rgba(255,220,155,.34);--scene-shade:rgba(55,24,62,.17)}
+.scene-frame[data-scene="hopital"]{--scene-glow:rgba(205,245,255,.3);--scene-shade:rgba(22,55,66,.12)}
+.scene-frame[data-scene="prison"],.scene-frame[data-scene="pegre"]{--scene-glow:rgba(170,190,215,.13);--scene-shade:rgba(5,12,22,.32)}
+.scene-frame[data-scene="politique"]{--scene-glow:rgba(220,225,255,.24)}
+.scene-frame[data-scene="armee"]{--scene-glow:rgba(215,225,165,.2)}
+.scene-frame .scene-vignette{isolation:isolate}
+.scene-frame .scene-vignette:before{content:"";position:absolute;inset:-25%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 18% 12%,var(--scene-glow),transparent 42%),radial-gradient(ellipse at 84% 88%,var(--scene-shade),transparent 48%);opacity:.9;transform:scale(1);animation:uvV89Atmosphere 14s ease-in-out infinite alternate}
+.scene-frame .scene-vignette:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(112deg,transparent 18%,rgba(255,255,255,.075) 47%,transparent 68%);opacity:.45;transform:translateX(-65%);animation:uvV89Glint 16s ease-in-out 2s infinite}
+.scene-frame[data-scene="mort"] .scene-vignette:before{background:radial-gradient(ellipse at 50% 35%,rgba(180,195,210,.12),transparent 58%);opacity:.6}
+.scene-frame[data-scene="fete"] .scene-vignette:after,.scene-frame[data-scene="gloire"] .scene-vignette:after{background:linear-gradient(112deg,transparent 15%,rgba(255,235,185,.14) 48%,transparent 72%);animation-duration:9s}
+@keyframes uvV89Atmosphere{from{transform:scale(.96) translate3d(-1%,0,0);opacity:.62}to{transform:scale(1.06) translate3d(1%,1%,0);opacity:1}}
+@keyframes uvV89Glint{0%,62%{transform:translateX(-65%);opacity:0}72%{opacity:.5}90%,100%{transform:translateX(65%);opacity:0}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.scene-frame:hover .scene-vignette:before{opacity:1;filter:saturate(1.12)}}
+@media(max-width:420px){.scene-frame .scene-vignette:before{inset:-12%;opacity:.78}.scene-frame .scene-vignette:after{opacity:.28}}
+@media(prefers-reduced-motion:reduce){.scene-frame .scene-vignette:before,.scene-frame .scene-vignette:after{animation:none!important;transform:none!important}.scene-frame .scene-vignette:before{opacity:.65}}
