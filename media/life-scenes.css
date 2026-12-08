@@ -787,3 +787,46 @@
 @media(prefers-reduced-motion:reduce) {
   .scene-frame::after { animation:none!important; }
 }
+
+
+/* V75 — portraits de personnages plus expressifs, sans pictogrammes ni images tierces */
+.scene-frame::after {
+  background:
+    /* yeux et sourire du visage */
+    radial-gradient(ellipse at 45% 23%,#241b18 0 1.3px,transparent 1.8px),
+    radial-gradient(ellipse at 55% 23%,#241b18 0 1.3px,transparent 1.8px),
+    radial-gradient(ellipse at 50% 28%,transparent 0 4px,#6f3c35 4.5px 5.3px,transparent 5.8px),
+    /* mèches et coiffure */
+    radial-gradient(ellipse at 50% 15%,var(--uv-hair,#30231f) 0 19%,transparent 19.8%),
+    radial-gradient(ellipse at 37% 19%,var(--uv-hair,#30231f) 0 7%,transparent 7.8%),
+    radial-gradient(ellipse at 63% 19%,var(--uv-hair,#30231f) 0 7%,transparent 7.8%),
+    /* visage et oreilles */
+    radial-gradient(ellipse at 50% 23%,var(--uv-skin,#9b6045) 0 14%,transparent 14.8%),
+    radial-gradient(ellipse at 35% 24%,var(--uv-skin,#9b6045) 0 3%,transparent 3.8%),
+    radial-gradient(ellipse at 65% 24%,var(--uv-skin,#9b6045) 0 3%,transparent 3.8%),
+    /* cou, épaules, bras et torse */
+    linear-gradient(var(--uv-skin,#9b6045),var(--uv-skin,#9b6045)) 50% 39%/13% 13% no-repeat,
+    linear-gradient(105deg,transparent 0 35%,var(--uv-skin,#9b6045) 36% 48%,transparent 49%) 14% 58%/48% 48% no-repeat,
+    linear-gradient(255deg,transparent 0 35%,var(--uv-skin,#9b6045) 36% 48%,transparent 49%) 86% 58%/48% 48% no-repeat,
+    radial-gradient(ellipse at 50% 100%,var(--uv-shirt,#245e59) 0 48%,transparent 49%) 50% 100%/100% 66% no-repeat!important;
+  text-shadow:none!important;
+}
+.scene-frame[data-scene="naissance"]::after { --uv-skin:#b9785b; --uv-shirt:#f2d9df; }
+.scene-frame[data-scene="famille"]::after { --uv-skin:#986047; --uv-shirt:#39776a; }
+.scene-frame[data-scene="ecole"]::after { --uv-skin:#a96e50; --uv-shirt:#e7b84e; }
+.scene-frame[data-scene="travail"]::after,
+.scene-frame[data-scene="entreprise"]::after { --uv-skin:#8d563e; --uv-shirt:#263f50; }
+.scene-frame[data-scene="voyage"]::after { --uv-skin:#a96f4e; --uv-shirt:#d46d43; }
+.scene-frame[data-scene="fete"]::after,
+.scene-frame[data-scene="gloire"]::after { --uv-skin:#9b6045; --uv-shirt:#8d3f69; }
+.scene-frame[data-scene="hopital"]::after { --uv-skin:#a66d50; --uv-shirt:#e8eee9; }
+.scene-frame[data-scene="prison"]::after,
+.scene-frame[data-scene="pegre"]::after { --uv-skin:#8b5944; --uv-shirt:#3d4855; }
+.scene-frame[data-scene="mariage"]::after { --uv-skin:#a66b50; --uv-shirt:#f0e5d5; }
+.scene-frame[data-scene="mort"]::after { --uv-skin:#9a705d; --uv-shirt:#8796a3; }
+.scene-frame[data-scene="politique"]::after { --uv-skin:#925b43; --uv-shirt:#263d59; }
+.scene-frame[data-scene="armee"]::after { --uv-skin:#986044; --uv-shirt:#536544; }
+.scene-frame[data-scene="menu"]::after { --uv-skin:#9b6045; --uv-shirt:#e4b75f; }
+@media(prefers-reduced-motion:reduce) {
+  .scene-frame::after { animation:none!important; }
+}
