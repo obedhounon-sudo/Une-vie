@@ -1029,3 +1029,22 @@
 @media(orientation:landscape) and (max-height:520px){#modal{max-height:calc(100dvh - 10px);padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));}}
 @media(prefers-contrast:more){.card,#stats .st,.scene,.scene-life{border-color:currentColor;box-shadow:none;} :where(button,a,input,select,textarea,[role=button]):focus-visible{outline-width:3px;}}
 @media(prefers-reduced-motion:reduce){:where(button,a,[role=button]){scroll-behavior:auto;}}
+
+
+/* UNE VIE — V81: animation de scène plus vivante, sans assets copiés */
+.scene-frame{isolation:isolate;position:relative;}
+.scene-frame::before{transform-origin:center;}
+.scene-frame::after{backface-visibility:hidden;}
+@keyframes uvSceneLightSweep{0%,100%{opacity:.08;transform:translateX(-18%) rotate(8deg)}50%{opacity:.2;transform:translateX(18%) rotate(8deg)}}
+@keyframes uvSceneAtmosphere{0%,100%{filter:saturate(1) brightness(1)}50%{filter:saturate(1.06) brightness(1.035)}}
+.scene-frame[data-scene="naissance"],.scene-frame[data-scene="famille"],.scene-frame[data-scene="mariage"]{animation:uvSceneAtmosphere 9s ease-in-out infinite;}
+.scene-frame[data-scene="fete"],.scene-frame[data-scene="gloire"]{position:relative;}
+.scene-frame[data-scene="fete"] .scene-vignette,.scene-frame[data-scene="gloire"] .scene-vignette{background-image:linear-gradient(180deg,rgba(255,230,170,.08),rgba(8,18,16,.34)),radial-gradient(ellipse at 50% 100%,transparent 38%,rgba(8,20,22,.20) 100%);}
+.scene-frame[data-scene="voyage"]::before{background-size:100% 100%;}
+@media(prefers-reduced-motion:no-preference){
+ .scene-frame[data-scene="naissance"]::after,.scene-frame[data-scene="famille"]::after{animation:uvPortraitIdle 5.4s ease-in-out infinite;}
+ .scene-frame[data-scene="travail"]::after,.scene-frame[data-scene="entreprise"]::after{animation:uvPortraitIdle 4.1s ease-in-out infinite;}
+ .scene-frame[data-scene="fete"]::after,.scene-frame[data-scene="gloire"]::after{animation:uvPortraitIdle 3.2s ease-in-out infinite;}
+ .scene-frame[data-scene="voyage"]{animation:uvSceneAtmosphere 12s ease-in-out infinite;}
+}
+@media(prefers-reduced-motion:reduce){.scene-frame{animation:none!important;}.scene-frame::before,.scene-frame::after{animation:none!important;}}
