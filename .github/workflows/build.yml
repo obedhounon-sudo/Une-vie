@@ -59,11 +59,12 @@ jobs:
           cp -r media www/media
           python3 - <<'PY'
           p='www/index.html'; s=open(p,encoding='utf-8').read()
+          s=s.replace('media/life-scenes.css?v=73','media/life-scenes.css?v=74')
           tag='<script src="media/life-journey.js" defer></script>'
           if tag not in s:
               i=s.lower().rfind('</body>')
               if i < 0: raise SystemExit('Balise body introuvable')
-              s=s[:i]+tag+'\\n'+s[i:]
+              s=s[:i]+tag+'\n'+s[i:]
               open(p,'w',encoding='utf-8').write(s)
           PY
           cp icon-only.png icon-foreground.png icon-background.png splash.png assets/
