@@ -1123,3 +1123,18 @@
 @media(hover:hover){#stats .st:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--accent) 32%,var(--line));}}
 @media(max-width:380px){#stats{gap:6px 7px;padding-left:12px;padding-right:12px}#stats .st{padding:6px 7px}#hdr .av{width:58px;height:58px;font-size:37px}}
 @media(prefers-reduced-motion:reduce){#hdr .av:after{animation:none!important}#stats .st,#stats .bar i{transition:none!important}}
+
+
+/* UNE VIE — V86: profondeur cinématique des tableaux de vie */
+.scene-frame{border-radius:18px;contain:paint;box-shadow:0 18px 38px -20px rgba(5,15,20,.72),0 0 0 1px color-mix(in srgb,var(--line) 55%,transparent),inset 0 1px 0 #ffffff35;}
+.scene-frame>.scene{filter:saturate(1.07) contrast(1.045);}
+.scene-frame .scene-vignette{background:linear-gradient(180deg,rgba(8,16,20,.02) 18%,rgba(8,16,20,.08) 52%,rgba(8,16,20,.43) 100%),linear-gradient(90deg,rgba(8,16,20,.12),transparent 22%,transparent 78%,rgba(8,16,20,.12));}
+.scene-frame[data-scene="famille"] .scene-vignette,.scene-frame[data-scene="naissance"] .scene-vignette,.scene-frame[data-scene="mariage"] .scene-vignette{background:linear-gradient(180deg,rgba(50,24,16,.01) 20%,rgba(50,24,16,.34) 100%),radial-gradient(ellipse at 50% 0%,rgba(255,230,190,.12),transparent 60%);}
+.scene-frame[data-scene="voyage"] .scene-vignette,.scene-frame[data-scene="gloire"] .scene-vignette{background:linear-gradient(180deg,rgba(8,30,42,.01) 15%,rgba(8,30,42,.34) 100%),linear-gradient(110deg,rgba(255,230,175,.10),transparent 55%);}
+.scene-frame[data-scene="ecole"] .scene-vignette,.scene-frame[data-scene="travail"] .scene-vignette,.scene-frame[data-scene="entreprise"] .scene-vignette{background:linear-gradient(180deg,rgba(15,28,35,.01) 15%,rgba(15,28,35,.38) 100%);}
+.scene-frame[data-scene="hopital"] .scene-vignette{background:linear-gradient(180deg,rgba(240,250,255,.04),rgba(15,40,52,.28));}
+.scene-frame[data-scene="prison"] .scene-vignette,.scene-frame[data-scene="pegre"] .scene-vignette{background:linear-gradient(180deg,rgba(5,10,18,.12),rgba(5,10,18,.62)),linear-gradient(90deg,rgba(12,18,28,.16),transparent 50%);}
+.scene-frame[data-scene="mort"] .scene-vignette{background:linear-gradient(180deg,rgba(18,28,40,.08),rgba(18,28,40,.55)),radial-gradient(ellipse at 50% 35%,transparent 20%,rgba(12,20,30,.18) 100%);}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.scene-frame:hover{transform:translateY(-2px);box-shadow:0 24px 44px -20px rgba(5,15,20,.78),0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}.scene-frame:hover>.scene{transform:scale(1.045);filter:saturate(1.13) contrast(1.06)}}
+@media(max-width:380px){.scene-frame{border-radius:14px}.scene-frame>.scene{filter:saturate(1.04) contrast(1.025)}}
+@media(prefers-reduced-motion:reduce){.scene-frame,.scene-frame>.scene{transform:none!important}.scene-frame>.scene{filter:none!important}}
