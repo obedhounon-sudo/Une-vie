@@ -1102,3 +1102,24 @@
 }
 @media(prefers-reduced-motion:reduce){.log.new{animation:none!important}.scene-frame{transition:none!important}.chip{transition:none!important}}
 @media(max-width:380px){.log{padding:9px 10px;font-size:13px}.chip{font-size:10px;padding:4px 7px}.card h3{font-size:15px}}
+
+
+/* UNE VIE — V85: HUD vivant, progression et identité du personnage */
+#hdr .av{position:relative;isolation:isolate;overflow:visible;transition:box-shadow .25s ease,border-color .25s ease;}
+#hdr .av:after{content:"";position:absolute;inset:-5px;border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);border-radius:50%;opacity:.55;pointer-events:none;animation:uvAvatarRing 5s ease-in-out infinite;}
+#hdr .who{min-width:0;}
+#hdr .sub{display:block;max-width:100%;text-wrap:balance;}
+#stats .st{position:relative;overflow:hidden;transition:transform .18s ease,border-color .18s ease,background .18s ease;}
+#stats .st:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.2;}
+#stats .st .row{align-items:center;min-height:15px;}
+#stats .bar{position:relative;overflow:hidden;border-radius:999px;}
+#stats .bar i{position:relative;border-radius:inherit;transition:width .55s cubic-bezier(.2,.7,.2,1),background .25s ease;}
+#stats .bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff55,transparent 65%);border-radius:inherit;}
+#stats .bar.low i{background:linear-gradient(90deg,var(--bad),color-mix(in srgb,var(--bad) 60%,#f3a18e));}
+#stats .bar.bad i{background:linear-gradient(90deg,var(--accent2),color-mix(in srgb,var(--accent2) 60%,#f2bd78));}
+#tabs button{min-width:0;position:relative;}
+#tabs button.on:after{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;border-radius:0 0 3px 3px;background:var(--accent);box-shadow:0 1px 8px color-mix(in srgb,var(--accent) 40%,transparent);}
+@keyframes uvAvatarRing{0%,100%{transform:scale(.98);opacity:.25}50%{transform:scale(1.055);opacity:.7}}
+@media(hover:hover){#stats .st:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--accent) 32%,var(--line));}}
+@media(max-width:380px){#stats{gap:6px 7px;padding-left:12px;padding-right:12px}#stats .st{padding:6px 7px}#hdr .av{width:58px;height:58px;font-size:37px}}
+@media(prefers-reduced-motion:reduce){#hdr .av:after{animation:none!important}#stats .st,#stats .bar i{transition:none!important}}
