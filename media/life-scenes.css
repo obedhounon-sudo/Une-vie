@@ -941,3 +941,48 @@
 @media (prefers-reduced-motion:reduce) {
   .scene-frame::before,.scene-frame::after { animation:none!important; }
 }
+
+
+/* V77 — finition premium : profondeur, lisibilité et mouvements doux */
+.scene-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  outline: 1px solid rgba(255,255,255,.12);
+  outline-offset: -1px;
+  box-shadow: 0 20px 42px -20px rgba(7,18,22,.72),
+              0 5px 14px -8px rgba(7,18,22,.42),
+              inset 0 1px 0 rgba(255,255,255,.28);
+  transition: transform .32s cubic-bezier(.2,.7,.2,1),
+              box-shadow .32s ease, outline-color .32s ease;
+  contain: paint;
+}
+.scene-frame .scene-vignette {
+  pointer-events: none;
+  opacity: .92;
+  transition: opacity .4s ease;
+}
+.scene-frame::before {
+  opacity: .56;
+  will-change: background-position;
+}
+.scene-frame::after {
+  transform-origin: 50% 72%;
+  will-change: transform, filter;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .scene-frame:hover {
+    transform: translateY(-2px);
+    outline-color: rgba(255,255,255,.26);
+    box-shadow: 0 24px 48px -20px rgba(7,18,22,.76),
+                0 8px 18px -10px rgba(7,18,22,.48),
+                inset 0 1px 0 rgba(255,255,255,.32);
+  }
+  .scene-frame:hover .scene-vignette { opacity: .78; }
+}
+.scene-frame:active { transform: scale(.995); }
+@media (prefers-reduced-motion:reduce) {
+  .scene-frame,.scene-frame::before,.scene-frame::after,.scene-frame .scene-vignette {
+    animation:none!important; transition:none!important; transform:none!important;
+    will-change:auto!important;
+  }
+}
