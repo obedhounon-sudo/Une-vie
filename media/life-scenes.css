@@ -1067,3 +1067,21 @@
  .scene-frame[data-scene="fete"]::before,.scene-frame[data-scene="gloire"]::before{animation-duration:7s;}
 }
 @media(prefers-reduced-motion:reduce){.scene-frame[data-scene]{animation:none!important;}}
+
+
+/* UNE VIE — V83: hiérarchie visuelle des scènes et transitions narratives */
+.scene-frame{box-shadow:0 22px 44px -22px rgba(8,20,24,.78),0 1px 0 rgba(255,255,255,.2) inset;}
+.scene-frame .scene-vignette{mix-blend-mode:normal;}
+.scene-frame[data-scene="ecole"]{background:radial-gradient(ellipse at 18% 18%,rgba(255,244,197,.62),transparent 32%),linear-gradient(145deg,#b9dce8,#7399b5 58%,#455e70);}
+.scene-frame[data-scene="voyage"]{background:radial-gradient(ellipse at 78% 16%,rgba(255,247,205,.88) 0 4%,transparent 5%),linear-gradient(145deg,#7ccbd1,#e8c984 58%,#4c927e);}
+.scene-frame[data-scene="naissance"]{background:radial-gradient(ellipse at 50% 12%,rgba(255,246,225,.85),transparent 34%),linear-gradient(145deg,#f3c8ce,#bd9ac5 58%,#7185a6);}
+.scene-frame[data-scene="fete"]::before,.scene-frame[data-scene="gloire"]::before{filter:drop-shadow(0 0 8px rgba(255,220,150,.2));}
+.scene-frame[data-scene="prison"] .scene-vignette,.scene-frame[data-scene="pegre"] .scene-vignette{background:linear-gradient(180deg,rgba(8,16,24,.06),rgba(8,16,24,.5)),radial-gradient(ellipse at 50% 100%,transparent 30%,rgba(8,16,24,.3) 100%);}
+.scene-frame[data-scene="hopital"] .scene-vignette{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(16,45,54,.25));}
+.scene-frame[data-scene="mariage"]::before{opacity:.7;}
+.scene-frame[data-scene="mort"]::after{filter:grayscale(.22) drop-shadow(0 10px 8px rgba(14,26,28,.28));}
+@media(prefers-reduced-motion:no-preference){
+ .scene-frame[data-scene="ecole"]::before,.scene-frame[data-scene="voyage"]::before{animation:uvV76Ambient 22s ease-in-out infinite alternate;}
+ .scene-frame[data-scene="mariage"]::before{animation:uvV76Ambient 18s ease-in-out infinite alternate;}
+}
+@media(prefers-reduced-motion:reduce){.scene-frame[data-scene]::before,.scene-frame[data-scene]::after{filter:none!important;}}
