@@ -610,3 +610,55 @@
 }
 @media(max-width:380px){.scene-frame .uv-person{scale:.86}}
 @media(prefers-reduced-motion:reduce){.scene-frame .uv-person{animation:none!important}}
+
+
+/* V12 — portraits en couches CSS autonomes (aucune dépendance JS ni image distante) */
+.scene-frame::after {
+  content:""!important;display:block!important;position:absolute!important;
+  z-index:1!important;left:50%!important;bottom:-3px!important;
+  width:clamp(118px,31vw,164px)!important;height:clamp(150px,39vw,190px)!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  transform:translateX(-50%)!important;transform-origin:50% 100%!important;
+  background:
+    /* yeux et sourire */
+    radial-gradient(ellipse at 45% 26%,#29201d 0 1.8px,transparent 2.4px),
+    radial-gradient(ellipse at 56% 26%,#29201d 0 1.8px,transparent 2.4px),
+    radial-gradient(ellipse at 50% 33%,transparent 0 4px,#793d39 4.5px 5.5px,transparent 6px),
+    /* cheveux et tête */
+    radial-gradient(ellipse at 50% 20%,var(--uv-hair,#30231f) 0 17%,transparent 17.8%),
+    radial-gradient(ellipse at 50% 26%,var(--uv-skin,#986044) 0 14%,transparent 14.8%),
+    /* cou */
+    linear-gradient(var(--uv-skin,#986044),var(--uv-skin,#986044)) 50% 43%/12% 13% no-repeat,
+    /* manches et bras */
+    linear-gradient(105deg,transparent 0 36%,var(--uv-skin,#986044) 37% 52%,transparent 53%) 13% 57%/48% 47% no-repeat,
+    linear-gradient(255deg,transparent 0 36%,var(--uv-skin,#986044) 37% 52%,transparent 53%) 87% 57%/48% 47% no-repeat,
+    /* veste et col */
+    linear-gradient(90deg,transparent 0 42%,var(--uv-trim,#e8bd70) 43% 46%,transparent 47% 53%,var(--uv-trim,#e8bd70) 54% 57%,transparent 58%) 50% 76%/100% 44% no-repeat,
+    radial-gradient(ellipse at 50% 100%,var(--uv-shirt,#34766c) 0 47%,transparent 48%) 50% 100%/100% 65% no-repeat,
+    /* jambes et chaussures */
+    linear-gradient(#35404a,#35404a) 39% 100%/17% 22% no-repeat,
+    linear-gradient(#35404a,#35404a) 61% 100%/17% 22% no-repeat,
+    radial-gradient(ellipse at 38% 99%,#252a30 0 8%,transparent 8.5%),
+    radial-gradient(ellipse at 62% 99%,#252a30 0 8%,transparent 8.5%);
+  filter:drop-shadow(0 8px 7px rgba(17,30,30,.26));
+  animation:uvPortraitIdle 4.4s ease-in-out infinite;
+  pointer-events:none;
+}
+.scene-frame[data-scene="ecole"] {--uv-skin:#a56b4d;--uv-hair:#30231f;--uv-shirt:#e3b64f;--uv-trim:#fff0c6}
+.scene-frame[data-scene="travail"],.scene-frame[data-scene="entreprise"] {--uv-skin:#8d573f;--uv-hair:#241b19;--uv-shirt:#29475b;--uv-trim:#e5e1d5}
+.scene-frame[data-scene="voyage"] {--uv-skin:#a86d4c;--uv-hair:#2c211c;--uv-shirt:#d16d43;--uv-trim:#f4d58a}
+.scene-frame[data-scene="hopital"] {--uv-skin:#986044;--uv-hair:#30231f;--uv-shirt:#e8eee9;--uv-trim:#75aeb0}
+.scene-frame[data-scene="prison"],.scene-frame[data-scene="pegre"] {--uv-skin:#89563f;--uv-hair:#211c1a;--uv-shirt:#566171;--uv-trim:#a8b0b9}
+.scene-frame[data-scene="mariage"] {--uv-skin:#a66b50;--uv-hair:#30231e;--uv-shirt:#f1e5d4;--uv-trim:#d7b26f}
+.scene-frame[data-scene="armee"] {--uv-skin:#986044;--uv-hair:#29201d;--uv-shirt:#536544;--uv-trim:#c8b77d}
+.scene-frame[data-scene="fete"],.scene-frame[data-scene="gloire"] {--uv-skin:#9b6045;--uv-hair:#2a201d;--uv-shirt:#8e426e;--uv-trim:#f0c66e}
+.scene-frame[data-scene="naissance"] {--uv-skin:#a86d50;--uv-hair:#382820;--uv-shirt:#efd5d9;--uv-trim:#fff1e7}
+.scene-frame[data-scene="mort"] {--uv-skin:#98705d;--uv-hair:#aaa8a0;--uv-shirt:#8796a3;--uv-trim:#dce2e7}
+.scene-frame[data-scene="menu"] {--uv-skin:#9b6045;--uv-hair:#2b211d;--uv-shirt:#39776a;--uv-trim:#edc36d}
+@keyframes uvPortraitIdle {
+  0%,100% { translate:0 0; rotate:-.3deg; }
+  50% { translate:0 -3px; rotate:.3deg; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scene-frame::after {animation:none!important}
+}
