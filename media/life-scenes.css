@@ -986,3 +986,18 @@
     will-change:auto!important;
   }
 }
+
+
+/* UNE VIE — V78: polish mobile-first presentation */
+:root{--uv-scene-edge:color-mix(in srgb,var(--accent) 24%,var(--line));}
+.scene-life,.scene{border:1px solid var(--uv-scene-edge);border-radius:20px;box-shadow:0 12px 26px -16px #0008,0 1px 0 #ffffff20 inset;overflow:hidden;}
+#main{scroll-behavior:smooth;overscroll-behavior-y:contain;}
+.card{isolation:isolate;overflow:hidden;}
+.card:focus-within{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 10%,transparent),0 8px 22px -17px #0008;}
+.btn{touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+.btn:focus-visible,#tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+#tabs button{min-height:48px;}
+#toast{backdrop-filter:blur(8px);box-shadow:0 8px 24px #0003;}
+#modal{padding-bottom:max(22px,env(safe-area-inset-bottom));}
+@media(max-width:360px){#stats{gap:6px;padding-left:12px;padding-right:12px}.st{padding:6px 5px}#main{padding-left:12px;padding-right:12px}.card{padding:10px}}
+@media(prefers-reduced-motion:reduce){#main{scroll-behavior:auto}.scene,.scene-life{animation:none!important;transform:none!important}}
