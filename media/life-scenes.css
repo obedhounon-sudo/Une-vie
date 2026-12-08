@@ -1017,3 +1017,15 @@
 #modal{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;}
 @media(hover:hover){.card:hover{transform:translateY(-1px);box-shadow:0 10px 24px -18px #000b;}.btn:hover{filter:brightness(1.045);}}
 @media(prefers-reduced-motion:reduce){#stats .st,#tabs button,.card{transition:none!important;}}
+
+
+/* UNE VIE — V80: inclusive focus, forms and small-screen ergonomics */
+:where(button,a,input,select,textarea,[role=button],[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+:where(input,select,textarea){max-width:100%;font:inherit;}
+:where(input,select,textarea,button){-webkit-tap-highlight-color:color-mix(in srgb,var(--accent) 18%,transparent);}
+:where(input,select,textarea):focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent);}
+:where(button,a,[role=button]){touch-action:manipulation;}
+@media(max-width:420px){:where(input,select,textarea){min-height:42px;}#modal{width:min(100%,calc(100vw - 16px));}}
+@media(orientation:landscape) and (max-height:520px){#modal{max-height:calc(100dvh - 10px);padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));}}
+@media(prefers-contrast:more){.card,#stats .st,.scene,.scene-life{border-color:currentColor;box-shadow:none;} :where(button,a,input,select,textarea,[role=button]):focus-visible{outline-width:3px;}}
+@media(prefers-reduced-motion:reduce){:where(button,a,[role=button]){scroll-behavior:auto;}}
