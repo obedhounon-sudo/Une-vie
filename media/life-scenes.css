@@ -409,3 +409,16 @@
 .scene-frame[data-scene="armee"]::after{filter:hue-rotate(65deg) saturate(.72) drop-shadow(0 7px 7px rgba(20,34,42,.25))}
 @keyframes characterIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(.35deg)}}
 @media(prefers-reduced-motion:reduce){.scene-frame::after,.scene-frame::before{animation:none!important}}
+
+/* V11 — scènes adaptées à différentes étapes de vie */
+.scene-frame[data-scene="naissance"]::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20170%22%3E%3Cellipse%20cx%3D%22110%22%20cy%3D%22153%22%20rx%3D%2284%22%20ry%3D%228%22%20fill%3D%22%23243b45%22%20opacity%3D%22.2%22%2F%3E%3Cpath%20d%3D%22M35%20115Q110%20145%20185%20115L177%20145Q110%20165%2043%20145Z%22%20fill%3D%22%23f2c6a0%22%20stroke%3D%22%23263844%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M62%20111Q110%2078%20158%20111L177%20145Q110%20167%2043%20145Z%22%20fill%3D%22%23f4a6b8%22%20stroke%3D%22%23263844%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2278%22%20r%3D%2238%22%20fill%3D%22%23b97858%22%20stroke%3D%22%23263844%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M74%2070Q77%2030%20111%2033Q145%2032%20147%2070Q128%2053%20110%2055Q91%2054%2074%2070Z%22%20fill%3D%22%23302a31%22%2F%3E%3Cpath%20d%3D%22M92%2080Q98%2085%20103%2080M117%2080Q122%2085%20128%2080%22%20fill%3D%22none%22%20stroke%3D%22%23263844%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M100%2096Q110%20101%20120%2096%22%20fill%3D%22none%22%20stroke%3D%22%238d4e49%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M53%20117Q110%2093%20167%20117%22%20fill%3D%22none%22%20stroke%3D%22%23fff1d6%22%20stroke-width%3D%225%22%2F%3E%3C%2Fsvg%3E");background-size:auto 88%;background-position:center 96%;filter:drop-shadow(0 6px 8px rgba(20,34,42,.2))}
+.scene-frame[data-scene="ecole"]::after{background-size:auto 83%;background-position:center 100%}
+.scene-frame[data-scene="ecole"]::before{background-image:linear-gradient(135deg,rgba(255,255,255,.12),transparent 45%),repeating-linear-gradient(90deg,transparent 0 22%,rgba(43,73,94,.12) 22.5% 23%,transparent 23.5% 31%)}
+.scene-frame[data-scene="mariage"]::after{filter:drop-shadow(0 7px 7px rgba(20,34,42,.2)) saturate(1.12)}
+.scene-frame[data-scene="voyage"]::before{background-image:radial-gradient(circle at 78% 24%,rgba(255,244,184,.9) 0 25px,transparent 26px),linear-gradient(0deg,rgba(35,82,94,.25),transparent 54%)}
+.scene-frame[data-scene="gloire"]::before{background-image:radial-gradient(circle at 50% 30%,rgba(255,239,165,.9) 0 3px,transparent 5px),radial-gradient(circle at 18% 52%,rgba(255,255,255,.75) 0 3px,transparent 5px),radial-gradient(circle at 84% 48%,rgba(255,255,255,.75) 0 3px,transparent 5px)}
+.scene-frame{isolation:isolate;overflow:hidden}
+.scene-frame::after{transform-origin:center bottom;will-change:transform}
+.scene-frame:hover::after{animation:characterReact .65s ease-in-out}
+@keyframes characterReact{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-8px) scale(1.035)}70%{transform:translateY(-2px) scale(.99)}}
+@media(prefers-reduced-motion:reduce){.scene-frame:hover::after{animation:none}}
