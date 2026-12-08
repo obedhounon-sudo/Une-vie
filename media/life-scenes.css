@@ -173,3 +173,37 @@
   pointer-events: none;
   background: linear-gradient(125deg, transparent 20%, rgba(255,255,255,.08) 48%, transparent 72%);
 }
+
+
+/* Life Journey — premium, mobile-first dashboard */
+.uv-journey {
+  position: relative; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent, #55b8a7) 32%, var(--line, #d9cfb8));
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent, #55b8a7) 16%, transparent), transparent 48%), linear-gradient(145deg, color-mix(in srgb, var(--card, #fff) 96%, #d8eee8), var(--card, #fff));
+}
+.uv-journey-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+.uv-journey-kicker { color:var(--accent,#278c7e); font-size:10px; font-weight:850; letter-spacing:.16em; margin-bottom:6px; }
+.uv-journey-head h3 { margin:0 0 6px; font-size:19px; }
+.uv-journey-head p { margin:0; color:var(--muted,#73817d); font-size:12px; line-height:1.5; max-width:310px; }
+.uv-journey-score { flex:0 0 auto; min-width:62px; text-align:center; padding:9px 8px; border-radius:16px; background:color-mix(in srgb,var(--accent,#55b8a7) 14%,transparent); }
+.uv-journey-score b { display:block; color:var(--accent,#278c7e); font-size:25px; line-height:1.1; }
+.uv-journey-score span { color:var(--muted,#73817d); font-size:10px; }
+.uv-journey-balance { margin-top:17px; }
+.uv-journey-balance > div:first-child { display:flex; justify-content:space-between; gap:12px; font-size:12px; margin-bottom:7px; }
+.uv-journey-balance b { font-variant-numeric:tabular-nums; }
+.uv-journey-track { height:9px; overflow:hidden; border-radius:99px; background:color-mix(in srgb,var(--muted,#73817d) 17%,transparent); }
+.uv-journey-track i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#338d80,#85c9a7); transition:width .45s ease; }
+.uv-journey-tip { margin-top:14px; padding:12px 13px; border-radius:13px; background:color-mix(in srgb,var(--accent,#55b8a7) 9%,transparent); }
+.uv-journey-tip small,.uv-journey-stage small { display:block; color:var(--accent,#278c7e); font-size:10px; font-weight:800; letter-spacing:.06em; }
+.uv-journey-tip p { margin:5px 0 0; font-size:12px; line-height:1.5; }
+.uv-journey-stage { display:flex; flex-direction:column; gap:4px; margin-top:13px; }
+.uv-journey-stage b { font-size:12px; font-weight:650; color:var(--text,inherit); }
+.uv-journey-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:14px; }
+.uv-journey-links .btn { min-width:0; justify-content:center; padding:10px 8px; font-size:11px; }
+@media(max-width:390px) {
+  .uv-journey-head h3 { font-size:17px; }
+  .uv-journey-score { min-width:54px; padding:8px 6px; }
+  .uv-journey-links { gap:6px; }
+  .uv-journey-links .btn { font-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) { .uv-journey-track i { transition:none; } }
