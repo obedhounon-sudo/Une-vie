@@ -1085,3 +1085,20 @@
  .scene-frame[data-scene="mariage"]::before{animation:uvV76Ambient 18s ease-in-out infinite alternate;}
 }
 @media(prefers-reduced-motion:reduce){.scene-frame[data-scene]::before,.scene-frame[data-scene]::after{filter:none!important;}}
+
+
+/* UNE VIE — V84: événements plus lisibles et transitions plus fluides */
+.log{border:1px solid color-mix(in srgb,var(--accent) 15%,var(--line));border-radius:13px;padding:10px 12px;margin:7px 0;background:color-mix(in srgb,var(--panel) 94%,var(--accent));box-shadow:0 4px 14px -12px #0009;line-height:1.45;}
+.log.new{border-left:3px solid var(--accent);animation:uvEventReveal .42s cubic-bezier(.2,.75,.25,1) both;}
+.chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line));border-radius:999px;padding:4px 9px;font-size:11px;line-height:1.25;vertical-align:middle;}
+.card h3{letter-spacing:.01em;text-wrap:balance;}
+.card p{ text-wrap:pretty; }
+.scene-frame{transition:opacity .28s ease,filter .35s ease,transform .35s cubic-bezier(.2,.7,.2,1);}
+@keyframes uvEventReveal{from{opacity:0;transform:translateY(7px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .log:not(.new){transition:background-color .2s ease,border-color .2s ease;}
+ .chip{transition:transform .18s ease,background-color .18s ease;}
+ .chip:active{transform:scale(.97);}
+}
+@media(prefers-reduced-motion:reduce){.log.new{animation:none!important}.scene-frame{transition:none!important}.chip{transition:none!important}}
+@media(max-width:380px){.log{padding:9px 10px;font-size:13px}.chip{font-size:10px;padding:4px 7px}.card h3{font-size:15px}}
