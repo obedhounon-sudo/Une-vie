@@ -1001,3 +1001,19 @@
 #modal{padding-bottom:max(22px,env(safe-area-inset-bottom));}
 @media(max-width:360px){#stats{gap:6px;padding-left:12px;padding-right:12px}.st{padding:6px 5px}#main{padding-left:12px;padding-right:12px}.card{padding:10px}}
 @media(prefers-reduced-motion:reduce){#main{scroll-behavior:auto}.scene,.scene-life{animation:none!important;transform:none!important}}
+
+
+/* UNE VIE — V79: tactile feedback and clearer life-simulator HUD */
+#stats .st{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 16%,var(--line));border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--card) 92%,var(--accent)),var(--card));box-shadow:0 3px 12px -9px #0009;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;}
+#stats .st:active{transform:scale(.985);}
+#stats .st strong,#stats .st b{font-variant-numeric:tabular-nums;letter-spacing:.015em;}
+#tabs{scrollbar-width:none;overscroll-behavior-x:contain;}
+#tabs::-webkit-scrollbar{display:none;}
+#tabs button{transition:background-color .18s ease,color .18s ease,transform .18s ease;border-radius:12px;}
+#tabs button:active{transform:scale(.97);}
+.card{border-radius:16px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;}
+.card .btn{min-height:42px;border-radius:12px;}
+#toast{max-width:min(92vw,460px);border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));}
+#modal{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;}
+@media(hover:hover){.card:hover{transform:translateY(-1px);box-shadow:0 10px 24px -18px #000b;}.btn:hover{filter:brightness(1.045);}}
+@media(prefers-reduced-motion:reduce){#stats .st,#tabs button,.card{transition:none!important;}}
