@@ -1258,3 +1258,15 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.scene-frame:hover .scene-vignette:before{opacity:1;filter:saturate(1.12)}}
 @media(max-width:420px){.scene-frame .scene-vignette:before{inset:-12%;opacity:.78}.scene-frame .scene-vignette:after{opacity:.28}}
 @media(prefers-reduced-motion:reduce){.scene-frame .scene-vignette:before,.scene-frame .scene-vignette:after{animation:none!important;transform:none!important}.scene-frame .scene-vignette:before{opacity:.65}}
+
+
+/* UNE VIE — portraits sociaux V90 */
+.pr:has(.tx small){position:relative;gap:12px;padding:9px 10px;border-radius:16px;transition:background .25s ease,transform .25s ease}
+.pr:has(.tx small):hover{background:color-mix(in srgb,var(--accent,#4fb3aa) 7%,transparent);transform:translateY(-1px)}
+.pr:has(.tx small)>.ic{width:52px;height:58px;min-width:52px;display:grid;place-items:center;border-radius:17px 17px 13px 13px;font-size:30px;line-height:1;background:radial-gradient(circle at 50% 24%,rgba(255,255,255,.96),rgba(255,255,255,.62) 38%,rgba(80,125,120,.16) 100%),linear-gradient(145deg,rgba(255,226,183,.62),rgba(102,159,151,.18));border:1px solid rgba(255,255,255,.38);box-shadow:0 5px 14px rgba(15,35,35,.12),inset 0 1px 0 rgba(255,255,255,.72);overflow:hidden}
+.pr:has(.tx small)>.tx{min-width:0}
+.pr:has(.tx small)>.tx small{display:block;line-height:1.45;opacity:.76}
+.pr:has(.tx small)>.ic:after{content:"";position:absolute;pointer-events:none;width:52px;height:58px;border-radius:17px 17px 13px 13px;box-shadow:inset 0 -5px 9px rgba(26,52,52,.08)}
+.pr:has(.tx small):active{transform:scale(.99)}
+@media(max-width:420px){.pr:has(.tx small)>.ic{width:46px;height:52px;min-width:46px;font-size:27px;border-radius:15px 15px 12px 12px}}
+@media(prefers-reduced-motion:reduce){.pr:has(.tx small),.pr:has(.tx small)>.ic{transition:none!important}}
