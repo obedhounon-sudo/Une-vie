@@ -1138,3 +1138,24 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.scene-frame:hover{transform:translateY(-2px);box-shadow:0 24px 44px -20px rgba(5,15,20,.78),0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}.scene-frame:hover>.scene{transform:scale(1.045);filter:saturate(1.13) contrast(1.06)}}
 @media(max-width:380px){.scene-frame{border-radius:14px}.scene-frame>.scene{filter:saturate(1.04) contrast(1.025)}}
 @media(prefers-reduced-motion:reduce){.scene-frame,.scene-frame>.scene{transform:none!important}.scene-frame>.scene{filter:none!important}}
+
+
+/* UNE VIE — V87: finition des panneaux et hiérarchie visuelle */
+#main{scroll-behavior:smooth;overscroll-behavior:contain;}
+#main>.card:first-child{margin-top:5px;}
+.card{overflow:hidden;isolation:isolate;}
+.card h3{display:flex;align-items:center;gap:7px;line-height:1.25;text-wrap:balance;}
+.card h3:empty{display:none;}
+.card .muted{line-height:1.45;}
+.card .pr{min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);}
+.card .pr:last-child{border-bottom:0;}
+.card .pr .ic{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--accent) 10%,var(--panel2));}
+.card .pr .tx{min-width:0;line-height:1.35;}
+#main button:focus-visible,#main a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+#tabs button:active{transform:scale(.97);}
+#tabs button{transition:transform .16s ease,color .2s ease,background .2s ease;}
+.scene-frame[data-scene="famille"]{background-color:#926b4b;}
+.scene-frame[data-scene="travail"],.scene-frame[data-scene="entreprise"]{background-color:#476b68;}
+.scene-frame[data-scene="fete"],.scene-frame[data-scene="gloire"]{background-color:#81516f;}
+@media(max-width:380px){.card{padding:10px;border-radius:16px}.card .pr{gap:8px}.card .pr .ic{width:31px;height:31px;flex-basis:31px}}
+@media(prefers-reduced-motion:reduce){#main{scroll-behavior:auto}.card,.btn,#tabs button{transition:none!important}}
