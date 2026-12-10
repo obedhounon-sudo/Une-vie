@@ -56,6 +56,7 @@ jobs:
         run: |
           mkdir -p www assets
           cp index.html www/index.html
+          sed -i -E "s/APP_BUILD = 0,/APP_BUILD = ${{ github.run_number }},/" www/index.html
           cp -r media www/media
           python3 - <<'PY'
           p='www/index.html'; s=open(p,encoding='utf-8').read()
