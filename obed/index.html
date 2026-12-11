@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Obed Hounon | Développeur web et créateur d’applications au Togo</title>
 <meta name="author" content="Obed Hounon">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
 <meta name="description" content="Obed Hounon (obedklein), développeur web et créateur d’applications à Lomé, Togo. Découvrez ses jeux, applications Android et projets web. Ouvert aux collaborations.">
 <meta name="color-scheme" content="dark light">
 <meta name="keywords" content="développeur web Togo, développeur web Lomé, web developer Togo, freelance web developer Africa, créateur d’applications, Obed Hounon, obedklein">
@@ -13,6 +15,7 @@
 <meta name="theme-color" content="#0b1617">
 <link rel="canonical" href="https://obedhounon-sudo.github.io/Une-vie/obed/">
 <link rel="icon" href="../store/icon-512.png">
+<link rel="preload" as="image" href="../store/feature-graphic-1024x500.png" fetchpriority="high">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Obed Hounon — Portfolio">
 <meta property="og:locale" content="fr_FR">
@@ -20,13 +23,21 @@
 <meta property="og:description" content="Développeur web et créateur d’applications à Lomé, Togo. Découvrez mes réalisations et contactez-moi pour un projet ou une collaboration.">
 <meta property="og:url" content="https://obedhounon-sudo.github.io/Une-vie/obed/">
 <meta property="og:image" content="https://obedhounon-sudo.github.io/Une-vie/store/feature-graphic-1024x500.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Portfolio d’Obed Hounon et projets numériques">
+<meta property="profile:first_name" content="Obed">
+<meta property="profile:last_name" content="Hounon">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Obed Hounon | Développeur web au Togo">
 <meta name="twitter:description" content="Développeur web et créateur d’applications à Lomé, Togo. Découvrez mes projets.">
+<meta name="twitter:image" content="https://obedhounon-sudo.github.io/Une-vie/store/feature-graphic-1024x500.png">
+<meta name="twitter:image:alt" content="Portfolio d’Obed Hounon et projets numériques">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","name":"Portfolio d’Obed Hounon","url":"https://obedhounon-sudo.github.io/Une-vie/obed/","inLanguage":["fr","en"]},
-{"@type":"Person","name":"Obed Hounon","alternateName":["obedklein","Obed Klein"],"url":"https://obedhounon-sudo.github.io/Une-vie/obed/","image":"https://obedhounon-sudo.github.io/Une-vie/store/icon-512.png","jobTitle":"Développeur web et créateur de jeux et d’applications","knowsAbout":["Développement web","HTML","CSS","JavaScript","Applications Android","Développement de jeux vidéo"],"nationality":{"@type":"Country","name":"Togo"},"sameAs":["https://www.instagram.com/obedklein/","https://github.com/obedhounon-sudo","https://obedklein.itch.io/","https://buymeacoffee.com/obedhounonl"]},
+{"@type":"WebSite","@id":"https://obedhounon-sudo.github.io/Une-vie/obed/#website","name":"Portfolio d’Obed Hounon","url":"https://obedhounon-sudo.github.io/Une-vie/obed/","inLanguage":["fr","en"]},
+{"@type":"Person","@id":"https://obedhounon-sudo.github.io/Une-vie/obed/#person","name":"Obed Hounon","alternateName":["obedklein","Obed Klein"],"url":"https://obedhounon-sudo.github.io/Une-vie/obed/","image":"https://obedhounon-sudo.github.io/Une-vie/store/icon-512.png","jobTitle":"Développeur web et créateur de jeux et d’applications","email":"mailto:obedhounon@gmail.com","knowsLanguage":["French","English"],"knowsAbout":["Développement web","HTML","CSS","JavaScript","Applications Android","Développement de jeux vidéo"],"nationality":{"@type":"Country","name":"Togo"},"sameAs":["https://www.instagram.com/obedklein/","https://github.com/obedhounon-sudo","https://obedklein.itch.io/","https://buymeacoffee.com/obedhounonl"]},
+{"@type":"ProfilePage","@id":"https://obedhounon-sudo.github.io/Une-vie/obed/#profilepage","url":"https://obedhounon-sudo.github.io/Une-vie/obed/","name":"Portfolio d’Obed Hounon | Développeur web au Togo","inLanguage":["fr","en"],"mainEntity":{"@id":"https://obedhounon-sudo.github.io/Une-vie/obed/#person"}},
 {"@type":"VideoGame","name":"Une Vie","url":"https://obedhounon-sudo.github.io/Une-vie/","genre":"Simulation de vie","inLanguage":["fr","en","es","pt"],"gamePlatform":["Android","Web"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Obed Hounon"}},
 {"@type":"SoftwareApplication","name":"CV Express","applicationCategory":"BusinessApplication","operatingSystem":"Android","url":"https://com-obedklein-cvexpress.fr.uptodown.com/android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
 {"@type":"SoftwareApplication","name":"Facture Express","applicationCategory":"BusinessApplication","operatingSystem":"Android","url":"https://facture-express.en.uptodown.com/android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
@@ -128,7 +139,7 @@ footer a{color:var(--fg);text-underline-offset:3px}
 <body>
 <div class="wrap">
 <a class="skip" href="#contenu">Aller au contenu / Skip to content</a>
-<nav>
+<nav aria-label="Navigation principale">
   <b>obedklein</b>
   <div class="navlinks" aria-label="Navigation principale">
     <a href="#projets" data-t="navProjects">Projets</a>
@@ -153,7 +164,7 @@ footer a{color:var(--fg);text-underline-offset:3px}
       <a class="btn" href="#projets" data-t="see">Voir mes projets</a>
     </div>
   </div>
-  <img src="../store/feature-graphic-1024x500.png" width="1024" height="500" alt="Une Vie, simulateur de vie" fetchpriority="high">
+  <img src="../store/feature-graphic-1024x500.png" width="1024" height="500" alt="Illustration du jeu Une Vie, simulateur de vie" fetchpriority="high" decoding="async">
 </header>
 
 <div class="stats">
@@ -172,7 +183,7 @@ footer a{color:var(--fg);text-underline-offset:3px}
 
 <div class="grid" id="grid">
   <article class="card" data-c="jeu">
-    <div class="h"><img src="../store/icon-512.png" width="52" height="52" alt="" loading="lazy"><div><div class="k" data-t="kj">Jeu</div><h3>Une Vie</h3></div></div>
+    <div class="h"><img src="../store/icon-512.png" width="52" height="52" alt="" loading="lazy" decoding="async"><div><div class="k" data-t="kj">Jeu</div><h3>Une Vie</h3></div></div>
     <p data-t="d1">Simulateur de vie : études, métier, amour, famille, argent, santé. Plus de 1000 événements, pègre, politique, entreprise, bourse. FR, EN, ES, PT.</p>
 <details class="project-details"><summary data-t="detailsLabel">Découvrir le projet</summary><p data-t="detailLife">Une simulation de vie où les décisions influencent les études, le travail, les relations, les finances et la génération suivante. Jouable sur le web et disponible en version Android.</p><div class="project-gallery"><figure><img src="../docs/creation.png" alt="Écran de création du personnage dans Une Vie" loading="lazy"><figcaption data-t="lifeShot1">Création du personnage</figcaption></figure><figure><img src="../docs/vie.png" alt="Écran de jeu de Une Vie" loading="lazy"><figcaption data-t="lifeShot2">Vie du personnage</figcaption></figure></div><div class="row"><a class="btn" href="https://github.com/obedhounon-sudo/Une-vie" data-t="sourceCode">Code source</a><a class="btn" href="https://github.com/obedhounon-sudo/Une-vie/releases" data-t="androidRelease">Version Android</a></div></details>
     <div class="row"><a class="btn p" href="../" data-t="b_play">Jouer</a><a class="btn" href="https://une-vie.en.uptodown.com/android">Uptodown</a><a class="btn" href="https://obedklein.itch.io/">itch.io</a></div>
@@ -290,6 +301,7 @@ var meta={fr:{title:"Obed Hounon | Développeur web au Togo",description:"Obed H
 document.title=meta.title;document.querySelector('meta[name="description"]').content=meta.description;
 document.querySelector('meta[property="og:title"]').content=meta.title;document.querySelector('meta[property="og:description"]').content=meta.description;
 document.querySelector('meta[name="twitter:title"]').content=meta.title;document.querySelector('meta[name="twitter:description"]').content=meta.description;
+document.querySelector('meta[property="og:locale"]').content=l==="fr"?"fr_FR":"en_US";
 els.forEach(function(e){var v=D[l][e.dataset.t];if(v)e.textContent=v});
 document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});try{localStorage.setItem("obl",l)}catch(x){}}
 
