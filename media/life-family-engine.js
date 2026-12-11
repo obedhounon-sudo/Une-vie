@@ -45,7 +45,7 @@
     log(TF("Vous consacrez du temps à {0}. Votre présence compte.",p.name));
   };
   A({id:"familyday94",cat:"social",ico:"🍲",n:"Organiser un moment en famille",d:"Renforcer les liens avec vos proches",c:80,age:[8,120],
-    ok:function(q){return !!(q.partner||q.kids.length||q.sibs.length||(q.mother&&q.mother.alive)||(q.father&&q.father.alive));},
+    ok:function(q){return !!(q.partner||q.kids.length||(q.sibs && q.sibs.length)||(q.mother&&q.mother.alive)||(q.father&&q.father.alive));},
     o:[o(1,"Un repas, des discussions et de bons souvenirs : vous vous retrouvez.",{fn:"familyDay"})]});
   A({id:"familycall94",cat:"social",ico:"📞",n:"Appeler ses parents",d:"Entretenir le lien malgré la distance",age:[8,120],
     ok:function(q){return !!((q.mother&&q.mother.alive)||(q.father&&q.father.alive));},
