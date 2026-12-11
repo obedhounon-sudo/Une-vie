@@ -1270,3 +1270,66 @@
 .pr:has(.tx small):active{transform:scale(.99)}
 @media(max-width:420px){.pr:has(.tx small)>.ic{width:46px;height:52px;min-width:46px;font-size:27px;border-radius:15px 15px 12px 12px}}
 @media(prefers-reduced-motion:reduce){.pr:has(.tx small),.pr:has(.tx small)>.ic{transition:none!important}}
+
+
+/* UNE VIE — V91 : confort mobile, lisibilité et retours visuels */
+:root { color-scheme: light dark; }
+#main { scroll-padding-top: 12px; }
+#main .card {
+  border-color: color-mix(in srgb, var(--accent) 13%, var(--line));
+  box-shadow: 0 9px 24px -19px rgba(0,0,0,.62), 0 1px 0 rgba(255,255,255,.18) inset;
+}
+#main .card h3 { line-height: 1.28; }
+#main .log {
+  overflow-wrap: anywhere;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+#main .log.new {
+  border-left-width: 4px;
+  box-shadow: 0 5px 16px -13px var(--accent);
+}
+#main .chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#main .btn {
+  min-height: 46px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#main .btn small { line-height: 1.35; }
+#main .btn.sec {
+  background: color-mix(in srgb, var(--panel) 82%, var(--accent) 18%);
+}
+#main .btn:focus-visible, #tabs button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 78%, white);
+  outline-offset: 3px;
+}
+#stats .st { min-width: 0; }
+#stats .st .row b { font-variant-numeric: tabular-nums; }
+.scene-frame { -webkit-user-select: none; user-select: none; }
+.scene-frame .scene-vignette { pointer-events: none; }
+.uv-journey { border-radius: 20px; }
+.uv-journey-tip { border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--line)); }
+@media (max-width: 380px) {
+  #hdr { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  #hdr .nm { font-size: 19px; }
+  #stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main { padding-left: 12px; padding-right: 12px; }
+  #tabs button { font-size: 9px; }
+  #tabs button span { font-size: 18px; }
+  #main .btn { padding: 10px 11px; }
+}
+@media (min-width: 520px) {
+  #main .card { padding: 15px; }
+  #main .log { padding: 10px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main .card, #main .btn, #main .log, #tabs button,
+  #stats .st, #stats .bar i, .scene-frame {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
