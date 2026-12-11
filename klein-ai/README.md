@@ -1,17 +1,32 @@
 # Klein AI
 
-Interface progressive web app (PWA) pour Android et iOS, en français et en anglais.
+Application web progressive bilingue (français/anglais), conçue pour mobile et ordinateur.
 
-## Première version
-- Interface responsive sombre et futuriste
-- Navigation Assistant, devoirs, traduction, rédaction et documents
-- Saisie vocale via SpeechRecognition du navigateur si disponible
-- Sélection de fichiers PDF, TXT et Markdown
-- Mode clair/sombre et bascule FR/EN
-- Manifeste PWA et service worker
+## Fonctions disponibles dans cette version
+- Interface responsive, thème sombre/clair et navigation bilingue.
+- Chat avec historique local sur l'appareil.
+- Connexion à un backend IA via une URL configurable dans Paramètres.
+- Saisie vocale via Web Speech API lorsque le navigateur la prend en charge.
+- Import de fichiers TXT/Markdown et extraction de texte PDF via PDF.js.
+- Option de mémoire locale, désactivable, et effacement des données locales.
+- PWA avec service worker.
 
-## Important
-Cette version est un prototype front-end. Le moteur IA, l'analyse réelle des PDF, la génération d'images et de vidéos et la mémoire persistante ne sont pas encore connectés. Ils nécessitent un backend sécurisé et des fournisseurs de modèles. Ne placez jamais de clé API dans le JavaScript client. Le service worker met en cache l'interface, pas les conversations.
+## Architecture
+- `index.html`, `style.css`, `app.js` : application cliente.
+- `worker/` : API Cloudflare Worker. La clé du fournisseur IA reste dans un secret côté serveur.
+- GitHub Pages héberge uniquement le client statique. Déployer le Worker séparément, puis coller son URL dans Paramètres.
 
-## Aperçu
-Après activation de GitHub Pages, ouvrir https://obedhounon-sudo.github.io/Une-vie/klein-ai/
+## Déployer l'API (Cloudflare Workers)
+1. Installer Node.js et Wrangler.
+2. Depuis le dossier `klein-ai/worker`, exécuter `npm install`.
+3. Créer le secret avec `npx wrangler secret put OPENAI_API_KEY`.
+4. Déployer avec `npx wrangler deploy`.
+5. Copier l'URL du Worker dans Klein AI > Paramètres.
+
+Le Worker utilise l'API OpenAI compatible Chat Completions. Le modèle par défaut est `gpt-4o-mini`, configurable avec le secret/variable `OPENAI_MODEL` dans l'environnement Worker. L'utilisation du fournisseur peut être payante et nécessite un compte et une clé valides.
+
+## Limites transparentes
+La génération d'images et de vidéos, les comptes multi-appareils et la mémoire cloud ne sont pas encore implémentés. La mémoire actuelle est locale au navigateur. Le moteur conversationnel ne répond réellement qu'après déploiement du Worker et configuration du secret. Ne jamais placer de clé API dans le code client ou dans GitHub.
+
+## GitHub Pages
+Activer Pages sur la branche principale et le dossier racine du dépôt. L'application est alors accessible sous `/Une-vie/klein-ai/` si le dépôt est publié sous le site utilisateur/projet correspondant.
