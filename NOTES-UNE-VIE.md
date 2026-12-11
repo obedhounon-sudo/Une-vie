@@ -79,3 +79,12 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Couche visuelle correspondante ajoutée à `media/life-scenes.css`, avec adaptation aux petits écrans et prise en compte de la réduction des animations.
 - Les workflows GitHub Pages et Android injectent déjà `media/life-journey.js` au déploiement/build et passent la feuille de style en cache-bust v74.
 - Commits V93 : `970d7bd` (JS), `9006cf9` (CSS). Vérifier les deux workflows après push.
+
+
+## V94 — Relations familiales plus vivantes
+- Quatre actions sociales : moment en famille, appel aux parents, accompagnement d'un enfant et retrouvailles avec la fratrie.
+- Trois événements contextuels : réunion familiale, choix d'orientation d'un enfant et temps partagé avec des parents vieillissants.
+- Les décisions font évoluer les liens déjà présents dans la sauvegarde (parents, frères/sœurs, enfants et partenaire), sans écraser les anciennes données.
+- L'onglet Relations affiche un indice moyen des liens familiaux et un conseil qui varie selon leur niveau.
+- Traductions ajoutées en anglais, espagnol et portugais.
+- Le moteur est injecté dans la portée du jeu par les workflows Pages et Android, afin de conserver l'accès aux données et fonctions internes de la simulation.
