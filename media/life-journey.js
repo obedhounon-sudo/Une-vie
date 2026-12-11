@@ -1,9 +1,9 @@
-/* UNE VIE — Tableau de trajectoire V93
+/* UNE VIE — Tableau de trajectoire V94
  * Couche de présentation indépendante : ne modifie jamais la sauvegarde ni les règles du jeu.
  */
 (function () {
   "use strict";
-  var queued = false, observer = null;
+  var queued = false, observer = null, langObserver = null;
   var WORDS = {
     fr:{kicker:"LE FIL DE VOTRE HISTOIRE",title:"Votre trajectoire",desc:"Une vie se construit par petites décisions. Voici votre équilibre du moment.",balance:"Indice d'équilibre",tip:"Votre prochain pas",rest:"Accordez de l'attention à votre santé et à votre énergie.",joy:"Prévoyez une activité qui vous fait du bien.",explore:"Explorez les possibilités de cette année et faites évoluer votre histoire.",actions:"Actions",career:"Études & carrière",relations:"Relations",assets:"Patrimoine",stage:"Votre chapitre",health:"Santé",happy:"Bonheur",fitness:"Forme",stress:"Stress",missing:"Donnée indisponible"},
     en:{kicker:"THE THREAD OF YOUR STORY",title:"Your life journey",desc:"A life is built through small decisions. Here is your current balance.",balance:"Life balance",tip:"Your next step",rest:"Give your health and energy some attention.",joy:"Make room for an activity that lifts your mood.",explore:"Explore this year's possibilities and move your story forward.",actions:"Actions",career:"Education & career",relations:"Relationships",assets:"Assets",stage:"Your chapter",health:"Health",happy:"Happiness",fitness:"Fitness",stress:"Stress",missing:"Data unavailable"},
@@ -49,8 +49,19 @@
   function start(){
     var main=document.getElementById("main");if(!main){setTimeout(start,120);return;}
     if(observer)observer.disconnect();
-    observer=new MutationObserver(function(){if(!main.querySelector(".uv-journey"))schedule();});
-    observer.observe(main,{childList:true,subtree:true});
+    observer=new MutationObserver(function(mutations){
+      var refresh=!main.querySelector(".uv-journey");
+      for(var i=0;i<mutations.length&&!refresh;i++){
+        var target=mutations[i].target;
+        if(target&&target.nodeType!==1)target=target.parentElement;
+        if(target&&target.closest&&(target.closest("#stats")||target.closest("#hdr .sub")))refresh=true;
+      }
+      if(refresh)schedule();
+    });
+    observer.observe(main,{childList:true,subtree:true,characterData:true});
+    if(langObserver)langObserver.disconnect();
+    langObserver=new MutationObserver(schedule);
+    langObserver.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
     schedule();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
