@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://obedhounon-sudo.github.io/Une-vie/sitemap.xml
