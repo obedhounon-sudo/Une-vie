@@ -71,3 +71,11 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Maladies (P.ill : paludisme, typhoïde, grippe, hypertension, diabète, TB, cancer) + action hôpital ; Défi du jour (×2 ⭐, même pour tous, hash de la date) ; fêtes togolaises (Evala, Épé-Ékpé, ignames, fête nationale). APP_VER = 67.
 - Médias : media/audio (5 musiques MP3 générées par code : menu, life, tension, joy, sad), media/img (16 illustrations JPG dessinées par code). Sons (clic, année, victoire, mort) synthétisés via WebAudio. Réglages Son dans Moi (G.settings.mus / snd). build.yml copie media/ dans www/. APP_VER = 68.
 - Illustrations v2 : personnages avec visage, bras, ombres, grain (script /tmp/au/art.py non conservé). APP_VER = 69.
+
+
+## Mise à jour 11 décembre 2026 — V93
+- Tableau « Votre trajectoire » enrichi dans `media/life-journey.js` : indice d'équilibre calculé à partir des statistiques réellement disponibles, indicateurs séparés santé/bonheur/forme/stress, conseil contextuel et accès aux onglets.
+- Valeurs manquantes ignorées au lieu d'être remplacées artificiellement par 50 ; score non affiché si aucune statistique n'est détectée.
+- Couche visuelle correspondante ajoutée à `media/life-scenes.css`, avec adaptation aux petits écrans et prise en compte de la réduction des animations.
+- Les workflows GitHub Pages et Android injectent déjà `media/life-journey.js` au déploiement/build et passent la feuille de style en cache-bust v74.
+- Commits V93 : `970d7bd` (JS), `9006cf9` (CSS). Vérifier les deux workflows après push.
