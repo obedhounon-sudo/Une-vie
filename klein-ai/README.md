@@ -19,14 +19,18 @@ Application web progressive bilingue (français/anglais), conçue pour mobile et
 ## Déployer l'API (Cloudflare Workers)
 1. Installer Node.js et Wrangler.
 2. Depuis le dossier `klein-ai/worker`, exécuter `npm install`.
-3. Vérifier que ALLOWED_ORIGIN dans wrangler.toml correspond exactement à l'origine de ton site GitHub Pages (sans le chemin /Une-vie/klein-ai).\n4. Créer le secret avec `npx wrangler secret put OPENAI_API_KEY`.
+3. Vérifier que ALLOWED_ORIGIN dans wrangler.toml correspond exactement à l'origine de ton site GitHub Pages (sans le chemin /Une-vie/klein-ai).\n4. Créer le secret avec `npx wrangler secret put GROQ_API_KEY`. Le service gratuit de Groq impose des quotas et peut changer ses limites.
 5. Déployer avec `npx wrangler deploy`.
 6. Copier l'URL du Worker dans Klein AI > Paramètres.
 
-Le Worker utilise l'API OpenAI compatible Chat Completions. Le modèle par défaut est `gpt-4o-mini`, configurable avec le secret/variable `OPENAI_MODEL` dans l'environnement Worker. L'utilisation du fournisseur peut être payante et nécessite un compte et une clé valides.
+Le Worker utilise l'API OpenAI compatible Chat Completions. Le modèle par défaut est `openai/gpt-oss-20b`, configurable avec le secret/variable `GROQ_MODEL` dans l'environnement Worker. L'utilisation du fournisseur peut être payante et nécessite un compte et une clé valides.
 
 ## Limites transparentes
 La génération d'images et de vidéos, les comptes multi-appareils et la mémoire cloud ne sont pas encore implémentés. La mémoire actuelle est locale au navigateur. Le moteur conversationnel ne répond réellement qu'après déploiement du Worker et configuration du secret. Ne jamais placer de clé API dans le code client ou dans GitHub.
 
 ## GitHub Pages
 Activer Pages sur la branche principale et le dossier racine du dépôt. L'application est alors accessible sous `/Une-vie/klein-ai/` si le dépôt est publié sous le site utilisateur/projet correspondant.
+
+
+## Déploiement automatique (GitHub Actions)
+Le workflow `.github/workflows/deploy-klein-ai-worker.yml` est préparé. Dans les paramètres Secrets and variables > Actions du dépôt, il attend trois secrets : `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` et `GROQ_API_KEY`. Une fois ces secrets fournis par le propriétaire des comptes, le workflow peut déployer le Worker automatiquement. Ne publie jamais ces valeurs dans un fichier du dépôt.
