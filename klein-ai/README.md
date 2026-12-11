@@ -23,7 +23,7 @@ Application web progressive bilingue (français/anglais), conçue pour mobile et
 5. Déployer avec `npx wrangler deploy`.
 6. Copier l'URL du Worker dans Klein AI > Paramètres.
 
-Le Worker utilise l'API OpenAI compatible Chat Completions. Le modèle par défaut est `openai/gpt-oss-20b`, configurable avec le secret/variable `GROQ_MODEL` dans l'environnement Worker. L'utilisation du fournisseur peut être payante et nécessite un compte et une clé valides.
+Le Worker utilise l'API Chat Completions compatible OpenAI. Il limite la taille de l'historique transmis et renvoie les erreurs du fournisseur à l'interface pour faciliter le diagnostic. Le modèle par défaut est `openai/gpt-oss-20b`, configurable avec le secret/variable `GROQ_MODEL` dans l'environnement Worker. L'utilisation du fournisseur peut être payante et nécessite un compte et une clé valides.
 
 ## Limites transparentes
 La génération d'images et de vidéos, les comptes multi-appareils et la mémoire cloud ne sont pas encore implémentés. La mémoire actuelle est locale au navigateur. Le moteur conversationnel ne répond réellement qu'après déploiement du Worker et configuration du secret. Ne jamais placer de clé API dans le code client ou dans GitHub.
