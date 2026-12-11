@@ -30,9 +30,9 @@
     var scene=main.querySelector(".scene-frame");if(!scene)return;
     var old=main.querySelector(".uv-journey");if(old)old.remove();
     var w=WORDS[lang()];
-    var h=readStat(/Santé|Health|Salud/i), b=readStat(/Bonheur|Happiness|Felicidad/i), f=readStat(/Forme|Fitness|Forma/i), s=readStat(/Stress|Estrés/i);
-    var available=[h,b,f,s].filter(function(v){return v!==null;});
-    var balance=available.length?Math.round(available.reduce(function(a,v,i){return a+(i===3?100-v:v);},0)/available.length):null;
+    var h=readStat(/Santé|Health|Salud|Saúde/i), b=readStat(/Bonheur|Happiness|Felicidad/i), f=readStat(/Forme|Fitness|Forma/i), s=readStat(/Stress|Estrés|Estresse/i);
+    var available=[h,b,f,s].map(function(v,i){return v===null?null:(i===3?100-v:v);}).filter(function(v){return v!==null;});
+    var balance=available.length?Math.round(available.reduce(function(a,v){return a+v;},0)/available.length):null;
     var tip=(h!==null&&h<48)||(s!==null&&s>70)?w.rest:(b!==null&&b<48)?w.joy:w.explore;
     var sub=document.querySelector("#hdr .sub"),chapter=sub?sub.textContent:"";
     var card=document.createElement("section");card.className="uv-journey card";card.setAttribute("aria-label",w.title);
