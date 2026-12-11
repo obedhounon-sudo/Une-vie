@@ -1333,3 +1333,69 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* V91 — finition des scènes et des panneaux narratifs */
+#main .scene-frame {
+  contain: layout paint;
+  isolation: isolate;
+}
+#main .scene-frame > img,
+#main .scene-frame > .scene {
+  image-rendering: auto;
+}
+#main .scene-frame[data-scene] {
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--line));
+}
+#main .scene-frame[data-scene="famille"],
+#main .scene-frame[data-scene="naissance"],
+#main .scene-frame[data-scene="mariage"] {
+  box-shadow: 0 14px 30px -16px rgba(122, 83, 44, .5), 0 0 0 1px rgba(220, 180, 120, .16);
+}
+#main .scene-frame[data-scene="voyage"],
+#main .scene-frame[data-scene="gloire"] {
+  box-shadow: 0 14px 30px -16px rgba(42, 104, 126, .48), 0 0 0 1px rgba(120, 190, 210, .15);
+}
+#main .scene-frame[data-scene="ecole"],
+#main .scene-frame[data-scene="travail"],
+#main .scene-frame[data-scene="entreprise"] {
+  box-shadow: 0 14px 30px -16px rgba(61, 103, 76, .46), 0 0 0 1px rgba(150, 190, 150, .15);
+}
+#main .card .sec-t {
+  letter-spacing: .105em;
+  padding-bottom: 5px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+#main .pr {
+  min-width: 0;
+}
+#main .pr .tx {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#main .pr .tx small {
+  line-height: 1.4;
+}
+#main .log {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+#main .btn:focus-visible,
+#tabs button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 70%, white);
+  outline-offset: 2px;
+}
+@media (max-width: 380px) {
+  #main .scene-frame { border-radius: 12px; }
+  #main .card { padding: 11px; }
+  #main .pr { gap: 7px; }
+  #main .pr .ic { width: 28px; font-size: 21px; }
+  #main .pr .bar { width: 58px; flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main .scene-frame,
+  #main .scene-frame > .scene {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
