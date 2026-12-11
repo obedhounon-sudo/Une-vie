@@ -40,17 +40,17 @@ jobs:
           if tag not in s:
               i=s.lower().rfind('</body>')
               if i < 0: raise SystemExit('Balise body introuvable')
-              s=s[:i]+tag+'\\n'+s[i:]
+              s=s[:i]+tag+'\n'+s[i:]
           engine=open('media/life-family-engine.js',encoding='utf-8').read()
           marker='  window.__retranslate = function ()'
           if 'UV_FAMILY_V94' not in s:
               if marker not in s: raise SystemExit('Point d’insertion du moteur familial introuvable')
-              s=s.replace(marker,engine+'\\n'+marker,1)
+              s=s.replace(marker,engine+'\n'+marker,1)
           tag_i18n='<script src="media/life-family-i18n.js"></script>'
           marker_i18n='<script>if (window.__retranslate) window.__retranslate();</script>'
           if tag_i18n not in s:
               if marker_i18n not in s: raise SystemExit('Point d’insertion des traductions introuvable')
-              s=s.replace(marker_i18n,tag_i18n+'\\n'+marker_i18n,1)
+              s=s.replace(marker_i18n,tag_i18n+'\n'+marker_i18n,1)
           open(p,'w',encoding='utf-8').write(s)
           PY
       - name: Setup Pages
