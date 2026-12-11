@@ -3,5 +3,5 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-OPENAI_MODEL = "gpt-4o-mini"
+GROQ_MODEL = "openai/gpt-oss-20b"
 ALLOWED_ORIGIN = "https://obedhounon-sudo.github.io"
