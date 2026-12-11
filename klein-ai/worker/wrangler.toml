@@ -4,4 +4,4 @@ compatibility_date = "2026-12-01"
 
 [vars]
 OPENAI_MODEL = "gpt-4o-mini"
-# Set ALLOWED_ORIGIN to your exact GitHub Pages origin after deployment.
+ALLOWED_ORIGIN = "https://obedhounon-sudo.github.io"
