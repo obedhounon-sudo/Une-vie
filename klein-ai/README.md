@@ -19,9 +19,9 @@ Application web progressive bilingue (français/anglais), conçue pour mobile et
 ## Déployer l'API (Cloudflare Workers)
 1. Installer Node.js et Wrangler.
 2. Depuis le dossier `klein-ai/worker`, exécuter `npm install`.
-3. Créer le secret avec `npx wrangler secret put OPENAI_API_KEY`.
-4. Déployer avec `npx wrangler deploy`.
-5. Copier l'URL du Worker dans Klein AI > Paramètres.
+3. Vérifier que ALLOWED_ORIGIN dans wrangler.toml correspond exactement à l'origine de ton site GitHub Pages (sans le chemin /Une-vie/klein-ai).\n4. Créer le secret avec `npx wrangler secret put OPENAI_API_KEY`.
+5. Déployer avec `npx wrangler deploy`.
+6. Copier l'URL du Worker dans Klein AI > Paramètres.
 
 Le Worker utilise l'API OpenAI compatible Chat Completions. Le modèle par défaut est `gpt-4o-mini`, configurable avec le secret/variable `OPENAI_MODEL` dans l'environnement Worker. L'utilisation du fournisseur peut être payante et nécessite un compte et une clé valides.
 
