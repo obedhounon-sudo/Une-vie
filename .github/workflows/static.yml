@@ -36,7 +36,7 @@ jobs:
           python3 - <<'PY'
           p='index.html'; s=open(p,encoding='utf-8').read()
           s=s.replace('media/life-scenes.css?v=73','media/life-scenes.css?v=74')
-          tag='<script src="media/life-journey.js" defer></script>'
+          tag='<script src="media/life-journey.js?v=94" defer></script>'
           if tag not in s:
               i=s.lower().rfind('</body>')
               if i < 0: raise SystemExit('Balise body introuvable')
