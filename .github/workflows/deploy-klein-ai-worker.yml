@@ -1,0 +1,40 @@
+name: Deploy Klein AI API
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'klein-ai/worker/**'
+      - '.github/workflows/deploy-klein-ai-worker.yml'
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Worker dependencies
+        working-directory: klein-ai/worker
+        run: npm install
+      - name: Configure Groq secret
+        working-directory: klein-ai/worker
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$GROQ_API_KEY" || (echo 'Missing GROQ_API_KEY secret' && exit 1)
+          test -n "$CLOUDFLARE_API_TOKEN" || (echo 'Missing CLOUDFLARE_API_TOKEN secret' && exit 1)
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || (echo 'Missing CLOUDFLARE_ACCOUNT_ID secret' && exit 1)
+          printf '%s' "$GROQ_API_KEY" | npx wrangler secret put GROQ_API_KEY
+      - name: Deploy Worker
+        working-directory: klein-ai/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
