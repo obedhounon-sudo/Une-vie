@@ -1438,3 +1438,12 @@
 @media(prefers-reduced-motion:reduce) {
   .uv-journey-track i,.uv-j-track i { transition:none !important; }
 }
+
+
+/* V94 — résumé des relations familiales */
+.uv-family-summary { margin-top:12px; border-color:color-mix(in srgb,var(--accent) 28%,var(--line)); }
+.uv-family-summary h3 { display:flex; align-items:center; gap:7px; }
+.uv-family-summary p { font-size:12px; line-height:1.5; color:var(--muted); }
+.uv-family-summary .row { align-items:center; gap:8px; font-size:11px; margin:9px 0 4px; }
+.uv-family-summary .row b { font-variant-numeric:tabular-nums; color:var(--accent); }
+.uv-family-summary .muted { display:block; margin-top:8px; font-size:10px; color:var(--muted); }
