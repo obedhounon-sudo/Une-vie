@@ -1,0 +1,7 @@
+name = "klein-ai-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+OPENAI_MODEL = "gpt-4o-mini"
+# Set ALLOWED_ORIGIN to your exact GitHub Pages origin after deployment.
