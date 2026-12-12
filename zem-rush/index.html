@@ -36,7 +36,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);over
 .fab{width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:rgba(27,20,36,.7);color:var(--ink);font:700 15px var(--body);display:grid;place-items:center;cursor:pointer;padding:0}
 .fab:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .hint{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;color:var(--ink);opacity:.8;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-.screen{position:absolute;inset:0;display:grid;place-items:center;padding:20px 16px;background:linear-gradient(180deg,rgba(27,20,36,.25),rgba(27,20,36,.78))}
+.screen{position:absolute;inset:0;display:grid;place-items:center;padding:20px 16px;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,rgba(27,20,36,.25),rgba(27,20,36,.78))}
 .card{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;box-sizing:border-box;box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px}
 .logo{font-family:var(--display);font-size:56px;line-height:.92;margin:0;color:var(--zem);text-shadow:0 4px 0 #8a4b00,0 7px 0 rgba(0,0,0,.35);letter-spacing:.01em}
 .logo span{display:block;color:var(--ink);font-size:56px}
@@ -59,8 +59,8 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
 </style>
 
 <div id="stage">
-  <canvas id="cv" aria-label="Zone de jeu : route de Lomé vue de derrière"></canvas>
-  <div class="hud" id="hud" hidden>
+  <canvas id="cv" role="img" aria-label="Jeu Zem Rush : route de Lomé vue de derrière. Change de voie pour éviter les obstacles et récupérer des clients, de l'essence et des pièces."></canvas>
+  <div class="hud" id="hud" aria-live="polite" aria-label="Informations de la partie" hidden>
     <div class="row">
       <div class="money" id="money">0<small>F</small></div>
       <div class="lives" id="lives" aria-label="Vies"></div>
@@ -70,8 +70,8 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
   </div>
   <div class="hint" id="hint" hidden>Touche à gauche ou à droite, ou glisse, pour changer de voie</div>
   <div class="fabs" id="fabs" hidden>
-    <button class="fab" id="pauseBtn" aria-label="Pause">II</button>
-    <button class="fab" id="muteBtn" aria-label="Couper le son">♪</button>
+    <button class="fab" id="pauseBtn" type="button" aria-label="Mettre le jeu en pause">II</button>
+    <button class="fab" id="muteBtn" type="button" aria-label="Couper le son">♪</button>
   </div>
 
   <section class="screen" id="menu">
@@ -82,6 +82,7 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
         <li><span class="dot" style="background:#ffc21a">↔</span><span><b>Change de voie</b> en touchant la gauche ou la droite de l'écran.</span></li>
         <li><span class="dot" style="background:#3be08a">F</span><span><b>Prends les clients</b> debout au bord de la route et dépose-les pour être payé.</span></li>
         <li><span class="dot" style="background:#ff5a5f">!</span><span><b>Évite</b> voitures, bus et nids-de-poule. Trois chutes et c'est fini.</span></li>
+        <li><span class="dot" style="background:#3b8fd9">⌨</span><span><b>Sur ordinateur</b>, utilise les flèches ou A/D. Appuie sur P ou Échap pour mettre en pause.</span></li>
       </ul>
       <button class="btn" id="play">Rouler</button>
       <div class="best"><span>Meilleure journée</span><b id="bestMenu">0 F</b></div>
@@ -207,7 +208,8 @@ function update(dt){
   for(let k=G.items.length-1;k>=0;k--){
     const it=G.items[k],d=it.z-G.dist+1;
     if(d<.5){G.items.splice(k,1);continue}
-    if(!it.done&&d<1.1&&d>.86&&Math.abs(it.lane-G.laneX)<.62)touch(it,k);
+    // Fenêtre de collision élargie pour éviter de traverser un objet entre deux images à grande vitesse.
+    if(!it.done&&d<1.35&&d>.55&&Math.abs(it.lane-G.laneX)<.62)touch(it,k);
   }
   for(let k=G.scen.length-1;k>=0;k--)if(G.scen[k].z-G.dist+1<.4)G.scen.splice(k,1);
   if(G.pass){
