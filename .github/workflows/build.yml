@@ -183,7 +183,7 @@ jobs:
           gh release upload "test-${{ github.run_number }}" "une-vie-1.0.${{ github.run_number }}.apk"
 
   zem-rush:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'Zem Rush')
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'Zem Rush') }}
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le dépôt
@@ -306,4 +306,5 @@ jobs:
 
       - name: Signaler l'absence de clé de signature
         if: steps.signing.outputs.available != 'true'
-        run: echo "::warning::APK de diffusion non publié : configurez KEYSTORE_BASE64, KEYSTORE_PASSWORD et KEY_ALIAS dans les secrets du dépôt."
+        run: |
+          echo '::warning::APK de diffusion non publié - configurez KEYSTORE_BASE64, KEYSTORE_PASSWORD et KEY_ALIAS dans les secrets du dépôt.'
