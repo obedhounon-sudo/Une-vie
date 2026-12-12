@@ -1,4 +1,4 @@
-const CACHE_NAME='zem-rush-v1';
+const CACHE_NAME='zem-rush-v2';
 const APP_FILES=['./','./index.html','./manifest.webmanifest'];
 
 self.addEventListener('install',event=>{
