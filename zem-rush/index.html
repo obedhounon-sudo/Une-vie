@@ -100,6 +100,7 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
       </ul>
       <div class="menuActions"><button class="btn" id="play">Rouler</button><button class="btn secondary" id="garageOpen">Garage</button></div>
       <div class="wallet">Portefeuille : <span id="bankMenu">0</span> F CFA</div>
+      <div class="best"><span>Niveau chauffeur</span><b id="levelMenu">1 · Débutant</b></div>
       <div class="best"><span>Meilleure journée</span><b id="bestMenu">0 F</b></div>
     </div>
   </section>
@@ -122,8 +123,9 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
       <h2 style="color:var(--zem)">Garage</h2>
       <p class="tag">Choisis ta moto et améliore ton style. Les motos achetées restent débloquées.</p>
       <div class="wallet">Solde : <span id="bankGarage">0</span> F CFA</div>
+      <div class="stats"><div>Clients au total<b id="careerClients">0</b></div><div>Distance totale<b id="careerDistance">0 m</b></div></div>
       <div class="bikeList" id="bikeList"></div>
-      <div class="mission"><strong>MISSIONS DE CHAUFFEUR</strong><span id="missionText">Dépose des clients pour gagner des récompenses.</span><div class="missionTrack"><i id="missionProgress" style="width:0%"></i></div></div>
+      <div class="mission"><strong>PROGRESSION & PRIMES</strong><span id="missionText">Dépose des clients pour gagner des récompenses.</span><div class="missionTrack"><i id="missionProgress" style="width:0%"></i></div></div>
       <button class="btn secondary" id="garageClose">Retour</button>
     </div>
   </section>
@@ -153,7 +155,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const fmt=n=>Math.round(n).toLocaleString('fr-FR');
-let best=0,muted=false,bank=0,selectedBike='classic',ownedBikes=['classic'],totalClients=0,missionClaimed=false;
+let best=0,muted=false,bank=0,selectedBike='classic',ownedBikes=['classic'],totalClients=0,missionClaimed=false,bestClients=0,totalDistance=0,claimedMilestones=[];
 try{
   best=Number(localStorage.getItem('zemrush-best')||0)||0;
   muted=localStorage.getItem('zemrush-mute')==='1';
@@ -163,7 +165,11 @@ try{
   if(!Array.isArray(ownedBikes)||!ownedBikes.includes('classic'))ownedBikes=['classic'];
   totalClients=Number(localStorage.getItem('zemrush-clients')||0)||0;
   missionClaimed=localStorage.getItem('zemrush-mission-10')==='1';
-}catch(e){bank=0;selectedBike='classic';ownedBikes=['classic'];totalClients=0;missionClaimed=false}
+  bestClients=Number(localStorage.getItem('zemrush-best-clients')||0)||0;
+  totalDistance=Number(localStorage.getItem('zemrush-total-distance')||0)||0;
+  claimedMilestones=JSON.parse(localStorage.getItem('zemrush-milestones')||'[]');
+  if(!Array.isArray(claimedMilestones))claimedMilestones=[];
+}catch(e){bank=0;selectedBike='classic';ownedBikes=['classic'];totalClients=0;missionClaimed=false;bestClients=0;totalDistance=0;claimedMilestones=[]}
 const BIKES=[
  {id:'classic',name:'Zem Classique',color:'#ffc21a',price:0,desc:'La moto de départ'},
  {id:'ocean',name:'Éclair de mer',color:'#19a9d6',price:2500,desc:'Style bleu électrique'},
@@ -179,17 +185,29 @@ function saveProgress(){
     localStorage.setItem('zemrush-owned',JSON.stringify(ownedBikes));
     localStorage.setItem('zemrush-clients',String(totalClients));
     localStorage.setItem('zemrush-mission-10',missionClaimed?'1':'0');
+    localStorage.setItem('zemrush-best-clients',String(bestClients));
+    localStorage.setItem('zemrush-total-distance',String(totalDistance));
+    localStorage.setItem('zemrush-milestones',JSON.stringify(claimedMilestones));
   }catch(e){}
 }
 function refreshGarage(){
   $('#bankMenu').textContent=fmt(bank);$('#bankGarage').textContent=fmt(bank);
+  const levels=[{n:0,name:'Débutant'},{n:10,name:'Régulier'},{n:25,name:'Confirmé'},{n:50,name:'Expert'},{n:100,name:'Légende'}];
+  const level=levels.filter(x=>totalClients>=x.n).slice(-1)[0];
+  $('#levelMenu').textContent=(levels.indexOf(level)+1)+' · '+level.name;
+  $('#careerClients').textContent=fmt(totalClients);$('#careerDistance').textContent=fmt(totalDistance)+' m';
   $('#bikeList').innerHTML=BIKES.map(b=>{
     const owned=ownedBikes.includes(b.id),active=selectedBike===b.id;
     const action=active?'Équipée':owned?'Équiper':fmt(b.price)+' F';
     return '<div class="bikeOption"><span class="bikeSwatch" style="background:'+b.color+'"></span><div class="bikeInfo"><b>'+b.name+'</b>'+b.desc+'</div><button type="button" data-bike="'+b.id+'" '+(active?'disabled':'')+'>'+action+'</button></div>';
   }).join('');
-  const goal=10,progress=Math.min(100,totalClients/goal*100);
-  $('#missionText').textContent=missionClaimed?'Mission accomplie : bonus de 1 000 F CFA récupéré !':Math.min(totalClients,goal)+' / '+goal+' clients déposés — bonus : 1 000 F CFA.';
+  const goals=[{n:10,reward:1000},{n:25,reward:2500},{n:50,reward:6000},{n:100,reward:15000}];
+  const next=goals.find(g=>totalClients<g.n);
+  const previous=goals.filter(g=>totalClients>=g.n).length;
+  const goal=next||goals[goals.length-1];
+  const start=previous?goals[previous-1].n:0;
+  const progress=next?clamp((totalClients-start)/(goal.n-start)*100,0,100):100;
+  $('#missionText').textContent=next?('Niveau chauffeur '+(previous+1)+' — '+totalClients+' / '+goal.n+' clients. Prochaine prime : '+fmt(goal.reward)+' F CFA.'):'Tous les paliers sont terminés : chauffeur légendaire !';
   $('#missionProgress').style.width=progress+'%';
 }
 
@@ -341,8 +359,12 @@ function gameOver(reason){
   if(G.mode!=='play')return;
   G.mode='over';sfx('over');
   const m=Math.round(G.money);let isNew=false;
-  bank+=m;totalClients+=G.clients;
-  if(totalClients>=10&&!missionClaimed){bank+=1000;missionClaimed=true;float('MISSION : +1 000 F',W/2,H*.42,'#ffc21a')}
+  bank+=m;totalClients+=G.clients;totalDistance+=G.dist*10;bestClients=Math.max(bestClients,totalClients);
+  const rewards=[{n:10,reward:1000},{n:25,reward:2500},{n:50,reward:6000},{n:100,reward:15000}];
+  let bonus=0;const newMilestones=[];
+  for(const milestone of rewards){if(totalClients>=milestone.n&&!claimedMilestones.includes(milestone.n)){claimedMilestones.push(milestone.n);bonus+=milestone.reward;newMilestones.push(milestone.n)}}
+  if(totalClients>=10)missionClaimed=true;
+  if(bonus>0){bank+=bonus;float('PRIME +'+fmt(bonus)+' F',W/2,H*.42,'#ffc21a')}
   saveProgress();refreshGarage();
   if(m>best){best=m;isNew=m>0;try{localStorage.setItem('zemrush-best',String(best))}catch(e){}}
   $('#overTitle').textContent=reason;
@@ -350,6 +372,7 @@ function gameOver(reason){
   $('#overNew').hidden=!isNew;
   $('#overClients').textContent=G.clients;
   $('#overDist').textContent=fmt(G.dist*10)+' m';
+  if(newMilestones.length)$('#overTitle').textContent=reason+' · palier '+newMilestones.join(', ')+' atteint';
   $('#bestOver').textContent=fmt(best)+' F';$('#bestMenu').textContent=fmt(best)+' F';
   setTimeout(()=>{if(G.mode==='over'){show('#over',true);$('#again').focus()}},650);
 }
