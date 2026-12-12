@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zem Rush</title>
+<meta name="theme-color" content="#1b1424">
+<meta name="description" content="Deviens le meilleur zem de Lomé : transporte des clients, évite les obstacles et améliore ta moto dans ce jeu arcade gratuit.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="../store/icon-512.png">
 <meta name="claude:search" content="Zem Rush est un jeu d'arcade en français jouable au doigt sur téléphone. Tu conduis un moto-taxi (zémidjan) dans une rue de Lomé au coucher du soleil, tu changes de voie, tu prends des clients, ramasses de l'essence et évites voitures, bus et nids-de-poule. Course sans fin en pseudo-3D, score en francs CFA, rappelle les jeux de course comme Road Rash ou Subway Surfers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
@@ -139,6 +143,7 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
 </div>
 
 <script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 (()=>{
 const $=s=>document.querySelector(s);
 const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d');
