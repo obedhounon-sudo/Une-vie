@@ -1,0 +1,20 @@
+{
+  "name": "Zem Rush — Chauffeur de Lomé",
+  "short_name": "Zem Rush",
+  "description": "Jeu arcade de moto-taxi dans les rues de Lomé.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b1424",
+  "theme_color": "#1b1424",
+  "icons": [
+    {
+      "src": "../store/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
