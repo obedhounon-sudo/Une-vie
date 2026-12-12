@@ -55,6 +55,20 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
 .stats div{background:rgba(255,244,224,.06);border-radius:10px;padding:8px 10px}
 .stats b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
 .new{color:var(--zem);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.menuActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn.secondary{font:700 15px var(--body);padding:12px;background:#493653;color:var(--ink);box-shadow:0 4px 0 #281c31}
+.wallet{font-weight:700;color:var(--money);text-align:center}
+.bikeList{display:grid;gap:9px}
+.bikeOption{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,244,224,.05)}
+.bikeSwatch{width:42px;height:42px;border-radius:12px;border:3px solid rgba(255,255,255,.65);box-shadow:inset 0 -7px 0 rgba(0,0,0,.18);flex:none}
+.bikeInfo{flex:1;min-width:0;font-size:13px}
+.bikeInfo b{display:block;color:var(--ink);font-size:15px}
+.bikeOption button{border:0;border-radius:9px;padding:9px 10px;background:var(--zem);color:#2a1c00;font-weight:700}
+.bikeOption button:disabled{background:#51465a;color:#cdb9d9}
+.mission{padding:10px;border-radius:11px;background:rgba(255,244,224,.06);font-size:13px}
+.mission strong{display:block;color:var(--zem);margin-bottom:3px}
+.missionTrack{height:7px;border-radius:8px;background:#493b52;overflow:hidden;margin-top:7px}
+.missionTrack i{display:block;height:100%;background:var(--money)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 
@@ -84,7 +98,8 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
         <li><span class="dot" style="background:#ff5a5f">!</span><span><b>Évite</b> voitures, bus et nids-de-poule. Trois chutes et c'est fini.</span></li>
         <li><span class="dot" style="background:#3b8fd9">⌨</span><span><b>Sur ordinateur</b>, utilise les flèches ou A/D. Appuie sur P ou Échap pour mettre en pause.</span></li>
       </ul>
-      <button class="btn" id="play">Rouler</button>
+      <div class="menuActions"><button class="btn" id="play">Rouler</button><button class="btn secondary" id="garageOpen">Garage</button></div>
+      <div class="wallet">Portefeuille : <span id="bankMenu">0</span> F CFA</div>
       <div class="best"><span>Meilleure journée</span><b id="bestMenu">0 F</b></div>
     </div>
   </section>
@@ -99,6 +114,17 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
       </div>
       <button class="btn" id="again">Rejouer</button>
       <div class="best"><span>Meilleure journée</span><b id="bestOver">0 F</b></div>
+    </div>
+  </section>
+
+  <section class="screen" id="garage" hidden>
+    <div class="card">
+      <h2 style="color:var(--zem)">Garage</h2>
+      <p class="tag">Choisis ta moto et améliore ton style. Les motos achetées restent débloquées.</p>
+      <div class="wallet">Solde : <span id="bankGarage">0</span> F CFA</div>
+      <div class="bikeList" id="bikeList"></div>
+      <div class="mission"><strong>MISSIONS DE CHAUFFEUR</strong><span id="missionText">Dépose des clients pour gagner des récompenses.</span><div class="missionTrack"><i id="missionProgress" style="width:0%"></i></div></div>
+      <button class="btn secondary" id="garageClose">Retour</button>
     </div>
   </section>
 
@@ -127,8 +153,44 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const fmt=n=>Math.round(n).toLocaleString('fr-FR');
-let best=0,muted=false;
-try{best=Number(localStorage.getItem('zemrush-best')||0)||0;muted=localStorage.getItem('zemrush-mute')==='1'}catch(e){}
+let best=0,muted=false,bank=0,selectedBike='classic',ownedBikes=['classic'],totalClients=0;
+try{
+  best=Number(localStorage.getItem('zemrush-best')||0)||0;
+  muted=localStorage.getItem('zemrush-mute')==='1';
+  bank=Number(localStorage.getItem('zemrush-bank')||0)||0;
+  selectedBike=localStorage.getItem('zemrush-bike')||'classic';
+  ownedBikes=JSON.parse(localStorage.getItem('zemrush-owned')||'["classic"]');
+  if(!Array.isArray(ownedBikes)||!ownedBikes.includes('classic'))ownedBikes=['classic'];
+  totalClients=Number(localStorage.getItem('zemrush-clients')||0)||0;
+}catch(e){bank=0;selectedBike='classic';ownedBikes=['classic'];totalClients=0}
+const BIKES=[
+ {id:'classic',name:'Zem Classique',color:'#ffc21a',price:0,desc:'La moto de départ'},
+ {id:'ocean',name:'Éclair de mer',color:'#19a9d6',price:2500,desc:'Style bleu électrique'},
+ {id:'sunset',name:'Coucher de soleil',color:'#f06a45',price:5000,desc:'Peinture orange premium'},
+ {id:'forest',name:'Forêt verte',color:'#35b86b',price:8000,desc:'Édition verte'},
+ {id:'royal',name:'Royal violet',color:'#a77be8',price:12000,desc:'Édition prestige'}
+];
+const bike=()=>BIKES.find(b=>b.id===selectedBike)||BIKES[0];
+function saveProgress(){
+  try{
+    localStorage.setItem('zemrush-bank',String(bank));
+    localStorage.setItem('zemrush-bike',selectedBike);
+    localStorage.setItem('zemrush-owned',JSON.stringify(ownedBikes));
+    localStorage.setItem('zemrush-clients',String(totalClients));
+  }catch(e){}
+}
+function refreshGarage(){
+  $('#bankMenu').textContent=fmt(bank);$('#bankGarage').textContent=fmt(bank);
+  $('#bikeList').innerHTML=BIKES.map(b=>{
+    const owned=ownedBikes.includes(b.id),active=selectedBike===b.id;
+    const action=active?'Équipée':owned?'Équiper':fmt(b.price)+' F';
+    return '<div class="bikeOption"><span class="bikeSwatch" style="background:'+b.color+'"></span><div class="bikeInfo"><b>'+b.name+'</b>'+b.desc+'</div><button type="button" data-bike="'+b.id+'" '+(active?'disabled':'')+'>'+action+'</button></div>';
+  }).join('');
+  const goal=10,progress=Math.min(100,totalClients/goal*100);
+  $('#missionText').textContent=totalClients>=goal?'Mission accomplie : 10 clients déposés ! Récompense reçue.':Math.min(totalClients,goal)+' / '+goal+' clients déposés — objectif : 10.';
+  $('#missionProgress').style.width=progress+'%';
+}
+
 
 /* ---------- Son ---------- */
 let AC=null;
@@ -269,7 +331,7 @@ function updHud(force){
 function show(id,on){$(id).hidden=!on}
 function startGame(){
   reset();
-  show('#menu',false);show('#over',false);show('#pauseScr',false);
+  show('#menu',false);show('#over',false);show('#pauseScr',false);show('#garage',false);
   $('#hud').hidden=false;$('#fabs').hidden=false;
   sfx('move');
 }
@@ -277,6 +339,7 @@ function gameOver(reason){
   if(G.mode!=='play')return;
   G.mode='over';sfx('over');
   const m=Math.round(G.money);let isNew=false;
+  bank+=m;totalClients+=G.clients;saveProgress();refreshGarage();
   if(m>best){best=m;isNew=m>0;try{localStorage.setItem('zemrush-best',String(best))}catch(e){}}
   $('#overTitle').textContent=reason;
   $('#overMoney').textContent=fmt(m)+' F';
@@ -297,6 +360,18 @@ $('#muteBtn').onclick=e=>{e.stopPropagation();setMute(!muted)};
 for(const id of['#pauseBtn','#muteBtn'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 $('#bestMenu').textContent=fmt(best)+' F';setMute(muted);
+refreshGarage();
+$('#garageOpen').onclick=()=>{refreshGarage();show('#menu',false);show('#garage',true)};
+$('#garageClose').onclick=()=>{show('#garage',false);show('#menu',true)};
+$('#bikeList').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-bike]');if(!btn)return;
+  const b=BIKES.find(x=>x.id===btn.dataset.bike);if(!b)return;
+  if(!ownedBikes.includes(b.id)){
+    if(bank<b.price){btn.textContent='Pas assez';return}
+    bank-=b.price;ownedBikes.push(b.id);
+  }
+  selectedBike=b.id;saveProgress();refreshGarage();sfx('coin');
+});
 
 /* ---------- Commandes ---------- */
 function move(dir){
@@ -485,10 +560,11 @@ function sSign(c,seed){
   ctx.fillStyle='#fff4e0';ctx.font='700 13px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText(SIGNS[Math.floor(seed*SIGNS.length)],0,-108);
 }
 function sMoto(tilt,withPass,pcol,blink){
+  const paint=bike().color;
   ctx.rotate(tilt*.32);
   shadow(30);
   ctx.fillStyle='#17121a';rr(-6,-30,12,30,5);ctx.fill();
-  ctx.fillStyle='#ffc21a';rr(-14,-38,28,14,5);ctx.fill();
+  ctx.fillStyle=paint;rr(-14,-38,28,14,5);ctx.fill();
   ctx.fillStyle='#d6402f';ctx.fillRect(-9,-30,18,4);
   ctx.strokeStyle='#2c2530';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-34,-52);ctx.lineTo(34,-52);ctx.stroke();
   ctx.fillStyle='#bfc3c8';ctx.fillRect(-36,-62,8,10);ctx.fillRect(28,-62,8,10);
@@ -498,13 +574,13 @@ function sMoto(tilt,withPass,pcol,blink){
     ctx.fillStyle='#1c1220';ctx.beginPath();ctx.arc(0,-88,11,Math.PI,0);ctx.fill();
   }
   const ry=withPass?-6:0;
-  ctx.fillStyle='#ffc21a';rr(-16,-74+ry-(withPass?14:0),32,42,9);ctx.fill();
+  ctx.fillStyle=paint;rr(-16,-74+ry-(withPass?14:0),32,42,9);ctx.fill();
   if(withPass){ctx.globalAlpha=.0}
   ctx.globalAlpha=1;
-  ctx.strokeStyle='#ffc21a';ctx.lineWidth=8;ctx.lineCap='round';
+  ctx.strokeStyle=paint;ctx.lineWidth=8;ctx.lineCap='round';
   ctx.beginPath();ctx.moveTo(-14,-(withPass?84:70));ctx.lineTo(-30,-52);ctx.moveTo(14,-(withPass?84:70));ctx.lineTo(30,-52);ctx.stroke();
   ctx.fillStyle='#fff4e0';ctx.beginPath();ctx.arc(0,-(withPass?98:84),12,0,7);ctx.fill();
-  ctx.fillStyle='#d6402f';ctx.beginPath();ctx.arc(0,-(withPass?98:84),12,Math.PI*1.05,Math.PI*1.95);ctx.fill();
+  ctx.fillStyle=paint;ctx.beginPath();ctx.arc(0,-(withPass?98:84),12,Math.PI*1.05,Math.PI*1.95);ctx.fill();
   ctx.fillStyle='#2a1c00';ctx.font='700 9px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText('ZEM',0,-(withPass?54:40));
   if(blink){ctx.fillStyle='#ff4040';ctx.beginPath();ctx.arc(-11,-30,3,0,7);ctx.arc(11,-30,3,0,7);ctx.fill()}
 }
