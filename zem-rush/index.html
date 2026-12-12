@@ -123,7 +123,7 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
       <h2 style="color:var(--zem)">Garage</h2>
       <p class="tag">Choisis ta moto et améliore ton style. Les motos achetées restent débloquées.</p>
       <div class="wallet">Solde : <span id="bankGarage">0</span> F CFA</div>
-      <div class="stats"><div>Clients au total<b id="careerClients">0</b></div><div>Distance totale<b id="careerDistance">0 m</b></div></div>
+      <div class="stats"><div>Clients au total<b id="careerClients">0</b></div><div>Record clients<b id="careerBestClients">0</b></div></div>
       <div class="bikeList" id="bikeList"></div>
       <div class="mission"><strong>PROGRESSION & PRIMES</strong><span id="missionText">Dépose des clients pour gagner des récompenses.</span><div class="missionTrack"><i id="missionProgress" style="width:0%"></i></div></div>
       <button class="btn secondary" id="garageClose">Retour</button>
@@ -169,6 +169,8 @@ try{
   totalDistance=Number(localStorage.getItem('zemrush-total-distance')||0)||0;
   claimedMilestones=JSON.parse(localStorage.getItem('zemrush-milestones')||'[]');
   if(!Array.isArray(claimedMilestones))claimedMilestones=[];
+  // Migration : ne pas redonner la prime des 10 clients aux anciennes sauvegardes.
+  if(missionClaimed&&!claimedMilestones.includes(10))claimedMilestones.push(10);
 }catch(e){bank=0;selectedBike='classic';ownedBikes=['classic'];totalClients=0;missionClaimed=false;bestClients=0;totalDistance=0;claimedMilestones=[]}
 const BIKES=[
  {id:'classic',name:'Zem Classique',color:'#ffc21a',price:0,desc:'La moto de départ'},
@@ -195,7 +197,7 @@ function refreshGarage(){
   const levels=[{n:0,name:'Débutant'},{n:10,name:'Régulier'},{n:25,name:'Confirmé'},{n:50,name:'Expert'},{n:100,name:'Légende'}];
   const level=levels.filter(x=>totalClients>=x.n).slice(-1)[0];
   $('#levelMenu').textContent=(levels.indexOf(level)+1)+' · '+level.name;
-  $('#careerClients').textContent=fmt(totalClients);$('#careerDistance').textContent=fmt(totalDistance)+' m';
+  $('#careerClients').textContent=fmt(totalClients);$('#careerBestClients').textContent=fmt(bestClients);
   $('#bikeList').innerHTML=BIKES.map(b=>{
     const owned=ownedBikes.includes(b.id),active=selectedBike===b.id;
     const action=active?'Équipée':owned?'Équiper':fmt(b.price)+' F';
