@@ -490,7 +490,7 @@ function tabInfo(){
 }
 function tabProfile(){
  var h='<div class="card"><p class="h">'+X("Résumé du profil","Profile summary")+'</p><p class="mut">'+X("2 à 3 phrases : qui tu es, ce que tu sais faire, ce que tu cherches.","2–3 sentences: who you are, what you can do, what you want.")+'</p>'+
- fld("","summary",CV.summary,{area:1})+'<p class="mut" style="margin-top:12px">'+X("Besoin d'aide ? Touche un modèle puis modifie le texte :","Need help? Tap a template then edit the text:")+'</p><div class="chips">';
+ fld("","summary",CV.summary,{area:1})+'<div class="mut" id="summary-count" style="display:flex;justify-content:space-between;gap:8px;margin-top:6px"><span>'+X("Objectif : 80 à 420 caractères","Target: 80–420 characters")+'</span><b>'+(CV.summary||"").length+' / 420</b></div><p class="mut" style="margin-top:12px">'+X("Besoin d'aide ? Touche un modèle puis modifie le texte :","Need help? Tap a template then edit the text:")+'</p><div class="chips">';
  PROFILES.forEach(function(p,i){h+='<span class="chip" onclick="useProfile('+i+')">'+p[0][LANG==="fr"?0:1]+'</span>';});
  return h+'</div></div>';
 }
@@ -529,7 +529,7 @@ function del(k,i){CV[k].splice(i,1);persist();editor();}
 function mv(k,i,d){var j=i+d;if(j<0||j>=CV[k].length)return;var t=CV[k][i];CV[k][i]=CV[k][j];CV[k][j]=t;persist();editor();}
 function verb(k,i,v){var e=CV[k][i];e.desc=(e.desc?e.desc.replace(/\s+$/,"")+"\n":"")+"- "+v+" ";persist();editor();}
 document.addEventListener("input",function(e){var el=e.target,p=el.getAttribute&&el.getAttribute("data-p");if(!p||!CV)return;
- var parts=p.split("."),o=CV,i;for(i=0;i<parts.length-1;i++)o=o[parts[i]];var v=el.value;if(el.getAttribute("data-num"))v=+v;o[parts[parts.length-1]]=v;CV.upd=Date.now();persist();
+ var parts=p.split("."),o=CV,i;for(i=0;i<parts.length-1;i++)o=o[parts[i]];var v=el.value;if(el.getAttribute("data-num"))v=+v;o[parts[parts.length-1]]=v;CV.upd=Date.now();persist();if(p==="summary"){var counter=document.getElementById("summary-count");if(counter){var b=counter.querySelector("b");if(b)b.textContent=v.length+" / 420";counter.style.color=v.length<80||v.length>420?"#b45309":"";}}
  if(p==="name"){var h=document.querySelector(".top h1");if(h)h.textContent=v||X("Mon CV","My résumé");}});
 function pickPhoto(inp){var f=inp.files&&inp.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var m=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext("2d").drawImage(im,0,0,c.width,c.height);CV.photoSrc=c.toDataURL("image/jpeg",0.82);CV.pz=1;CV.px=0;CV.py=0;if(!CV.shape)CV.shape="circle";CV.bw=false;cropEditor();};im.onerror=function(){toast(X("Image illisible","Unreadable image"));};im.src=fr.result;};fr.readAsDataURL(f);}
 function rmPhoto(){CV.photo="";CV.photoSrc="";persist();editor();}
