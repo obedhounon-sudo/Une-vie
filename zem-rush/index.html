@@ -85,6 +85,7 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
     </div>
     <div class="gauge"><span>Essence</span><div class="bar"><i id="fuel"></i></div></div>
     <div class="gauge" id="ride"><span id="dest">Client</span><div class="bar ride"><i id="rideBar" style="width:0"></i></div></div>
+    <div class="gauge" id="boostGauge" hidden><span>Nitro</span><div class="bar"><i id="boostBar" style="width:0;background:#48d9ff"></i></div></div>
   </div>
   <div class="hint" id="hint" hidden>Touche à gauche ou à droite, ou glisse, pour changer de voie</div>
   <div class="fabs" id="fabs" hidden>
@@ -99,6 +100,7 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(
       <ul class="how">
         <li><span class="dot" style="background:#ffc21a">↔</span><span><b>Change de voie</b> en touchant la gauche ou la droite de l'écran.</span></li>
         <li><span class="dot" style="background:#3be08a">F</span><span><b>Prends les clients</b> debout au bord de la route et dépose-les pour être payé.</span></li>
+        <li><span class="dot" style="background:#48d9ff">⚡</span><span><b>Ramasse le nitro</b> pour accélérer temporairement.</span></li>
         <li><span class="dot" style="background:#ff5a5f">!</span><span><b>Évite</b> voitures, bus et nids-de-poule. Trois chutes et c'est fini.</span></li>
         <li><span class="dot" style="background:#3b8fd9">⌨</span><span><b>Sur ordinateur</b>, utilise les flèches ou A/D. Appuie sur P ou Échap pour mettre en pause.</span></li>
       </ul>
@@ -240,9 +242,9 @@ function sfx(kind){
 
 /* ---------- État du jeu ---------- */
 const DESTS=['Bè','Tokoin','Agoè','Adidogomé','Hédzranawoé','Kodjoviakopé','Hanoukopé','Port de Lomé','Aflao','Djidjolé','Nyékonakpoè','Légbassito'];
-const G={mode:'menu',dist:0,speed:0,money:0,fuel:100,lives:3,lane:1,laneX:1,inv:0,slow:0,pass:null,items:[],scen:[],parts:[],texts:[],nextRow:0,nextScen:0,shake:0,clients:0,tilt:0,hintT:0,t:0};
+const G={mode:'menu',dist:0,speed:0,money:0,fuel:100,lives:3,lane:1,laneX:1,inv:0,slow:0,boost:0,pass:null,items:[],scen:[],parts:[],texts:[],nextRow:0,nextScen:0,shake:0,clients:0,tilt:0,hintT:0,t:0};
 function reset(){
-  Object.assign(G,{mode:'play',dist:0,speed:4,money:0,fuel:100,lives:3,lane:1,laneX:1,inv:0,slow:0,pass:null,items:[],scen:[],parts:[],texts:[],nextRow:9,nextScen:0,shake:0,clients:0,tilt:0,hintT:4});
+  Object.assign(G,{mode:'play',dist:0,speed:4,money:0,fuel:100,lives:3,lane:1,laneX:1,inv:0,slow:0,boost:0,pass:null,items:[],scen:[],parts:[],texts:[],nextRow:9,nextScen:0,shake:0,clients:0,tilt:0,hintT:4});
   for(let z=0;z<16;z+=1.4)spawnScen(z);
   G.nextScen=16;
   buildLives();updHud(true);
@@ -272,6 +274,7 @@ function spawnRow(z){
   if(G.fuel<55&&reward<.4)type='fuel';
   else if(!hasPass&&reward<.3)type='pass';
   else if(reward<.7)type='coin';
+  else if(reward<.86)type='nitro';
   if(type){
     const l=Math.random()<.7?free:pick(lanes.filter(x=>!G.items.some(i=>Math.abs(i.z-z)<.2&&i.lane===x)));
     if(l!==undefined&&!G.items.some(i=>Math.abs(i.z-z)<.2&&i.lane===l))G.items.push({z:z+(type==='pass'?0:.8),lane:l,type,seed:Math.random(),val:type==='coin'?pick([100,100,200,500]):0,col:pick(['#ef476f','#06d6a0','#118ab2','#ffd166','#c77dff'])});
@@ -283,7 +286,8 @@ function update(dt){
   G.t+=dt;
   const base=4+G.dist*.0042;
   G.slow=Math.max(0,G.slow-dt);
-  G.speed=Math.min(9.5,base)*(G.slow>0?.55+.45*(1-G.slow/1.6):1);
+  G.boost=Math.max(0,G.boost-dt);
+  G.speed=Math.min(G.boost>0?12:9.5,base)*(G.slow>0?.55+.45*(1-G.slow/1.6):1)*(G.boost>0?1.32:1);
   G.dist+=G.speed*dt;
   G.laneX+=(G.lane-G.laneX)*Math.min(1,dt*13);
   G.tilt=(G.lane-G.laneX);
@@ -328,6 +332,8 @@ function touch(it,k){
     it.done=true;G.items.splice(k,1);G.money+=it.val;float('+'+it.val+' F',sx(it.lane,1),pY()-80,'#ffd166');sfx('coin');burst(sx(it.lane,1),pY()-30,'#ffd166',8);
   }else if(it.type==='fuel'){
     it.done=true;G.items.splice(k,1);G.fuel=Math.min(100,G.fuel+30);float('Essence +30',sx(it.lane,1),pY()-80,'#ff8a5b');sfx('fuel');burst(sx(it.lane,1),pY()-30,'#ff8a5b',10);
+  }else if(it.type==='nitro'){
+    it.done=true;G.items.splice(k,1);G.boost=Math.max(G.boost,4);float('NITRO !',sx(it.lane,1),pY()-80,'#48d9ff');sfx('fuel');burst(sx(it.lane,1),pY()-30,'#48d9ff',16);
   }else if(it.type==='pass'){
     if(G.pass)return;
     it.done=true;G.items.splice(k,1);
@@ -341,7 +347,7 @@ function burst(x,y,col,n){for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-140,140)
 function float(txt,x,y,col){G.texts.push({txt,x,y,col,life:1.3})}
 
 /* ---------- Interface ---------- */
-const el={money:$('#money'),fuel:$('#fuel'),lives:$('#lives'),ride:$('#ride'),rideBar:$('#rideBar'),dest:$('#dest')};
+const el={money:$('#money'),fuel:$('#fuel'),lives:$('#lives'),ride:$('#ride'),rideBar:$('#rideBar'),dest:$('#dest'),boost:$('#boostGauge'),boostBar:$('#boostBar')};
 let lastMoney=-1,lastFuel=-1,lastRide=-1;
 function buildLives(){el.lives.innerHTML=[0,1,2].map(i=>'<span class="life'+(i<G.lives?'':' off')+'"></span>').join('')}
 function updHud(force){
@@ -353,6 +359,8 @@ function updHud(force){
     const p=Math.round((1-G.pass.left/G.pass.len)*100);
     if(force||p!==lastRide){el.ride.classList.add('on');el.dest.textContent='→ '+G.pass.dest;el.rideBar.style.width=p+'%';lastRide=p}
   }else if(el.ride.classList.contains('on')){el.ride.classList.remove('on');lastRide=-1}
+  el.boost.hidden=G.boost<=0||G.mode!=='play';
+  if(!el.boost.hidden)el.boostBar.style.width=(G.boost/4*100)+'%';
   $('#hint').hidden=G.hintT<=0||G.mode!=='play';
 }
 function show(id,on){$(id).hidden=!on}
@@ -538,6 +546,14 @@ function sFuel(t){
   ctx.strokeStyle='#a52a1d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(4,-52);ctx.lineTo(14,-62);ctx.lineTo(14,-52);ctx.stroke();
   ctx.fillStyle='#fff4e0';ctx.font='700 11px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText('E',0,-19);
 }
+function sNitro(t){
+  const bob=Math.sin(t*7)*4;
+  ctx.save();ctx.translate(0,-38+bob);
+  ctx.fillStyle='rgba(72,217,255,.22)';ctx.beginPath();ctx.arc(0,0,34,0,7);ctx.fill();
+  ctx.fillStyle='#1685b7';ctx.beginPath();ctx.moveTo(0,-28);ctx.lineTo(22,-4);ctx.lineTo(13,24);ctx.lineTo(-13,24);ctx.lineTo(-22,-4);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#baf5ff';ctx.beginPath();ctx.moveTo(5,-19);ctx.lineTo(-8,2);ctx.lineTo(1,2);ctx.lineTo(-4,18);ctx.lineTo(12,-5);ctx.lineTo(3,-5);ctx.closePath();ctx.fill();
+  ctx.restore();
+}
 function sCoin(t,v){
   const bob=Math.sin(t*5)*3,sc=Math.cos(t*3);
   ctx.translate(0,-34+bob);ctx.scale(.35+.65*Math.abs(sc),1);
@@ -633,7 +649,7 @@ function drawWorld(){
     if(e.it){
       const it=e.it;ctx.scale(sc*1.05,sc*1.05);
       if(it.type==='car')sCar(it.col,it.seed);else if(it.type==='bus')sBus(it.col,it.seed);else if(it.type==='hole')sHole();
-      else if(it.type==='fuel')sFuel(G.t);else if(it.type==='coin')sCoin(G.t+it.seed*6,it.val);else if(it.type==='pass')sPassenger(it,G.t);
+      else if(it.type==='fuel')sFuel(G.t);else if(it.type==='coin')sCoin(G.t+it.seed*6,it.val);else if(it.type==='pass')sPassenger(it,G.t);else if(it.type==='nitro')sNitro(G.t);
     }else{
       const s=e.s;ctx.scale(sc*1.15,sc*1.15);
       if(s.kind==='palm')sPalm(s.seed);else if(s.kind==='stall')sStall(s.col,s.seed);else if(s.kind==='bld')sBld(s.col,s.seed);else sSign(s.col,s.seed);
@@ -657,7 +673,7 @@ function drawFx(){
   ctx.globalAlpha=1;
   // effet de vitesse
   if(G.mode==='play'&&G.speed>6){
-    ctx.strokeStyle='rgba(255,244,224,'+((G.speed-6)*.05).toFixed(2)+')';ctx.lineWidth=1.5;ctx.beginPath();
+    ctx.strokeStyle=G.boost>0?'rgba(72,217,255,.5)':'rgba(255,244,224,'+((G.speed-6)*.05).toFixed(2)+')';ctx.lineWidth=G.boost>0?2:1.5;ctx.beginPath();
     for(let i=0;i<8;i++){const x=((i*97+G.dist*60)%W);ctx.moveTo(x,H*.45+(i*53)%(H*.4));ctx.lineTo(x+(x-W/2)*.04,H*.5+(i*53)%(H*.4)+18)}
     ctx.stroke();
   }
