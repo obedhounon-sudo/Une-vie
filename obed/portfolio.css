@@ -49,3 +49,10 @@ footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 @media(max-width:700px){.hero{min-height:0;padding:34px 0}.hero h1{max-width:15ch}.portfolio-band{grid-template-columns:1fr}.portfolio-band .row{justify-content:flex-start}.process-grid{grid-template-columns:1fr}.stats div{padding:13px 10px}.stats span{font-size:.76rem}}
 @media(min-width:1000px){.hero{grid-template-columns:1.05fr .95fr}.hero img{align-self:center}}
 @media(prefers-reduced-motion:no-preference){.portfolio-band,.process-step{transition:transform .2s,border-color .2s}.process-step:hover{transform:translateY(-3px);border-color:var(--accent2)}}
+
+
+/* Project search */
+.project-search{display:block;max-width:520px;margin:0 0 12px}
+.project-search input{width:100%;min-height:48px;padding:11px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font:inherit;outline-offset:3px}
+.project-search input::placeholder{color:var(--muted);opacity:1}
+.project-search input:focus-visible{outline:3px solid var(--accent2)}
