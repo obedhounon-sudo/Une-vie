@@ -27,3 +27,43 @@
   var cards=document.querySelectorAll("#grid .card");
   cards.forEach(function(card,index){card.style.setProperty("--card-order",index)});
 })();
+
+/* Search projects while preserving the category filters */
+(function(){
+  "use strict";
+  var input=document.getElementById("project-search");
+  var grid=document.getElementById("grid");
+  var status=document.getElementById("filter-status");
+  var filterBar=document.querySelector(".f");
+  if(!input||!grid||!filterBar)return;
+  var labels={fr:"Rechercher un projet...",en:"Search projects..."};
+  function applySearch(){
+    var query=input.value.trim().toLocaleLowerCase();
+    var active=filterBar.querySelector('button[aria-pressed="true"]');
+    var category=active?active.dataset.f:"all";
+    var visible=0;
+    grid.querySelectorAll(".card").forEach(function(card){
+      var categoryMatch=category==="all"||card.dataset.c===category;
+      var textMatch=!query||card.textContent.toLocaleLowerCase().indexOf(query)!==-1;
+      var show=categoryMatch&&textMatch;
+      card.hidden=!show;
+      if(show)visible++;
+    });
+    if(status){
+      var lang=document.documentElement.lang==="en"?"en":"fr";
+      status.textContent=lang==="en"?visible+" project(s) found":visible+" projet(s) trouvé(s)";
+    }
+  }
+  input.addEventListener("input",applySearch);
+  filterBar.addEventListener("click",function(){window.requestAnimationFrame(applySearch)});
+  document.querySelector(".lang")?.addEventListener("click",function(){
+    window.requestAnimationFrame(function(){
+      var lang=document.documentElement.lang==="en"?"en":"fr";
+      input.placeholder=labels[lang];
+      input.setAttribute("aria-label",lang==="en"?"Search projects":"Rechercher un projet");
+      applySearch();
+    });
+  });
+  input.placeholder=labels[document.documentElement.lang==="en"?"en":"fr"];
+  applySearch();
+})();
