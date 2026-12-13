@@ -13,7 +13,11 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="googlebot" content="index, follow">
 <meta name="theme-color" content="#0b1617">
+<script>(function(){try{var t=localStorage.getItem("ob-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <link rel="canonical" href="https://obedhounon-sudo.github.io/Une-vie/obed/">
+<link rel="alternate" hreflang="fr" href="https://obedhounon-sudo.github.io/Une-vie/obed/">
+<link rel="alternate" hreflang="en" href="https://obedhounon-sudo.github.io/Une-vie/obed/en/">
+<link rel="alternate" hreflang="x-default" href="https://obedhounon-sudo.github.io/Une-vie/obed/">
 <link rel="icon" href="../store/icon-512.png">
 <link rel="preload" as="image" href="../store/feature-graphic-1024x500.png" fetchpriority="high">
 <meta property="og:type" content="profile">
@@ -139,7 +143,7 @@ footer a{color:var(--fg);text-underline-offset:3px}
 .contact-hint{font-size:.86rem;color:var(--muted);margin:0}
 
 </style>
-<link rel="stylesheet" href="portfolio.css?v=1">
+<link rel="stylesheet" href="portfolio.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -155,6 +159,7 @@ footer a{color:var(--fg);text-underline-offset:3px}
     <a href="developpeur-web-togo.html">Développeur web au Togo</a>
     <a href="services.html" data-t="navServices">Services</a>
   </div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Basculer le thème clair ou sombre" title="Basculer le thème clair ou sombre" aria-pressed="false"><span aria-hidden="true">◐</span><span data-t="themeLabel">Thème</span></button>
   <div class="lang" role="group" aria-label="Langue / Language">
     <button type="button" data-l="fr" aria-pressed="true">FR</button>
     <button type="button" data-l="en" aria-pressed="false">EN</button>
@@ -271,6 +276,13 @@ footer a{color:var(--fg);text-underline-offset:3px}
     <article class="skill"><strong data-t="skillGameTitle">Jeux vidéo</strong><p data-t="skillGameText">Des univers interactifs, des systèmes de jeu et des expériences jouables sur web et mobile.</p></article>
     <article class="skill"><strong data-t="skillOfflineTitle">Priorité à l’accessibilité</strong><p data-t="skillOfflineText">Des projets légers qui tiennent compte des téléphones modestes et des connexions parfois instables.</p></article>
   </div>
+  <div class="stack-panel">
+    <h3 data-t="stackTitle">Technologies utilisées dans mes projets</h3>
+    <p data-t="stackIntro">Des outils concrets, choisis selon les besoins de chaque produit.</p>
+    <div class="tech-stack" aria-label="Technologies et outils">
+      <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Dart</span><span>Flutter</span><span>Firebase</span><span>Cloud Firestore</span><span>Android</span><span>Git</span><span>GitHub</span><span>Responsive design</span><span>PWA / Offline-first</span>
+    </div>
+  </div>
 </section>
 
 <section aria-labelledby="process-title"><h2 id="process-title" data-t="processTitle">De l’idée au lancement</h2><p class="sec-sub" data-t="processIntro">Une méthode directe : comprendre le besoin, construire, tester et améliorer.</p><div class="process-grid"><article class="process-step"><span class="num">01 / <span data-t="stepOneLabel">COMPRENDRE</span></span><h3 data-t="stepOneTitle">Partir du vrai besoin</h3><p data-t="stepOneText">Clarifier le problème, les utilisateurs et les contraintes : appareils, connexion, langue et usage quotidien.</p></article><article class="process-step"><span class="num">02 / <span data-t="stepTwoLabel">CONSTRUIRE</span></span><h3 data-t="stepTwoTitle">Créer une solution claire</h3><p data-t="stepTwoText">Concevoir une interface simple, développer les fonctionnalités essentielles et garder de bonnes performances.</p></article><article class="process-step"><span class="num">03 / <span data-t="stepThreeLabel">AMÉLIORER</span></span><h3 data-t="stepThreeTitle">Tester et faire évoluer</h3><p data-t="stepThreeText">Vérifier sur mobile, écouter les retours, corriger les détails et publier des mises à jour utiles.</p></article></div></section>
@@ -300,6 +312,11 @@ footer a{color:var(--fg);text-underline-offset:3px}
   <h2 id="contact-title" data-t="contactTitle" style="margin:0 0 8px">Un projet en tête ? Parlons-en.</h2>
   <p data-t="contactText">Je suis ouvert aux collaborations, aux missions web et aux échanges autour de mes projets.</p>
   <p><span data-t="emailLabel">E-mail :</span> <a class="contact-email" href="mailto:obedhounon@gmail.com">obedhounon@gmail.com</a></p>
+  <div class="row contact-actions">
+    <a class="btn p" href="mailto:obedhounon@gmail.com" data-t="contactCta">Envoyer un e-mail</a>
+    <button class="btn" type="button" id="copy-email" data-t="copyEmail">Copier l’adresse e-mail</button>
+    <span id="contact-status" class="sr-only" role="status" aria-live="polite"></span>
+  </div>
   <form class="contact-form" id="contact-form">
     <label><span data-t="formName">Ton nom</span><input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Nom et prénom"></label>
     <label><span data-t="formEmail">Ton adresse e-mail</span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="exemple@email.com"></label>
@@ -318,11 +335,12 @@ footer a{color:var(--fg);text-underline-offset:3px}
 </div>
 <script>
 (function(){
-var D={fr:{bandTitle:"Une idée mérite de devenir un produit.",bandText:"Du premier croquis à la mise en ligne, je transforme les besoins concrets en expériences numériques simples et utiles.",bandCta:"Parlons de ton projet",bandGithub:"Voir GitHub",processTitle:"De l’idée au lancement",processIntro:"Une méthode directe : comprendre le besoin, construire, tester et améliorer.",stepOneLabel:"COMPRENDRE",stepOneTitle:"Partir du vrai besoin",stepOneText:"Clarifier le problème, les utilisateurs et les contraintes : appareils, connexion, langue et usage quotidien.",stepTwoLabel:"CONSTRUIRE",stepTwoTitle:"Créer une solution claire",stepTwoText:"Concevoir une interface simple, développer les fonctionnalités essentielles et garder de bonnes performances.",stepThreeLabel:"AMÉLIORER",stepThreeTitle:"Tester et faire évoluer",stepThreeText:"Vérifier sur mobile, écouter les retours, corriger les détails et publier des mises à jour utiles.",emailLabel:"E-mail :",formName:"Ton nom",formEmail:"Ton adresse e-mail",formSubject:"Sujet",formMessage:"Ton message",formSend:"Préparer l’e-mail",formHint:"Le bouton ouvrira ton application e-mail avec le message prérempli. Tu devras ensuite l’envoyer.",navProjects:"Projets",navSkills:"Compétences",navAbout:"À propos",navContact:"Contact",navCaseStudies:"Case studies",navServices:"Services",skillsTitle:"Ce que je construis",skillsIntro:"Des expériences numériques pensées pour être utiles, simples à utiliser et accessibles.",skillWebTitle:"Sites web",skillWebText:"Des interfaces adaptatives en HTML, CSS et JavaScript, pour mobile comme pour ordinateur.",skillAppTitle:"Applications Android",skillAppText:"Des outils pratiques pour organiser le travail, gérer une activité et gagner du temps.",skillGameTitle:"Jeux vidéo",skillGameText:"Des univers interactifs, des systèmes de jeu et des expériences jouables sur web et mobile.",skillOfflineTitle:"Priorité à l’accessibilité",skillOfflineText:"Des projets légers qui tiennent compte des téléphones modestes et des connexions parfois instables.",contactTitle:"Un projet en tête ? Parlons-en.",contactText:"Je suis ouvert aux collaborations, aux missions web et aux échanges autour de mes projets.",contactCta:"Me contacter sur Instagram"},en:{eduWebKind:"Website",eduWebDesc:"An educational platform for accessing lessons, exercises, homework, quizzes and school resources aligned with Togo’s curriculum.",eduWebDetail:"The web version of the Lycée Togo platform, now ÉduAfrica. It lets students access learning resources and their educational space from a browser.",eduOpenSite:"Open website",eduAppKind:"Android app",eduAppDesc:"A learning app with lessons, exam papers, quizzes and school resources designed to support students.",eduAppDetail:"The Android app for the Lycée Togo / ÉduAfrica platform. Resources downloaded earlier can be viewed on the device even without an internet connection.",eduRequestApk:"Request the Android app",bandTitle:"Turn an idea into a real product.",bandText:"From the first sketch to launch, I turn practical needs into simple, useful digital experiences.",bandCta:"Let’s discuss your project",bandGithub:"Explore GitHub",processTitle:"From idea to launch",processIntro:"A straightforward process: understand the need, build, test and improve.",stepOneLabel:"DISCOVER",stepOneTitle:"Start with the real need",stepOneText:"Clarify the problem, users and constraints: devices, connectivity, language and everyday use.",stepTwoLabel:"BUILD",stepTwoTitle:"Create a clear solution",stepTwoText:"Design a simple interface, develop essential features and maintain good performance.",stepThreeLabel:"IMPROVE",stepThreeTitle:"Test and keep evolving",stepThreeText:"Check on mobile, listen to feedback, refine details and ship useful updates.",emailLabel:"Email:",formName:"Your name",formEmail:"Your email address",formSubject:"Subject",formMessage:"Your message",formSend:"Prepare email",formHint:"This opens your email app with the message filled in. You will need to send it yourself.",detailsLabel:"Explore project",detailLife:"A life simulation where decisions shape education, work, relationships, finances and the next generation. Playable on the web and available for Android.",lifeShot1:"Character creation",lifeShot2:"Character life",sourceCode:"Source code",androidRelease:"Android version",detailZang:"An action and exploration game inspired by cultural traditions from Togo and Benin, planned for Android and Windows.",detailBraises:"A 2D role-playing game featuring three heroes, a multi-chapter adventure and turn-based battles.",detailCv:"An app designed to make it easier to create a CV and export it as a PDF.",detailFacture:"A tool for preparing invoices and quotes, then generating PDF documents with business details.",detailRecus:"A school-payment tracking interface with student management and receipt generation. Here are a few app screens.",receiptShot1:"Home",receiptShot2:"Student profile",receiptShot3:"Receipt",detailDebts:"A digital ledger for recording amounts owed, tracking repayments and preparing reminders.",detailStock:"A product and stock-movement tracker designed to keep available quantities clear.",detailBoutique:"A shop-management app. Here are a few screen previews:",shopShot1:"Daily summary",shopShot2:"Inventory",shopShot3:"Shop",openWebApp:"Open web app",navProjects:"Projects",navSkills:"Skills",navAbout:"About",navContact:"Contact",navCaseStudies:"Case studies",navServices:"Services",skillsTitle:"What I build",skillsIntro:"Digital experiences designed to be useful, easy to use and accessible.",skillWebTitle:"Websites",skillWebText:"Responsive interfaces built with HTML, CSS and JavaScript for phones and computers.",skillAppTitle:"Android apps",skillAppText:"Practical tools to organise work, manage a business and save time.",skillGameTitle:"Video games",skillGameText:"Interactive worlds, game systems and playable experiences for web and mobile.",skillOfflineTitle:"Accessibility first",skillOfflineText:"Lightweight projects designed with modest phones and sometimes unstable connections in mind.",contactTitle:"Have a project in mind? Let’s talk.",contactText:"I’m open to collaborations, web projects and conversations about my work.",contactCta:"Contact me on Instagram",tag:"Web developer · Lomé, Togo",h1a:"Web developer in Togo",h1b:"and application creator.",lead:"I'm Obed Hounon, an independent developer based in Lomé. I build web experiences, games and useful applications designed for everyday needs.",play:"Play Une Vie",see:"See my projects",s1:"projects",s2:"languages (Une Vie)",s3:"free",h2:"My projects",h2s:"Games to play, apps for everyday life.",fall:"All",fjeu:"Games",fapp:"Apps",kj:"Game",ka:"App",
+var D={fr:{bandTitle:"Une idée mérite de devenir un produit.",bandText:"Du premier croquis à la mise en ligne, je transforme les besoins concrets en expériences numériques simples et utiles.",bandCta:"Parlons de ton projet",bandGithub:"Voir GitHub",processTitle:"De l’idée au lancement",processIntro:"Une méthode directe : comprendre le besoin, construire, tester et améliorer.",stepOneLabel:"COMPRENDRE",stepOneTitle:"Partir du vrai besoin",stepOneText:"Clarifier le problème, les utilisateurs et les contraintes : appareils, connexion, langue et usage quotidien.",stepTwoLabel:"CONSTRUIRE",stepTwoTitle:"Créer une solution claire",stepTwoText:"Concevoir une interface simple, développer les fonctionnalités essentielles et garder de bonnes performances.",stepThreeLabel:"AMÉLIORER",stepThreeTitle:"Tester et faire évoluer",stepThreeText:"Vérifier sur mobile, écouter les retours, corriger les détails et publier des mises à jour utiles.",emailLabel:"E-mail :",formName:"Ton nom",formEmail:"Ton adresse e-mail",formSubject:"Sujet",formMessage:"Ton message",formSend:"Préparer l’e-mail",formHint:"Le bouton ouvrira ton application e-mail avec le message prérempli. Tu devras ensuite l’envoyer.",navProjects:"Projets",navSkills:"Compétences",navAbout:"À propos",navContact:"Contact",navCaseStudies:"Case studies",navServices:"Services",themeLabel:"Thème",stackTitle:"Technologies utilisées dans mes projets",stackIntro:"Des outils concrets, choisis selon les besoins de chaque produit.",copyEmail:"Copier l’adresse e-mail",skillsTitle:"Ce que je construis",skillsIntro:"Des expériences numériques pensées pour être utiles, simples à utiliser et accessibles.",skillWebTitle:"Sites web",skillWebText:"Des interfaces adaptatives en HTML, CSS et JavaScript, pour mobile comme pour ordinateur.",skillAppTitle:"Applications Android",skillAppText:"Des outils pratiques pour organiser le travail, gérer une activité et gagner du temps.",skillGameTitle:"Jeux vidéo",skillGameText:"Des univers interactifs, des systèmes de jeu et des expériences jouables sur web et mobile.",skillOfflineTitle:"Priorité à l’accessibilité",skillOfflineText:"Des projets légers qui tiennent compte des téléphones modestes et des connexions parfois instables.",contactTitle:"Un projet en tête ? Parlons-en.",contactText:"Je suis ouvert aux collaborations, aux missions web et aux échanges autour de mes projets.",contactCta:"Me contacter sur Instagram"},en:{eduWebKind:"Website",eduWebDesc:"An educational platform for accessing lessons, exercises, homework, quizzes and school resources aligned with Togo’s curriculum.",eduWebDetail:"The web version of the Lycée Togo platform, now ÉduAfrica. It lets students access learning resources and their educational space from a browser.",eduOpenSite:"Open website",eduAppKind:"Android app",eduAppDesc:"A learning app with lessons, exam papers, quizzes and school resources designed to support students.",eduAppDetail:"The Android app for the Lycée Togo / ÉduAfrica platform. Resources downloaded earlier can be viewed on the device even without an internet connection.",eduRequestApk:"Request the Android app",bandTitle:"Turn an idea into a real product.",bandText:"From the first sketch to launch, I turn practical needs into simple, useful digital experiences.",bandCta:"Let’s discuss your project",bandGithub:"Explore GitHub",processTitle:"From idea to launch",processIntro:"A straightforward process: understand the need, build, test and improve.",stepOneLabel:"DISCOVER",stepOneTitle:"Start with the real need",stepOneText:"Clarify the problem, users and constraints: devices, connectivity, language and everyday use.",stepTwoLabel:"BUILD",stepTwoTitle:"Create a clear solution",stepTwoText:"Design a simple interface, develop essential features and maintain good performance.",stepThreeLabel:"IMPROVE",stepThreeTitle:"Test and keep evolving",stepThreeText:"Check on mobile, listen to feedback, refine details and ship useful updates.",emailLabel:"Email:",formName:"Your name",formEmail:"Your email address",formSubject:"Subject",formMessage:"Your message",formSend:"Prepare email",formHint:"This opens your email app with the message filled in. You will need to send it yourself.",detailsLabel:"Explore project",detailLife:"A life simulation where decisions shape education, work, relationships, finances and the next generation. Playable on the web and available for Android.",lifeShot1:"Character creation",lifeShot2:"Character life",sourceCode:"Source code",androidRelease:"Android version",detailZang:"An action and exploration game inspired by cultural traditions from Togo and Benin, planned for Android and Windows.",detailBraises:"A 2D role-playing game featuring three heroes, a multi-chapter adventure and turn-based battles.",detailCv:"An app designed to make it easier to create a CV and export it as a PDF.",detailFacture:"A tool for preparing invoices and quotes, then generating PDF documents with business details.",detailRecus:"A school-payment tracking interface with student management and receipt generation. Here are a few app screens.",receiptShot1:"Home",receiptShot2:"Student profile",receiptShot3:"Receipt",detailDebts:"A digital ledger for recording amounts owed, tracking repayments and preparing reminders.",detailStock:"A product and stock-movement tracker designed to keep available quantities clear.",detailBoutique:"A shop-management app. Here are a few screen previews:",shopShot1:"Daily summary",shopShot2:"Inventory",shopShot3:"Shop",openWebApp:"Open web app",navProjects:"Projects",navSkills:"Skills",navAbout:"About",navContact:"Contact",navCaseStudies:"Case studies",navServices:"Services",themeLabel:"Theme",stackTitle:"Technologies used in my projects",stackIntro:"Practical tools selected to match each product’s needs.",copyEmail:"Copy email address",skillsTitle:"What I build",skillsIntro:"Digital experiences designed to be useful, easy to use and accessible.",skillWebTitle:"Websites",skillWebText:"Responsive interfaces built with HTML, CSS and JavaScript for phones and computers.",skillAppTitle:"Android apps",skillAppText:"Practical tools to organise work, manage a business and save time.",skillGameTitle:"Video games",skillGameText:"Interactive worlds, game systems and playable experiences for web and mobile.",skillOfflineTitle:"Accessibility first",skillOfflineText:"Lightweight projects designed with modest phones and sometimes unstable connections in mind.",contactTitle:"Have a project in mind? Let’s talk.",contactText:"I’m open to collaborations, web projects and conversations about my work.",contactCta:"Contact me on Instagram",tag:"Web developer · Lomé, Togo",h1a:"Web developer in Togo",h1b:"and application creator.",lead:"I'm Obed Hounon, an independent developer based in Lomé. I build web experiences, games and useful applications designed for everyday needs.",play:"Play Une Vie",see:"See my projects",s1:"projects",s2:"languages (Une Vie)",s3:"free",h2:"My projects",h2s:"Games to play, apps for everyday life.",fall:"All",fjeu:"Games",fapp:"Apps",kj:"Game",ka:"App",
 d1:"Life simulator: school, career, love, family, money, health. Hundreds of events, underworld, politics, business, stock market. FR, EN, ES, PT.",d2:"3D open-world action adventure inspired by the Zangbéto guardians of Togo and Benin. Android and Windows.",d3:"2D RPG in 4 chapters: three heroes, turn-based battles, an ash king to defeat.",d4:"A clean CV in minutes: templates, AI suggestions, PDF export.",d5:"Invoices and quotes as PDF with your logo, your clients and automatic totals.",d6:"School fee payments: students, instalments, receipts with QR code and amount in words, cash report.",d7:"Track who owes you money and chase clients on WhatsApp in one tap. Works offline.",d8:"Products, stock in and out, low-stock alerts, even offline.",d9:"Shop management for Lomé: sales, stock, customers. French and English.",
 b_play:"Play",b_test:"Test version",b_dl:"Download",b_web:"In the browser",b_open:"Open",h3:"About",q:"“Coding, for me, is a passion before it is a job: seeing a phone in Lomé run something I imagined is my best reward.”",w0t:"My journey",w0:"Based in Lomé, I came to code out of passion, without a mapped-out path. I learned by trying, breaking things and starting over, one app after another. Each project taught me what I needed to build the next.",ab1:"I'm Obed Hounon, an independent developer in Togo. I build alone, from idea to APK: the code, the artwork, the music, the promo videos and the publishing.",w1t:"Why I build",w1:"Too many good tools assume a recent phone and a stable connection. I start from the opposite: an app must work in Lomé, in a neighbourhood where the network drops, on a modest device.",w2t:"Tools for everyday life",w2:"CVs, invoices, stock, customer debts, school receipts, a shop: real needs of small businesses, schools and young people looking for work. Everything is designed to work without internet.",w3t:"Games with an identity",w3:"Zangbéto draws on the night guardians of Togo and Benin; Une Vie has grown with events, traditions and countries from around the world. I want players here to recognise themselves in it, and others to discover our culture.",w4t:"How I work",w4:"I ship fast, listen to player feedback and fix things. Recently a player reported the game switching back to French mid-play: in response I had thousands of texts translated.",w5t:"Your data is yours",w5:"No mandatory account, no intrusive ads. Data stays on your device and every project has its own privacy page.",w6t:"What's next",w6:"Stock Express and Carnet de Dettes are coming to Uptodown, Zangbéto and Les Trois Braises keep growing, and Une Vie gets new content regularly.",coffee:"Buy me a coffee",priv:"Privacy"}};
 var els=document.querySelectorAll("[data-t]");els.forEach(function(e){D.fr[e.dataset.t]=e.textContent});
-var filterStatus=document.getElementById("filter-status");\nfunction updateFilterStatus(l,filter,count){if(!filterStatus)return;var names=l==="en"?{all:"projects",jeu:"games",app:"apps"}:{all:"projets",jeu:"jeux",app:"applications"};filterStatus.textContent=l==="en"?count+" "+names[filter]+" shown":count+" "+names[filter]+" affiché(s)";}
+var filterStatus=document.getElementById("filter-status");
+function updateFilterStatus(l,filter,count){if(!filterStatus)return;var names=l==="en"?{all:"projects",jeu:"games",app:"apps"}:{all:"projets",jeu:"jeux",app:"applications"};filterStatus.textContent=l==="en"?count+" "+names[filter]+" shown":count+" "+names[filter]+" affiché(s)";}
 function setL(l){document.documentElement.lang=l;
 var meta={fr:{title:"Développeur web à Lomé, Togo | Obed Hounon — Portfolio",description:"Obed Hounon (obedklein), développeur web à Lomé, Togo. Découvrez mes sites, applications Android et jeux vidéo. Collaborations au Togo et à distance."},en:{title:"Web Developer in Lomé, Togo | Obed Hounon — Portfolio",description:"Obed Hounon (obedklein), web developer in Lomé, Togo. Explore my websites, Android apps and video games. Open to remote collaborations."}}[l];
 document.title=meta.title;document.querySelector('meta[name="description"]').content=meta.description;
@@ -333,6 +351,48 @@ els.forEach(function(e){var v=D[l][e.dataset.t];if(v)e.textContent=v});
 document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
 var activeFilter=document.querySelector(".f button[aria-pressed=true]");var activeKey=activeFilter?activeFilter.dataset.f:"all";var visibleCount=document.querySelectorAll("#grid .card:not([hidden])").length;updateFilterStatus(l,activeKey,visibleCount);document.querySelector(".f").setAttribute("aria-label",l==="en"?"Filter projects":"Filtrer les projets");try{localStorage.setItem("obl",l)}catch(x){}}
 
+var themeButton=document.getElementById("theme-toggle");
+function activeTheme(){
+  var chosen=document.documentElement.getAttribute("data-theme");
+  return chosen||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+}
+function syncThemeButton(){
+  if(!themeButton)return;
+  var dark=activeTheme()==="dark";
+  themeButton.setAttribute("aria-pressed",dark?"true":"false");
+  themeButton.setAttribute("aria-label",dark?"Activer le thème clair":"Activer le thème sombre");
+  themeButton.title=dark?"Activer le thème clair":"Activer le thème sombre";
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=dark?"#0b1617":"#f4f7f6";
+}
+if(themeButton){
+  syncThemeButton();
+  themeButton.addEventListener("click",function(){
+    var next=activeTheme()==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem("ob-theme",next)}catch(x){}
+    syncThemeButton();
+  });
+}
+var copyEmailButton=document.getElementById("copy-email");
+var contactStatus=document.getElementById("contact-status");
+if(copyEmailButton){
+  copyEmailButton.addEventListener("click",function(){
+    var email="obedhounon@gmail.com";
+    function done(ok){
+      if(contactStatus)contactStatus.textContent=ok?"Adresse e-mail copiée.":"Copie impossible : "+email;
+    }
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(email).then(function(){done(true)}).catch(function(){done(false)});
+    }else{
+      var field=document.createElement("textarea");
+      field.value=email;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";
+      document.body.appendChild(field);field.select();
+      var ok=false;try{ok=document.execCommand("copy")}catch(x){}
+      field.remove();done(ok);
+    }
+  });
+}
 var contactForm=document.getElementById("contact-form");
 if(contactForm){contactForm.addEventListener("submit",function(e){
 e.preventDefault();
@@ -340,19 +400,27 @@ if(!contactForm.reportValidity())return;
 var fd=new FormData(contactForm);
 var subject="[Portfolio] "+String(fd.get("subject")||"Nouveau message").trim();
 var body="Nom : "+String(fd.get("name")||"").trim()+"\nE-mail : "+String(fd.get("email")||"").trim()+"\n\nMessage :\n"+String(fd.get("message")||"").trim();
-window.location.href="mailto:obedhounon@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+if(contactStatus)contactStatus.textContent="Ouverture de votre application e-mail…";
+ window.location.href="mailto:obedhounon@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
 });}
 
-document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setL(b.dataset.l)});
+var englishRoute=/\/en\/?$/.test(window.location.pathname);
+document.querySelector(".lang").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var target=b.dataset.l;
+  try{localStorage.setItem("obl",target)}catch(x){}
+  if(target==="en"&&!englishRoute){window.location.href="en/";return;}
+  if(target==="fr"&&englishRoute){window.location.href="../";return;}
+  setL(target);
+});
 document.querySelector(".f").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
 document.querySelectorAll(".f button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
 document.querySelectorAll("#grid .card").forEach(function(c){c.hidden=b.dataset.f!=="all"&&c.dataset.c!==b.dataset.f});
 var count=document.querySelectorAll("#grid .card:not([hidden])").length;var lang=document.documentElement.lang||"fr";updateFilterStatus(lang,b.dataset.f,count)});
-var s="";try{s=localStorage.getItem("obl")||""}catch(x){}
-if(!s)s=(navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en";
+var s=englishRoute?"en":"fr";
 if(s==="en")setL("en");
 })();
 </script>
-<script src="portfolio.js?v=1" defer></script>
+<script src="portfolio.js?v=2" defer></script>
 </body>
 </html>
