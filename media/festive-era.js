@@ -1,0 +1,35 @@
+/* UNE VIE — FESTIVE ERA seasonal event, isolated from core save data */
+(function(){
+"use strict";
+var now=new Date(),m=now.getMonth(),d=now.getDate();
+var active=(m===11)||(m===0&&d<=7);
+if(!active)return;
+var root=document.documentElement;
+root.classList.add("uv-festive");
+var snow=document.createElement("div");snow.className="uvSnow";snow.setAttribute("aria-hidden","true");document.body.appendChild(snow);
+var lang=(root.lang||"fr").toLowerCase().slice(0,2);
+var L={
+ fr:{tag:"ÉDITION FESTIVE • 2026",title:"🎄 Festive Era — la magie s’invite dans Une Vie",desc:"La ville s’illumine, les fêtes rapprochent les familles et une nouvelle année se prépare. Rejoins l’événement saisonnier !",open:"✨ Ouvrir l’événement",until:"Jours avant Noël",newyear:"Jours avant le Nouvel An",gift:"🎁 Cadeau du jour",claimed:"Cadeau déjà récupéré aujourd’hui",points:"Flocons",close:"Fermer",quests:"Missions festives",q1:"Visite l’événement aujourd’hui",q2:"Reviens demain pour ton prochain cadeau",done:"Mission accomplie",claim:"Réclamer",calendar:"Calendrier de l’Avent",calendarText:"Un cadeau festif par jour, du 1 au 25 décembre.",reward:"Flocons festifs gagnés !",intro:"🎆 Réveillon : prépare tes résolutions et célèbre le passage à la nouvelle année.",count:"Compte à rebours",winter:"❄️ Saison hivernale active",collection:"Collection saisonnière",collectionText:"Les flocons gagnés sont conservés sur cet appareil."},
+ en:{tag:"FESTIVE EDITION • 2026",title:"🎄 Festive Era — magic arrives in Une Vie",desc:"The city lights up, celebrations bring families together, and a new year awaits. Join the seasonal event!",open:"✨ Open event",until:"Days until Christmas",newyear:"Days until New Year",gift:"🎁 Daily gift",claimed:"Today's gift already claimed",points:"Snowflakes",close:"Close",quests:"Festive missions",q1:"Visit the event today",q2:"Come back tomorrow for your next gift",done:"Mission completed",claim:"Claim",calendar:"Advent Calendar",calendarText:"A festive gift each day, December 1–25.",reward:"Festive snowflakes earned!",intro:"🎆 New Year's Eve: prepare your resolutions and celebrate the new year.",count:"Countdown",winter:"❄️ Winter season active",collection:"Seasonal collection",collectionText:"Earned snowflakes are saved on this device."},
+ es:{tag:"EDICIÓN FESTIVA • 2026",title:"🎄 Festive Era — la magia llega a Une Vie",desc:"La ciudad se ilumina, las fiestas reúnen a las familias y comienza un nuevo año. ¡Únete al evento!",open:"✨ Abrir evento",until:"Días hasta Navidad",newyear:"Días hasta Año Nuevo",gift:"🎁 Regalo diario",claimed:"Regalo de hoy ya reclamado",points:"Copos",close:"Cerrar",quests:"Misiones festivas",q1:"Visita el evento hoy",q2:"Vuelve mañana por tu próximo regalo",done:"Misión completada",claim:"Reclamar",calendar:"Calendario de Adviento",calendarText:"Un regalo festivo cada día, del 1 al 25 de diciembre.",reward:"¡Copos festivos ganados!",intro:"🎆 Nochevieja: prepara tus propósitos y celebra el año nuevo.",count:"Cuenta atrás",winter:"❄️ Temporada de invierno activa",collection:"Colección de temporada",collectionText:"Los copos ganados se guardan en este dispositivo."},
+ pt:{tag:"EDIÇÃO FESTIVA • 2026",title:"🎄 Festive Era — a magia chega a Une Vie",desc:"A cidade ilumina-se, as festas aproximam as famílias e um novo ano começa. Participa no evento!",open:"✨ Abrir evento",until:"Dias até ao Natal",newyear:"Dias até ao Ano Novo",gift:"🎁 Presente diário",claimed:"Presente de hoje já recolhido",points:"Flocos",close:"Fechar",quests:"Missões festivas",q1:"Visita o evento hoje",q2:"Volta amanhã para o próximo presente",done:"Missão concluída",claim:"Recolher",calendar:"Calendário do Advento",calendarText:"Um presente festivo por dia, de 1 a 25 de dezembro.",reward:"Flocos festivos ganhos!",intro:"🎆 Véspera de Ano Novo: prepara os teus objetivos e celebra.",count:"Contagem regressiva",winter:"❄️ Temporada de inverno ativa",collection:"Coleção sazonal",collectionText:"Os flocos ganhos ficam guardados neste dispositivo."}
+};
+var t=L[lang]||L.fr;
+function key(){return "unevie_festive_2026";}
+function data(){try{return JSON.parse(localStorage.getItem(key())||"{}")}catch(e){return {}}}
+function save(x){try{localStorage.setItem(key(),JSON.stringify(x))}catch(e){}}
+function dayKey(){return now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();}
+function daysTo(month,day){var target=new Date(now.getFullYear(),month,day);if(target<now)target=new Date(now.getFullYear()+1,month,day);return Math.ceil((target-now)/86400000);}
+function count(){var x=data();return Number(x.snow||0);}
+function card(){var c=document.getElementById("uvFestiveBanner");if(c)return c; c=document.createElement("section");c.id="uvFestiveBanner";c.className="card";c.innerHTML='<span class="uvFestiveTag">'+t.tag+'</span><h3>'+t.title+'</h3><p>'+t.desc+'</p><p class="muted">❄️ '+t.until+': '+daysTo(11,25)+' • 🎆 '+t.newyear+': '+daysTo(0,1)+'</p><p class="muted">🎁 '+t.points+': <b id="uvFestiveSnow">'+count()+'</b></p><button class="btn big" id="uvFestiveOpen">'+t.open+'</button>';return c;}
+function show(){var old=document.getElementById("uvFestiveModal");if(old)old.remove();var x=data(),claimed=x.claimDay===dayKey();var gift=claimed?t.claimed:t.gift;var modal=document.createElement("div");modal.id="uvFestiveModal";modal.innerHTML='<div class="uvFestiveSheet"><div style="text-align:center;font-size:42px">🎄✨🎁</div><h2>'+t.title+'</h2><p style="text-align:center">'+t.desc+'</p><div class="uvFestiveQuest"><b>'+t.calendar+'</b><p>'+t.calendarText+'</p><button class="uvFestiveClaim" id="uvFestiveGift" '+(claimed?'disabled style="opacity:.55"':'')+'>'+gift+'</button></div><div class="uvFestiveQuest"><b>'+t.quests+'</b><p>⭐ '+t.q1+'</p><p>🎁 '+t.q2+'</p><p>'+t.intro+'</p></div><div class="uvFestiveQuest"><b>'+t.collection+'</b><p>'+t.collectionText+'</p><strong>❄️ '+t.points+': '+count()+'</strong></div><button class="uvFestiveClose" id="uvFestiveClose">'+t.close+'</button></div>';document.body.appendChild(modal);
+modal.addEventListener("click",function(e){if(e.target===modal)modal.remove()});
+document.getElementById("uvFestiveClose").onclick=function(){modal.remove()};
+var b=document.getElementById("uvFestiveGift");if(b&&!claimed)b.onclick=function(){var z=data();z.claimDay=dayKey();z.snow=(Number(z.snow)||0)+(d<=25&&m===11?10:5);z.calendarDays=z.calendarDays||[];if(z.calendarDays.indexOf(dayKey())<0)z.calendarDays.push(dayKey());save(z);b.disabled=true;b.textContent=t.reward;var n=document.getElementById("uvFestiveSnow");if(n)n.textContent=count();};
+}
+function inject(){var main=document.getElementById("main");if(!main||!main.children.length)return;if(!document.getElementById("uvFestiveBanner"))main.insertBefore(card(),main.firstChild);}
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="uvFestiveOpen")show()});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",inject);else inject();
+var main=document.getElementById("main");if(main&&window.MutationObserver){new MutationObserver(function(){inject()}).observe(main,{childList:true});}
+setTimeout(inject,350);setTimeout(inject,1200);
+})();
