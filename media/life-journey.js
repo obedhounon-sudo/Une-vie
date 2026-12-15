@@ -42,7 +42,7 @@
       '<div class="uv-j-meters">'+meter(w.health,h,"💚",false)+meter(w.happy,b,"😊",false)+meter(w.fitness,f,"🏃",false)+meter(w.stress,s,"🧠",true)+'</div>'+
       '<div class="uv-journey-tip"><small>✦ '+w.tip+'</small><p>'+tip+'</p></div>'+
       (chapter?'<div class="uv-journey-stage"><small>'+w.stage+'</small><b>'+esc(chapter)+'</b></div>':'')+
-      '<div class="uv-journey-links"><button class="btn sec" data-a="tab:actions">⚡ '+w.actions+'</button><button class="btn sec" data-a="tab:carriere">🎓 '+w.career+'</button><button class="btn sec" data-a="tab:rel">🤝 '+w.relations+'</button><button class="btn sec" data-a="tab:patri">🏡 '+w.assets+'</button></div>';
+      '<div class="uv-journey-links"><button class="btn sec" style="color:#18352b;background:#f4e7df;border:1px solid #c5a99a;font-weight:750;text-shadow:none" data-a="tab:actions">⚡ '+w.actions+'</button><button class="btn sec" style="color:#18352b;background:#f4e7df;border:1px solid #c5a99a;font-weight:750;text-shadow:none" data-a="tab:carriere">🎓 '+w.career+'</button><button class="btn sec" style="color:#18352b;background:#f4e7df;border:1px solid #c5a99a;font-weight:750;text-shadow:none" data-a="tab:rel">🤝 '+w.relations+'</button><button class="btn sec" style="color:#18352b;background:#f4e7df;border:1px solid #c5a99a;font-weight:750;text-shadow:none" data-a="tab:patri">🏡 '+w.assets+'</button></div>';
     scene.insertAdjacentElement("afterend",card);
   }
   function schedule(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;build();});}
