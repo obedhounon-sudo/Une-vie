@@ -1212,7 +1212,7 @@
 #main .scene-frame{isolation:isolate;overflow:hidden}
 #main .scene-frame .scene{will-change:transform}
 #main .scene-frame img{object-fit:cover}
-#main .card .btn.sec{border:1px solid color-mix(in srgb,var(--line,#ddd) 75%,transparent);background:color-mix(in srgb,var(--card,#fff) 88%,var(--accent,#4fb3aa) 12%)}
+#main .card .btn.sec{border:1px solid color-mix(in srgb,var(--line,#ddd) 75%,transparent);background:color-mix(in srgb,var(--card,var(--panel2)) 88%,var(--accent,#4fb3aa) 12%)}
 @media(max-width:520px){#main .card{padding:clamp(12px,3.4vw,17px)}#main .card .btn{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#main .card,#main button[data-a],#main button[data-act]{transition:none!important}#main .scene-frame .scene{will-change:auto}}
 
