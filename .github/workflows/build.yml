@@ -89,6 +89,15 @@ jobs:
           npx cap add android
           npx capacitor-assets generate --android
           npx cap sync android
+          # Prefer the Google-hosted Maven Central mirror to avoid transient 429s.
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('android').rglob('*.gradle'):
+              s = p.read_text(encoding='utf-8')
+              if 'mavenCentral()' in s and 'maven-central.storage-download.googleapis.com' not in s:
+                  s = s.replace('mavenCentral()', 'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }\\n        mavenCentral()')
+                  p.write_text(s, encoding='utf-8')
+          PY
 
       - name: Pubs Unity Ads (module Android)
         run: |
@@ -128,7 +137,7 @@ jobs:
         working-directory: android
         run: |
           sed -i 's/networkTimeout=[0-9]*/networkTimeout=120000/' gradle/wrapper/gradle-wrapper.properties || true
-          for i in 1 2 3 4; do ./gradlew assembleDebug --no-daemon && exit 0; echo "Tentative $i échouée, nouvel essai..."; sleep 20; done; exit 1
+          for i in 1 2 3 4 5; do ./gradlew assembleDebug --no-daemon && exit 0; echo "Tentative $i échouée, nouvel essai..."; sleep $((i * 30)); done; exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: une-vie-test-apk
