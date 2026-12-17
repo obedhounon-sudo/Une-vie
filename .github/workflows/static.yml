@@ -53,6 +53,17 @@ jobs:
               s=s.replace(marker_i18n,tag_i18n+'\n'+marker_i18n,1)
           open(p,'w',encoding='utf-8').write(s)
           PY
+      - name: Ajouter le module publicitaire Web
+        run: |
+          python3 - <<'PY'
+          p='index.html'; s=open(p,encoding='utf-8').read()
+          tag='<script src="media/ads-web.js" defer></script>'
+          if tag not in s:
+              i=s.lower().rfind('</body>')
+              if i < 0: raise SystemExit('Balise body introuvable')
+              s=s[:i]+tag+'\\n'+s[i:]
+          open(p,'w',encoding='utf-8').write(s)
+          PY
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
