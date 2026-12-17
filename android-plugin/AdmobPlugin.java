@@ -1,6 +1,7 @@
 package com.uneviejeu.simulation;
 
 import android.app.Activity;
+import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 
@@ -11,6 +12,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.mediation.admob.AdMobAdapter;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
@@ -44,7 +46,9 @@ public class AdmobPlugin extends Plugin {
         if (unit == null || unit.isEmpty()) { call.reject("unit manquant"); return; }
         if (activity == null) { call.reject("pas d'activité"); return; }
         activity.runOnUiThread(() -> {
-            AdRequest req = new AdRequest.Builder().build();
+            Bundle privacyExtras = new Bundle();
+            privacyExtras.putString("npa", "1"); // Annonces non personnalisees
+            AdRequest req = new AdRequest.Builder().addNetworkExtrasBundle(AdMobAdapter.class, privacyExtras).build();
             if ("rewarded".equals(type)) {
                 RewardedAd.load(activity, unit, req, new RewardedAdLoadCallback() {
                     @Override
