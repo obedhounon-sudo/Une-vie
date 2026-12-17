@@ -121,7 +121,6 @@ jobs:
               i=s.index('dependencies {', s.index('android {'))+len('dependencies {')
               s=s[:i]+'\n'+dep+s[i:]
           open(p,'w').write(s)
-          open('android/app/src/main/AndroidManifest.xml','w').write(open('android/app/src/main/AndroidManifest.xml').read())
           PY
           grep -n "unity-ads" android/app/build.gradle
 
