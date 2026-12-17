@@ -81,6 +81,15 @@ jobs:
           cp icon-only.png icon-foreground.png icon-background.png splash.png assets/
           cp splash.png assets/splash-dark.png
 
+      - name: Configurer les publicités de test Android
+        run: |
+          python3 - <<'PY'
+          p='www/index.html'; s=open(p,encoding='utf-8').read()
+          s=s.replace('test: false, every: 5, need: 6,','test: true, every: 5, need: 6,')
+          s=s.replace('admob: { rewarded: "", inter: "" }','admob: { rewarded: "ca-app-pub-3940256099942544/5224354917", inter: "ca-app-pub-3940256099942544/1033173712" }')
+          open(p,'w',encoding='utf-8').write(s)
+          if 'ca-app-pub-3940256099942544/5224354917' not in s: raise SystemExit('Configuration AdMob de test non injectée')
+          PY
       - name: Installer les outils
         run: npm install --no-audit --no-fund
 
