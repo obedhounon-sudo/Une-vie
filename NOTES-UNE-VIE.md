@@ -88,3 +88,11 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - L'onglet Relations affiche un indice moyen des liens familiaux et un conseil qui varie selon leur niveau.
 - Traductions ajoutées en anglais, espagnol et portugais.
 - Le moteur est injecté dans la portée du jeu par les workflows Pages et Android, afin de conserver l'accès aux données et fonctions internes de la simulation.
+
+
+## Mise à jour 17 décembre 2026 — Publicités
+- APK Android : le workflow injecte les identifiants officiels de test AdMob (récompensée + interstitielle) et active le mode test Unity Ads. Cela permet de vérifier l'affichage, mais les annonces de test ne génèrent aucun revenu.
+- AdMob : les requêtes sont configurées en non-personnalisé (npa=1).
+- Web : ajout de `media/ads-web.js`, chargé par les workflows Pages et archive Web. Le bloc AdSense reste volontairement inactif tant que le site n'est pas approuvé et que le client `ca-pub-...` et le numéro de bloc ne sont pas renseignés.
+- À faire avant monétisation réelle : créer les blocs rewarded/interstitial dans l'application AdMob Une Vie (app ID `ca-app-pub-8084516023976901~7245883743`), remplacer les IDs de test dans le workflow Android, désactiver le mode test seulement après validation ; approuver le domaine GitHub Pages chez AdSense puis renseigner les deux IDs dans `media/ads-web.js`.
+- Ne jamais publier les annonces de test comme source de revenus. Les placements interstitiels restent espacés (tous les 5 ans de jeu) ; les récompenses sont déclenchées volontairement par le joueur.
