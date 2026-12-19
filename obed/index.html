@@ -142,6 +142,19 @@ footer a{color:var(--fg);text-underline-offset:3px}
 .contact-email{color:var(--accent2);font-weight:700;text-underline-offset:3px}
 .contact-hint{font-size:.86rem;color:var(--muted);margin:0}
 
+
+.astrocade-featured{margin:34px 0 42px;padding:22px;background:var(--bg2);border:1px solid var(--line);border-radius:18px}
+.astrocade-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.astrocade-heading h2{margin:6px 0}.astrocade-heading .sec-sub{margin:0 0 14px}
+.astrocade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.astrocade-card{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.astrocade-art{height:112px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#173b3c,#263b30);font-size:3.2rem}
+.astrocade-kind{font-size:.75rem;color:var(--accent2);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.astrocade-card h3{margin:4px 0;font-size:1.05rem}.astrocade-card p{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+.astrocade-plays{font-size:.8rem;color:var(--muted)}.astrocade-card .btn{align-self:flex-start}
+.astrocade-footnote{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+@media(max-width:620px){.astrocade-featured{padding:16px}.astrocade-heading>.btn{width:100%}}
+
 </style>
 <link rel="stylesheet" href="portfolio.css?v=2">
 </head>
@@ -186,6 +199,19 @@ footer a{color:var(--fg);text-underline-offset:3px}
   <div><b>4</b><span data-t="s2">langues (Une Vie)</span></div>
   <div><b>0 €</b><span data-t="s3">gratuit</span></div>
 </div>
+
+<section class="astrocade-featured" aria-labelledby="astrocade-title">
+  <div class="astrocade-heading">
+    <div><span class="tag">GAME DEVELOPMENT · ASTROCADE</span><h2 id="astrocade-title">Mes jeux vidéo</h2><p class="sec-sub">Des univers interactifs imaginés et développés par moi, jouables directement sur Astrocade.</p></div>
+    <a class="btn" href="jeux-astrocade.html">Voir les 7 jeux ↗</a>
+  </div>
+  <div class="astrocade-grid">
+    <article class="astrocade-card"><div class="astrocade-art" aria-hidden="true">🏛️</div><div><span class="astrocade-kind">Simulation stratégique</span><h3>Président — Destin d'une Nation</h3><p>Diriger une nation fictive et faire évoluer son avenir.</p><span class="astrocade-plays">159 parties au dernier relevé</span></div><a class="btn p" href="https://www.astrocade.com/games/pr%C3%A9sident-destin-dune-nation/01MA64HHD03HEYJ5AMER8N399Q" target="_blank" rel="noopener noreferrer">Jouer ↗</a></article>
+    <article class="astrocade-card"><div class="astrocade-art" aria-hidden="true">🏎️</div><div><span class="astrocade-kind">Course · Pilotage</span><h3>Roi du Drift</h3><p>Une expérience de conduite axée sur le drift et le pilotage.</p><span class="astrocade-plays">177 parties au dernier relevé</span></div><a class="btn p" href="https://www.astrocade.com/games/roi-du-drift/01MA18RS2WAPAN47CH334KK9KA" target="_blank" rel="noopener noreferrer">Jouer ↗</a></article>
+    <article class="astrocade-card"><div class="astrocade-art" aria-hidden="true">🏙️</div><div><span class="astrocade-kind">Construction · Ville</span><h3>City Nova</h3><p>Construire et développer une ville à son propre rythme.</p><span class="astrocade-plays">136 parties au dernier relevé</span></div><a class="btn p" href="https://www.astrocade.com/games/city-nova/01MA18K8QC4J1DQMNAJNG2RS2F" target="_blank" rel="noopener noreferrer">Jouer ↗</a></article>
+  </div>
+  <p class="astrocade-footnote">Les statistiques de parties sont celles du compte créateur au dernier relevé et peuvent évoluer.</p>
+</section>
 
 <h2 id="projets" data-t="h2">Mes projets</h2>
 <p class="sec-sub" data-t="h2s">Jeux à jouer, applications à utiliser au quotidien.</p>
