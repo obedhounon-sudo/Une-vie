@@ -72,3 +72,10 @@ footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .contact-actions .btn{cursor:pointer;font:inherit}
 @media(max-width:620px){.theme-toggle{margin-left:auto}.navlinks{order:4}.lang{order:3}}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
+
+
+/* Final polish: predictable anchor navigation and visible keyboard focus. */
+:where(section[id],main[id],h2[id]){scroll-margin-top:1.5rem}
+:where(a,button,input,textarea,summary):focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+.navlinks a[aria-current="location"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+@media(max-width:620px){.navlinks{overflow-x:auto;justify-content:flex-start;padding:3px 0 8px;scrollbar-width:thin}.navlinks a{white-space:nowrap;flex:none}.lang button,.theme-toggle{min-width:44px;min-height:44px}}
