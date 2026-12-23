@@ -18,6 +18,7 @@ https://obedhounon-sudo.github.io/Une-vie/studio/
 - `confidentialite.html` et `mentions-legales.html` : informations du site
 - `projets/` : pages Une Vie, ÉduAfrica et Cité Nouvelle
 
+- `404.html` — page personnalisée pour les adresses inexistantes.
 ## Référencement
 - `sitemap.xml` répertorie les pages publiques
 - `robots.txt` référence le sitemap
