@@ -105,7 +105,7 @@ jobs:
           for p in Path('android').rglob('*.gradle'):
               s = p.read_text(encoding='utf-8')
               if 'mavenCentral()' in s and 'maven-central.storage-download.googleapis.com' not in s:
-                  s = s.replace('mavenCentral()', 'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }\\n        mavenCentral()')
+                  s = s.replace('mavenCentral()', 'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }\n        mavenCentral()')
                   p.write_text(s, encoding='utf-8')
           PY
 
