@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">Klein Games</title><desc id="desc">Monogramme K géométrique violet et turquoise.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5a1ff"/><stop offset=".52" stop-color="#8a6cff"/><stop offset="1" stop-color="#63e3d1"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20243a"/><stop offset="1" stop-color="#0d1220"/></linearGradient></defs>
+<rect width="256" height="256" rx="58" fill="url(#bg)"/><rect x="7" y="7" width="242" height="242" rx="52" fill="none" stroke="url(#g)" stroke-opacity=".5" stroke-width="3"/>
+<path d="M66 52h38v68l63-68h48l-77 82 82 70h-52l-64-55v55H66z" fill="url(#g)"/>
+<path d="M184 43l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#63e3d1"/>
+</svg>
