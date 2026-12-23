@@ -2,26 +2,26 @@
 
 Site vitrine du studio Klein Games, hébergé dans le dépôt [Une-vie](https://github.com/obedhounon-sudo/Une-vie).
 
-## Adresse publique
+## Adresse
 https://obedhounon-sudo.github.io/Une-vie/studio/
 
 ## Identité
-- Nom : Klein Games
-- Signature : Creative Technology Studio
 - Positionnement : studio indépendant de jeux vidéo, applications et expériences web
-- Palette : nuit profonde, violet lumineux et turquoise
-- Ton : créatif, ambitieux, clair et accessible
+- Direction : fond sombre, violet et turquoise
+- Langue principale : français
 
-## Fichiers
-- `index.html` : site vitrine responsive
-- `brand-mark.svg` : symbole carré de la marque
-- `brand.svg` : logo horizontal
-- `favicon.svg` : icône d'onglet
-- `sitemap.xml` : URL publique pour l'indexation
+## Pages
+- `index.html` : accueil
+- `services.html` : expertises et prestations
+- `contact.html` : formulaire qui prépare un e-mail sans stockage serveur
+- `faq.html` : questions fréquentes
+- `confidentialite.html` et `mentions-legales.html` : informations du site
+- `projets/` : pages Une Vie, ÉduAfrica et Cité Nouvelle
 
-## Projets présentés
-- Une Vie — simulation de vie
-- ÉduAfrica — plateforme éducative
-- Cité Nouvelle — concept de simulation urbaine
+## Référencement
+- `sitemap.xml` répertorie les pages publiques
+- `robots.txt` référence le sitemap
+- Les pages utilisent des titres, descriptions et liens internes
 
-Les descriptions distinguent les projets accessibles des projets en développement. Les coordonnées commerciales et les offres tarifaires ne sont pas publiées tant qu'elles n'ont pas été confirmées.
+## Limites actuelles
+Aucun espace client, paiement, compte utilisateur, CRM ou stockage de formulaire n'est activé. Ces fonctions nécessitent une architecture serveur, des règles de sécurité, une politique de confidentialité adaptée et des tests avant publication. Les mentions légales doivent être vérifiées selon le statut juridique réel de l'éditeur.
