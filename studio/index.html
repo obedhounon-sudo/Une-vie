@@ -11,10 +11,10 @@
 <link rel="apple-touch-icon" href="brand-mark.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://obedhounon-sudo.github.io/Une-vie/studio/">
-<meta property="og:image" content="https://obedhounon-sudo.github.io/Une-vie/studio/brand-mark.svg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://obedhounon-sudo.github.io/Une-vie/studio/noel-banner.svg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Klein Games — Studio créatif & numérique">
-<meta name="twitter:description" content="Jeux vidéo, applications et expériences web conçus avec ambition.">
+<meta name="twitter:description" content="Joyeux Noël de la part de Klein Games — Play, Create, Enjoy.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Klein Games","url":"https://obedhounon-sudo.github.io/Une-vie/studio/","description":"Studio indépendant de création de jeux vidéo, d'applications et d'expériences web.","logo":"https://obedhounon-sudo.github.io/Une-vie/studio/brand-mark.svg","sameAs":["https://github.com/obedhounon-sudo","https://www.instagram.com/obedklein/"]}
 </script>
@@ -27,15 +27,40 @@
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:15px}.hero{padding:80px 0 60px}.visual{min-height:340px}.orb{width:240px;height:240px}.cards,.projects{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:66px}.links{display:none;position:absolute;top:66px;left:0;right:0;background:#0d1019;padding:18px 22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}.links.open{display:flex}.nav-cta{display:none}.menu{display:block}.hero{padding:65px 0 48px}.lead{font-size:15px}.visual{min-height:300px}.orb{width:205px;height:205px}.core{width:125px;height:125px;font-size:45px}.fc1{top:25px}.fc2{bottom:30px}.section{padding:70px 0}.cards,.projects{grid-template-columns:1fr}.project-art{height:175px}.process{grid-template-columns:1fr 1fr;gap:24px 13px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Seasonal Klein Games Christmas theme */
+:root{--holiday-green:#0b3a2b;--holiday-red:#b52b36;--holiday-gold:#e6bd65}
+.holiday-banner{padding:22px 0 10px;background:linear-gradient(180deg,#071a15,#090b12)}
+.holiday-banner img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;border:1px solid #d6b45b66;border-radius:22px;box-shadow:0 18px 55px #0008}
+.holiday-strip{display:flex;justify-content:center;align-items:center;gap:10px;padding:9px 16px;color:#f8e7bd;background:linear-gradient(90deg,#0b3a2b,#751e2a,#0b3a2b);border-top:1px solid #e6bd6570;border-bottom:1px solid #e6bd6570;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.topbar{border-bottom-color:#d7b65a55}
+.nav-cta,.btn:not(.secondary){background:linear-gradient(110deg,#b72d38,#7d1725);box-shadow:0 8px 28px #a5223238;border:1px solid #e6bd6580}
+.btn.secondary{border-color:#d6b45b77}
+.eyebrow,.kicker,.tag{color:#e6bd65}
+.dot{background:#e6bd65;box-shadow:0 0 14px #e6bd65}
+.hero{background:radial-gradient(ellipse at 80% 22%,#b52b3628,transparent 38%),radial-gradient(ellipse at 10% 80%,#0b68451b,transparent 35%)}
+h1 span{background:linear-gradient(100deg,#f5d98e 5%,#d84b50 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card:hover,.project:hover{border-color:#d4ae58}
+.project-link{color:#e6bd65}
+.contact{background:radial-gradient(ellipse at 50% 100%,#b52b3628,transparent 60%)}
+.contact-box{border-color:#d6b45b55;background:linear-gradient(130deg,#18271f,#25151b)}
+.footer{border-top-color:#d6b45b44}
+.holiday-snow{position:fixed;inset:0;pointer-events:none;z-index:19;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 80px 110px,#f8e9c8 99%,transparent),radial-gradient(2px 2px at 150px 70px,#fff 99%,transparent);background-size:190px 160px;animation:holiday-fall 18s linear infinite}
+@keyframes holiday-fall{from{background-position:0 -160px}to{background-position:0 160px}}
+@media(max-width:620px){.holiday-banner{padding:14px 0 7px}.holiday-banner img{border-radius:14px}.holiday-strip{font-size:9px;letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){.holiday-snow{animation:none;display:none}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="holiday-snow" aria-hidden="true"></div>
+<div class="holiday-strip">✦ Joyeux Noël · Klein Games · Play • Create • Enjoy ✦</div>
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#accueil" aria-label="Klein Games, accueil"><span class="mark"><img src="brand-mark.svg" alt=""></span><span>KLEIN GAMES</span></a>
 <nav class="links" id="navlinks" aria-label="Navigation principale"><a href="#studio">Le studio</a><a href="#expertises">Expertises</a><a href="#projets">Projets</a><a href="#approche">Notre approche</a><a href="services.html">Services</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
 <a class="nav-cta" href="contact.html">Parlons de votre idée ↗</a><button class="menu" id="menu" aria-label="Ouvrir le menu" aria-controls="navlinks" aria-expanded="false">☰</button>
 </div></header>
+<section class="holiday-banner" aria-label="Bannière de Noël Klein Games"><div class="wrap"><img src="noel-banner.svg" alt="Joyeux Noël — Klein Games, à toute notre communauté de joueurs"></div></section>
 <main id="contenu">
 <section class="hero" id="accueil"><div class="wrap hero-grid">
 <div><div class="eyebrow"><span class="dot"></span> STUDIO CRÉATIF & TECHNOLOGIQUE</div>
