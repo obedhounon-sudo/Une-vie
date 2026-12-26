@@ -146,3 +146,6 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Vérifications isolées : syntaxe du moteur et du module de traduction valide ; les six actions sont bien enregistrées, leurs identifiants sont uniques, leurs catégories sont reconnues, leurs tranches d'âge sont définies et leurs effets de compétences sont présents.
 - Ressources chargées par les workflows avec cache-busting CSS `v=5` et traductions `v=5`.
 - À valider ensuite : lancement réel dans un navigateur, vérification des coûts/effets sur une partie, tests de sauvegardes anciennes et build Android.
+
+- Correction complémentaire du filtre Actions : les cinq sections de catégories sont désormais construites à partir de leurs positions d'origine, puis reconstruites indépendamment. Cela évite qu'un filtre masque par erreur les catégories voisines.
+- Test du rendu : cinq sections distinctes, toutes les six nouvelles activités visibles dans leurs catégories, filtre Travail affichant uniquement Travail et masquant les quatre autres catégories.
