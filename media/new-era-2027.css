@@ -220,3 +220,20 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .uv-screen {animation:none}
 }
+
+/* Action explorer: compact category filters, no changes to the action engine. */
+.uv-action-filter {
+  position:sticky;top:0;z-index:3;margin:0 0 12px;padding:9px 0 10px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(12px);
+}
+.uv-action-filter-label {margin:0 2px 7px;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.uv-action-filter-row {display:flex;gap:6px;overflow-x:auto;padding:1px 1px 4px;scrollbar-width:thin}
+.uv-filter-chip {
+  flex:0 0 auto;min-height:34px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;
+  background:var(--panel);color:var(--muted);font:700 11px/1.2 var(--body);white-space:nowrap;
+}
+.uv-filter-chip.on {border-color:color-mix(in srgb,var(--accent) 65%,var(--line));background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 12%,transparent)}
+.uv-action-group {display:block;min-width:0}
+.uv-action-group[hidden] {display:none!important}
+.uv-action-group > .sec-t {margin-top:14px}
