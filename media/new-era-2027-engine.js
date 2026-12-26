@@ -183,12 +183,51 @@
     filters += '</div></div>';
     return filters + body;
   };
+
+  /* Filtres de l'espace Relations : les cartes et actions originales restent inchangées. */
+  var uvRelFilter2027 = "all";
+  var uvTabRelBase2027 = tabRel;
+  tabRel = function () {
+    var body = uvTabRelBase2027();
+    if (!P) return body;
+    var groups = [
+      ["love", "💞 ", "Vie amoureuse"],
+      ["family", "👪 ", "Famille"],
+      ["children", "🧒 ", "Enfants"],
+      ["friends", "🍻 ", "Amis"]
+    ];
+    var visible = [];
+    groups.forEach(function (g) {
+      var start = body.indexOf('<div class="card"><h3>' + g[1]);
+      if (start < 0) return;
+      var end = body.indexOf('<div class="card">', start + 20);
+      if (end < 0) end = body.length;
+      var card = body.slice(start, end);
+      visible.push(g);
+      body = body.slice(0, start) + '<section class="uv-rel-group" data-uv-rel="' + g[0] + '"' + (uvRelFilter2027 !== "all" && uvRelFilter2027 !== g[0] ? ' hidden' : '') + '>' + card + '</section>' + body.slice(end);
+    });
+    if (!visible.length) return body;
+    var labels = {all:"Tout",love:"Vie amoureuse",family:"Famille",children:"Enfants",friends:"Amis"};
+    var filters = '<div class="uv-rel-filter"><div class="uv-action-filter-label">' + T("Afficher") + '</div><div class="uv-action-filter-row">';
+    filters += '<button class="uv-filter-chip' + (uvRelFilter2027 === "all" ? " on" : "") + '" data-a="uvrel:all">' + T("Tout") + '</button>';
+    visible.forEach(function (g) {
+      filters += '<button class="uv-filter-chip' + (uvRelFilter2027 === g[0] ? " on" : "") + '" data-a="uvrel:' + g[0] + '">' + T(labels[g[0]]) + '</button>';
+    });
+    filters += '</div></div>';
+    return filters + body;
+  };
   var uvOnActionBase2027 = onAction;
   onAction = function (action) {
     if (typeof action === "string" && action.indexOf("uvfilter:") === 0) {
       var next = action.slice(9);
       var valid = next === "all" || CATS.some(function (c) { return c[0] === next; });
       if (valid) { uvActionFilter2027 = next; render(); }
+      return;
+    }
+    if (typeof action === "string" && action.indexOf("uvrel:") === 0) {
+      var rel = action.slice(6);
+      var allowed = ["all", "love", "family", "children", "friends"];
+      if (allowed.indexOf(rel) >= 0) { uvRelFilter2027 = rel; render(); }
       return;
     }
     return uvOnActionBase2027(action);
