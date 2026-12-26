@@ -16,7 +16,7 @@
     return true;
   }
   function rewardAd(kind){
-    if(!P||(!P.dead&&kind==="rewind")||(P.dead&&kind==="money")){toast(T("Cette récompense n'est pas disponible maintenant."));return;}
+    if(!P||(P.dead&&kind==="money")){toast(T("Cette récompense n'est pas disponible maintenant."));return;}
     if(!adsOn()){toast(T("Les publicités récompensées sont disponibles dans l'application Android.")+(adsWhy?" ("+adsWhy+")":""));return;}
     if(!dailyAvailable())return;
     adsShow(ADS.rewarded).then(function(r){
@@ -78,8 +78,8 @@
   rewind=function(){
     if(!TM.length){toast(T("Aucun retour en arrière disponible."));return;}
     prepareDeath();
-    if(!G.rewindFreeUsed){G.rewindFreeUsed=true;saveAll(true);return oldRewind.apply(this,arguments);}
-    if(Number(G.rewindCredits)>0){G.rewindCredits--;saveAll(true);return oldRewind.apply(this,arguments);}
+    if(!G.rewindFreeUsed){G.rewindFreeUsed=true;G.rewindDeathKey="";saveAll(true);return oldRewind.apply(this,arguments);}
+    if(Number(G.rewindCredits)>0){G.rewindCredits--;G.rewindDeathKey="";saveAll(true);return oldRewind.apply(this,arguments);}
     toast(T("Votre retour gratuit a été utilisé. Regardez une publicité pour débloquer deux retours supplémentaires."));
   };
 })();
