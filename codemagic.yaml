@@ -27,29 +27,29 @@ workflows:
           if 'UV_FAMILY_V94' not in s:
               if marker not in s:
                   raise SystemExit('Point d’insertion du moteur familial introuvable')
-              s = s.replace(marker, engine + '\\n' + marker, 1)
+              s = s.replace(marker, engine + '\n' + marker, 1)
           era_engine = Path('www/media/new-era-2027-engine.js').read_text(encoding='utf-8')
           if 'UV_NEW_ERA_2027_ENGINE' not in s:
               if marker not in s:
                   raise SystemExit('Point d’insertion du moteur New Era 2027 introuvable')
-              s = s.replace(marker, era_engine + '\\n' + marker, 1)
+              s = s.replace(marker, era_engine + '\n' + marker, 1)
           family_i18n = '<script src="media/life-family-i18n.js"></script>'
           retranslate = '<script>if (window.__retranslate) window.__retranslate();</script>'
           if family_i18n not in s:
               if retranslate not in s:
                   raise SystemExit('Point d’insertion des traductions familiales introuvable')
-              s = s.replace(retranslate, family_i18n + '\\n' + retranslate, 1)
+              s = s.replace(retranslate, family_i18n + '\n' + retranslate, 1)
           era_css = '<link rel="stylesheet" href="media/new-era-2027.css?v=6">'
           if era_css not in s:
               i = s.lower().find('</head>')
               if i < 0:
                   raise SystemExit('Balise head introuvable')
-              s = s[:i] + era_css + '\\n' + s[i:]
+              s = s[:i] + era_css + '\n' + s[i:]
           era_i18n = '<script src="media/new-era-2027-i18n.js?v=6"></script>'
           if era_i18n not in s:
               if retranslate not in s:
                   raise SystemExit('Point d’insertion des traductions New Era introuvable')
-              s = s.replace(retranslate, era_i18n + '\\n' + retranslate, 1)
+              s = s.replace(retranslate, era_i18n + '\n' + retranslate, 1)
           s = s.replace('<meta name="theme-color" content="#1f3b3a">', '<meta name="theme-color" content="#0b1422">')
           p.write_text(s, encoding='utf-8')
           PY
@@ -81,10 +81,10 @@ workflows:
           from pathlib import Path
           p = Path('android/app/build.gradle')
           s = p.read_text(encoding='utf-8')
-          dep = "    implementation 'com.unity3d.ads:unity-ads:4.+'\\n"
+          dep = "    implementation 'com.unity3d.ads:unity-ads:4.+'\n"
           if 'unity-ads' not in s:
               i = s.index('dependencies {', s.index('android {')) + len('dependencies {')
-              s = s[:i] + '\\n' + dep + s[i:]
+              s = s[:i] + '\n' + dep + s[i:]
           p.write_text(s, encoding='utf-8')
           PY
           sed -i 's/networkTimeout=[0-9]*/networkTimeout=120000/' android/gradle/wrapper/gradle-wrapper.properties || true
