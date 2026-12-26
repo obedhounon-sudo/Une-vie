@@ -33,7 +33,7 @@ workflows:
           if 'UV_GRAND_EXPANSION_2027' not in s:
               if marker not in s:
                   raise SystemExit('Point d’insertion du moteur Grand Expansion introuvable')
-              s = s.replace(marker, expansion_engine + '\\n' + marker, 1)
+              s = s.replace(marker, expansion_engine + '\n' + marker, 1)
           if 'UV_NEW_ERA_2027_ENGINE' not in s:
               if marker not in s:
                   raise SystemExit('Point d’insertion du moteur New Era 2027 introuvable')
@@ -55,7 +55,7 @@ workflows:
               i = s.lower().find('</head>')
               if i < 0:
                   raise SystemExit('Balise head introuvable pour Grand Expansion')
-              s = s[:i] + expansion_css + '\\n' + s[i:]
+              s = s[:i] + expansion_css + '\n' + s[i:]
           era_i18n = '<script src="media/new-era-2027-i18n.js?v=7"></script>'
           if era_i18n not in s:
               if retranslate not in s:
@@ -65,7 +65,7 @@ workflows:
           if expansion_i18n not in s:
               if retranslate not in s:
                   raise SystemExit('Point d’insertion des traductions Grand Expansion introuvable')
-              s = s.replace(retranslate, expansion_i18n + '\\n' + retranslate, 1)
+              s = s.replace(retranslate, expansion_i18n + '\n' + retranslate, 1)
           s = s.replace('<meta name="theme-color" content="#1f3b3a">', '<meta name="theme-color" content="#0b1422">')
           p.write_text(s, encoding='utf-8')
           PY
