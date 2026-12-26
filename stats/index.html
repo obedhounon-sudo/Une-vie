@@ -78,7 +78,7 @@ button{background:var(--ac);color:#fff;border:0;font-weight:600;cursor:pointer}
     <div class="row"><span class="n">Uptodown</span><span class="bar"></span><b id="dl_up">–</b><button class="ed" data-k="up">Modifier</button></div>
     <div class="row"><span class="n">itch.io</span><span class="bar"></span><b id="dl_itch">–</b><button class="ed" data-k="itch">Modifier</button></div>
     <div class="row" style="border-top:1px solid var(--bd);padding-top:8px"><span class="n"><b style="text-align:left">Total</b></span><span class="bar"></span><b id="dl_tot">–</b></div>
-    <div class="sub" style="margin:8px 0 0">GitHub est lu automatiquement (tous les APK, y compris les tests). Uptodown et itch.io : saisis le chiffre à la main, il est gardé sur ce téléphone. Un téléchargement n'est pas un joueur actif.</div>
+    <div class="sub" style="margin:8px 0 0">GitHub est lu automatiquement (tous les APK, y compris les tests). Uptodown et itch.io : saisis le chiffre à la main, il est enregistré en ligne et visible depuis tous tes appareils. Un téléchargement n'est pas un joueur actif.</div>
   </div>
   <h2>Plateforme</h2><div class="card" id="platform"></div>
   <h2>Langue</h2><div class="card" id="lang"></div>
@@ -102,7 +102,7 @@ function chart(d){var W=300,H=150,P=6,m=Math.max.apply(null,d.map(function(x){re
  d.forEach(function(x,i){var h1=x.active/m*(H-20),h2=x.new/m*(H-20),X=P+i*bw;s+='<rect x="'+(X+bw*.08)+'" y="'+(H-10-h1)+'" width="'+bw*.42+'" height="'+h1+'" rx="1.5" fill="var(--ac2)"/><rect x="'+(X+bw*.5)+'" y="'+(H-10-h2)+'" width="'+bw*.42+'" height="'+h2+'" rx="1.5" fill="var(--ac)"/>'});
  s+='<text x="'+P+'" y="10" font-size="9" fill="var(--mu)">max '+m+'</text>';$("chart").innerHTML=s}
 var LANGS={fr:"Français",en:"English",es:"Español",pt:"Português"};
-function show(r){$("login").hidden=true;$("app").hidden=false;
+function show(r){dlFrom(r.base);$("login").hidden=true;$("app").hidden=false;
  ["total","dau","wau","mau","new_today","new_7d","lives_total","lives_today","best_score","avg_score"].forEach(function(k){$(k).textContent=num(r[k])});
  $("online5").textContent=num(r.online5);$("avg_age").textContent=r.avg_age==null?"–":r.avg_age+" ans";
  $("ret").innerHTML=num(r.returning)+' <small>'+(r.total?Math.round(r.returning/r.total*100):0)+' %</small>';
@@ -117,12 +117,11 @@ $("key").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click
 $("out").onclick=function(){setKey("");clearInterval(timer);$("app").hidden=true;$("login").hidden=false;$("key").value=""};
 
 var DL={up:null,itch:null,gh:null};
-function dlLoad(){try{var o=JSON.parse(localStorage.getItem("uv_dl")||"{}");DL.up=o.up==null?null:+o.up;DL.itch=o.itch==null?null:+o.itch}catch(e){}}
-function dlSave(){try{localStorage.setItem("uv_dl",JSON.stringify({up:DL.up,itch:DL.itch}))}catch(e){}}
+function dlFrom(b){b=b||{};DL.up=b.up==null?null:+b.up;DL.itch=b.itch==null?null:+b.itch;dlShow()}
 function dlShow(){$("dl_gh").textContent=DL.gh==null?"?":num(DL.gh);$("dl_up").textContent=DL.up==null?"–":num(DL.up);$("dl_itch").textContent=DL.itch==null?"–":num(DL.itch);$("dl_tot").textContent=num((DL.gh||0)+(DL.up||0)+(DL.itch||0))}
 function ghLoad(){fetch("https://api.github.com/repos/obedhounon-sudo/Une-vie/releases?per_page=100").then(function(r){return r.json()}).then(function(rs){var t=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name))t+=a.download_count||0})});DL.gh=t;dlShow()}).catch(function(){DL.gh=null;dlShow()})}
-Array.prototype.forEach.call(document.querySelectorAll(".ed"),function(b){b.onclick=function(){var k=b.getAttribute("data-k"),v=prompt("Nombre de téléchargements ("+(k==="up"?"Uptodown":"itch.io")+") :",DL[k]==null?"":DL[k]);if(v===null)return;v=parseInt(String(v).replace(/\s/g,""),10);DL[k]=isNaN(v)?null:v;dlSave();dlShow()}});
-dlLoad();dlShow();ghLoad();
+Array.prototype.forEach.call(document.querySelectorAll(".ed"),function(b){b.onclick=function(){var k=b.getAttribute("data-k"),v=prompt("Nombre de téléchargements ("+(k==="up"?"Uptodown":"itch.io")+") :",DL[k]==null?"":DL[k]);if(v===null)return;v=parseInt(String(v).replace(/\s/g,""),10);var nv=isNaN(v)?null:v;fetch(URL.replace("uv_stats","uv_set_base"),{method:"POST",headers:{apikey:ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:getKey(),p_name:k,p_val:nv})}).then(function(r){return r.json()}).then(function(j){if(j&&typeof j==="object"&&!j.message&&!j.code)dlFrom(j);else alert("Enregistrement impossible.")}).catch(function(){alert("Enregistrement impossible.")})}});
+dlShow();ghLoad();
 var k=getKey();if(k)load(k,true);else $("login").hidden=false;
 })();
 </script>
