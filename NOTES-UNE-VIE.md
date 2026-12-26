@@ -108,3 +108,14 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Tests réalisés : syntaxe JS des deux modules vérifiée ; harnais isolé exécuté avec succès ; vérification des événements modifiés, carte d'accueil et 28 entrées de traduction par langue.
 - Non vérifié : build GitHub Actions réel, APK, rendu sur appareils et non-régression sur une sauvegarde réelle. La branche n'est pas fusionnée ni publiée.
 - Prochain chantier : refonte UX des écrans actifs (Vie, Actions, Carrière, Relations, Patrimoine, Moi), amélioration des rapports annuels, cohérence des systèmes et tests complets. Ne pas réinitialiser les sauvegardes ni modifier le package Android.
+
+## Phase 2 — Refonte des six écrans (branche New Era 2027)
+- `media/new-era-2027-engine.js` enveloppe les six fonctions d'écran sans remplacer leur logique métier ni leurs actions : `tabVie`, `tabActions`, `tabCarriere`, `tabRel`, `tabPatri`, `tabMoi`.
+- Chaque écran affiche un en-tête éditorial New Era 2027 et trois indicateurs calculés depuis l'état actuel du personnage.
+- Le contenu existant de chaque onglet est conservé dans un conteneur interne ; les attributs `data-a` des actions ne sont pas modifiés.
+- `media/new-era-2027.css` ajoute les styles des tableaux de bord, métriques, états responsive et préférence de réduction des animations.
+- `media/new-era-2027-i18n.js` ajoute 33 nouvelles clés de traduction par langue pour EN/ES/PT (61 clés par langue au total dans le module).
+- Nettoyage saisonnier renforcé : les 11 événements narratifs ciblés ne contiennent plus de mention de Noël/Père Noël/Christmas ni d'icône sapin dans leur version runtime. Les IDs historiques restent inchangés pour la compatibilité des sauvegardes.
+- Vérifications locales isolées : syntaxe des deux modules JavaScript valide ; six wrappers produisent les bons conteneurs tout en conservant le HTML métier ; 11 événements testés sans référence saisonnière ; dictionnaires EN/ES/PT chargés avec 61 clés chacun.
+- Les workflows Android, Pages et Web Package copient les fichiers de la branche et injectent le moteur, les traductions et la feuille de style ; les URLs de ressources sont versionnées en `v=2`.
+- Toujours à faire : exécuter les workflows réels, tester les six écrans dans un navigateur et dans l'APK, puis tester les anciennes sauvegardes. Aucune fusion ou publication n'a été faite.
