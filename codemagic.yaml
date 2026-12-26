@@ -45,11 +45,23 @@ workflows:
               if i < 0:
                   raise SystemExit('Balise head introuvable')
               s = s[:i] + era_css + '\n' + s[i:]
+          expansion_css = '<link rel="stylesheet" href="media/une-vie-grand-expansion.css?v=1">'
+          if expansion_css not in s:
+              i = s.lower().find('</head>')
+              if i < 0:
+                  raise SystemExit('Balise head introuvable pour Grand Expansion')
+              s = s[:i] + expansion_css + '\\n' + s[i:]
           era_i18n = '<script src="media/new-era-2027-i18n.js?v=7"></script>'
           if era_i18n not in s:
               if retranslate not in s:
                   raise SystemExit('Point d’insertion des traductions New Era introuvable')
               s = s.replace(retranslate, era_i18n + '\n' + retranslate, 1)
+          expansion_i18n = '<script src="media/une-vie-grand-expansion-i18n.js?v=1"></script>'
+          expansion_engine = '<script src="media/une-vie-grand-expansion.js?v=1"></script>'
+          if expansion_engine not in s:
+              if retranslate not in s:
+                  raise SystemExit('Point d’insertion Grand Expansion introuvable')
+              s = s.replace(retranslate, expansion_i18n + '\\n' + expansion_engine + '\\n' + retranslate, 1)
           s = s.replace('<meta name="theme-color" content="#1f3b3a">', '<meta name="theme-color" content="#0b1422">')
           p.write_text(s, encoding='utf-8')
           PY
