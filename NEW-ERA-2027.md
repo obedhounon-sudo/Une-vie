@@ -19,6 +19,11 @@ Refonte majeure du jeu pour l'entrée en 2027, en conservant les systèmes de si
 - [x] Carte de bienvenue New Era 2027 ajoutée à l'écran de création de personnage.
 - [x] Article Festive Era 2026 archivé au lieu d'être supprimé.
 - [ ] Vérifier les builds Web et Android, les quatre langues, les anciennes sauvegardes et le rendu sur petits écrans.
+- [x] Refonte des six espaces de jeu : Vie, Actions, Études & carrière, Relations, Patrimoine et Moi.
+- [x] Ajout d'en-têtes contextuels et de trois indicateurs utiles par écran.
+- [x] Adaptation responsive des tableaux de bord, cartes et boutons aux petits écrans.
+- [x] Traductions des nouveaux écrans en anglais, espagnol et portugais.
+- [x] Nettoyage des dernières formulations saisonnières dans les événements narratifs concernés ; IDs historiques conservés.
 - [ ] Poursuivre la refonte des écrans et des systèmes de jeu avant fusion vers `main`.
 
 ## Phase A — Nouvelle identité visuelle
