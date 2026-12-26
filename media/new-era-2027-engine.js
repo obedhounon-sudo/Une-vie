@@ -85,4 +85,15 @@
     t: "Le repas familial qui s'échauffe",
     x: "Au dessert d'un repas familial, un petit-fils critique votre génération : retraites, climat, logement. Vous sentez la moutarde vous monter au nez, tout le monde s'est tu."
   });
+  /* Présentation d'accueil de l'édition 2027. Le rendu original reste intact. */
+  var uvRenderStart2027 = renderStart;
+  renderStart = function () {
+    uvRenderStart2027();
+    var main = $("main");
+    if (!main || main.querySelector(".uv-new-era-card")) return;
+    var card = document.createElement("section");
+    card.className = "card uv-new-era-card";
+    card.innerHTML = '<div class="uv-era-kicker">UNE VIE · 2027</div><h3>' + T("Une nouvelle année, une nouvelle histoire") + '</h3><p>' + T("Un nouveau départ, de nouveaux choix et des possibilités à construire année après année.") + '</p>';
+    main.insertBefore(card, main.firstChild);
+  };
 })();
