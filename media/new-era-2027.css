@@ -302,3 +302,21 @@ body {
 .uv-family-stats b{color:var(--ink);font-size:18px}
 .uv-family-stats small{color:var(--muted);font-size:9px}
 @media(prefers-reduced-motion:no-preference){.uv-goal-row>i>em{transition:width .35s ease}}
+
+/* New Year celebration modal */
+.uv-newyear-modal{position:relative;overflow:hidden;padding:12px 2px 4px;text-align:center}
+.uv-newyear-modal:before,.uv-newyear-modal:after{content:"";position:absolute;z-index:0;width:170px;height:170px;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.uv-newyear-modal:before{top:-90px;left:-75px;background:radial-gradient(circle,#e1b66e55,transparent 70%)}
+.uv-newyear-modal:after{right:-85px;top:10px;background:radial-gradient(circle,#4bd0c455,transparent 70%)}
+.uv-newyear-modal>*{position:relative;z-index:1}
+.uv-newyear-confetti{font-size:25px;letter-spacing:8px;margin:0 0 5px;animation:uvNewYearFloat 2.8s ease-in-out infinite alternate}
+.uv-newyear-kicker{font-size:9px;font-weight:950;letter-spacing:.2em;color:var(--accent2)}
+.uv-newyear-modal .ico{font-size:48px;margin:8px 0 0}
+.uv-newyear-modal h2{font-size:27px;margin:3px 0 9px}
+.uv-newyear-modal .tx{max-width:430px;margin:0 auto 10px;font-size:13px}
+.uv-newyear-note{margin:0 auto 13px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:11px;color:var(--muted)}
+.uv-newyear-modal .btn{display:flex;align-items:center;gap:8px;text-align:left;justify-content:flex-start;margin:7px 0}
+.uv-newyear-modal .btn>span{display:block;flex:1}
+.uv-newyear-modal .btn small{display:block;margin-top:3px;color:inherit;opacity:.75;font-size:10px}
+@keyframes uvNewYearFloat{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.uv-newyear-confetti{animation:none}}
