@@ -29,6 +29,11 @@ workflows:
                   raise SystemExit('Point d’insertion du moteur familial introuvable')
               s = s.replace(marker, engine + '\n' + marker, 1)
           era_engine = Path('www/media/new-era-2027-engine.js').read_text(encoding='utf-8')
+          expansion_engine = Path('www/media/une-vie-grand-expansion.js').read_text(encoding='utf-8')
+          if 'UV_GRAND_EXPANSION_2027' not in s:
+              if marker not in s:
+                  raise SystemExit('Point d’insertion du moteur Grand Expansion introuvable')
+              s = s.replace(marker, expansion_engine + '\\n' + marker, 1)
           if 'UV_NEW_ERA_2027_ENGINE' not in s:
               if marker not in s:
                   raise SystemExit('Point d’insertion du moteur New Era 2027 introuvable')
@@ -57,11 +62,10 @@ workflows:
                   raise SystemExit('Point d’insertion des traductions New Era introuvable')
               s = s.replace(retranslate, era_i18n + '\n' + retranslate, 1)
           expansion_i18n = '<script src="media/une-vie-grand-expansion-i18n.js?v=1"></script>'
-          expansion_engine = '<script src="media/une-vie-grand-expansion.js?v=1"></script>'
-          if expansion_engine not in s:
+          if expansion_i18n not in s:
               if retranslate not in s:
-                  raise SystemExit('Point d’insertion Grand Expansion introuvable')
-              s = s.replace(retranslate, expansion_i18n + '\\n' + expansion_engine + '\\n' + retranslate, 1)
+                  raise SystemExit('Point d’insertion des traductions Grand Expansion introuvable')
+              s = s.replace(retranslate, expansion_i18n + '\\n' + retranslate, 1)
           s = s.replace('<meta name="theme-color" content="#1f3b3a">', '<meta name="theme-color" content="#0b1422">')
           p.write_text(s, encoding='utf-8')
           PY
