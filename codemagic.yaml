@@ -39,13 +39,13 @@ workflows:
               if retranslate not in s:
                   raise SystemExit('Point d’insertion des traductions familiales introuvable')
               s = s.replace(retranslate, family_i18n + '\n' + retranslate, 1)
-          era_css = '<link rel="stylesheet" href="media/new-era-2027.css?v=6">'
+          era_css = '<link rel="stylesheet" href="media/new-era-2027.css?v=7">'
           if era_css not in s:
               i = s.lower().find('</head>')
               if i < 0:
                   raise SystemExit('Balise head introuvable')
               s = s[:i] + era_css + '\n' + s[i:]
-          era_i18n = '<script src="media/new-era-2027-i18n.js?v=6"></script>'
+          era_i18n = '<script src="media/new-era-2027-i18n.js?v=7"></script>'
           if era_i18n not in s:
               if retranslate not in s:
                   raise SystemExit('Point d’insertion des traductions New Era introuvable')
