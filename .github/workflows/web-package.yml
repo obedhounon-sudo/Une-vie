@@ -42,12 +42,12 @@ jobs:
               Path('dist/Une-Vie-Web/media/new-era-2027-engine.js'),
               Path('dist/Une-Vie-Web/media/une-vie-rewarded-rewards.js'),
           ]
-          engine_text = '\\n'.join(x.read_text(encoding='utf-8') for x in engines)
+          engine_text = '\n'.join(x.read_text(encoding='utf-8') for x in engines)
           for x in engines:
               if not x.exists():
                   raise SystemExit(f'Missing game engine: {x}')
           if 'UV_REWARDED_REWARDS_2027' not in s:
-              s = s.replace(marker, engine_text + '\\n' + marker, 1)
+              s = s.replace(marker, engine_text + '\n' + marker, 1)
 
           retranslate = '<script>if (window.__retranslate) window.__retranslate();</script>'
           if retranslate not in s:
@@ -60,7 +60,7 @@ jobs:
           ]
           for tag in translations:
               if tag not in s:
-                  s = s.replace(retranslate, tag + '\\n' + retranslate, 1)
+                  s = s.replace(retranslate, tag + '\n' + retranslate, 1)
 
           styles = [
               '<link rel="stylesheet" href="media/new-era-2027.css?v=7">',
@@ -73,14 +73,14 @@ jobs:
           for tag in styles:
               if tag not in s:
                   head = s.lower().find('</head>')
-                  s = s[:head] + tag + '\\n' + s[head:]
+                  s = s[:head] + tag + '\n' + s[head:]
 
           journey = '<script src="media/life-journey.js?v=94" defer></script>'
           if journey not in s:
               body = s.lower().rfind('</body>')
               if body < 0:
                   raise SystemExit('HTML body closing tag not found')
-              s = s[:body] + journey + '\\n' + s[body:]
+              s = s[:body] + journey + '\n' + s[body:]
 
           s = s.replace(
               '<meta name="theme-color" content="#1f3b3a">',
