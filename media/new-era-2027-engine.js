@@ -158,6 +158,17 @@
   tabPatri = uvScreen2027("patri", tabPatri);
   tabMoi = uvScreen2027("moi", tabMoi);
 
+
+  /* Nouvelles activités de progression — elles utilisent le moteur d'effets existant. */
+  [
+    {id:"uv27_code",cat:"esprit",ico:"💻",n:"Découvrir la programmation",d:"Logique, informatique et créativité",age:[10,110],o:[o(1,"Vous réalisez un petit programme et comprenez mieux le monde numérique.",{esprit:2,skill:{info:9}})]},
+    {id:"uv27_music",cat:"loisirs",ico:"🎹",n:"Pratiquer la musique",d:"Développer son oreille et sa créativité",age:[8,110],o:[o(1,"Votre pratique devient plus régulière et vous prenez plaisir à progresser.",{bonheur:3,stress:-2,skill:{musique:9}})]},
+    {id:"uv27_volunteer",cat:"social",ico:"🌍",n:"Participer à une action solidaire",d:"Aider une initiative locale",age:[12,110],o:[o(1,"Vous donnez un coup de main à une initiative de votre quartier. Cette expérience renforce votre sens du collectif.",{bonheur:3,stress:-1,skill:{social:8}})]},
+    {id:"uv27_create",cat:"loisirs",ico:"🎨",n:"Réaliser un projet créatif",d:"Transformer une idée en réalisation",age:[10,110],o:[o(1,"Vous terminez une création personnelle et apprenez à aller au bout d'une idée.",{bonheur:3,skill:{art:9}})]},
+    {id:"uv27_budget",cat:"travail",ico:"📊",n:"Organiser son budget",d:"Mieux comprendre ses dépenses",age:[18,110],o:[o(1,"Vous prenez le temps de classer vos dépenses et de définir des priorités réalistes.",{stress:-3,skill:{finance:8}})]},
+    {id:"uv27_repair",cat:"esprit",ico:"🛠️",n:"Réparer ou fabriquer un objet",d:"Apprendre par la pratique",age:[12,110],o:[o(1,"Vous réparez un objet du quotidien et gagnez en autonomie.",{bonheur:2,skill:{bricolage:8}})]}
+  ].forEach(function (activity) { A(activity); });
+
   /* Cartes de progression : conseils contextuels, sans modifier les règles du jeu. */
   var uvCareerBase2027 = tabCarriere;
   tabCarriere = function () {
