@@ -128,3 +128,11 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Les nouvelles clés de navigation sont traduites en anglais, espagnol et portugais. Les styles restent accessibles au tactile avec défilement horizontal et états actifs.
 - Durcissement de l'indicateur d'héritage : les sauvegardes plus anciennes sans compteurs `legacy` ou `spent` affichent désormais une valeur sûre au lieu de `NaN`.
 - Les trois workflows ont été mis à jour pour charger les ressources de l'édition 2027 avec cache-busting ; les builds réels restent à lancer et vérifier.
+
+## Suite de la phase 2 — parcours et relations
+- Ajout d'une carte de conseil contextuel en haut de l'écran Études & carrière : les priorités changent selon que le personnage étudie, travaille, prépare sa vie active ou est à la retraite.
+- Ajout d'un résumé du cercle relationnel : statut de couple, nombre d'amis et d'enfants, et moyenne des liens disponibles (sans créer de nouvelle donnée sauvegardée).
+- Ajout de filtres par catégorie dans l'écran Actions. Le filtre agit uniquement sur l'affichage ; les boutons d'action existants et leurs identifiants sont conservés.
+- Styles responsives et traductions EN/ES/PT ajoutés. Les nouvelles clés sont chargées après les dictionnaires historiques.
+- Vérifications supplémentaires : les deux modules JS passent l'analyse syntaxique ; les panneaux carrière et relations ont été exercés dans un harnais isolé. Le filtre Actions est rendu et utilise les catégories déjà définies dans le jeu.
+- Les workflows Android, GitHub Pages et Web Package référencent désormais les ressources v=4.
