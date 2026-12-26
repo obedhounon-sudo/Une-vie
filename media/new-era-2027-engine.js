@@ -157,4 +157,41 @@
   tabRel = uvScreen2027("rel", tabRel);
   tabPatri = uvScreen2027("patri", tabPatri);
   tabMoi = uvScreen2027("moi", tabMoi);
+
+  /* Filtrage instantané des actions par grande catégorie. */
+  var uvActionFilter2027 = "all";
+  var uvTabActionsBase2027 = tabActions;
+  tabActions = function () {
+    var body = uvTabActionsBase2027();
+    if (!P || P.age < 6) return body;
+    var cats = CATS.filter(function (c) { return ACTIONS.some(function (a) { return a.cat === c[0] && actionOk(a); }); });
+    for (var i = cats.length - 1; i >= 0; i--) {
+      var c = cats[i], heading = '<div class="sec-t">' + c[1] + " " + T(c[2]) + "</div>";
+      var pos = body.indexOf(heading);
+      if (pos < 0) continue;
+      var end = body.indexOf('<div class="sec-t">', pos + heading.length);
+      if (end < 0) end = body.length;
+      var section = body.slice(pos, end);
+      var hidden = uvActionFilter2027 !== "all" && uvActionFilter2027 !== c[0];
+      body = body.slice(0, pos) + '<section class="uv-action-group" data-uv-cat="' + c[0] + '"' + (hidden ? ' hidden' : '') + '>' + section + '</section>' + body.slice(end);
+    }
+    var filters = '<div class="uv-action-filter"><div class="uv-action-filter-label">' + T("Explorer par catégorie") + '</div><div class="uv-action-filter-row">';
+    filters += '<button class="uv-filter-chip' + (uvActionFilter2027 === "all" ? " on" : "") + '" data-a="uvfilter:all">' + T("Toutes") + '</button>';
+    cats.forEach(function (c) {
+      filters += '<button class="uv-filter-chip' + (uvActionFilter2027 === c[0] ? " on" : "") + '" data-a="uvfilter:' + c[0] + '">' + c[1] + " " + T(c[2]) + '</button>';
+    });
+    filters += '</div></div>';
+    return filters + body;
+  };
+  var uvOnActionBase2027 = onAction;
+  onAction = function (action) {
+    if (typeof action === "string" && action.indexOf("uvfilter:") === 0) {
+      var next = action.slice(9);
+      var valid = next === "all" || CATS.some(function (c) { return c[0] === next; });
+      if (valid) { uvActionFilter2027 = next; render(); }
+      return;
+    }
+    return uvOnActionBase2027(action);
+  };
+
 })();
