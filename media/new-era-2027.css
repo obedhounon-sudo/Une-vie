@@ -280,3 +280,25 @@ body {
 .uv-skill-rank {display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--panel2);color:var(--accent);font-size:10px;font-weight:900}
 .uv-skill-name {overflow:hidden;color:var(--ink);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
 .uv-skill-line b {color:var(--muted);font-size:10px}
+
+
+/* New Era 2027 — life goals, family legacy and progress cards. */
+.uv-goals-card,.uv-family-legacy{
+  margin:0 0 13px;padding:15px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 9%,var(--panel)),var(--panel));
+}
+.uv-goals-card h3,.uv-family-legacy h3{margin:5px 0 7px;color:var(--ink);font-size:16px;font-weight:850}
+.uv-goals-card>p,.uv-family-legacy>p{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.5}
+.uv-goal-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.uv-goal-copy strong,.uv-goal-copy small{display:block}
+.uv-goal-copy strong{color:var(--ink);font-size:11px}
+.uv-goal-copy small{margin-top:3px;color:var(--muted);font-size:9px}
+.uv-goal-row>b{color:var(--accent);font-size:11px;font-variant-numeric:tabular-nums}
+.uv-goal-row>i{grid-column:1/-1;display:block;height:6px;overflow:hidden;border-radius:99px;background:var(--panel2)}
+.uv-goal-row>i>em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.uv-family-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.uv-family-stats>div{padding:10px 7px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);text-align:center}
+.uv-family-stats b,.uv-family-stats small{display:block}
+.uv-family-stats b{color:var(--ink);font-size:18px}
+.uv-family-stats small{color:var(--muted);font-size:9px}
+@media(prefers-reduced-motion:no-preference){.uv-goal-row>i>em{transition:width .35s ease}}
