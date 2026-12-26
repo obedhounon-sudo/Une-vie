@@ -314,4 +314,93 @@
     return uvOnActionBase2027(action);
   };
 
+
+  /* New Era 2027 — phases 4 à 10 : événements, parcours, objectifs. */
+  function uv27Event(ev){if(!EVENTS.some(function(x){return x.id===ev.id;}))E(ev);}
+  function uv27Action(a){if(!ACTIONS.some(function(x){return x.id===a.id;}))A(a);}
+  [
+    {id:"uv27_class_project",w:9,age:[8,18],tag:"ecole",ico:"🔬",t:"Le projet collectif",x:"Votre classe prépare un projet commun. Chacun peut apporter une idée et contribuer à la présentation.",when:function(q){return !!q.school;},cd:4,ch:[
+      {l:"Coordonner le groupe",o:[o(1,"Vous répartissez les tâches et le projet avance efficacement.",{study:8,esprit:2,skill:{social:4,info:2}})]},
+      {l:"Faire les recherches",o:[o(1,"Vos recherches apportent des informations utiles au groupe.",{study:12,esprit:2,skill:{info:4}})]},
+      {l:"Créer la présentation",o:[o(1,"Votre présentation rend le travail plus clair et vivant.",{study:6,bonheur:2,skill:{art:4}})]}
+    ]},
+    {id:"uv27_friend_talk",w:9,age:[10,110],tag:"social",ico:"💬",t:"Un malentendu entre amis",x:"Une discussion a été mal comprise avec {ami}. Vous pouvez prendre le temps de clarifier la situation.",when:function(q){return (q.friends||[]).length>0;},cd:3,ch:[
+      {l:"En parler calmement",o:[o(1,"Vous vous expliquez et retrouvez une meilleure compréhension.",{bonheur:3,stress:-3,skill:{social:4}})]},
+      {l:"Prendre un peu de recul",o:[o(1,"La tension diminue avec le temps. Vous pourrez en reparler plus tard.",{stress:-2})]},
+      {l:"Demander un avis de confiance",o:[o(1,"Un conseil extérieur vous aide à trouver les bons mots.",{esprit:2,skill:{social:3}})]}
+    ]},
+    {id:"uv27_family_day",w:9,age:[4,110],tag:"famille",ico:"🏡",t:"Une journée en famille",x:"Vos proches proposent de se retrouver pour partager un repas et quelques activités.",cd:5,ch:[
+      {l:"Aider à organiser",o:[o(1,"Vous participez à la préparation et partagez un bon moment.",{bonheur:4,stress:-2,bondp:3,skill:{social:2}})]},
+      {l:"Écouter les souvenirs",o:[o(1,"Les histoires de famille rapprochent les générations.",{bonheur:4,esprit:1,bondp:2})]},
+      {l:"Proposer un jeu collectif",o:[o(1,"Votre idée rassemble tout le monde dans une activité agréable.",{bonheur:4,skill:{social:3}})]}
+    ]},
+    {id:"uv27_mentor",w:8,age:[18,65],tag:"travail",ico:"🧭",t:"Un conseil professionnel",x:"Une personne expérimentée propose de partager quelques conseils pour vous aider à progresser.",when:function(q){return !!q.job;},cd:5,ch:[
+      {l:"Accepter son accompagnement",o:[o(1,"Vous découvrez de nouvelles méthodes et gagnez en confiance.",{esprit:2,skill:{info:3,social:3}})]},
+      {l:"Poser une question précise",o:[o(1,"Un conseil concret vous aide à résoudre une difficulté.",{stress:-2,skill:{info:4}})]},
+      {l:"Continuer à votre rythme",o:[o(1,"Vous retenez quelques pistes utiles et gardez votre autonomie.",{esprit:2,skill:{social:1}})]}
+    ]},
+    {id:"uv27_budget_surprise",w:8,age:[18,110],tag:"finance",ico:"🧾",t:"Une dépense imprévue",x:"Un objet utile doit être remplacé. Vous devez réfléchir à la meilleure façon de gérer cette dépense.",cd:4,ch:[
+      {l:"Comparer plusieurs solutions",o:[o(1,"Vous trouvez une option adaptée et évitez un achat précipité.",{stress:-2,skill:{finance:4}})]},
+      {l:"Réorganiser le budget",o:[o(1,"Vous ajustez vos priorités et gardez une meilleure visibilité.",{stress:-1,skill:{finance:3}})]},
+      {l:"Reporter si possible",o:[o(1,"Vous gagnez du temps pour préparer cette dépense.",{stress:1,skill:{finance:2}})]}
+    ]},
+    {id:"uv27_local_fair",w:8,age:[7,110],tag:"social",ico:"🎪",t:"La fête du quartier",x:"Des habitants organisent une journée communautaire et recherchent des volontaires.",cd:3,ch:[
+      {l:"Aider les organisateurs",o:[o(1,"Votre aide facilite la journée et vous faites de nouvelles rencontres.",{bonheur:4,stress:-2,skill:{social:4}})]},
+      {l:"Présenter une création",o:[o(1,"Vous partagez votre travail et recevez des retours encourageants.",{bonheur:3,skill:{art:4,social:2}})]},
+      {l:"Découvrir les activités",o:[o(1,"Vous profitez de l'événement et découvrez les talents du quartier.",{bonheur:4,skill:{social:2}})]}
+    ]},
+    {id:"uv27_child_question",w:8,age:[22,100],tag:"famille",ico:"🧒",t:"Une question importante de votre enfant",x:"{enfant} vous demande conseil au sujet de ses projets et de son avenir.",when:function(q){return (q.kids||[]).length>0;},cd:4,ch:[
+      {l:"Écouter attentivement",o:[o(1,"Vous prenez le temps de comprendre et votre enfant se sent écouté.",{bonheur:3,skill:{social:3}})]},
+      {l:"Partager votre expérience",o:[o(1,"Vous partagez ce que la vie vous a appris sans décider à sa place.",{bonheur:3,esprit:2,skill:{social:2}})]},
+      {l:"Chercher ensemble",o:[o(1,"Vous transformez cette question en occasion d'apprendre à deux.",{bonheur:4,skill:{info:2,social:2}})]}
+    ]},
+    {id:"uv27_retirement",w:7,age:[60,110],tag:"retraite",ico:"🌱",t:"Un projet à transmettre",x:"Une association locale cherche des personnes prêtes à partager leur expérience.",when:function(q){return !!q.retired;},cd:5,ch:[
+      {l:"Accompagner des débutants",o:[o(1,"Vous transmettez vos connaissances et découvrez de nouvelles idées.",{bonheur:4,stress:-2,skill:{social:5}})]},
+      {l:"Lancer un projet personnel",o:[o(1,"Vous donnez vie à une idée qui vous tenait à cœur.",{bonheur:4,skill:{art:3,bricolage:2}})]},
+      {l:"Découvrir plusieurs activités",o:[o(1,"Vous explorez tranquillement de nouvelles possibilités.",{bonheur:3,stress:-3})]}
+    ]}
+  ].forEach(uv27Event);
+
+  [
+    {id:"uv27_family_time",cat:"social",ico:"👪",n:"Partager du temps en famille",d:"Renforcer les liens avec ses proches",age:[8,110],ok:function(q){return (q.kids||[]).length>0||!!q.partner||!!(q.mother&&q.mother.alive)||!!(q.father&&q.father.alive);},o:[o(1,"Vous prenez du temps pour vos proches et renforcez les liens familiaux.",{bonheur:4,stress:-2,bondp:3,love:3})]},
+    {id:"uv27_friend_time",cat:"social",ico:"🫶",n:"Entretenir ses amitiés",d:"Prendre des nouvelles et rester présent",age:[10,110],ok:function(q){return (q.friends||[]).length>0;},o:[o(1,"Vous reprenez contact et partagez un moment agréable.",{bonheur:4,stress:-2,skill:{social:4}})]},
+    {id:"uv27_couple_talk",cat:"social",ico:"💞",n:"Avoir une conversation importante",d:"Mieux se comprendre et s'écouter",age:[18,110],ok:function(q){return !!q.partner;},o:[o(1,"Vous échangez avec sincérité et renforcez la confiance.",{love:5,bonheur:3,skill:{social:3}})]},
+    {id:"uv27_study_group",cat:"esprit",ico:"📚",n:"Réviser en petit groupe",d:"Apprendre et s'entraider",age:[10,30],ok:function(q){return !!q.school;},o:[o(1,"Vous partagez vos méthodes et comprenez mieux plusieurs notions.",{study:16,esprit:2,stress:-2,skill:{info:3,social:2}})]},
+    {id:"uv27_training",cat:"travail",ico:"🧑‍💼",n:"Se former dans son métier",d:"Développer ses compétences professionnelles",age:[18,65],ok:function(q){return !!q.job;},o:[o(1,"Vous découvrez de nouvelles méthodes utiles à votre parcours.",{esprit:2,skill:{info:4,finance:2}})]},
+    {id:"uv27_nature",cat:"loisirs",ico:"🌳",n:"Explorer un espace naturel",d:"Découvrir et prendre l'air",age:[6,110],o:[o(1,"Cette sortie vous change les idées et vous fait découvrir un nouvel endroit.",{bonheur:4,stress:-4,forme:2})]},
+    {id:"uv27_memories",cat:"loisirs",ico:"📷",n:"Créer un carnet de souvenirs",d:"Photographier et raconter ses découvertes",age:[8,110],o:[o(1,"Vous rassemblez des images et des notes dans un carnet personnel.",{bonheur:3,skill:{art:5},esprit:1})]},
+    {id:"uv27_home_care",cat:"esprit",ico:"🧰",n:"Entretenir son logement",d:"Prendre soin de son espace de vie",age:[18,110],c:90,o:[o(1,"Vous améliorez votre espace et développez votre autonomie.",{bonheur:2,stress:-2,skill:{bricolage:5}})]},
+    {id:"uv27_budget_review",cat:"travail",ico:"🗂️",n:"Faire le point sur ses dépenses",d:"Préparer un budget plus clair",age:[18,110],o:[o(1,"Vous classez vos dépenses et définissez des priorités réalistes.",{stress:-3,skill:{finance:5}})]},
+    {id:"uv27_share_skill",cat:"social",ico:"🌟",n:"Transmettre une compétence",d:"Partager une expérience utile",age:[18,110],ok:function(q){return q.age>=25;},o:[o(1,"Vous accompagnez une personne débutante avec patience.",{bonheur:3,skill:{social:5,info:2}})]}
+  ].forEach(uv27Action);
+
+  [
+    {id:"uv27_community",n:"Esprit collectif",d:"Atteindre 40 en compétence sociale",t:function(){return (P.skills.social||0)>=40;}},
+    {id:"uv27_creator",n:"Créateur inspiré",d:"Atteindre 40 en compétence artistique",t:function(){return (P.skills.art||0)>=40;}},
+    {id:"uv27_saver",n:"Gestionnaire avisé",d:"Atteindre 50 en compétence financière",t:function(){return (P.skills.finance||0)>=50;}},
+    {id:"uv27_balance",n:"Équilibre de vie",d:"Atteindre 75 en bonheur et santé avec un stress inférieur à 25",t:function(){return P.bonheur>=75&&P.sante>=75&&P.stress<25;}},
+    {id:"uv27_explorer",n:"Grand explorateur",d:"Découvrir cinq destinations",t:function(){return (P.trips||0)>=5;}}
+  ].forEach(function(a){if(!ACH.some(function(x){return x.id===a.id;}))ACH.push(a);});
+
+  function uv27GoalRow(label,desc,value){
+    value=Math.max(0,Math.min(100,Math.round(value||0)));
+    return '<div class="uv-goal-row"><div class="uv-goal-copy"><strong>'+T(label)+'</strong><small>'+T(desc)+'</small></div><b>'+value+'%</b><i><em style="width:'+value+'%"></em></i></div>';
+  }
+  function uv27Goals(){
+    var rows="";
+    if(P.school) rows+=uv27GoalRow("Faire progresser ses études","Objectif : avancer dans sa formation",P.study);
+    else if(P.job) rows+=uv27GoalRow("Faire progresser sa carrière","Objectif : développer son expérience",P.job.perf||0);
+    else rows+=uv27GoalRow("Développer ses talents","Objectif : progresser dans ses compétences",Math.max(P.skills.social||0,P.skills.art||0,P.skills.info||0));
+    rows+=uv27GoalRow("Entretenir son entourage","Objectif : cultiver des liens positifs",Math.min(100,((P.friends||[]).length+(P.kids||[]).length+(P.partner?1:0))*15));
+    rows+=uv27GoalRow("Mieux gérer ses ressources","Objectif : développer ses connaissances financières",(P.skills.finance||0)*2);
+    return '<section class="uv-goals-card"><div class="uv-guidance-label">'+T("VOTRE CAP")+'</div><h3>'+T("Objectifs de votre parcours")+'</h3><p>'+T("Des repères évolutifs pour donner une direction à votre prochaine année.")+'</p>'+rows+'</section>';
+  }
+  var uv27TabMoiBase=tabMoi;
+  tabMoi=function(){return uv27Goals()+uv27TabMoiBase();};
+  var uv27TabRelBase=tabRel;
+  tabRel=function(){
+    var out=uv27TabRelBase();
+    var info='<section class="uv-family-legacy"><div class="uv-guidance-label">'+T("HISTOIRE FAMILIALE")+'</div><h3>'+T("Votre génération")+' '+esc(String(P.gen||1))+'</h3><p>'+T("Chaque génération poursuit une histoire commencée avant elle et transmet de nouveaux souvenirs.")+'</p><div class="uv-family-stats"><div><b>'+(P.sibs||[]).length+'</b><small>'+T("Frères et sœurs")+'</small></div><div><b>'+(P.kids||[]).length+'</b><small>'+T("Enfants")+'</small></div><div><b>'+(P.friends||[]).length+'</b><small>'+T("Amis proches")+'</small></div></div></section>';
+    return info+out;
+  };
 })();
