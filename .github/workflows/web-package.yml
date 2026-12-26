@@ -1,9 +1,11 @@
-name: Préparer la version Web de Une Vie
+name: Prepare Une Vie HTML5 build for itch.io
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
+      - new-year-2027-rework
     paths:
       - "index.html"
       - "media/**"
@@ -16,67 +18,112 @@ jobs:
   package-web:
     runs-on: ubuntu-latest
     steps:
-      - name: Récupérer le dépôt
+      - name: Checkout
         uses: actions/checkout@v4
-      - name: Activer le tableau de trajectoire
+
+      - name: Assemble the complete browser version
+        shell: bash
         run: |
+          set -euo pipefail
+          mkdir -p dist/Une-Vie-Web
+          cp index.html dist/Une-Vie-Web/index.html
+          cp -R media dist/Une-Vie-Web/media
           python3 - <<'PY'
-          p='index.html'; s=open(p,encoding='utf-8').read()
-          s=s.replace('media/life-scenes.css?v=94','media/life-scenes.css?v=94')
-          tag='<script src="media/life-journey.js?v=94" defer></script>'
-          if tag not in s:
-              i=s.lower().rfind('</body>')
-              if i < 0: raise SystemExit('Balise body introuvable')
-              s=s[:i]+tag+'\n'+s[i:]
-          engine=open('media/life-family-engine.js',encoding='utf-8').read()
-          marker='  window.__retranslate = function ()'
-          if 'UV_FAMILY_V94' not in s:
-              if marker not in s: raise SystemExit('Point d’insertion du moteur familial introuvable')
-              s=s.replace(marker,engine+'\n'+marker,1)
-          era_engine=open('media/new-era-2027-engine.js',encoding='utf-8').read()
-          if 'UV_NEW_ERA_2027_ENGINE' not in s:
-              if marker not in s: raise SystemExit('Point d’insertion du moteur New Era 2027 introuvable')
-              s=s.replace(marker,era_engine+'\n'+marker,1)
-          tag_i18n='<script src="media/life-family-i18n.js"></script>'
-          marker_i18n='<script>if (window.__retranslate) window.__retranslate();</script>'
-          if tag_i18n not in s:
-              if marker_i18n not in s: raise SystemExit('Point d’insertion des traductions introuvable')
-              s=s.replace(marker_i18n,tag_i18n+'\n'+marker_i18n,1)
-          tag_css='<link rel="stylesheet" href="media/new-era-2027.css?v=6">' 
-          if tag_css not in s:
-              i=s.lower().find('</head>')
-              if i < 0: raise SystemExit('Balise head introuvable pour New Era 2027')
-              s=s[:i]+tag_css+'\n'+s[i:]
-          s=s.replace('<meta name="theme-color" content="#1f3b3a">','<meta name="theme-color" content="#0b1422">')
-          tag_era_i18n='<script src="media/new-era-2027-i18n.js?v=6"></script>'
-          if tag_era_i18n not in s:
-              if marker_i18n not in s: raise SystemExit('Point d’insertion des traductions New Era 2027 introuvable')
-              s=s.replace(marker_i18n,tag_era_i18n+'\n'+marker_i18n,1)
-          open(p,'w',encoding='utf-8').write(s)
+          from pathlib import Path
+          p = Path('dist/Une-Vie-Web/index.html')
+          s = p.read_text(encoding='utf-8')
+          marker = '  window.__retranslate = function ()'
+          if marker not in s:
+              raise SystemExit('Core game insertion marker not found')
+
+          engines = [
+              Path('dist/Une-Vie-Web/media/life-family-engine.js'),
+              Path('dist/Une-Vie-Web/media/une-vie-grand-expansion.js'),
+              Path('dist/Une-Vie-Web/media/new-era-2027-engine.js'),
+              Path('dist/Une-Vie-Web/media/une-vie-rewarded-rewards.js'),
+          ]
+          engine_text = '\\n'.join(x.read_text(encoding='utf-8') for x in engines)
+          for x in engines:
+              if not x.exists():
+                  raise SystemExit(f'Missing game engine: {x}')
+          if 'UV_REWARDED_REWARDS_2027' not in s:
+              s = s.replace(marker, engine_text + '\\n' + marker, 1)
+
+          retranslate = '<script>if (window.__retranslate) window.__retranslate();</script>'
+          if retranslate not in s:
+              raise SystemExit('Translation refresh marker not found')
+          translations = [
+              '<script src="media/life-family-i18n.js"></script>',
+              '<script src="media/new-era-2027-i18n.js?v=7"></script>',
+              '<script src="media/une-vie-grand-expansion-i18n.js?v=1"></script>',
+              '<script src="media/une-vie-rewarded-rewards-i18n.js?v=1"></script>',
+          ]
+          for tag in translations:
+              if tag not in s:
+                  s = s.replace(retranslate, tag + '\\n' + retranslate, 1)
+
+          styles = [
+              '<link rel="stylesheet" href="media/new-era-2027.css?v=7">',
+              '<link rel="stylesheet" href="media/une-vie-grand-expansion.css?v=1">',
+              '<link rel="stylesheet" href="media/une-vie-rewarded-rewards.css?v=1">',
+          ]
+          head = s.lower().find('</head>')
+          if head < 0:
+              raise SystemExit('HTML head closing tag not found')
+          for tag in styles:
+              if tag not in s:
+                  head = s.lower().find('</head>')
+                  s = s[:head] + tag + '\\n' + s[head:]
+
+          journey = '<script src="media/life-journey.js?v=94" defer></script>'
+          if journey not in s:
+              body = s.lower().rfind('</body>')
+              if body < 0:
+                  raise SystemExit('HTML body closing tag not found')
+              s = s[:body] + journey + '\\n' + s[body:]
+
+          s = s.replace(
+              '<meta name="theme-color" content="#1f3b3a">',
+              '<meta name="theme-color" content="#0b1422">'
+          )
+          p.write_text(s, encoding='utf-8')
           PY
-      - name: Ajouter le module publicitaire Web
+
+      - name: Validate JavaScript and HTML5 package
+        shell: bash
         run: |
-          python3 - <<'PY'
-          p='index.html'; s=open(p,encoding='utf-8').read()
-          tag='<script src="media/ads-web.js" defer></script>'
-          if tag not in s:
-              i=s.lower().rfind('</body>')
-              if i < 0: raise SystemExit('Balise body introuvable')
-              s=s[:i]+tag+'\\n'+s[i:]
-          open(p,'w',encoding='utf-8').write(s)
-          PY
-      - name: Créer l'archive Web
+          set -euo pipefail
+          for f in \
+            dist/Une-Vie-Web/media/life-family-engine.js \
+            dist/Une-Vie-Web/media/une-vie-grand-expansion.js \
+            dist/Une-Vie-Web/media/new-era-2027-engine.js \
+            dist/Une-Vie-Web/media/une-vie-rewarded-rewards.js \
+            dist/Une-Vie-Web/media/life-journey.js \
+            dist/Une-Vie-Web/media/life-family-i18n.js \
+            dist/Une-Vie-Web/media/new-era-2027-i18n.js \
+            dist/Une-Vie-Web/media/une-vie-grand-expansion-i18n.js \
+            dist/Une-Vie-Web/media/une-vie-rewarded-rewards-i18n.js; do
+            test -s "$f"
+            node --check "$f"
+          done
+          grep -q 'UV_REWARDED_REWARDS_2027' dist/Une-Vie-Web/index.html
+          grep -q 'media/une-vie-rewarded-rewards.css' dist/Une-Vie-Web/index.html
+          test -s dist/Une-Vie-Web/index.html
+
+      - name: Create itch.io ZIP
+        shell: bash
         run: |
-          mkdir -p dist
-          zip -r dist/Une-Vie-Web.zip index.html media
-      - name: Vérifier l'archive
-        run: |
-          test -s dist/Une-Vie-Web.zip
-          unzip -t dist/Une-Vie-Web.zip
-      - name: Publier l'archive comme artefact
+          set -euo pipefail
+          cd dist/Une-Vie-Web
+          zip -qr ../Une-Vie-HTML5-itchio.zip .
+          cd ..
+          unzip -t Une-Vie-HTML5-itchio.zip
+          unzip -Z1 Une-Vie-HTML5-itchio.zip | grep -qx 'index.html'
+
+      - name: Upload HTML5 build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Une-Vie-Web
-          path: dist/Une-Vie-Web.zip
+          name: Une-Vie-HTML5-itchio
+          path: dist/Une-Vie-HTML5-itchio.zip
           if-no-files-found: error
           retention-days: 30
