@@ -76,6 +76,12 @@ jobs:
           if tag_i18n not in s:
               if marker_i18n not in s: raise SystemExit('Point d’insertion des traductions introuvable')
               s=s.replace(marker_i18n,tag_i18n+'\n'+marker_i18n,1)
+          tag_css='<link rel="stylesheet" href="media/new-era-2027.css?v=1">' 
+          if tag_css not in s:
+              i=s.lower().find('</head>')
+              if i < 0: raise SystemExit('Balise head introuvable pour New Era 2027')
+              s=s[:i]+tag_css+'\\n'+s[i:]
+          s=s.replace('<meta name="theme-color" content="#1f3b3a">','<meta name="theme-color" content="#0b1422">')
           open(p,'w',encoding='utf-8').write(s)
           PY
           cp icon-only.png icon-foreground.png icon-background.png splash.png assets/
