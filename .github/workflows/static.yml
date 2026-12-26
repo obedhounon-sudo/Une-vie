@@ -55,13 +55,13 @@ jobs:
           if tag_i18n not in s:
               if marker_i18n not in s: raise SystemExit('Point d’insertion des traductions introuvable')
               s=s.replace(marker_i18n,tag_i18n+'\n'+marker_i18n,1)
-          tag_css='<link rel="stylesheet" href="media/new-era-2027.css?v=3">' 
+          tag_css='<link rel="stylesheet" href="media/new-era-2027.css?v=4">' 
           if tag_css not in s:
               i=s.lower().find('</head>')
               if i < 0: raise SystemExit('Balise head introuvable pour New Era 2027')
               s=s[:i]+tag_css+'\n'+s[i:]
           s=s.replace('<meta name="theme-color" content="#1f3b3a">','<meta name="theme-color" content="#0b1422">')
-          tag_era_i18n='<script src="media/new-era-2027-i18n.js?v=3"></script>'
+          tag_era_i18n='<script src="media/new-era-2027-i18n.js?v=4"></script>'
           if tag_era_i18n not in s:
               if marker_i18n not in s: raise SystemExit('Point d’insertion des traductions New Era 2027 introuvable')
               s=s.replace(marker_i18n,tag_era_i18n+'\n'+marker_i18n,1)
