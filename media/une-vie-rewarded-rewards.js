@@ -55,13 +55,9 @@
     if(action==="uvreward:rewind"){rewardAd("rewind");return;}
     return oldAction.apply(this,arguments);
   };
-  function deathKey(){
-    return P&&P.dead?[String(P.name||""),String(P.dead.year||P.year||""),String(P.dead.age||P.age||""),String(P.dead.cause||"")].join("|"):"";
-  }
   function prepareDeath(){
     if(!P||!P.dead)return;
-    var key=deathKey();
-    if(G.rewindDeathKey!==key){G.rewindDeathKey=key;G.rewindFreeUsed=false;saveAll(true);}
+    if(typeof G.rewindFreeUsed!=="boolean"){G.rewindFreeUsed=false;saveAll(true);}
   }
   var oldShowDeath=showDeath;
   showDeath=function(){
@@ -69,7 +65,7 @@
     var out=oldShowDeath.apply(this,arguments);
     if(P&&P.dead&&TM.length){
       var credits=Math.max(0,Number(G.rewindCredits)||0);
-      $("modal").insertAdjacentHTML("beforeend",'<div class="card uv-rewind-reward"><b>⏪ '+T("Retours supplémentaires")+'</b><p>'+T("Un retour est offert pour chaque décès. Regardez une publicité complète pour obtenir deux retours supplémentaires.")+'</p><small>'+T("Jetons disponibles")+': '+credits+'</small><button class="btn sec" data-m="rewardRewind">▶️ '+T("Regarder une pub pour deux retours")+'</button></div>');
+      $("modal").insertAdjacentHTML("beforeend",'<div class="card uv-rewind-reward"><b>⏪ '+T("Retours supplémentaires")+'</b><p>'+T("Le premier retour est offert dans cette partie. Regardez une publicité complète pour obtenir deux retours supplémentaires.")+'</p><small>'+T("Jetons disponibles")+': '+credits+'</small><button class="btn sec" data-m="rewardRewind">▶️ '+T("Regarder une pub pour deux retours")+'</button></div>');
       if(modalHandlers)modalHandlers.rewardRewind=function(){rewardAd("rewind");};
     }
     return out;
@@ -78,8 +74,8 @@
   rewind=function(){
     if(!TM.length){toast(T("Aucun retour en arrière disponible."));return;}
     prepareDeath();
-    if(!G.rewindFreeUsed){G.rewindFreeUsed=true;G.rewindDeathKey="";saveAll(true);return oldRewind.apply(this,arguments);}
-    if(Number(G.rewindCredits)>0){G.rewindCredits--;G.rewindDeathKey="";saveAll(true);return oldRewind.apply(this,arguments);}
+    if(!G.rewindFreeUsed){G.rewindFreeUsed=true;saveAll(true);return oldRewind.apply(this,arguments);}
+    if(Number(G.rewindCredits)>0){G.rewindCredits--;saveAll(true);return oldRewind.apply(this,arguments);}
     toast(T("Votre retour gratuit a été utilisé. Regardez une publicité pour débloquer deux retours supplémentaires."));
   };
 })();
