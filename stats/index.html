@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Une Vie · Statistiques</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1f2430;--mu:#6b7280;--ac:#c2410c;--ac2:#0f766e;--bd:#e5e1d8;--ok:#16a34a}
+@media (prefers-color-scheme:dark){:root{--bg:#14161c;--card:#1d2029;--tx:#eceef3;--mu:#9aa1b0;--ac:#fb923c;--ac2:#2dd4bf;--bd:#2b2f3b;--ok:#4ade80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px 16px 48px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mu);font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.k{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.v{font-size:30px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.v small{font-size:13px;color:var(--mu);font-weight:400}
+.live{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:p 1.8s infinite}
+@keyframes p{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h2{font-size:15px;margin:22px 0 8px}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+.row .n{flex:0 0 46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{flex:1;height:10px;background:var(--bd);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac2);border-radius:6px}
+.row b{flex:0 0 42px;text-align:right;font-variant-numeric:tabular-nums}
+svg{width:100%;height:150px;display:block}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-top:6px}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.l1:before{background:var(--ac2)}.l2:before{background:var(--ac)}
+#login{max-width:360px;margin:15vh auto}
+input,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin-top:10px}
+button{background:var(--ac);color:#fff;border:0;font-weight:600;cursor:pointer}
+.err{color:#dc2626;font-size:14px;margin-top:8px;min-height:20px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top button{width:auto;padding:8px 12px;margin:0;background:var(--card);color:var(--tx);border:1px solid var(--bd);font-weight:400;font-size:13px}
+.empty{color:var(--mu);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<div id="login" hidden>
+  <h1>🔒 Une Vie · Statistiques</h1>
+  <div class="sub">Page réservée à l'administrateur.</div>
+  <input id="key" type="password" placeholder="Clé d'accès" autocomplete="current-password">
+  <button id="go">Entrer</button>
+  <div class="err" id="err"></div>
+</div>
+<div id="app" hidden>
+  <div class="top"><div><h1>Une Vie · Statistiques</h1><div class="sub" id="upd">…</div></div><button id="out">Sortir</button></div>
+  <div class="grid">
+    <div class="card"><div class="k">Joueurs en ligne</div><div class="v live"><span class="dot"></span><span id="online5">–</span></div><div class="k" style="margin-top:4px;text-transform:none">dans les 5 dernières min</div></div>
+    <div class="card"><div class="k">Joueurs (total)</div><div class="v" id="total">–</div></div>
+    <div class="card"><div class="k">Actifs 24 h</div><div class="v" id="dau">–</div></div>
+    <div class="card"><div class="k">Actifs 7 jours</div><div class="v" id="wau">–</div></div>
+    <div class="card"><div class="k">Actifs 30 jours</div><div class="v" id="mau">–</div></div>
+    <div class="card"><div class="k">Nouveaux 24 h</div><div class="v" id="new_today">–</div></div>
+    <div class="card"><div class="k">Nouveaux 7 jours</div><div class="v" id="new_7d">–</div></div>
+    <div class="card"><div class="k">Reviennent jouer</div><div class="v" id="ret">–</div></div>
+  </div>
+  <h2>30 derniers jours</h2>
+  <div class="card"><svg id="chart" viewBox="0 0 300 150" preserveAspectRatio="none"></svg>
+  <div class="leg"><span class="l1">Joueurs actifs</span><span class="l2">Nouveaux joueurs</span></div></div>
+  <h2>Vies jouées</h2>
+  <div class="grid">
+    <div class="card"><div class="k">Vies terminées</div><div class="v" id="lives_total">–</div></div>
+    <div class="card"><div class="k">Aujourd'hui</div><div class="v" id="lives_today">–</div></div>
+    <div class="card"><div class="k">Âge moyen</div><div class="v" id="avg_age">–</div></div>
+    <div class="card"><div class="k">Meilleur score</div><div class="v" id="best_score">–</div><div class="k" style="text-transform:none">moyenne : <span id="avg_score">–</span></div></div>
+  </div>
+  <h2>Plateforme</h2><div class="card" id="platform"></div>
+  <h2>Langue</h2><div class="card" id="lang"></div>
+  <h2>Versions du jeu</h2><div class="card" id="versions"></div>
+  <h2>Pays les plus joués</h2><div class="card" id="countries"></div>
+  <h2>Causes de décès fréquentes</h2><div class="card" id="causes"></div>
+  <p class="sub" style="margin-top:20px">Données anonymes. Les joueurs qui jouent hors connexion sont comptés dès qu'ils se reconnectent. Un « joueur » est un appareil, pas une personne.</p>
+</div>
+</main>
+<script>
+(function(){
+var URL="https://lspyggjdspnsuvljrrav.supabase.co/rest/v1/rpc/uv_stats",ANON="sb_publishable_T-JWHP6lyjyUtYNxhrOO9A_qxUCRES-";
+var $=function(i){return document.getElementById(i)},timer=null;
+function getKey(){try{return localStorage.getItem("uv_admin_key")||""}catch(e){return ""}}
+function setKey(k){try{k?localStorage.setItem("uv_admin_key",k):localStorage.removeItem("uv_admin_key")}catch(e){}}
+function num(n){return n==null?"–":String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function bars(id,rows,lab){var el=$(id);if(!rows.length){el.innerHTML='<div class="empty">Pas encore de données.</div>';return}var m=Math.max.apply(null,rows.map(function(r){return r.n}))||1;el.innerHTML=rows.map(function(r){return '<div class="row"><span class="n">'+esc(lab?lab(r.k):r.k)+'</span><span class="bar"><i style="width:'+Math.max(3,r.n/m*100)+'%"></i></span><b>'+num(r.n)+'</b></div>'}).join("")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function obj(o){return Object.keys(o).map(function(k){return{k:k,n:o[k]}}).sort(function(a,b){return b.n-a.n})}
+function chart(d){var W=300,H=150,P=6,m=Math.max.apply(null,d.map(function(x){return Math.max(x.active,x.new)}).concat([1])),n=d.length,bw=(W-2*P)/n;var s="";
+ d.forEach(function(x,i){var h1=x.active/m*(H-20),h2=x.new/m*(H-20),X=P+i*bw;s+='<rect x="'+(X+bw*.08)+'" y="'+(H-10-h1)+'" width="'+bw*.42+'" height="'+h1+'" rx="1.5" fill="var(--ac2)"/><rect x="'+(X+bw*.5)+'" y="'+(H-10-h2)+'" width="'+bw*.42+'" height="'+h2+'" rx="1.5" fill="var(--ac)"/>'});
+ s+='<text x="'+P+'" y="10" font-size="9" fill="var(--mu)">max '+m+'</text>';$("chart").innerHTML=s}
+var LANGS={fr:"Français",en:"English",es:"Español",pt:"Português"};
+function show(r){$("login").hidden=true;$("app").hidden=false;
+ ["total","dau","wau","mau","new_today","new_7d","lives_total","lives_today","best_score","avg_score"].forEach(function(k){$(k).textContent=num(r[k])});
+ $("online5").textContent=num(r.online5);$("avg_age").textContent=r.avg_age==null?"–":r.avg_age+" ans";
+ $("ret").innerHTML=num(r.returning)+' <small>'+(r.total?Math.round(r.returning/r.total*100):0)+' %</small>';
+ bars("platform",obj(r.platform),function(k){return k==="android"?"📱 Application Android":k==="web"?"🌐 Navigateur":k});
+ bars("lang",obj(r.lang),function(k){return LANGS[k]||k});
+ bars("versions",r.versions.map(function(x){return{k:"Version "+x.v,n:x.n}}));
+ bars("countries",r.countries);bars("causes",r.causes);chart(r.daily);
+ $("upd").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" · actualisation auto"}
+function load(key,first){return fetch(URL,{method:"POST",headers:{apikey:ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:key})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(/forbidden/.test(JSON.stringify(j))?"forbidden":"net");return j})}).then(function(j){setKey(key);show(j);clearInterval(timer);timer=setInterval(function(){load(getKey()).catch(function(){})},30000)}).catch(function(e){if(first||e.message==="forbidden"){$("app").hidden=true;$("login").hidden=false;$("err").textContent=e.message==="forbidden"?"Clé incorrecte.":"Connexion impossible. Réessayez.";if(e.message==="forbidden")setKey("")}})}
+$("go").onclick=function(){$("err").textContent="";load($("key").value.trim(),true)};
+$("key").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
+$("out").onclick=function(){setKey("");clearInterval(timer);$("app").hidden=true;$("login").hidden=false;$("key").value=""};
+var k=getKey();if(k)load(k,true);else $("login").hidden=false;
+})();
+</script>
+</body>
+</html>

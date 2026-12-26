@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /Une-vie/stats/
 
 Sitemap: https://obedhounon-sudo.github.io/Une-vie/sitemap.xml

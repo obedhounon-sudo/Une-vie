@@ -932,7 +932,7 @@ var EN = {}, ES = {}, PT = {};
   // enregistre la mort (points d'héritage, historique) une seule fois, quand le joueur quitte l'écran de décès
   function commitDeath() {
     var d = P && P.dead; if (!d || d.committed) return;
-    d.committed = true; G.karmaLast = karmaScore(); G.rib = G.rib || {}; (d.rib || []).forEach(function (id) { G.rib[id] = (G.rib[id] || 0) + 1; }); G.legacy += d.pts; G.lives++; try { lbSubmit(d); } catch (e) {}  aiNewLife(); G.best = Math.max(G.best, d.score);
+    d.committed = true; G.karmaLast = karmaScore(); G.rib = G.rib || {}; (d.rib || []).forEach(function (id) { G.rib[id] = (G.rib[id] || 0) + 1; }); G.legacy += d.pts; G.lives++; try { lbSubmit(d); } catch (e) {} try { statLife(d); } catch (e) {}  aiNewLife(); G.best = Math.max(G.best, d.score);
     G.hist.unshift({ n: P.name, a: P.age, s: d.score, y: P.startYear, g: P.gen }); if (G.hist.length > 12) G.hist.pop();
     checkAch(true);
   }
@@ -9520,6 +9520,38 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
     return h + "</div>";
   }
 
+  // ----- Statistiques anonymes (nombre de joueurs, joueurs en ligne) -----
+  // Aucune donnée personnelle : un identifiant aléatoire par appareil, la version, la langue et le résumé de chaque vie.
+  var STAT = { did: "", sent: 0, sess: true };
+  function statId() {
+    if (STAT.did) return STAT.did;
+    try { STAT.did = localStorage.getItem("uneVie_did") || ""; } catch (e) {}
+    if (!/^[0-9a-f-]{36}$/.test(STAT.did)) {
+      var u = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
+      STAT.did = u; try { localStorage.setItem("uneVie_did", u); } catch (e) {}
+    }
+    return STAT.did;
+  }
+  function statCall(fn, body) {
+    try {
+      if (!cloudOn() || (navigator.onLine === false)) return;
+      fetch(CLOUD.url.replace(/\/$/, "") + "/rest/v1/rpc/" + fn, { method: "POST", keepalive: true, headers: { "apikey": CLOUD.key, "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(function () {});
+    } catch (e) {}
+  }
+  function statPing() {
+    try {
+      var C = window.Capacitor, nat = !!(C && C.isNativePlatform && C.isNativePlatform());
+      statCall("uv_ping", { p_device: statId(), p_platform: nat ? "android" : "web", p_ver: typeof APP_VER === "number" ? APP_VER : 0, p_lang: LANG, p_new: STAT.sess });
+      STAT.sess = false;
+    } catch (e) {}
+  }
+  function statLife(d) {
+    try { statCall("uv_life", { p_device: statId(), p_age: P.age, p_score: d.score || 0, p_country: (countryDef(P.country) || {}).n || "", p_cause: String(d.cause || ""), p_gen: P.gen || 1 }); } catch (e) {}
+  }
+  setTimeout(statPing, 4000);
+  setInterval(function () { if (!document.hidden) statPing(); }, 120000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - STAT.sent > 60000) { STAT.sent = Date.now(); statPing(); } });
+
   // ----- Classement mondial -----
   function lbSubmit(d) {
     if (!AUTH || !cloudOn() || !d) return;
@@ -9615,7 +9647,7 @@ Object.assign(EN, {"Disponible seulement dans l'application Android.":"Only avai
   A({ id: "emigrer", cat: "loisirs", ico: "✈️", n: "Émigrer à l'étranger", d: "Nouveau pays, nouveau départ (4 000)", c: 4000, age: [18, 65], ok: function (P) { return !(P.jail > 0); }, o: [o(70, "Visa accordé : vous démarrez ailleurs !", { fn: "emigrate" }), o(30, "Votre demande de visa est refusée.", { stress: 8, bonheur: -4 })] });
 
   // ----- Mise à jour -----
-  var APP_VER = 80, APP_BUILD = 0, GH_API = "https://api.github.com/repos/obedhounon-sudo/Une-vie/releases?per_page=1", UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false, gh: null };
+  var APP_VER = 81, APP_BUILD = 0, GH_API = "https://api.github.com/repos/obedhounon-sudo/Une-vie/releases?per_page=1", UPD_URL = "https://une-vie.en.uptodown.com/android", UPD = { latest: 0, checked: false, busy: false, gh: null };
   function isNativeApp() { try { var C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } }
   function updNewer() { return UPD.latest > APP_VER; }
   function updGhNewer() { return !!(UPD.gh && APP_BUILD > 0 && UPD.gh.build > APP_BUILD); }
