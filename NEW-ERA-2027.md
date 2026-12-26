@@ -23,6 +23,9 @@ Refonte majeure du jeu pour l'entrée en 2027, en conservant les systèmes de si
 - [x] Ajout d'en-têtes contextuels et de trois indicateurs utiles par écran.
 - [x] Adaptation responsive des tableaux de bord, cartes et boutons aux petits écrans.
 - [x] Traductions des nouveaux écrans en anglais, espagnol et portugais.
+- [x] Filtres instantanés de catégories dans l'écran Actions, sans modifier les actions originales.
+- [x] Filtres de navigation dans Relations : vie amoureuse, famille, enfants et amis.
+- [x] Protection des indicateurs d'héritage contre les champs absents des anciennes sauvegardes.
 - [x] Ajout d'un explorateur d'actions avec filtres instantanés : Santé, Esprit, Relations, Travail et Loisirs.
 - [x] Nettoyage des dernières formulations saisonnières dans les événements narratifs concernés ; IDs historiques conservés.
 - [x] Refonte des six espaces de jeu : Vie, Actions, Études & carrière, Relations, Patrimoine et Moi.
