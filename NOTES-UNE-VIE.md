@@ -136,3 +136,13 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Styles responsives et traductions EN/ES/PT ajoutés. Les nouvelles clés sont chargées après les dictionnaires historiques.
 - Vérifications supplémentaires : les deux modules JS passent l'analyse syntaxique ; les panneaux carrière et relations ont été exercés dans un harnais isolé. Le filtre Actions est rendu et utilise les catégories déjà définies dans le jeu.
 - Les workflows Android, GitHub Pages et Web Package référencent désormais les ressources v=4.
+
+## Phase 3 — nouvelles activités et progression des compétences
+- Ajout de six actions jouables au catalogue existant : programmation, musique, action solidaire, projet créatif, organisation du budget et réparation/fabrication.
+- Chaque activité respecte une tranche d'âge adaptée, utilise les trois actions annuelles déjà prévues et alimente les compétences déjà présentes (informatique, musique, social, art, finances, bricolage).
+- Les effets passent par le moteur `ACTIONS` / `resolveChoice` / `applyFx` existant ; aucune nouvelle propriété persistante n'est ajoutée à la sauvegarde.
+- Les catégories sont celles du jeu : esprit, loisirs, social et travail. Les filtres New Era 2027 les rendent accessibles dans l'écran Actions.
+- Traductions ajoutées en anglais, espagnol et portugais pour les six titres, descriptions et résultats.
+- Vérifications isolées : syntaxe du moteur et du module de traduction valide ; les six actions sont bien enregistrées, leurs identifiants sont uniques, leurs catégories sont reconnues, leurs tranches d'âge sont définies et leurs effets de compétences sont présents.
+- Ressources chargées par les workflows avec cache-busting CSS `v=5` et traductions `v=5`.
+- À valider ensuite : lancement réel dans un navigateur, vérification des coûts/effets sur une partie, tests de sauvegardes anciennes et build Android.
