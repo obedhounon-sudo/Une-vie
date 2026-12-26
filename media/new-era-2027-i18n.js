@@ -215,3 +215,10 @@
   Object.assign(ES,{"Explorer par catégorie":"Explorar por categoría","Toutes":"Todas las categorías"});
   Object.assign(PT,{"Explorer par catégorie":"Explorar por categoria","Toutes":"Todas as categorias"});
 })();
+
+(function(){
+  var EN=window.__EN||{},ES=window.__ES||{},PT=window.__PT||{};
+  Object.assign(EN,{"Afficher":"Show","Tout":"All","Vie amoureuse":"Love life","Famille":"Family","Enfants":"Children","Amis":"Friends"});
+  Object.assign(ES,{"Afficher":"Mostrar","Tout":"Todo","Vie amoureuse":"Vida amorosa","Famille":"Familia","Enfants":"Hijos","Amis":"Amigos"});
+  Object.assign(PT,{"Afficher":"Mostrar","Tout":"Tudo","Vie amoureuse":"Vida amorosa","Famille":"Família","Enfants":"Filhos","Amis":"Amigos"});
+})();
