@@ -43,13 +43,13 @@ workflows:
               if marker not in s:
                   raise SystemExit('Point d’insertion des récompenses vidéo introuvable')
               s = s.replace(marker, reward_engine + '\n' + marker, 1)
+          retranslate = '<script>if (window.__retranslate) window.__retranslate();</script>'
           reward_i18n = '<script src="media/une-vie-rewarded-rewards-i18n.js?v=1"></script>'
           if reward_i18n not in s:
               if retranslate not in s:
                   raise SystemExit('Point d’insertion des traductions récompenses introuvable')
               s = s.replace(retranslate, reward_i18n + '\n' + retranslate, 1)
           family_i18n = '<script src="media/life-family-i18n.js"></script>'
-          retranslate = '<script>if (window.__retranslate) window.__retranslate();</script>'
           if family_i18n not in s:
               if retranslate not in s:
                   raise SystemExit('Point d’insertion des traductions familiales introuvable')
