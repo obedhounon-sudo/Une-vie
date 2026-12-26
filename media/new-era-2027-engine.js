@@ -158,6 +158,44 @@
   tabPatri = uvScreen2027("patri", tabPatri);
   tabMoi = uvScreen2027("moi", tabMoi);
 
+  /* Cartes de progression : conseils contextuels, sans modifier les règles du jeu. */
+  var uvCareerBase2027 = tabCarriere;
+  tabCarriere = function () {
+    var body = uvCareerBase2027(), title = "", detail = "", icon = "🧭";
+    if (P.retired) {
+      title = "Une nouvelle étape"; detail = "Votre carrière active est terminée. Profitez de votre retraite et entretenez vos liens."; icon = "🌿";
+    } else if (P.school) {
+      title = "Votre priorité : réussir vos études";
+      detail = "Continuez à investir du temps dans vos révisions pour terminer votre formation dans de bonnes conditions."; icon = "📚";
+    } else if (P.job) {
+      title = "Votre priorité : faire progresser votre carrière";
+      detail = "Votre expérience, votre performance et vos compétences peuvent ouvrir de nouvelles possibilités."; icon = "📈";
+    } else if (P.age < 16) {
+      title = "Préparez votre avenir";
+      detail = "Explorez vos centres d'intérêt et développez progressivement vos compétences."; icon = "🌱";
+    } else if (P.age < 18) {
+      title = "Préparez votre entrée dans la vie active";
+      detail = "Poursuivez votre formation et préparez les choix qui s'ouvriront à votre majorité."; icon = "🎓";
+    } else {
+      title = "Construisez votre prochaine étape";
+      detail = "Comparez les parcours de formation et les métiers accessibles à votre profil."; icon = "🧭";
+    }
+    var card = '<div class="uv-guidance-card"><div class="uv-guidance-icon">' + icon + '</div><div><div class="uv-guidance-label">' + T("CAP SUR LA SUITE") + '</div><h3>' + T(title) + '</h3><p>' + T(detail) + '</p></div></div>';
+    return card + body;
+  };
+  var uvRelBase2027 = tabRel;
+  tabRel = function () {
+    var body = uvRelBase2027(), bonds = [], sum = 0, count = 0;
+    if (P.partner && typeof P.partner.love === "number") bonds.push({name:P.partner.name,value:P.partner.love});
+    (P.friends || []).forEach(function (f) { if (typeof f.bond === "number") bonds.push({name:f.name,value:f.bond}); });
+    bonds.forEach(function (b) { sum += b.value; count++; });
+    var average = count ? Math.round(sum / count) : null;
+    var status = P.partner ? (P.partner.married ? "Vous partagez une vie de couple mariée." : "Vous partagez actuellement une relation de couple.") : "Votre vie relationnelle peut évoluer au fil des rencontres.";
+    var summary = '<div class="uv-relationship-summary"><div class="uv-rel-top"><span>💬</span><div><div class="uv-guidance-label">' + T("VOTRE CERCLE") + '</div><strong>' + T(P.partner ? "Une relation de couple" : "De nouvelles rencontres") + '</strong><p>' + T(status) + '</p></div></div><div class="uv-rel-stats"><div><strong>' + (P.friends || []).length + '</strong><small>' + T("Amis") + '</small></div><div><strong>' + (P.kids || []).length + '</strong><small>' + T("Enfants") + '</small></div><div><strong>' + (average === null ? "—" : average + "%") + '</strong><small>' + T("Lien moyen") + '</small></div></div></div>';
+    return summary + body;
+  };
+
+
   /* Filtrage instantané des actions par grande catégorie. */
   var uvActionFilter2027 = "all";
   var uvTabActionsBase2027 = tabActions;
