@@ -114,8 +114,11 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Chaque écran affiche un en-tête éditorial New Era 2027 et trois indicateurs calculés depuis l'état actuel du personnage.
 - Le contenu existant de chaque onglet est conservé dans un conteneur interne ; les attributs `data-a` des actions ne sont pas modifiés.
 - `media/new-era-2027.css` ajoute les styles des tableaux de bord, métriques, états responsive et préférence de réduction des animations.
-- `media/new-era-2027-i18n.js` ajoute 33 nouvelles clés de traduction par langue pour EN/ES/PT (61 clés par langue au total dans le module).
+- `media/new-era-2027-i18n.js` ajoute 35 nouvelles clés de traduction par langue pour EN/ES/PT (63 clés par langue au total dans le module).
 - Nettoyage saisonnier renforcé : les 11 événements narratifs ciblés ne contiennent plus de mention de Noël/Père Noël/Christmas ni d'icône sapin dans leur version runtime. Les IDs historiques restent inchangés pour la compatibilité des sauvegardes.
 - Vérifications locales isolées : syntaxe des deux modules JavaScript valide ; six wrappers produisent les bons conteneurs tout en conservant le HTML métier ; 11 événements testés sans référence saisonnière ; dictionnaires EN/ES/PT chargés avec 61 clés chacun.
 - Les workflows Android, Pages et Web Package copient les fichiers de la branche et injectent le moteur, les traductions et la feuille de style ; les URLs de ressources sont versionnées en `v=2`.
 - Toujours à faire : exécuter les workflows réels, tester les six écrans dans un navigateur et dans l'APK, puis tester les anciennes sauvegardes. Aucune fusion ou publication n'a été faite.
+
+- Écran Actions : ajout d'un filtre instantané « Explorer par catégorie » (Santé, Esprit, Relations, Travail, Loisirs, Toutes). Les catégories sont enveloppées sans modifier les identifiants `data-a` des actions ; le filtre ne change ni les coûts ni les règles de disponibilité.
+- Tests du filtre : 5 groupes générés, catégorie sélectionnée visible, 4 autres masquées ; chaînes EN/ES/PT chargées. Cache-bust des ressources New Era passé en `v=4`.
