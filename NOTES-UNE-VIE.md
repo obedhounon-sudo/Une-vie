@@ -96,3 +96,15 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 - Web : ajout de `media/ads-web.js`, chargé par les workflows Pages et archive Web. Le bloc AdSense reste volontairement inactif tant que le site n'est pas approuvé et que le client `ca-pub-...` et le numéro de bloc ne sont pas renseignés.
 - À faire avant monétisation réelle : créer les blocs rewarded/interstitial dans l'application AdMob Une Vie (app ID `ca-app-pub-8084516023976901~7245883743`), remplacer les IDs de test dans le workflow Android, désactiver le mode test seulement après validation ; approuver le domaine GitHub Pages chez AdSense puis renseigner les deux IDs dans `media/ads-web.js`.
 - Ne jamais publier les annonces de test comme source de revenus. Les placements interstitiels restent espacés (tous les 5 ans de jeu) ; les récompenses sont déclenchées volontairement par le joueur.
+
+## Reprise 26 décembre 2026 — New Era 2027
+- Branche de travail : `new-year-2027-rework` (ne pas fusionner avant validation).
+- Nouvelle identité visuelle : `media/new-era-2027.css` ; palette bleu nuit/teal/or, thème clair/sombre, cartes, statistiques, boutons, navigation et modales harmonisés.
+- Moteur de transition : `media/new-era-2027-engine.js`, injecté avant `window.__retranslate` par les workflows Android, GitHub Pages et archive Web.
+- Traductions : `media/new-era-2027-i18n.js`, chargé après les dictionnaires de compilation, FR source + EN/ES/PT.
+- Accueil : carte « Une nouvelle année, une nouvelle histoire » dans l'écran de création.
+- Nettoyage saisonnier : événements de Noël transformés en situations familiales/scolaires utilisables toute l'année. Les IDs internes sont conservés pour respecter les champs `P.seen` et `P.cd` des sauvegardes.
+- Article `articles/festive-era-2026.md` passé en archive historique ; ne pas le supprimer.
+- Tests réalisés : syntaxe JS des deux modules vérifiée ; harnais isolé exécuté avec succès ; vérification des événements modifiés, carte d'accueil et 28 entrées de traduction par langue.
+- Non vérifié : build GitHub Actions réel, APK, rendu sur appareils et non-régression sur une sauvegarde réelle. La branche n'est pas fusionnée ni publiée.
+- Prochain chantier : refonte UX des écrans actifs (Vie, Actions, Carrière, Relations, Patrimoine, Moi), amélioration des rapports annuels, cohérence des systèmes et tests complets. Ne pas réinitialiser les sauvegardes ni modifier le package Android.
