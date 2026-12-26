@@ -140,3 +140,23 @@ body {
 @media(prefers-reduced-motion:reduce) {
   #hdr:before,.card,.btn,#tabs button,.log {animation:none!important;transition:none!important}
 }
+
+/* Carte de lancement de la nouvelle édition */
+.uv-new-era-card {
+  position:relative;overflow:hidden;
+  color:#f3f7fb;
+  border:1px solid color-mix(in srgb,var(--accent2) 62%,var(--line));
+  background:
+    radial-gradient(circle at 92% 12%,rgba(75,208,196,.24),transparent 34%),
+    linear-gradient(120deg,#0b1422 0%,#173b4a 62%,#1a4650 100%);
+  box-shadow:0 14px 28px -18px #071426cc;
+  padding:17px 16px;
+}
+.uv-new-era-card:after {
+  content:"2027";position:absolute;right:12px;bottom:-18px;
+  font:900 68px/1 "Segoe UI",system-ui,sans-serif;
+  letter-spacing:-.09em;color:#ffffff0d;pointer-events:none;
+}
+.uv-new-era-card h3 {position:relative;z-index:1;color:#fff;font-size:19px;margin:7px 0}
+.uv-new-era-card p {position:relative;z-index:1;color:#d0deea;max-width:92%;margin:0}
+.uv-era-kicker {position:relative;z-index:1;color:#e1b66e;font-size:10px;font-weight:900;letter-spacing:.16em}
