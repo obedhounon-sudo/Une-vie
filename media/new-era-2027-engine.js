@@ -141,7 +141,7 @@
         },
         moi: {
           icon: "🧬", title: "Votre identité", desc: "Retrouvez votre personnalité, vos compétences, vos accomplissements et les traces de votre parcours.",
-          metrics: function () { var n = Object.keys(G.ach || {}).filter(function (k) { return !!G.ach[k]; }).length; return uvMetric2027("Génération", P.gen) + uvMetric2027("Succès débloqués", n) + uvMetric2027("Héritage disponible", Math.max(0, G.legacy - G.spent) + " ⭐"); }
+          metrics: function () { var n = Object.keys(G.ach || {}).filter(function (k) { return !!G.ach[k]; }).length; return uvMetric2027("Génération", P.gen) + uvMetric2027("Succès débloqués", n) + uvMetric2027("Héritage disponible", Math.max(0, (G.legacy || 0) - (G.spent || 0)) + " ⭐"); }
         }
       }[key];
       if (!cfg) return body;
