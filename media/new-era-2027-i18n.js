@@ -301,5 +301,57 @@
     "Un projet à transmettre":"Um projeto para transmitir","Une association locale cherche des personnes prêtes à partager leur expérience.":"Uma associação local procura pessoas dispostas a compartilhar sua experiência.","Accompagner des débutants":"Orientar iniciantes","Vous transmettez vos connaissances et découvrez de nouvelles idées.":"Você transmite seus conhecimentos e descobre novas ideias.","Lancer un projet personnel":"Iniciar um projeto pessoal","Vous donnez vie à une idée qui vous tenait à cœur.":"Você dá vida a uma ideia importante para você.","Découvrir plusieurs activités":"Conhecer várias atividades","Vous explorez tranquillement de nouvelles possibilités.":"Você explora novas possibilidades com tranquilidade.",
     "VOTRE CAP":"SEU RUMO","Objectifs de votre parcours":"Objetivos da sua jornada","Des repères évolutifs pour donner une direction à votre prochaine année.":"Metas flexíveis para orientar seu próximo ano.","HISTOIRE FAMILIALE":"HISTÓRIA DA FAMÍLIA","Votre génération":"Sua geração","Chaque génération poursuit une histoire commencée avant elle et transmet de nouveaux souvenirs.":"Cada geração continua uma história anterior e transmite novas lembranças.","Frères et sœurs":"Irmãos","Amis proches":"Amigos próximos"
   };
+
+  Object.assign(EN, {
+    "Bonne année !":"Happy New Year!",
+    "Le calendrier vient de changer. Une nouvelle année commence : comment souhaitez-vous la célébrer ?":"The calendar has turned. A new year begins: how would you like to celebrate?",
+    "Un moment spécial se présente dans votre histoire.":"A special moment is unfolding in your story.",
+    "Célébrer avec ses proches":"Celebrate with loved ones",
+    "Bonheur +8 · Stress −3":"Happiness +8 · Stress −3",
+    "Prendre de bonnes résolutions":"Make New Year's resolutions",
+    "Esprit +5 · Information +3":"Intelligence +5 · Knowledge +3",
+    "Partager un moment solidaire":"Share a moment of kindness",
+    "Bonheur +5 · Esprit +2":"Happiness +5 · Intelligence +2",
+    "Vous célébrez le Nouvel An avec vos proches. Un beau souvenir commence l'année.":"You celebrate the New Year with loved ones. A lovely memory starts the year.",
+    "Vous prenez le temps de réfléchir à vos objectifs pour la nouvelle année.":"You take time to think about your goals for the new year.",
+    "Vous commencez l'année par un geste solidaire et un moment de partage.":"You start the year with a kind gesture and a moment of sharing.",
+    "Bonne année à vous !":"Wishing you a wonderful year!",
+    "Une nouvelle année pleine de projets !":"A new year full of possibilities!",
+    "Votre année commence sur une belle note !":"Your year is off to a beautiful start!"
+  });
+  Object.assign(ES, {
+    "Bonne année !":"¡Feliz año nuevo!",
+    "Le calendrier vient de changer. Une nouvelle année commence : comment souhaitez-vous la célébrer ?":"El calendario ha cambiado. Comienza un nuevo año: ¿cómo quieres celebrarlo?",
+    "Un moment spécial se présente dans votre histoire.":"Un momento especial comienza en tu historia.",
+    "Célébrer avec ses proches":"Celebrar con tus seres queridos",
+    "Bonheur +8 · Stress −3":"Felicidad +8 · Estrés −3",
+    "Prendre de bonnes résolutions":"Hacer buenos propósitos",
+    "Esprit +5 · Information +3":"Intelecto +5 · Conocimiento +3",
+    "Partager un moment solidaire":"Compartir un momento solidario",
+    "Bonheur +5 · Esprit +2":"Felicidad +5 · Intelecto +2",
+    "Vous célébrez le Nouvel An avec vos proches. Un beau souvenir commence l'année.":"Celebras el Año Nuevo con tus seres queridos. Un bonito recuerdo inicia el año.",
+    "Vous prenez le temps de réfléchir à vos objectifs pour la nouvelle année.":"Dedicas tiempo a pensar en tus objetivos para el nuevo año.",
+    "Vous commencez l'année par un geste solidaire et un moment de partage.":"Comienzas el año con un gesto solidario y un momento para compartir.",
+    "Bonne année à vous !":"¡Te deseo un feliz año!",
+    "Une nouvelle année pleine de projets !":"¡Un nuevo año lleno de proyectos!",
+    "Votre année commence sur une belle note !":"¡Tu año comienza de la mejor manera!"
+  });
+  Object.assign(PT, {
+    "Bonne année !":"Feliz Ano Novo!",
+    "Le calendrier vient de changer. Une nouvelle année commence : comment souhaitez-vous la célébrer ?":"O calendário mudou. Um novo ano começa: como você gostaria de comemorar?",
+    "Un moment spécial se présente dans votre histoire.":"Um momento especial começa na sua história.",
+    "Célébrer avec ses proches":"Celebrar com pessoas queridas",
+    "Bonheur +8 · Stress −3":"Felicidade +8 · Estresse −3",
+    "Prendre de bonnes résolutions":"Fazer boas resoluções",
+    "Esprit +5 · Information +3":"Intelecto +5 · Conhecimento +3",
+    "Partager un moment solidaire":"Compartilhar um momento solidário",
+    "Bonheur +5 · Esprit +2":"Felicidade +5 · Intelecto +2",
+    "Vous célébrez le Nouvel An avec vos proches. Un beau souvenir commence l'année.":"Você celebra o Ano Novo com pessoas queridas. Uma bela lembrança começa o ano.",
+    "Vous prenez le temps de réfléchir à vos objectifs pour la nouvelle année.":"Você reserva um tempo para pensar nos seus objetivos para o novo ano.",
+    "Vous commencez l'année par un geste solidaire et un moment de partage.":"Você começa o ano com um gesto solidário e um momento de partilha.",
+    "Bonne année à vous !":"Desejo um feliz ano novo!",
+    "Une nouvelle année pleine de projets !":"Um novo ano cheio de possibilidades!",
+    "Votre année commence sur une belle note !":"Seu ano começa com uma boa energia!"
+  });
   Object.assign(EN,UV27EN); Object.assign(ES,UV27ES); Object.assign(PT,UV27PT);
 })();
