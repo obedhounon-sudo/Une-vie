@@ -33,6 +33,10 @@ jobs:
           if 'UV_FAMILY_V94' not in s:
               if marker not in s: raise SystemExit('Point d’insertion du moteur familial introuvable')
               s=s.replace(marker,engine+'\n'+marker,1)
+          era_engine=open('media/new-era-2027-engine.js',encoding='utf-8').read()
+          if 'UV_NEW_ERA_2027_ENGINE' not in s:
+              if marker not in s: raise SystemExit('Point d’insertion du moteur New Era 2027 introuvable')
+              s=s.replace(marker,era_engine+'\n'+marker,1)
           tag_i18n='<script src="media/life-family-i18n.js"></script>'
           marker_i18n='<script>if (window.__retranslate) window.__retranslate();</script>'
           if tag_i18n not in s:
@@ -44,6 +48,10 @@ jobs:
               if i < 0: raise SystemExit('Balise head introuvable pour New Era 2027')
               s=s[:i]+tag_css+'\n'+s[i:]
           s=s.replace('<meta name="theme-color" content="#1f3b3a">','<meta name="theme-color" content="#0b1422">')
+          tag_era_i18n='<script src="media/new-era-2027-i18n.js"></script>'
+          if tag_era_i18n not in s:
+              if marker_i18n not in s: raise SystemExit('Point d’insertion des traductions New Era 2027 introuvable')
+              s=s.replace(marker_i18n,tag_era_i18n+'\n'+marker_i18n,1)
           open(p,'w',encoding='utf-8').write(s)
           PY
       - name: Ajouter le module publicitaire Web
