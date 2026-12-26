@@ -10,6 +10,17 @@ Refonte majeure du jeu pour l'entrée en 2027, en conservant les systèmes de si
 - Conserver les quatre langues actuellement disponibles (FR, EN, ES, PT) et ajouter les nouvelles chaînes dans les dictionnaires existants.
 - Déployer d'abord sur une branche dédiée, vérifier Web et Android, puis fusionner vers `main`.
 
+## État d'avancement sur la branche `new-year-2027-rework`
+- [x] Nouvelle feuille de style New Era 2027 créée et reliée aux workflows Pages, archive Web et Android.
+- [x] Palette claire/sombre, cartes, statistiques, boutons, navigation et modales harmonisés.
+- [x] Événements de Noël dédiés remplacés par des situations familiales/scolaires utilisables toute l'année.
+- [x] Identifiants internes des événements conservés pour ne pas casser les données `seen` et `cd` des sauvegardes.
+- [x] Traductions des nouveaux textes ajoutées en anglais, espagnol et portugais.
+- [x] Carte de bienvenue New Era 2027 ajoutée à l'écran de création de personnage.
+- [x] Article Festive Era 2026 archivé au lieu d'être supprimé.
+- [ ] Vérifier les builds Web et Android, les quatre langues, les anciennes sauvegardes et le rendu sur petits écrans.
+- [ ] Poursuivre la refonte des écrans et des systèmes de jeu avant fusion vers `main`.
+
 ## Phase A — Nouvelle identité visuelle
 - Remplacer la direction visuelle héritée par le système New Era 2027.
 - Harmoniser les couleurs claires/sombres, cartes, boutons, statistiques, navigation, modales et scènes.
