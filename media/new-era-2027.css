@@ -257,3 +257,6 @@ body {
 .uv-rel-stats strong,.uv-rel-stats small {display:block}
 .uv-rel-stats strong {color:var(--ink);font-size:16px}
 .uv-rel-stats small {color:var(--muted);font-size:9px}
+
+/* Relationship explorer */
+.uv-rel-filter{margin:0 0 12px}.uv-rel-group{display:block;min-width:0}.uv-rel-group[hidden]{display:none!important}.uv-rel-group>.card:first-child{margin-top:0}
