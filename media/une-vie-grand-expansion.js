@@ -17,7 +17,7 @@
   function snapshot() {
     var f=flags(); if(!f||P.dead) return;
     var year=n(P.year); if(!year) return;
-    if(typeof f.uvChronicleLastYear!=="number"){f.uvChronicleLastYear=year;return;}
+    if(typeof f.uvChronicleLastYear!=="number"){f.uvChronicleLastYear=year;try{saveAll();}catch(e){}return;}
     if(year<=f.uvChronicleLastYear)return;
     f.uvChronicle.push({year:f.uvChronicleLastYear,age:n(P.age),health:Math.round(n(P.sante)),happiness:Math.round(n(P.bonheur)),friends:arr(P.friends).length,family:arr(P.kids).length+(P.partner?1:0)});
     if(f.uvChronicle.length>12)f.uvChronicle.splice(0,f.uvChronicle.length-12);
