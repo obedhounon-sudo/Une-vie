@@ -237,3 +237,23 @@ body {
 .uv-action-group {display:block;min-width:0}
 .uv-action-group[hidden] {display:none!important}
 .uv-action-group > .sec-t {margin-top:14px}
+
+/* Context cards for career direction and relationships. */
+.uv-guidance-card,.uv-relationship-summary {
+  display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:14px;
+  border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));border-radius:17px;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),var(--panel) 76%);
+}
+.uv-guidance-icon {display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:var(--panel2);font-size:21px}
+.uv-guidance-label {color:var(--accent);font-size:8px;font-weight:950;letter-spacing:.16em}
+.uv-guidance-card h3 {margin:4px 0 4px;color:var(--ink);font-size:14px;line-height:1.25}
+.uv-guidance-card p,.uv-rel-top p {margin:0;color:var(--muted);font-size:11px;line-height:1.45}
+.uv-relationship-summary {display:block;background:linear-gradient(125deg,color-mix(in srgb,var(--accent2) 9%,var(--panel)),var(--panel) 76%)}
+.uv-rel-top {display:flex;gap:10px;align-items:flex-start}
+.uv-rel-top > span {display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:12px;background:var(--panel2);font-size:20px}
+.uv-rel-top strong {display:block;margin:3px 0;color:var(--ink);font-size:14px}
+.uv-rel-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.uv-rel-stats > div {padding:8px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--panel) 82%,transparent)}
+.uv-rel-stats strong,.uv-rel-stats small {display:block}
+.uv-rel-stats strong {color:var(--ink);font-size:16px}
+.uv-rel-stats small {color:var(--muted);font-size:9px}
