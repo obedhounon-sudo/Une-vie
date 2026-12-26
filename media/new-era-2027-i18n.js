@@ -100,6 +100,8 @@
   });
 })();
 
+(function(){
+  var EN = window.__EN || (window.__EN = {}), ES = window.__ES || (window.__ES = {}), PT = window.__PT || (window.__PT = {});
   Object.assign(EN, {
     "Votre vie":"Your life",
     "Chaque année compte. Suivez votre parcours et préparez votre prochain choix.":"Every year matters. Follow your journey and prepare for your next choice.",
@@ -205,3 +207,4 @@
     "Succès débloqués":"Conquistas desbloqueadas",
     "Héritage disponible":"Legado disponível"
   });
+})();
