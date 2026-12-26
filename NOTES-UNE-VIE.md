@@ -149,3 +149,16 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 
 - Correction complémentaire du filtre Actions : les cinq sections de catégories sont désormais construites à partir de leurs positions d'origine, puis reconstruites indépendamment. Cela évite qu'un filtre masque par erreur les catégories voisines.
 - Test du rendu : cinq sections distinctes, toutes les six nouvelles activités visibles dans leurs catégories, filtre Travail affichant uniquement Travail et masquant les quatre autres catégories.
+
+
+## Chantier New Era 2027 — phases 4 à 10
+- **Phase 4 : monde vivant** — événements contextuels pour les études, les amitiés, la famille, le travail, le budget, la communauté et la retraite. Conditions d'âge et de situation, délais de réapparition et choix à conséquences.
+- **Phase 5 : famille et générations** — panneau de repères familiaux branché sur les données existantes de génération, fratrie, enfants et amis. Aucun nouveau champ obligatoire de sauvegarde.
+- **Phase 6 : vie sociale** — activités pour entretenir les amitiés, discuter avec son/sa partenaire et partager du temps en famille.
+- **Phase 7 : études et carrière** — révisions collectives et formation professionnelle, conditionnées par la scolarité ou l'emploi.
+- **Phase 8 : loisirs et projets** — exploration, carnet de souvenirs et entretien du logement.
+- **Phase 9 : économie** — revue budgétaire et événement de dépense imprévue ; pas de promesse de rendement ni de mécanisme de pari.
+- **Phase 10 : objectifs et récompenses** — objectifs de parcours visibles et nouveaux succès liés aux compétences, à l'équilibre de vie et aux découvertes.
+- Traductions ajoutées pour les nouveaux contenus en anglais, espagnol et portugais.
+- Compatibilité : les identifiants historiques restent inchangés ; les nouveaux événements/actions/succès sont ajoutés seulement si leur identifiant n'existe pas déjà. Les anciennes sauvegardes n'ont pas de propriété obligatoire supplémentaire.
+- Validation effectuée : analyse syntaxique JavaScript des deux modules modifiés. Les tests complets en navigateur, les parties longues, les anciennes sauvegardes réelles et les builds Android/Web restent à effectuer via les workflows.
