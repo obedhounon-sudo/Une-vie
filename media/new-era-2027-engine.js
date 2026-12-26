@@ -248,11 +248,14 @@
     });
     ranges.sort(function (a,b) { return a.start - b.start; });
     ranges.forEach(function (r, i) { r.end = i + 1 < ranges.length ? ranges[i + 1].start : body.length; });
-    for (var i = ranges.length - 1; i >= 0; i--) {
-      var r = ranges[i], hidden = uvActionFilter2027 !== "all" && uvActionFilter2027 !== r.cat[0];
+    var rebuilt = "", cursor = 0;
+    ranges.forEach(function (r) {
+      var hidden = uvActionFilter2027 !== "all" && uvActionFilter2027 !== r.cat[0];
       var section = body.slice(r.start, r.end);
-      body = body.slice(0, r.start) + '<section class="uv-action-group" data-uv-cat="' + r.cat[0] + '"' + (hidden ? ' hidden' : '') + '>' + section + '</section>' + body.slice(r.end);
-    }
+      rebuilt += body.slice(cursor, r.start) + '<section class="uv-action-group" data-uv-cat="' + r.cat[0] + '"' + (hidden ? ' hidden' : '') + '>' + section + '</section>';
+      cursor = r.end;
+    });
+    body = rebuilt + body.slice(cursor);
     var filters = '<div class="uv-action-filter"><div class="uv-action-filter-label">' + T("Explorer par catégorie") + '</div><div class="uv-action-filter-row">';
     filters += '<button class="uv-filter-chip' + (uvActionFilter2027 === "all" ? " on" : "") + '" data-a="uvfilter:all">' + T("Toutes") + '</button>';
     cats.forEach(function (c) {
