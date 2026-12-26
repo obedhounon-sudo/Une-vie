@@ -3,6 +3,18 @@
   "use strict";
   var EN = window.__EN || {}, ES = window.__ES || {}, PT = window.__PT || {};
   Object.assign(EN, {
+    "Une nouvelle année, une nouvelle histoire":"A new year, a new story",
+    "Un nouveau départ, de nouveaux choix et des possibilités à construire année après année.":"A fresh start, new choices and possibilities to shape year after year."
+  });
+  Object.assign(ES, {
+    "Une nouvelle année, une nouvelle histoire":"Un nuevo año, una nueva historia",
+    "Un nouveau départ, de nouveaux choix et des possibilités à construire année après année.":"Un nuevo comienzo, nuevas decisiones y posibilidades que construir año tras año."
+  });
+  Object.assign(PT, {
+    "Une nouvelle année, une nouvelle histoire":"Um novo ano, uma nova história",
+    "Un nouveau départ, de nouveaux choix et des possibilités à construire année après année.":"Um novo começo, novas escolhas e possibilidades para construir ano após ano."
+  });
+  Object.assign(EN, {
     "Une réunion de famille":"A family gathering",
     "Une grande réunion familiale se prépare. Il faut choisir entre kilomètres, repas interminables, cadeaux et tablées nombreuses.":"A large family gathering is coming up. You must choose between long journeys, lengthy meals, gifts and a crowded table.",
     "Passer une soirée tranquille à deux":"Spend a quiet evening together",
