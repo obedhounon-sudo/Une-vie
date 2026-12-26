@@ -208,3 +208,10 @@
     "Héritage disponible":"Legado disponível"
   });
 })();
+
+(function(){
+  var EN=window.__EN||{},ES=window.__ES||{},PT=window.__PT||{};
+  Object.assign(EN,{"Explorer par catégorie":"Explore by category","Toutes":"All categories"});
+  Object.assign(ES,{"Explorer par catégorie":"Explorar por categoría","Toutes":"Todas las categorías"});
+  Object.assign(PT,{"Explorer par catégorie":"Explorar por categoria","Toutes":"Todas as categorias"});
+})();
