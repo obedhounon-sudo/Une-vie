@@ -56,3 +56,8 @@ Refonte majeure du jeu pour l'entrée en 2027, en conservant les systèmes de si
 - Tests de sauvegarde/import/export et reprise d'une partie existante.
 - Tests des quatre langues, thème clair/sombre et petits écrans.
 - Build APK de test, contrôle des artefacts, puis publication après validation.
+
+- [x] Ajouter six activités jouables de développement personnel et de compétences.
+- [x] Relier ces activités au système d'actions annuelles et aux compétences déjà sauvegardées.
+- [x] Définir des tranches d'âge et des effets de jeu pour chaque nouvelle activité.
+- [x] Traduire les nouvelles activités en anglais, espagnol et portugais.
