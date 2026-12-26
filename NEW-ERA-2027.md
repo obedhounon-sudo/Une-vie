@@ -1,0 +1,33 @@
+# Une Vie — New Era 2027
+
+## Objectif
+Refonte majeure du jeu pour l'entrée en 2027, en conservant les systèmes de simulation et les sauvegardes existants.
+
+## Règles de migration
+- Ne pas réinitialiser les sauvegardes locales, les identifiants de compte, les scores ou les données Supabase.
+- Ne pas supprimer de mécanique existante sans migration et test.
+- Garder le même identifiant Android `com.uneviejeu.simulation`.
+- Conserver les quatre langues actuellement disponibles (FR, EN, ES, PT) et ajouter les nouvelles chaînes dans les dictionnaires existants.
+- Déployer d'abord sur une branche dédiée, vérifier Web et Android, puis fusionner vers `main`.
+
+## Phase A — Nouvelle identité visuelle
+- Remplacer la direction visuelle héritée par le système New Era 2027.
+- Harmoniser les couleurs claires/sombres, cartes, boutons, statistiques, navigation, modales et scènes.
+- Vérifier les petits écrans et le mode réduction des animations.
+- Le nouveau thème est chargé par les workflows Pages, archive Web et Android.
+
+## Phase B — Nettoyage saisonnier
+- Retirer uniquement les éléments de Noël/Nouvel An 2026 de l'interface du jeu.
+- Garder les événements génériques et les fêtes permanentes du calendrier.
+- Les éléments saisonniers situés dans le site Klein Games ou dans les autres mini-applications ne sont pas dans le périmètre du jeu Une Vie.
+
+## Phase C — Refonte UX et gameplay
+- Revoir l'accueil, la création de personnage, les onglets, les fiches, les choix et les écrans de fin de vie.
+- Rendre les systèmes existants plus cohérents et plus faciles à découvrir.
+- Ajouter du contenu jouable avec tests de non-régression.
+- Contrôler l'accessibilité, les performances, les langues et la compatibilité mobile.
+
+## Phase D — Validation et publication
+- Tests de sauvegarde/import/export et reprise d'une partie existante.
+- Tests des quatre langues, thème clair/sombre et petits écrans.
+- Build APK de test, contrôle des artefacts, puis publication après validation.
