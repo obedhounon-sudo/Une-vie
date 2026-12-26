@@ -38,7 +38,7 @@ button{background:var(--ac);color:#fff;border:0;font-weight:600;cursor:pointer}
 .err{color:#dc2626;font-size:14px;margin-top:8px;min-height:20px}
 .top{display:flex;justify-content:space-between;align-items:center}
 .top button{width:auto;padding:8px 12px;margin:0;background:var(--card);color:var(--tx);border:1px solid var(--bd);font-weight:400;font-size:13px}
-.empty{color:var(--mu);font-size:14px}
+.dl .row{cursor:default}.dl button.ed{width:auto;margin:0;padding:6px 10px;font-size:13px;background:var(--bd);color:var(--tx);font-weight:400}.dl .row b{flex:0 0 70px}.empty{color:var(--mu);font-size:14px}
 </style>
 </head>
 <body>
@@ -71,6 +71,14 @@ button{background:var(--ac);color:#fff;border:0;font-weight:600;cursor:pointer}
     <div class="card"><div class="k">Aujourd'hui</div><div class="v" id="lives_today">–</div></div>
     <div class="card"><div class="k">Âge moyen</div><div class="v" id="avg_age">–</div></div>
     <div class="card"><div class="k">Meilleur score</div><div class="v" id="best_score">–</div><div class="k" style="text-transform:none">moyenne : <span id="avg_score">–</span></div></div>
+  </div>
+  <h2>Téléchargements avant la v81 et hors stats du jeu</h2>
+  <div class="card dl">
+    <div class="row"><span class="n">GitHub (APK)</span><span class="bar"></span><b id="dl_gh">…</b></div>
+    <div class="row"><span class="n">Uptodown</span><span class="bar"></span><b id="dl_up">–</b><button class="ed" data-k="up">Modifier</button></div>
+    <div class="row"><span class="n">itch.io</span><span class="bar"></span><b id="dl_itch">–</b><button class="ed" data-k="itch">Modifier</button></div>
+    <div class="row" style="border-top:1px solid var(--bd);padding-top:8px"><span class="n"><b style="text-align:left">Total</b></span><span class="bar"></span><b id="dl_tot">–</b></div>
+    <div class="sub" style="margin:8px 0 0">GitHub est lu automatiquement (tous les APK, y compris les tests). Uptodown et itch.io : saisis le chiffre à la main, il est gardé sur ce téléphone. Un téléchargement n'est pas un joueur actif.</div>
   </div>
   <h2>Plateforme</h2><div class="card" id="platform"></div>
   <h2>Langue</h2><div class="card" id="lang"></div>
@@ -107,6 +115,14 @@ function load(key,first){return fetch(URL,{method:"POST",headers:{apikey:ANON,"C
 $("go").onclick=function(){$("err").textContent="";load($("key").value.trim(),true)};
 $("key").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
 $("out").onclick=function(){setKey("");clearInterval(timer);$("app").hidden=true;$("login").hidden=false;$("key").value=""};
+
+var DL={up:null,itch:null,gh:null};
+function dlLoad(){try{var o=JSON.parse(localStorage.getItem("uv_dl")||"{}");DL.up=o.up==null?null:+o.up;DL.itch=o.itch==null?null:+o.itch}catch(e){}}
+function dlSave(){try{localStorage.setItem("uv_dl",JSON.stringify({up:DL.up,itch:DL.itch}))}catch(e){}}
+function dlShow(){$("dl_gh").textContent=DL.gh==null?"?":num(DL.gh);$("dl_up").textContent=DL.up==null?"–":num(DL.up);$("dl_itch").textContent=DL.itch==null?"–":num(DL.itch);$("dl_tot").textContent=num((DL.gh||0)+(DL.up||0)+(DL.itch||0))}
+function ghLoad(){fetch("https://api.github.com/repos/obedhounon-sudo/Une-vie/releases?per_page=100").then(function(r){return r.json()}).then(function(rs){var t=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name))t+=a.download_count||0})});DL.gh=t;dlShow()}).catch(function(){DL.gh=null;dlShow()})}
+Array.prototype.forEach.call(document.querySelectorAll(".ed"),function(b){b.onclick=function(){var k=b.getAttribute("data-k"),v=prompt("Nombre de téléchargements ("+(k==="up"?"Uptodown":"itch.io")+") :",DL[k]==null?"":DL[k]);if(v===null)return;v=parseInt(String(v).replace(/\s/g,""),10);DL[k]=isNaN(v)?null:v;dlSave();dlShow()}});
+dlLoad();dlShow();ghLoad();
 var k=getKey();if(k)load(k,true);else $("login").hidden=false;
 })();
 </script>
