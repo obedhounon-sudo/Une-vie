@@ -403,4 +403,53 @@
     var info='<section class="uv-family-legacy"><div class="uv-guidance-label">'+T("HISTOIRE FAMILIALE")+'</div><h3>'+T("Votre génération")+' '+esc(String(P.gen||1))+'</h3><p>'+T("Chaque génération poursuit une histoire commencée avant elle et transmet de nouveaux souvenirs.")+'</p><div class="uv-family-stats"><div><b>'+(P.sibs||[]).length+'</b><small>'+T("Frères et sœurs")+'</small></div><div><b>'+(P.kids||[]).length+'</b><small>'+T("Enfants")+'</small></div><div><b>'+(P.friends||[]).length+'</b><small>'+T("Amis proches")+'</small></div></div></section>';
     return info+out;
   };
+
+  /* Événement réel du Nouvel An : une fois par année civile et par sauvegarde. */
+  function uvNewYearEvent2027() {
+    if (!P || P.dead) return;
+    var now = new Date();
+    if (now.getMonth() !== 0 || now.getDate() !== 1) return;
+    P.flags = P.flags || {};
+    var calendarYear = now.getFullYear();
+    if (Number(P.flags.uvNewYearSeen || 0) === calendarYear) return;
+    P.flags.uvNewYearSeen = calendarYear;
+    saveAll();
+    var finish = function (message) {
+      saveAll();
+      closeModal();
+      render();
+      toast("🎉 " + T(message));
+    };
+    var html = '<div class="uv-newyear-modal"><div class="uv-newyear-confetti">🎆 ✨ 🎇</div><div class="uv-newyear-kicker">UNE VIE · ' + calendarYear + '</div><div class="ico">🎊</div><h2>' + T("Bonne année !") + '</h2><div class="tx">' + T("Le calendrier vient de changer. Une nouvelle année commence : comment souhaitez-vous la célébrer ?") + '</div><div class="uv-newyear-note">' + T("Un moment spécial se présente dans votre histoire.") + '</div><button class="btn" data-m="uvny_family">👪 <span>' + T("Célébrer avec ses proches") + '<small>' + T("Bonheur +8 · Stress −3") + '</small></span></button><button class="btn sec" data-m="uvny_goals">🎯 <span>' + T("Prendre de bonnes résolutions") + '<small>' + T("Esprit +5 · Information +3") + '</small></span></button><button class="btn sec" data-m="uvny_share">🤝 <span>' + T("Partager un moment solidaire") + '<small>' + T("Bonheur +5 · Esprit +2") + '</small></span></button></div>';
+    showModal(html, {
+      uvny_family: function () {
+        P.bonheur = clamp(P.bonheur + 8, 0, 100);
+        P.stress = clamp(P.stress - 3, 0, 100);
+        log(T("Vous célébrez le Nouvel An avec vos proches. Un beau souvenir commence l'année."));
+        finish("Bonne année à vous !");
+      },
+      uvny_goals: function () {
+        P.esprit = clamp(P.esprit + 5, 0, 100);
+        P.skills = P.skills || {};
+        P.skills.info = (P.skills.info || 0) + 3;
+        log(T("Vous prenez le temps de réfléchir à vos objectifs pour la nouvelle année."));
+        finish("Une nouvelle année pleine de projets !");
+      },
+      uvny_share: function () {
+        P.bonheur = clamp(P.bonheur + 5, 0, 100);
+        P.esprit = clamp(P.esprit + 2, 0, 100);
+        log(T("Vous commencez l'année par un geste solidaire et un moment de partage."));
+        finish("Votre année commence sur une belle note !");
+      }
+    });
+  }
+  var uvRenderBeforeNewYear = render;
+  render = function () {
+    uvRenderBeforeNewYear();
+    uvNewYearEvent2027();
+  };
+  if (typeof setInterval === "function") {
+    setInterval(uvNewYearEvent2027, 30000);
+  }
+
 })();
