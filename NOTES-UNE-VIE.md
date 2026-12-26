@@ -122,3 +122,9 @@ Habitude : après une mise à jour → push GitHub (obedhounon-sudo/Une-vie), re
 
 - Écran Actions : ajout d'un filtre instantané « Explorer par catégorie » (Santé, Esprit, Relations, Travail, Loisirs, Toutes). Les catégories sont enveloppées sans modifier les identifiants `data-a` des actions ; le filtre ne change ni les coûts ni les règles de disponibilité.
 - Tests du filtre : 5 groupes générés, catégorie sélectionnée visible, 4 autres masquées ; chaînes EN/ES/PT chargées. Cache-bust des ressources New Era passé en `v=4`.
+
+- Complément UX : filtres horizontaux instantanés ajoutés à l'écran Actions (toutes les catégories ou une catégorie précise) et à l'écran Relations (vie amoureuse, famille, enfants, amis). Les filtres utilisent des commandes `data-a` dédiées et délèguent toutes les autres actions au gestionnaire historique.
+- Test isolé des filtres : 5 groupes Actions générés, catégorie choisie visible et 4 autres masquées ; 4 groupes Relations générés, catégorie choisie visible et les autres masquées. Les modules JS passent le parseur.
+- Les nouvelles clés de navigation sont traduites en anglais, espagnol et portugais. Les styles restent accessibles au tactile avec défilement horizontal et états actifs.
+- Durcissement de l'indicateur d'héritage : les sauvegardes plus anciennes sans compteurs `legacy` ou `spent` affichent désormais une valeur sûre au lieu de `NaN`.
+- Les trois workflows ont été mis à jour pour charger les ressources de l'édition 2027 avec cache-busting ; les builds réels restent à lancer et vérifier.
