@@ -1,26 +1,11 @@
-# UNE VIE — Festive Era 2026 : Noël et Nouvel An s’invitent dans votre aventure
+# ARCHIVÉ — Une Vie : Festive Era 2026
 
-**Une Vie** célèbre la fin d’année avec une ambiance spéciale Noël et Nouvel An. La période festive transforme temporairement l’expérience avec une palette inspirée du vert sapin, du rouge et de l’or, des missions saisonnières et des récompenses quotidiennes.
+> **Événement saisonnier retiré.** Cette édition de fin d'année 2026 ne fait plus partie de l'expérience active. Elle est conservée ici uniquement comme archive de projet.
 
-## Une expérience de fin d’année
+La campagne avait été imaginée autour d'une ambiance de fêtes, d'une interface temporaire et de défis saisonniers. Pour la nouvelle année, le jeu passe à **Une Vie — New Era 2027**, avec une identité visuelle permanente et des événements de simulation jouables toute l'année.
 
-Pendant l’événement, les joueurs pourront découvrir :
-- une interface saisonnière aux couleurs des fêtes ;
-- une carte événement avec le compte à rebours de Noël et du Nouvel An ;
-- un calendrier de l’Avent et des récompenses en flocons ;
-- des défis thématiques pour accompagner la progression ;
-- une expérience multilingue : français, anglais, espagnol et portugais.
+Les événements narratifs qui étaient exclusivement liés à Noël ont été remplacés dans le moteur par des situations familiales et scolaires non saisonnières. Les identifiants internes des événements sont conservés afin de préserver la compatibilité avec les sauvegardes existantes.
 
-L’événement est conçu pour être temporaire : l’activation est prévue du 1er décembre au 7 janvier, avec un retour au thème habituel après cette période. Les données de la partie sont conservées séparément des données de l’événement.
+Cette archive ne décrit pas les fonctionnalités actuellement actives et ne doit plus être utilisée comme présentation de la version publiée.
 
-## Une interface plus lisible
-
-Une correction d’affichage améliore également le contraste des boutons de navigation du tableau « Votre trajectoire » sur mobile. Les textes sont désormais foncés sur un fond clair afin de rester lisibles.
-
-## Jouer sur le web et Android
-
-Une Vie est un jeu HTML5 jouable dans un navigateur. La version Android est compilée via GitHub Actions. Les fichiers et builds seront publiés dans le dépôt au fur et à mesure de leur validation.
-
-**Projet GitHub :** https://github.com/obedhounon-sudo/Une-vie
-
-*Festive Era 2026 est une mise à jour saisonnière du jeu Une Vie. Les fonctionnalités et disponibilités dépendent de la validation de la version publiée.*
+**Projet :** https://github.com/obedhounon-sudo/Une-vie
