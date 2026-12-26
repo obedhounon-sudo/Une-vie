@@ -260,3 +260,23 @@ body {
 
 /* Relationship explorer */
 .uv-rel-filter{margin:0 0 12px}.uv-rel-group{display:block;min-width:0}.uv-rel-group[hidden]{display:none!important}.uv-rel-group>.card:first-child{margin-top:0}
+
+/* Personal strengths and transparent asset overview. */
+.uv-wealth-breakdown,.uv-skill-spotlight {
+  margin:0 0 12px;padding:14px;border:1px solid var(--line);border-radius:17px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--panel)),var(--panel));
+}
+.uv-wealth-total {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.uv-wealth-total span {color:var(--muted);font-size:11px}
+.uv-wealth-total strong {color:var(--ink);font-size:20px;font-weight:900;letter-spacing:-.04em}
+.uv-wealth-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px;align-items:center;margin:9px 0}
+.uv-wealth-row span,.uv-wealth-debt span {color:var(--muted);font-size:10px}
+.uv-wealth-row b,.uv-wealth-debt b {color:var(--ink);font-size:11px}
+.uv-wealth-row i,.uv-skill-line i {grid-column:1/-1;display:block;height:5px;overflow:hidden;border-radius:99px;background:var(--panel2)}
+.uv-wealth-row i em,.uv-skill-line i em {display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.uv-wealth-debt {display:flex;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid var(--line)}
+.uv-skill-spotlight h3 {margin:5px 0 12px;color:var(--ink);font-size:14px}
+.uv-skill-line {display:grid;grid-template-columns:23px minmax(0,1fr) auto;gap:6px 8px;align-items:center;margin:10px 0}
+.uv-skill-rank {display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--panel2);color:var(--accent);font-size:10px;font-weight:900}
+.uv-skill-name {overflow:hidden;color:var(--ink);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.uv-skill-line b {color:var(--muted);font-size:10px}
