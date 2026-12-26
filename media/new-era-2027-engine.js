@@ -96,4 +96,52 @@
     card.innerHTML = '<div class="uv-era-kicker">UNE VIE · 2027</div><h3>' + T("Une nouvelle année, une nouvelle histoire") + '</h3><p>' + T("Un nouveau départ, de nouveaux choix et des possibilités à construire année après année.") + '</p>';
     main.insertBefore(card, main.firstChild);
   };
+
+  /* Refondation des six espaces de jeu : en-têtes contextuels et indicateurs utiles. */
+  function uvMetric2027(label, value, hint) {
+    return '<div class="uv-metric"><span>' + T(label) + '</span><strong>' + esc(String(value)) + '</strong>' + (hint ? '<small>' + T(hint) + '</small>' : '') + '</div>';
+  }
+  function uvScreen2027(key, fn) {
+    return function () {
+      var body = fn();
+      if (!P || !body) return body;
+      var cfg = {
+        vie: {
+          icon: "🌅", title: "Votre vie", desc: "Chaque année compte. Suivez votre parcours et préparez votre prochain choix.",
+          metrics: function () { return uvMetric2027("Âge", P.age + " " + T("ans")) + uvMetric2027("Santé", P.sante + "/100") + uvMetric2027("Bonheur", P.bonheur + "/100"); }
+        },
+        actions: {
+          icon: "⚡", title: "Vos possibilités", desc: "Choisissez comment investir vos actions, votre temps et votre énergie.",
+          metrics: function () { return uvMetric2027("Actions restantes", P.acts + "/3") + uvMetric2027("Argent disponible", money(P.money)) + uvMetric2027("Année", P.year); }
+        },
+        carriere: {
+          icon: "🎓", title: "Études & carrière", desc: "Construisez votre parcours, développez vos compétences et faites évoluer votre métier.",
+          metrics: function () { return uvMetric2027("Formation", EDU[P.edu] ? T(EDU[P.edu].n) : "—") + uvMetric2027("Situation", P.job ? jobTitle() : P.retired ? T("Retraité(e)") : P.school ? T("En études") : T("Sans emploi")) + uvMetric2027("Revenu annuel", money(P.job ? netOf(grossNow()) : P.pension || 0)); }
+        },
+        rel: {
+          icon: "💞", title: "Votre entourage", desc: "Entretenez les liens, construisez une famille et gardez vos proches dans votre histoire.",
+          metrics: function () { return uvMetric2027("Partenaire", P.partner ? P.partner.name : T("Célibataire")) + uvMetric2027("Enfants", (P.kids || []).length) + uvMetric2027("Amis", (P.friends || []).length); }
+        },
+        patri: {
+          icon: "🏦", title: "Votre patrimoine", desc: "Gardez une vue claire sur vos ressources, vos revenus, vos biens et vos engagements.",
+          metrics: function () { return uvMetric2027("Patrimoine net", money(wealth())) + uvMetric2027("Revenus annuels", money(incomeNow())) + uvMetric2027("Dettes", money(P.debt || 0)); }
+        },
+        moi: {
+          icon: "🧬", title: "Votre identité", desc: "Retrouvez votre personnalité, vos compétences, vos accomplissements et les traces de votre parcours.",
+          metrics: function () { var n = Object.keys(G.ach || {}).filter(function (k) { return !!G.ach[k]; }).length; return uvMetric2027("Génération", P.gen) + uvMetric2027("Succès débloqués", n) + uvMetric2027("Héritage disponible", Math.max(0, G.legacy - G.spent) + " ⭐"); }
+        }
+      }[key];
+      if (!cfg) return body;
+      var metrics = "";
+      try { metrics = cfg.metrics(); } catch (e) { metrics = ""; }
+      var head = '<section class="uv-screen-head uv-screen-' + key + '"><div class="uv-screen-kicker">UNE VIE <span>·</span> NEW ERA 2027</div><div class="uv-screen-title-row"><span class="uv-screen-icon">' + cfg.icon + '</span><div><h2>' + T(cfg.title) + '</h2><p>' + T(cfg.desc) + '</p></div></div><div class="uv-metrics">' + metrics + '</div></section>';
+      return '<div class="uv-screen uv-screen-' + key + '">' + head + '<div class="uv-screen-body">' + body + '</div></div>';
+    };
+  }
+  tabVie = uvScreen2027("vie", tabVie);
+  tabActions = uvScreen2027("actions", tabActions);
+  tabCarriere = uvScreen2027("carriere", tabCarriere);
+  tabRel = uvScreen2027("rel", tabRel);
+  tabPatri = uvScreen2027("patri", tabPatri);
+  tabMoi = uvScreen2027("moi", tabMoi);
 })();
