@@ -1,0 +1,4 @@
+.uv-reward-hub{border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 8%,var(--panel)),var(--panel))}
+.uv-reward-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.uv-reward-top>span{font-size:26px}.uv-reward-top h3{margin:0 0 3px}.uv-reward-top small,.uv-reward-foot,.uv-rewind-reward p,.uv-rewind-reward small{color:var(--muted);font-size:10px;line-height:1.5}
+.uv-reward-hub .btn{margin-top:7px}.uv-reward-hub .btn small{display:block;font-size:10px;opacity:.8;margin-top:3px}
+.uv-reward-foot{text-align:right;margin-top:8px}.uv-rewind-reward{margin-top:12px}.uv-rewind-reward p{margin:6px 0}.uv-rewind-reward button{margin-top:8px}
