@@ -2,7 +2,7 @@ workflows:
   une-vie-android-debug:
     name: Une Vie - Android APK (New Era 2027)
     max_build_duration: 90
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     environment:
       vars:
         APP_BUILD: "2027"
