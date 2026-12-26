@@ -13,7 +13,7 @@
 "Argent virtuel ajouté !":["Virtual money added!","¡Dinero virtual añadido!","Dinheiro virtual adicionado!"],
 "Deux retours en arrière débloqués !":["Two rewinds unlocked!","¡Dos retrocesos desbloqueados!","Dois retrocessos desbloqueados!"],
 "Retours supplémentaires":["Extra rewinds","Retrocesos adicionales","Retrocessos extras"],
-"Un retour est offert pour chaque décès. Regardez une publicité complète pour obtenir deux retours supplémentaires.":["One rewind is free after each death. Watch a full ad to get two extra rewinds.","Se ofrece un retroceso gratis tras cada muerte. Mira un anuncio completo para obtener dos más.","Um retrocesso é grátis após cada morte. Assista a um anúncio completo para receber mais dois."],
+"Le premier retour est offert dans cette partie. Regardez une publicité complète pour obtenir deux retours supplémentaires.":["The first rewind is free in this game. Watch a full ad to get two extra rewinds.","El primer retroceso es gratis en esta partida. Mira un anuncio completo para obtener dos más.","O primeiro retrocesso é grátis nesta partida. Assista a um anúncio completo para receber mais dois."],
 "Regarder une pub pour deux retours":["Watch an ad for two rewinds","Ver un anuncio para dos retrocesos","Assistir a um anúncio por dois retrocessos"],
 "Aucun retour en arrière disponible.":["No rewind is available.","No hay retroceso disponible.","Nenhum retrocesso disponível."],
 "Votre retour gratuit a été utilisé. Regardez une publicité pour débloquer deux retours supplémentaires.":["Your free rewind has been used. Watch an ad to unlock two more.","Ya usaste tu retroceso gratis. Mira un anuncio para desbloquear dos más.","Seu retrocesso grátis já foi usado. Assista a um anúncio para desbloquear mais dois."],
