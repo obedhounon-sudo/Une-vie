@@ -1,0 +1,7 @@
+/* Grand Expansion 2027 — chronologie */
+.uvx-chronicle{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 8%,var(--panel)),var(--panel))}
+.uvx-chronicle h3{margin:5px 0 6px;font-size:16px;color:var(--ink)}
+.uvx-chronicle>p{margin:0 0 10px;color:var(--muted);font-size:11px;line-height:1.5}
+.uvx-year{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:10px}
+.uvx-year b,.uvx-year small{display:block}.uvx-year b{font-size:14px;color:var(--accent)}.uvx-year small{margin-top:3px;color:var(--muted)}
+@media(max-width:380px){.uvx-year{align-items:flex-start;flex-direction:column}}
