@@ -184,6 +184,32 @@
     return card + body;
   };
   var uvRelBase2027 = tabRel;
+
+  var uvPatriBase2027 = tabPatri;
+  tabPatri = function () {
+    var body = uvPatriBase2027();
+    var realEstate = 0;
+    try { realEstate = homeValue() + propsNet(); } catch (e) {}
+    var portfolio = 0;
+    try { portfolio = portValue(); } catch (e) {}
+    var cash = Math.max(0, P.money || 0), debt = Math.max(0, P.debt || 0);
+    var panel = '<div class="uv-wealth-breakdown"><div class="uv-guidance-label">' + T("VUE D'ENSEMBLE") + '</div><div class="uv-wealth-total"><span>' + T("Patrimoine net") + '</span><strong>' + money(wealth()) + '</strong></div><div class="uv-wealth-bars">';
+    var parts = [{label:"Liquidités",value:cash,icon:"💶"},{label:"Placements",value:portfolio,icon:"📊"},{label:"Immobilier",value:Math.max(0,realEstate),icon:"🏠"}];
+    var max = Math.max(1,cash,portfolio,realEstate);
+    parts.forEach(function (part) { panel += '<div class="uv-wealth-row"><span>' + part.icon + ' ' + T(part.label) + '</span><b>' + money(Math.round(part.value)) + '</b><i><em style="width:' + Math.max(0,Math.min(100,part.value/max*100)) + '%"></em></i></div>'; });
+    panel += '<div class="uv-wealth-debt"><span>' + T("Dettes") + '</span><b>' + money(debt) + '</b></div></div></div>';
+    return panel + body;
+  };
+  var uvMoiBase2027 = tabMoi;
+  tabMoi = function () {
+    var body = uvMoiBase2027();
+    var skills = (SKILLS || []).map(function (skill) { return {name:T(skill.name),value:skillOf(skill.k),icon:skill.ico}; }).sort(function (a,b) { return b.value-a.value; }).slice(0,3);
+    var panel = '<div class="uv-skill-spotlight"><div class="uv-guidance-label">' + T("VOS FORCES") + '</div><h3>' + T("Compétences en progression") + '</h3>';
+    skills.forEach(function (skill,index) { panel += '<div class="uv-skill-line"><span class="uv-skill-rank">' + (index+1) + '</span><span class="uv-skill-name">' + skill.icon + ' ' + skill.name + '</span><b>' + Math.round(skill.value) + '/100</b><i><em style="width:' + Math.max(0,Math.min(100,skill.value)) + '%"></em></i></div>'; });
+    panel += '</div>';
+    return panel + body;
+  };
+
   tabRel = function () {
     var body = uvRelBase2027(), bonds = [], sum = 0, count = 0;
     if (P.partner && typeof P.partner.love === "number") bonds.push({name:P.partner.name,value:P.partner.love});
