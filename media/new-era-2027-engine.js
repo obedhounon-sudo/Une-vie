@@ -85,6 +85,19 @@
     t: "Le repas familial qui s'échauffe",
     x: "Au dessert d'un repas familial, un petit-fils critique votre génération : retraites, climat, logement. Vous sentez la moutarde vous monter au nez, tout le monde s'est tu."
   });
+
+  /* Dernier nettoyage des formulations saisonnières dans les choix narratifs. */
+  function uvChoiceText(id, choiceIndex, outcomeIndex, value) {
+    var ev = event(id);
+    if (ev && ev.ch && ev.ch[choiceIndex] && ev.ch[choiceIndex].o && ev.ch[choiceIndex].o[outcomeIndex]) {
+      ev.ch[choiceIndex].o[outcomeIndex].t = value;
+    }
+  }
+  uvChoiceText("vi_noel_console", 0, 0, "Votre dossier tient la route : la console est offerte pour votre anniversaire, avec un quota d'heures.");
+  uvChoiceText("vi_noel_console", 2, 0, "Un vélo flambant neuf : vous partez l'essayer dès votre anniversaire.");
+  uvChoiceText("jn_pere_noel_vrai", 0, 0, "{m} sourit avec tendresse et vous parle d'une surprise préparée en famille. Vous vous sentez grandi(e) et en confiance.");
+  uvChoiceText("jn_pere_noel_vrai", 1, 0, "Vous gardez le secret et partagez un clin d'œil complice avec les plus jeunes. Un moment amusant.");
+  uvChoiceText("jn_pere_noel_vrai", 2, 0, "Vous expliquez calmement votre point de vue. Votre camarade comprend que chaque famille a ses traditions.");
   /* Présentation d'accueil de l'édition 2027. Le rendu original reste intact. */
   var uvRenderStart2027 = renderStart;
   renderStart = function () {
