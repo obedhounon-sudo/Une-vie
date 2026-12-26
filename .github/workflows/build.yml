@@ -80,7 +80,7 @@ jobs:
           if tag_css not in s:
               i=s.lower().find('</head>')
               if i < 0: raise SystemExit('Balise head introuvable pour New Era 2027')
-              s=s[:i]+tag_css+'\\n'+s[i:]
+              s=s[:i]+tag_css+'\n'+s[i:]
           s=s.replace('<meta name="theme-color" content="#1f3b3a">','<meta name="theme-color" content="#0b1422">')
           open(p,'w',encoding='utf-8').write(s)
           PY
