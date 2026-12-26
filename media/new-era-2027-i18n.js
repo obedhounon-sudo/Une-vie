@@ -236,3 +236,31 @@
   Object.assign(ES,{"VUE D'ENSEMBLE":"RESUMEN","Liquidités":"Dinero disponible","Placements":"Inversiones","Immobilier":"Bienes raíces","VOS FORCES":"TUS FORTALEZAS","Compétences en progression":"Habilidades en desarrollo"});
   Object.assign(PT,{"VUE D'ENSEMBLE":"VISÃO GERAL","Liquidités":"Dinheiro disponível","Placements":"Investimentos","Immobilier":"Imóveis","VOS FORCES":"SEUS PONTOS FORTES","Compétences en progression":"Habilidades em desenvolvimento"});
 })();
+
+(function(){
+ var EN=window.__EN||{},ES=window.__ES||{},PT=window.__PT||{};
+ Object.assign(EN,{
+ "Découvrir la programmation":"Learn programming","Logique, informatique et créativité":"Logic, computing and creativity","Vous réalisez un petit programme et comprenez mieux le monde numérique.":"You build a small program and better understand the digital world.",
+ "Pratiquer la musique":"Practice music","Développer son oreille et sa créativité":"Develop your ear and creativity","Votre pratique devient plus régulière et vous prenez plaisir à progresser.":"You practise more regularly and enjoy making progress.",
+ "Participer à une action solidaire":"Join a community initiative","Aider une initiative locale":"Support a local initiative","Vous donnez un coup de main à une initiative de votre quartier. Cette expérience renforce votre sens du collectif.":"You help with a local neighbourhood initiative. The experience strengthens your sense of community.",
+ "Réaliser un projet créatif":"Create a personal project","Transformer une idée en réalisation":"Turn an idea into something real","Vous terminez une création personnelle et apprenez à aller au bout d'une idée.":"You finish a personal creation and learn to see an idea through.",
+ "Organiser son budget":"Organise your budget","Mieux comprendre ses dépenses":"Understand your spending","Vous prenez le temps de classer vos dépenses et de définir des priorités réalistes.":"You take time to organise your expenses and set realistic priorities.",
+ "Réparer ou fabriquer un objet":"Repair or make an object","Apprendre par la pratique":"Learn by doing","Vous réparez un objet du quotidien et gagnez en autonomie.":"You repair an everyday object and become more self-reliant."
+ });
+ Object.assign(ES,{
+ "Découvrir la programmation":"Descubrir la programación","Logique, informatique et créativité":"Lógica, informática y creatividad","Vous réalisez un petit programme et comprenez mieux le monde numérique.":"Creas un pequeño programa y comprendes mejor el mundo digital.",
+ "Pratiquer la musique":"Practicar música","Développer son oreille et sa créativité":"Desarrollar el oído y la creatividad","Votre pratique devient plus régulière et vous prenez plaisir à progresser.":"Practicas con más regularidad y disfrutas de tus progresos.",
+ "Participer à une action solidaire":"Participar en una iniciativa comunitaria","Aider une initiative locale":"Apoyar una iniciativa local","Vous donnez un coup de main à une initiative de votre quartier. Cette expérience renforce votre sens du collectif.":"Ayudas en una iniciativa de tu barrio. Esta experiencia fortalece tu sentido de comunidad.",
+ "Réaliser un projet créatif":"Realizar un proyecto creativo","Transformer une idée en réalisation":"Convertir una idea en realidad","Vous terminez une création personnelle et apprenez à aller au bout d'une idée.":"Terminas una creación personal y aprendes a llevar una idea hasta el final.",
+ "Organiser son budget":"Organizar tu presupuesto","Mieux comprendre ses dépenses":"Comprender mejor tus gastos","Vous prenez le temps de classer vos dépenses et de définir des priorités réalistes.":"Organizas tus gastos y estableces prioridades realistas.",
+ "Réparer ou fabriquer un objet":"Reparar o fabricar un objeto","Apprendre par la pratique":"Aprender haciendo","Vous réparez un objet du quotidien et gagnez en autonomie.":"Reparas un objeto cotidiano y ganas autonomía."
+ });
+ Object.assign(PT,{
+ "Découvrir la programmation":"Aprender programação","Logique, informatique et créativité":"Lógica, informática e criatividade","Vous réalisez un petit programme et comprenez mieux le monde numérique.":"Você cria um pequeno programa e entende melhor o mundo digital.",
+ "Pratiquer la musique":"Praticar música","Développer son oreille et sa créativité":"Desenvolver o ouvido e a criatividade","Votre pratique devient plus régulière et vous prenez plaisir à progresser.":"Você pratica com mais regularidade e sente prazer em evoluir.",
+ "Participer à une action solidaire":"Participar de uma ação comunitária","Aider une initiative locale":"Apoiar uma iniciativa local","Vous donnez un coup de main à une initiative de votre quartier. Cette expérience renforce votre sens du collectif.":"Você ajuda uma iniciativa do seu bairro. Essa experiência fortalece seu senso de comunidade.",
+ "Réaliser un projet créatif":"Realizar um projeto criativo","Transformer une idée en réalisation":"Transformar uma ideia em realidade","Vous terminez une création personnelle et apprenez à aller au bout d'une idée.":"Você conclui uma criação pessoal e aprende a levar uma ideia até o fim.",
+ "Organiser son budget":"Organizar seu orçamento","Mieux comprendre ses dépenses":"Entender melhor suas despesas","Vous prenez le temps de classer vos dépenses et de définir des priorités réalistes.":"Você organiza suas despesas e define prioridades realistas.",
+ "Réparer ou fabriquer un objet":"Consertar ou fabricar um objeto","Apprendre par la pratique":"Aprender na prática","Vous réparez un objet du quotidien et gagnez en autonomie.":"Você conserta um objeto do dia a dia e ganha autonomia."
+ });
+})();
