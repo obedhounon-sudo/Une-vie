@@ -1,0 +1,14 @@
+{
+  "name": "une-vie-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tableau de bord administrateur de Une Vie",
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/cli": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "latest"
+  }
+}

@@ -35,6 +35,9 @@ on:
       - '.github/workflows/build-penalty.yml'
       - '.github/workflows/build-zangbeto-windows.yml'
       - 'traduction/**'
+      - 'stats/**'
+      - 'admin-app/**'
+      - '.github/workflows/build-admin.yml'
       - '*.md'
 
 permissions:
@@ -81,16 +84,6 @@ jobs:
           cp icon-only.png icon-foreground.png icon-background.png splash.png assets/
           cp splash.png assets/splash-dark.png
 
-      - name: Activer le mode test Unity Ads
-        run: |
-          python3 - <<'PY'
-          p='www/index.html'; s=open(p,encoding='utf-8').read()
-          old='gameId: "800433452", rewarded: "Rewarded_Android", inter: "Interstitial_Android", test: false'
-          new='gameId: "800433452", rewarded: "Rewarded_Android", inter: "Interstitial_Android", test: true'
-          if old not in s: raise SystemExit('Configuration Unity Ads attendue introuvable')
-          s=s.replace(old,new,1)
-          open(p,'w',encoding='utf-8').write(s)
-          PY
       - name: Installer les outils
         run: npm install --no-audit --no-fund
 
@@ -134,6 +127,9 @@ jobs:
       - name: APK de test Une Vie (à installer sur votre téléphone)
         working-directory: android
         run: |
+          # pubs de test Unity seulement pour l'APK de test (jamais pour l'APK signé)
+          sed -i 's/Interstitial_Android", test: false/Interstitial_Android", test: true/' app/src/main/assets/public/index.html
+          grep -c 'test: true' app/src/main/assets/public/index.html
           sed -i 's/networkTimeout=[0-9]*/networkTimeout=120000/' gradle/wrapper/gradle-wrapper.properties || true
           for i in 1 2 3 4 5; do ./gradlew assembleDebug --no-daemon && exit 0; echo "Tentative $i échouée, nouvel essai..."; sleep $((i * 30)); done; exit 1
       - uses: actions/upload-artifact@v4
@@ -147,6 +143,11 @@ jobs:
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk une-vie-test.apk
           gh release create "test-${{ github.run_number }}" une-vie-test.apk --title "APK de test Une Vie ${{ github.run_number }}" --notes "Installez une-vie-test.apk sur votre téléphone Android." --target "${{ github.sha }}"
+
+      - name: Remettre les vraies pubs pour les versions signées
+        run: |
+          sed -i 's/Interstitial_Android", test: true/Interstitial_Android", test: false/' android/app/src/main/assets/public/index.html
+          grep -c 'test: false' android/app/src/main/assets/public/index.html
 
       - name: Signer le paquet
         if: env.HAS_KEY == 'true'
