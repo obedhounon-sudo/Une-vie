@@ -49,6 +49,7 @@ button{background:var(--ac);color:#fff;border:0;font-weight:600;cursor:pointer}
 #off{color:#dc2626;font-size:13px;margin-bottom:8px}
 summary{cursor:pointer;font-size:14px;margin-top:10px;color:var(--ac2)}#oldsum{color:var(--tx);font-size:14px;margin-bottom:6px}
 .pr{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}.pr:first-child{border-top:0}.pr .who{flex:1}.pr small{display:block;color:var(--mu);font-size:12px}
+.pr a{color:var(--ac2);white-space:nowrap}
 .dl .row{cursor:default}.dl button.ed{width:auto;margin:0;padding:6px 10px;font-size:13px;background:var(--bd);color:var(--tx);font-weight:400}.dl .row b{flex:0 0 70px}.empty{color:var(--mu);font-size:14px}
 </style>
 </head>
@@ -80,6 +81,9 @@ summary{cursor:pointer;font-size:14px;margin-top:10px;color:var(--ac2)}#oldsum{c
   <h2>🟢 Qui joue en ce moment</h2>
   <div class="card"><div id="players" class="empty">Chargement…</div>
   <div class="sub" style="margin:8px 0 0">Joueurs vus depuis 24 h. « En ligne » = signal reçu depuis moins de 5 min. Les numéros sont anonymes : un numéro = un appareil.</div></div>
+  <h2>🎁 Joueurs à contacter</h2>
+  <div class="card"><div id="contacts" class="empty">Chargement…</div>
+  <div class="sub" style="margin:8px 0 0">Seulement les joueurs qui ont touché « J'accepte » dans le jeu. À utiliser uniquement pour les cadeaux ; supprimez leurs données s'ils le demandent.</div></div>
   <h2>Évolution jour par jour</h2>
   <div class="card">
   <div class="seg" id="metric"><button data-v="active" class="on">Actifs</button><button data-v="new">Nouveaux</button><button data-v="lives">Vies</button><i></i><button data-n="7">7 j</button><button data-n="14" class="on">14 j</button><button data-n="30">30 j</button></div>
@@ -156,6 +160,7 @@ function analyse(r){var out=[],add=function(i,t){out.push([i,t])},d=tracked(r.da
 function summary(){var r=R;return "Une Vie — statistiques du "+new Date().toLocaleDateString("fr-FR")+"\nJoueurs : "+r.total+" (24 h : "+r.dau+", 7 j : "+r.wau+", 30 j : "+r.mau+")\nNouveaux 7 j : "+r.new_7d+"\nVies terminées : "+r.lives_total+"\n\n"+analyse(r).map(function(x){return "• "+x[1]}).join("\n")}
 function csv(){var t="date;actifs;nouveaux;vies\n"+R.daily.map(function(x){return [x.d,x.active,x["new"],x.lives||0].join(";")}).join("\n"),a=document.createElement("a");a.href=URL_.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download="une-vie-stats.csv";document.body.appendChild(a);a.click();a.remove()}
 function since(s){return s<60?"à l'instant":s<3600?"il y a "+Math.floor(s/60)+" min":"il y a "+Math.floor(s/3600)+" h"}
+function contacts(key){fetch(URL.replace("uv_stats","uv_contacts_list"),{method:"POST",headers:{apikey:ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:key})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){$("contacts").className=l.length?"":"empty";$("contacts").innerHTML=l.length?l.map(function(x){return '<div class="pr"><span class="who"><b>'+esc(x.name||"Sans nom")+'</b><small>'+esc(x.email)+' · Joueur #'+esc(x.id)+'</small></span><a href="mailto:'+encodeURIComponent(x.email).replace("%40","@")+'?subject='+encodeURIComponent("Un cadeau pour vous dans Une Vie")+'">✉️ Écrire</a></div>'}).join(""):"Personne n'a encore accepté."}).catch(function(){$("contacts").className="empty";$("contacts").textContent="Liste indisponible pour le moment."})}
 function players(key){fetch(URL.replace("uv_stats","uv_online"),{method:"POST",headers:{apikey:ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:key})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){$("players").className=l.length?"":"empty";$("players").innerHTML=l.length?l.map(function(x){var on=x.ago<300;return '<div class="pr"><span>'+(on?"🟢":"⚪")+'</span><span class="who"><b>Joueur #'+esc(x.id)+'</b>'+(x.is_new?" 🆕":"")+'<small>'+esc((x.platform==="android"?"Android":"Navigateur")+" · version "+x.ver+" · "+(LANGS[x.lang]||x.lang)+" · "+pl(x.sessions,"session","sessions")+" · "+pl(x.lives,"vie finie","vies finies"))+'</small></span><small>'+(on?"En ligne":since(x.ago))+'</small></div>'}).join(""):"Personne depuis 24 h."}).catch(function(){$("players").className="empty";$("players").textContent="Liste indisponible pour le moment."})}
 var LANGS={fr:"Français",en:"English",es:"Español",pt:"Português"};
 function show(r){dlFrom(r.base);$("login").hidden=true;$("app").hidden=false;
@@ -168,7 +173,7 @@ function show(r){dlFrom(r.base);$("login").hidden=true;$("app").hidden=false;
  bars("countries",r.countries);bars("causes",r.causes);R=r;chart();
  $("analyse").innerHTML=analyse(r).map(function(x){return '<div class="ins"><span>'+x[0]+'</span><span>'+esc(x[1])+'</span></div>'}).join("");$("off").hidden=true;
  $("upd").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" · actualisation auto"}
-function load(key,first){return fetch(URL,{method:"POST",headers:{apikey:ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:key})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(/forbidden/.test(JSON.stringify(j))?"forbidden":"net");return j})}).then(function(j){setKey(key);show(j);players(key);clearInterval(timer);timer=setInterval(function(){if(!document.hidden)load(getKey())},30000)}).catch(function(e){if(!(first||e.message==="forbidden")){$("off").hidden=false;$("off").textContent="⚠️ Actualisation impossible : les chiffres affichés datent de la dernière mise à jour.";return}{clearInterval(timer);$("app").hidden=true;$("login").hidden=false;$("err").textContent=e.message==="forbidden"?"Clé incorrecte.":"Connexion impossible. Réessayez.";if(e.message==="forbidden")setKey("")}})}
+function load(key,first){return fetch(URL,{method:"POST",headers:{apikey:ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:key})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(/forbidden/.test(JSON.stringify(j))?"forbidden":"net");return j})}).then(function(j){setKey(key);show(j);players(key);contacts(key);clearInterval(timer);timer=setInterval(function(){if(!document.hidden)load(getKey())},30000)}).catch(function(e){if(!(first||e.message==="forbidden")){$("off").hidden=false;$("off").textContent="⚠️ Actualisation impossible : les chiffres affichés datent de la dernière mise à jour.";return}{clearInterval(timer);$("app").hidden=true;$("login").hidden=false;$("err").textContent=e.message==="forbidden"?"Clé incorrecte.":"Connexion impossible. Réessayez.";if(e.message==="forbidden")setKey("")}})}
 $("go").onclick=function(){$("err").textContent="";load($("key").value.trim(),true)};
 $("key").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
 $("out").onclick=function(){setKey("");clearInterval(timer);$("app").hidden=true;$("login").hidden=false;$("key").value=""};
