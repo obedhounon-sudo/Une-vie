@@ -33,6 +33,8 @@ svg{width:100%;height:150px;display:block}
 .leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .l1:before{background:var(--ac2)}.l2:before{background:var(--ac)}
 #login{max-width:360px;margin:15vh auto}
+textarea,select{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}select{margin-top:8px}
+#stopmsg{background:var(--card);color:var(--tx);border:1px solid var(--bd);font-weight:400}
 input,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin-top:10px}
 button{background:var(--ac);color:#fff;border:0;font-weight:600;cursor:pointer}
 .err{color:#dc2626;font-size:14px;margin-top:8px;min-height:20px}
@@ -78,6 +80,10 @@ summary{cursor:pointer;font-size:14px;margin-top:10px;color:var(--ac2)}#oldsum{c
     <div class="card"><div class="k">Nouveaux 7 jours</div><div class="v" id="new_7d">–</div></div>
     <div class="card"><div class="k">Reviennent jouer</div><div class="v" id="ret">–</div></div>
   </div>
+  <h2>📣 Message aux joueurs</h2>
+  <div class="card"><textarea id="msg" maxlength="300" rows="3" placeholder="Votre message (300 caractères max)"></textarea>
+  <select id="dur"><option value="1">Visible pendant 1 h</option><option value="24" selected>Visible pendant 24 h</option><option value="168">Visible pendant 7 jours</option></select>
+  <button id="send">Envoyer à tous les joueurs</button><button id="stopmsg">Retirer le message</button><div id="msgst" class="sub" style="margin:8px 0 0"></div></div>
   <h2>🟢 Qui joue en ce moment</h2>
   <div class="card"><div id="players" class="empty">Chargement…</div>
   <div class="sub" style="margin:8px 0 0">Joueurs vus depuis 24 h. « En ligne » = signal reçu depuis moins de 5 min. Les numéros sont anonymes : un numéro = un appareil.</div></div>
@@ -196,6 +202,9 @@ $("chart").onclick=function(e){var i=e.target.getAttribute("data-i");if(i!=null)
 $("ref").onclick=function(){load(getKey())};
 $("copy").onclick=function(){var b=this,t=summary();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="✓ Copié";setTimeout(function(){b.textContent="📋 Copier le résumé"},2000)}).catch(function(){prompt("Copiez le résumé :",t)})};
 $("csv").onclick=csv;
+function sendMsg(body){var st=$("msgst");st.textContent="Envoi…";fetch(URL.replace("uv_stats","uv_send"),{method:"POST",headers:{apikey:ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:getKey(),p_body:body,p_hours:+$("dur").value})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){st.textContent=body?"✓ Message envoyé. Les joueurs en ligne le voient d'ici 1 à 2 minutes.":"✓ Message retiré.";if(body)$("msg").value=""}).catch(function(){st.textContent="Échec de l'envoi. Réessayez."})}
+$("send").onclick=function(){var t=$("msg").value.trim();if(!t){$("msgst").textContent="Écrivez d'abord un message.";return}if(confirm("Envoyer ce message à tous les joueurs ?\n\n"+t))sendMsg(t)};
+$("stopmsg").onclick=function(){if(confirm("Retirer le message en cours ?"))sendMsg("")};
 Array.prototype.forEach.call(document.querySelectorAll(".ed"),function(b){b.onclick=function(){var k=b.getAttribute("data-k"),v=prompt("Nombre de téléchargements ("+(k==="up"?"Uptodown":"itch.io")+") :",DL[k]==null?"":DL[k]);if(v===null)return;v=parseInt(String(v).replace(/\s/g,""),10);var nv=isNaN(v)?null:v;fetch(URL.replace("uv_stats","uv_set_base"),{method:"POST",headers:{apikey:ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:getKey(),p_name:k,p_val:nv})}).then(function(r){return r.json()}).then(function(j){if(j&&typeof j==="object"&&!j.message&&!j.code)dlFrom(j);else alert("Enregistrement impossible.")}).catch(function(){alert("Enregistrement impossible.")})}});
 dlShow();ghLoad();
 var k=getKey();if(k)load(k,true);else $("login").hidden=false;
