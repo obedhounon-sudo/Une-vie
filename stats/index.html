@@ -173,7 +173,7 @@ function dlShow(){$("dl_gh").textContent=DL.gh==null?"?":num(DL.gh);$("dl_up").t
 /* toutes les pages de releases (le dépôt en a des centaines), gardé 1 h pour ne pas épuiser le quota GitHub */
 function oldShow(list){if(!list){$("oldsum").textContent="GitHub ne répond pas pour le moment. Réessayez plus tard.";return}
  var total=sum(list,"n"),mo={};list.forEach(function(x){var k=x.d.slice(0,7);mo[k]=(mo[k]||0)+x.n});
- $("oldsum").textContent=list.length?pl(total,"téléchargement","téléchargements")+" sur "+pl(list.length,"version publiée","versions publiées")+", depuis le "+day(list.reduce(function(a,x){return x.d<a?x.d:a},list[0].d))+".":"Aucun APK trouvé.";
+ $("oldsum").textContent=list.length?pl(total,"téléchargement","téléchargements")+" sur "+pl(list.length,"version publiée","versions publiées")+", depuis le "+day(list.reduce(function(a,x){return x.d<a?x.d:a},list[0].d)).replace(/\.$/,"")+".":"Aucun APK trouvé.";
  if(!list.length)return;
  bars("oldm",Object.keys(mo).sort().map(function(k){return{k:k,n:mo[k]}}),function(k){return "Sorties en "+new Date(k+"-15T12:00:00Z").toLocaleDateString("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"})});
  $("oldv").innerHTML=list.slice().sort(function(a,b){return b.v-a.v}).map(function(x){return '<div class="row"><span class="n">APK 1.0.'+x.v+' · '+day(x.d)+'</span><span class="bar"><i style="width:'+x.n/Math.max.apply(null,list.map(function(y){return y.n||1}))*100+'%"></i></span><b>'+num(x.n)+'</b></div>'}).join("");$("oldd").hidden=false}
