@@ -534,5 +534,6 @@ window.__pk={step:step,G:G,fire:fire,dive:dive,SAVE:SAVE,BV:BV,TEAMS:TEAMS,start
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){});}
 })();
 </script>
+<script>/* GamePulse : statistiques anonymes */(function(){try{var K='sb_publishable_T-JWHP6lyjyUtYNxhrOO9A_qxUCRES-',U='https://lspyggjdspnsuvljrrav.supabase.co/rest/v1/rpc/gs_ping',id=localStorage.getItem('gp_id');if(!id){id=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,function(c){return(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)}));localStorage.setItem('gp_id',id)}var fresh=true;function ping(){if(document.hidden)return;var c=window.Capacitor,a=!!(c&&c.isNativePlatform&&c.isNativePlatform());fetch(U,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_game:'penalty',p_device:id,p_platform:a?'android':'web',p_new:fresh})}).then(function(r){if(r.ok)fresh=false}).catch(function(){})}ping();setInterval(ping,120000)}catch(e){}})();</script>
 </body>
 </html>
