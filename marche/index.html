@@ -785,5 +785,22 @@ window.__choose=choose;window.__start=startGame;window.__CHN=function(){return C
 menuMain();
 requestAnimationFrame(frame);
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){});}
-</script><script>/* GamePulse : statistiques anonymes */(function(){try{var K='sb_publishable_T-JWHP6lyjyUtYNxhrOO9A_qxUCRES-',U='https://lspyggjdspnsuvljrrav.supabase.co/rest/v1/rpc/gs_ping',id=localStorage.getItem('gp_id');if(!id){id=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,function(c){return(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)}));localStorage.setItem('gp_id',id)}var fresh=true;function ping(){if(document.hidden)return;var c=window.Capacitor,a=!!(c&&c.isNativePlatform&&c.isNativePlatform());fetch(U,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_game:'marche',p_device:id,p_platform:a?'android':'web',p_new:fresh})}).then(function(r){if(r.ok)fresh=false}).catch(function(){})}ping();setInterval(ping,120000)}catch(e){}})();</script>
+</script><script>/* GamePulse : statistiques anonymes et messages */(function(){try{var K='sb_publishable_T-JWHP6lyjyUtYNxhrOO9A_qxUCRES-',R='https://lspyggjdspnsuvljrrav.supabase.co/rest/v1/rpc/',G='marche',
+id=localStorage.getItem('gp_id');if(!id){id=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,function(c){return(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)}));localStorage.setItem('gp_id',id)}
+function rpc(n,b){return fetch(R+n,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)})}
+var fresh=true,box=null;
+function el(t,css,txt){var e=document.createElement(t);e.style.cssText=css;if(txt)e.textContent=txt;return e}
+function show(m){if(box||!m||!m.body||!document.body||String(m.id)===localStorage.getItem('gp_seen'))return;
+box=el('div','position:fixed;left:8px;right:8px;top:8px;max-width:420px;margin:auto;z-index:2147483647;background:#101a2b;color:#fff;border:1px solid #6d8cff;border-radius:12px;padding:12px;font:14px/1.4 system-ui,sans-serif;text-align:left;touch-action:auto;user-select:text');
+['keydown','keyup','keypress','pointerdown','pointerup','touchstart','touchend','mousedown','mouseup','click'].forEach(function(n){box.addEventListener(n,function(e){e.stopPropagation()})});
+box.appendChild(el('div','font-weight:700;margin-bottom:4px','Message du créateur du jeu'));box.appendChild(el('div','margin-bottom:8px;white-space:pre-wrap',m.body));
+var i=el('input','width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid #26344c;background:#080d19;color:#fff;font:inherit');i.maxLength=300;i.placeholder='Répondre (sans information personnelle)';box.appendChild(i);
+var row=el('div','display:flex;gap:8px;justify-content:flex-end;margin-top:8px'),bs='padding:8px 14px;border-radius:8px;border:0;font:inherit;';
+function close(){localStorage.setItem('gp_seen',String(m.id));box.remove();box=null}
+var c=el('button',bs+'background:#26344c;color:#fff','Fermer');c.onclick=close;
+var s=el('button',bs+'background:#6d8cff;color:#081020;font-weight:700','Envoyer');s.onclick=function(){if(!i.value.trim())return;s.disabled=true;rpc('gs_reply',{p_game:G,p_device:id,p_message:m.id,p_body:i.value}).then(function(r){return r.json()}).then(function(ok){s.textContent=ok===true?'Envoyé':'Non envoyé';if(ok===true)setTimeout(close,900);else s.disabled=false}).catch(function(){s.disabled=false})};
+row.appendChild(c);row.appendChild(s);box.appendChild(row);document.body.appendChild(box)}
+function ping(){if(document.hidden)return;var c=window.Capacitor,a=!!(c&&c.isNativePlatform&&c.isNativePlatform());
+rpc('gs_ping',{p_game:G,p_device:id,p_platform:a?'android':'web',p_new:fresh,p_lang:(navigator.language||'').slice(0,2)}).then(function(r){if(!r.ok)return;fresh=false;return r.json().then(show)}).catch(function(){})}
+ping();setInterval(ping,60000)}catch(e){}})();</script>
 </body></html>
