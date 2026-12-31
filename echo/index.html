@@ -58,6 +58,7 @@ h2{margin:18px 0 4px;font-size:18px;color:var(--cy);letter-spacing:2px}
 <div id="menu" class="scr on"></div>
 <div id="sel" class="scr"></div>
 <div id="modal"></div>
+<script>/* Pubs Unity Ads (APK uniquement) */(function(){var ADS={gameId:"800433454",inter:"Interstitial_Android",test:false,gap:150000},pl=null,ready=false,busy=false,last=Date.now();function plugin(){if(pl)return pl;var C=window.Capacitor;if(!C||!(C.isNativePlatform&&C.isNativePlatform()))return null;pl=(C.Plugins&&C.Plugins.UnityAds)||(C.registerPlugin?C.registerPlugin("UnityAds"):null);return pl}window.gpAdBreak=function(){try{var p=plugin();if(!p||busy||Date.now()-last<ADS.gap)return;busy=true;last=Date.now();setTimeout(function(){(ready?Promise.resolve():p.init({gameId:ADS.gameId,test:ADS.test}).then(function(){ready=true})).then(function(){return p.showAd({placement:ADS.inter})}).catch(function(){}).then(function(){busy=false;last=Date.now()})},900)}catch(e){busy=false}};try{var p=plugin();if(p)p.init({gameId:ADS.gameId,test:ADS.test}).then(function(){ready=true}).catch(function(){})}catch(e){}})();</script>
 <script src="levels.js"></script>
 <script src="core.js"></script>
 <script>
@@ -165,7 +166,7 @@ function rewind(){
  if(ghosts.length>=lv.max){toast(T(["Plus d'échos disponibles : ⟲ ou ☰","No echoes left: ⟲ or ☰"]));sfx("bad");return;}
  ghosts.push(pp.slice());pp=[L.start.slice()];anim=null;sfx("rew");flash=.3;hud();
 }
-function win(){
+function win(){if(window.gpAdBreak)gpAdBreak();
  mode="won";var lv=LV[CUR],n=ghosts.length,st=n<=lv.par?3:n<=lv.par+1?2:1;
  var old=SAVE.done[CUR];if(old===undefined||st>old){SAVE.done[CUR]=st;persist();}
  sfx("win");

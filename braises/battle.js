@@ -90,7 +90,7 @@ function startWin(){bt.phase="win";bt.q=[];AUD.play("victory");var xp=0,g=0,L=[]
   if(h.hp<=0)h.hp=Math.max(1,Math.round(maxHp(h)*.25));});
  bt.res=out.concat(L);bt.wait=900;}
 function startLose(){bt.phase="lose";bt.q=[];AUD.play("sad");bt.msg="Le groupe est à terre…";bt.wait=1600;}
-function leaveBattle(kind){var after=bt.opts.after;fadeTo(function(){setMode(worldMode);
+function leaveBattle(kind){if(window.gpAdBreak)gpAdBreak();var after=bt.opts.after;fadeTo(function(){setMode(worldMode);
   if(kind==="lose"){G.gold=Math.floor(G.gold/2);healAll();F.boss1_started=0;F.boss2_started=0;F.boss3_started=0;F.final_started=0;enterMap("village",15,14,0);say([{n:"",t:"Vous vous réveillez près de l'autel d'Atsu. Les braises vous ont rappelés à elles… (La moitié de vos pièces est perdue.)"}]);}
   else{AUD.play(MAP.music);if(after&&kind==="win")say([{act:after}]);}
   bt=null;});}

@@ -69,6 +69,7 @@ small,.mut{color:var(--mut)}
 <div id="hud"></div>
 <div id="ui" class="on"></div>
 <div id="modal"></div>
+<script>/* Pubs Unity Ads (APK uniquement) */(function(){var ADS={gameId:"800433454",inter:"Interstitial_Android",test:false,gap:150000},pl=null,ready=false,busy=false,last=Date.now();function plugin(){if(pl)return pl;var C=window.Capacitor;if(!C||!(C.isNativePlatform&&C.isNativePlatform()))return null;pl=(C.Plugins&&C.Plugins.UnityAds)||(C.registerPlugin?C.registerPlugin("UnityAds"):null);return pl}window.gpAdBreak=function(){try{var p=plugin();if(!p||busy||Date.now()-last<ADS.gap)return;busy=true;last=Date.now();setTimeout(function(){(ready?Promise.resolve():p.init({gameId:ADS.gameId,test:ADS.test}).then(function(){ready=true})).then(function(){return p.showAd({placement:ADS.inter})}).catch(function(){}).then(function(){busy=false;last=Date.now()})},900)}catch(e){busy=false}};try{var p=plugin();if(p)p.init({gameId:ADS.gameId,test:ADS.test}).then(function(){ready=true}).catch(function(){})}catch(e){}})();</script>
 <script src="lib/three.min.js"></script>
 <script>
 "use strict";
@@ -773,14 +774,14 @@ function checkEnd(){
  if(GS.day>GS.deadline){return defeat(L(["Le délai est dépassé et la dette n'est pas payée.","The deadline has passed and the debt is unpaid."]));}
  saveGame();
 }
-function victory(){
+function victory(){if(window.gpAdBreak)gpAdBreak();
  GAMEOVER=true;try{localStorage.removeItem(SAVE_KEY);}catch(e){}
  var left=GS.deadline-GS.day,score=Math.round(GS.money/1000+left*400+(GS.rep.m+GS.rep.t+GS.rep.v)*40+GS.stats.km);
  var st=left>=20?3:left>=8?2:1;
  show('<div style="height:6vh"></div><h1>'+L(["VICTOIRE","VICTORY"])+'</h1><div class="sub">'+L(["Dette remboursée !","Debt repaid!"])+'</div><div class="card" style="text-align:center"><div style="font-size:42px">'+"⭐".repeat(st)+'</div><p>'+L(["Il te restait ","You had "])+left+L([" jour(s) et "," day(s) and "])+F(GS.money)+' F.</p><p>'+L(["Score","Score"])+' : <b style="color:var(--gold);font-size:24px">'+F(score)+'</b></p></div>'+
  '<button class="btn full" onclick="startNew()">'+L(["Nouvelle expédition","New expedition"])+'</button><button class="btn g full" onclick="menuScreen()">'+L(["Menu","Menu"])+'</button>');
 }
-function defeat(t){
+function defeat(t){if(window.gpAdBreak)gpAdBreak();
  GAMEOVER=true;try{localStorage.removeItem(SAVE_KEY);}catch(e){}
  show('<div style="height:6vh"></div><h1 style="color:#d9503a">'+L(["ÉCHEC","FAILED"])+'</h1><div class="sub">'+t+'</div><div class="card"><p>'+L(["Il te restait ","You still owed "])+F(GS.debt)+' F.</p><p class="mut">'+L(["Astuce : diversifie ta cargaison, vise les villes du nord et ne laisse pas ton véhicule s'user.","Tip: diversify cargo, aim for northern towns and don't let the vehicle wear out."])+'</p></div><button class="btn full" onclick="startNew()">'+L(["Réessayer","Try again"])+'</button><button class="btn g full" onclick="menuScreen()">Menu</button>');
 }

@@ -132,7 +132,7 @@ function craft(id){var r=RECIPES.filter(function(q){return q.id===id;})[0];if(!r
  for(var k2 in r.cost)S.inv[k2]-=r.cost[k2];r.give();sfx("mask");toast(r.n+" fabriqué !");renderModal();}
 function playerDie(){var P=PL;P.dead=true;S.mode="dead";P.atk.on=false;sfx("die");
  setTimeout(function(){var m=document.getElementById("modal");m.style.display="block";m.innerHTML='<div class="panel" style="text-align:center;margin-top:20vh"><h2 style="color:#ff8a6a">Vous êtes tombé…</h2><p>Les ancêtres vous relèvent près du feu du village.</p><button class="btn big" onclick="respawn()">Se relever</button></div>';},900);}
-function respawn(){document.getElementById("modal").style.display="none";var P=PL;P.dead=false;S.hp=S.hpMax;S.st=S.stMax;P.x=2;P.z=6;P.vx=P.vz=0;P.inv=1.5;P.lock=null;E.forEach(function(e){if(!e.dead){e.aggro=false;e.state="wander";}});PJ.forEach(function(p){scene.remove(p.m);});PJ.length=0;S.mode="play";toast("Vous reprenez conscience…");}
+function respawn(){if(window.gpAdBreak)gpAdBreak();document.getElementById("modal").style.display="none";var P=PL;P.dead=false;S.hp=S.hpMax;S.st=S.stMax;P.x=2;P.z=6;P.vx=P.vz=0;P.inv=1.5;P.lock=null;E.forEach(function(e){if(!e.dead){e.aggro=false;e.state="wander";}});PJ.forEach(function(p){scene.remove(p.m);});PJ.length=0;S.mode="play";toast("Vous reprenez conscience…");}
 function updatePlayer(dt){var P=PL,a=P.atk,r=P.roll;P.inv-=dt;P.stun-=dt;P.potCd-=dt;P.useCd-=dt;
  if(!a.on&&!r.on&&P.stDelay<=0)S.st=Math.min(S.stMax,S.st+(S.st<22?24:34)*dt);P.stDelay-=dt;if(a.chain>0)a.chain-=dt;
  var mx=input.mx+input.kx,my=input.my+input.ky,ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml;}
@@ -171,7 +171,7 @@ function doInteract(){var it=findInteract();if(!it||PL.dead)return;var P=PL;
  else if(it.k==="node"&&P.useCd<=0&&!P.atk.on&&!P.roll.on){var n=it.o;P.useCd=.55;P.yaw=Math.atan2(n.x-P.x,n.z-P.z);P.atk.combo=n.type==="tree"?2:0;playerAttack(true);
   n.hits++;if(n.type==="tree"){sfx("chop");S.inv.wood++;floatText(n.x,n.y+2,n.z,"+1 bois","#d9b070");}else if(n.type==="rock"){sfx("chop");S.inv.stone++;floatText(n.x,n.y+1.2,n.z,"+1 pierre","#c8c8d0");}else{sfx("pick");S.inv.herb+=2;floatText(n.x,n.y+1,n.z,"+2 herbes","#8aff8a");}
   if(n.hits>=n.max){n.alive=false;n.rt=n.type==="herb"?150:260;nodeApply(n);}}}
-function sleep(){if(sleepBusy)return;sleepBusy=true;fadeScreen(function(){S.time=.27;S.day++;S.hp=S.hpMax;S.st=S.stMax;E.forEach(function(e){if(e.night&&!e.dead){e.dead=true;e.fade=0;}});saveGame();toast("Vous vous réveillez à l'aube, reposé.",2800);sleepBusy=false;},700);}
+function sleep(){if(sleepBusy)return;if(window.gpAdBreak)gpAdBreak();sleepBusy=true;fadeScreen(function(){S.time=.27;S.day++;S.hp=S.hpMax;S.st=S.stMax;E.forEach(function(e){if(e.night&&!e.dead){e.dead=true;e.fade=0;}});saveGame();toast("Vous vous réveillez à l'aube, reposé.",2800);sleepBusy=false;},700);}
 /* ---------- dialogues & quêtes ---------- */
 function questInfo(){var q=S.quest,mc=MC();
  if(q===0)return{txt:"Parler à Kossi, le chef, près du feu du village.",t:{x:3,z:2}};
@@ -191,7 +191,7 @@ function talkNPC(n){var L=[],q=S.quest,mc=MC();sfx("ui");n.A.g.rotation.y=Math.a
  else if(n.id==="healer"){L=[{n:"Dédé",t:"Approche, mon enfant. Laisse-moi soigner tes blessures."},{fn:function(){S.hp=S.hpMax;sfx("heal");}},{n:"Dédé",t:"Voilà. Les herbes que tu cueilles peuvent devenir des potions ou des talismans : regarde ce que je peux préparer."},{fn:function(){setTimeout(function(){openModal("craft","healer");},50);}}];}
  else L=[{n:"Yao",t:HUNT[(Math.random()*HUNT.length)|0]}];
  openDialog(L);}
-function bossVictory(){sfx("win");S.quest=4;toast("Le Zangbéto est purifié !",4000);S.hitstop=.3;setTimeout(function(){fadeScreen(function(){var m=document.getElementById("modal");S.mode="menu";m.style.display="block";
+function bossVictory(){if(window.gpAdBreak)gpAdBreak();sfx("win");S.quest=4;toast("Le Zangbéto est purifié !",4000);S.hitstop=.3;setTimeout(function(){fadeScreen(function(){var m=document.getElementById("modal");S.mode="menu";m.style.display="block";
   m.innerHTML='<div class="panel" style="text-align:center;margin-top:12vh"><h1 style="color:#ffd24a;font-family:Georgia,serif">FIN</h1><p>Le Zangbéto Corrompu se dissout en poussière de raphia. Les cinq masques s\'illuminent et la nuit redevient douce. Akpé est sauvé.</p><p style="opacity:.8">Merci d\'avoir joué à <b>Zangbéto — Les Gardiens de la Nuit</b>.</p><button class="btn big" onclick="closeModal()">Continuer à explorer</button></div>';saveGame();},900);},3000);}
 /* ---------- caméra, ciel ---------- */
 function updateCamera(dt){var P=PL;CAM.yaw-=input.camdx;CAM.pitch=clamp(CAM.pitch+input.camdy,.08,1.1);var manual=Math.abs(input.camdx)+Math.abs(input.camdy)>.001;input.camdx=input.camdy=0;

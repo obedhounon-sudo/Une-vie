@@ -118,7 +118,7 @@ var shopMode={upd:function(){},rep:true,counts:true,
   if(L.length){var it=DATA.ITEMS[L[Math.min(sh.sel,L.length-1)].id];txt(it.d,32,160,"#cfe8ff");var have=G.inv[L[Math.min(sh.sel,L.length-1)].id]||0;txt("Possédé : "+have,290,160,"#fff","right");}
   if(sh.msg)txt(sh.msg,32,171,"#8aff8a");}};
 /* ---------- fin de chapitre ---------- */
-function endMode(ch){ch=ch||1;var t0=gtime;var TX={1:["FIN DU CHAPITRE 1","Le feu d'Atsu est rallumé… mais deux Braises restent à trouver.","À suivre : Chapitre 2 — Les Collines de Cendre"],2:["FIN DU CHAPITRE 2","Deux Braises brûlent. L'Ombre de Cendre n'est plus.","À suivre : Chapitre 3 — Le Fleuve des Ancêtres"],3:["FIN DU CHAPITRE 3","Les trois Braises sont réunies.","À suivre : Chapitre 4 — Le Grand Foyer"],4:["FIN","Le Grand Foyer brûle de nouveau. Le pays est sauvé.","LES TROIS BRAISES"]};var T1=TX[ch];
+function endMode(ch){if(window.gpAdBreak)gpAdBreak();ch=ch||1;var t0=gtime;var TX={1:["FIN DU CHAPITRE 1","Le feu d'Atsu est rallumé… mais deux Braises restent à trouver.","À suivre : Chapitre 2 — Les Collines de Cendre"],2:["FIN DU CHAPITRE 2","Deux Braises brûlent. L'Ombre de Cendre n'est plus.","À suivre : Chapitre 3 — Le Fleuve des Ancêtres"],3:["FIN DU CHAPITRE 3","Les trois Braises sont réunies.","À suivre : Chapitre 4 — Le Grand Foyer"],4:["FIN","Le Grand Foyer brûle de nouveau. Le pays est sauvé.","LES TROIS BRAISES"]};var T1=TX[ch];
  return {counts:false,upd:function(){},draw:function(){bgNight();drawEmbers(16);var a=Math.min(1,(gtime-t0)/1500);cx.globalAlpha=a;
   cx.save();cx.translate(160,34);cx.scale(2,2);txt(T1[0],0,0,"#ffd24a","center");cx.restore();
   txt(T1[1],160,70,"#fff","center");txt(T1[2],160,90,"#e8d9a8","center");

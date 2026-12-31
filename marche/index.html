@@ -37,6 +37,7 @@ h2{margin:0 0 8px;text-align:center;font-size:24px}
 <div id="menu" class="ov on"></div>
 <div id="lvl" class="ov"></div>
 <div id="end" class="ov"></div>
+<script>/* Pubs Unity Ads (APK uniquement) */(function(){var ADS={gameId:"800433454",inter:"Interstitial_Android",test:false,gap:150000},pl=null,ready=false,busy=false,last=Date.now();function plugin(){if(pl)return pl;var C=window.Capacitor;if(!C||!(C.isNativePlatform&&C.isNativePlatform()))return null;pl=(C.Plugins&&C.Plugins.UnityAds)||(C.registerPlugin?C.registerPlugin("UnityAds"):null);return pl}window.gpAdBreak=function(){try{var p=plugin();if(!p||busy||Date.now()-last<ADS.gap)return;busy=true;last=Date.now();setTimeout(function(){(ready?Promise.resolve():p.init({gameId:ADS.gameId,test:ADS.test}).then(function(){ready=true})).then(function(){return p.showAd({placement:ADS.inter})}).catch(function(){}).then(function(){busy=false;last=Date.now()})},900)}catch(e){busy=false}};try{var p=plugin();if(p)p.init({gameId:ADS.gameId,test:ADS.test}).then(function(){ready=true}).catch(function(){})}catch(e){}})();</script>
 <script>
 "use strict";
 /* =================== Textes =================== */
@@ -568,7 +569,7 @@ function choose(i){
 
 /* =================== Fin de partie =================== */
 function endRun(win){
- if(G.ended)return;G.ended=true;G.state=win?"win":"over";
+ if(G.ended)return;if(window.gpAdBreak)gpAdBreak();G.ended=true;G.state=win?"win":"over";
  var gain=Math.floor((Math.floor(G.kills/8)+G.coins+Math.floor(G.t/10)+(win?150:0))*S.coin);
  G.gain=gain;SAVE.coins+=gain;if(G.t>SAVE.bt)SAVE.bt=G.t;if(G.kills>SAVE.bk)SAVE.bk=G.kills;save();
  document.getElementById("pbtn").style.display="none";
